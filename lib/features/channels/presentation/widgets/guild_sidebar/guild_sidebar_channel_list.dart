@@ -11,7 +11,7 @@ class _GuildSidebarChannelListHost extends StatefulWidget {
 
   final String activeGuildId;
   final Guild guild;
-  final VoidCallback? onHeaderTap;
+  final GuildSidebarHeaderTap? onHeaderTap;
 
   @override
   State<_GuildSidebarChannelListHost> createState() =>
@@ -83,7 +83,7 @@ class _GuildSidebarChannelList extends ConsumerStatefulWidget {
   final String guildId;
   final Guild guild;
   final bool isActive;
-  final VoidCallback? onHeaderTap;
+  final GuildSidebarHeaderTap? onHeaderTap;
 
   @override
   ConsumerState<_GuildSidebarChannelList> createState() =>
@@ -97,6 +97,7 @@ class _GuildSidebarChannelListState
 
   late final ScrollController _scrollController;
   late final GuildScrollIndicatorController _scrollIndicator;
+  final SidebarDragController _dragController = SidebarDragController();
   final Map<String, GlobalKey> _channelKeys = <String, GlobalKey>{};
   List<String> _indicatorOrder = const <String>[];
   bool _restoring = false;
@@ -319,6 +320,7 @@ class _GuildSidebarChannelListState
       ..removeListener(_persistScroll)
       ..dispose();
     _scrollIndicator.detach();
+    _dragController.dispose();
     super.dispose();
   }
 
@@ -373,6 +375,20 @@ class _GuildSidebarChannelListState
       }
       _clampScrollOffset();
     });
+  }
+
+  void _handleNullSpaceDrop(
+    ChannelReorderDragItem item,
+    ChannelReorderDropResult result,
+  ) {
+    unawaited(
+      moveChannelFromSidebarDrop(
+        ref,
+        guildId: widget.guildId,
+        item: item,
+        result: result,
+      ),
+    );
   }
 
   @override
@@ -482,8 +498,15 @@ class _GuildSidebarChannelListState
                 minimumShrinkOffset: _pendingScroll.value ?? 0,
               ),
             ),
+            if (desktopPointer)
+              SliverToBoxAdapter(
+                child: SidebarNullSpaceDropTarget(
+                  trailing: false,
+                  onChannelDrop: _handleNullSpaceDrop,
+                ),
+              ),
             SliverPadding(
-              padding: EdgeInsets.only(top: desktopPointer ? 10 : 12),
+              padding: EdgeInsets.only(top: desktopPointer ? 0 : 12),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate((
                   BuildContext context,
@@ -495,9 +518,11 @@ class _GuildSidebarChannelListState
                       : index;
                   if (showMembersEntry) {
                     if (index == 0) {
-                      return _MembersSidebarTile(
-                        guildId: widget.guildId,
-                        isSelected: isMembersSelected,
+                      return FluxerRovingFocusItem(
+                        child: _MembersSidebarTile(
+                          guildId: widget.guildId,
+                          isSelected: isMembersSelected,
+                        ),
                       );
                     }
                     if (index == 1 && desktopPointer) {
@@ -526,46 +551,52 @@ class _GuildSidebarChannelListState
                   final GuildSidebarEntry entry = sidebarEntries[entryIndex];
                   switch (entry.kind) {
                     case GuildSidebarEntryKind.categoryHeader:
-                      return _CategoryHeader(
+                      return FluxerRovingFocusItem(
                         key: ValueKey<String>('cat:${entry.category!.id}'),
-                        category: entry.category!,
-                        isCollapsed: entry.isCategoryCollapsed,
-                        guildId: widget.guildId,
+                        child: _CategoryHeader(
+                          category: entry.category!,
+                          isCollapsed: entry.isCategoryCollapsed,
+                          guildId: widget.guildId,
+                        ),
                       );
                     case GuildSidebarEntryKind.channel:
                       final Channel channel = entry.channel!;
-                      return RepaintBoundary(
-                        child: ChannelHoverPreload(
-                          channelId: channel.id,
-                          enabled: isAnnouncementConvertibleChannel(
-                            channel.type,
-                          ),
-                          child: _ChannelTile(
-                            key: ValueKey<String>(channel.id),
-                            tileKey: _channelKeys.putIfAbsent(
-                              channel.id,
-                              GlobalKey.new,
+                      return FluxerRovingFocusItem(
+                        child: RepaintBoundary(
+                          child: ChannelHoverPreload(
+                            channelId: channel.id,
+                            enabled: isAnnouncementConvertibleChannel(
+                              channel.type,
                             ),
-                            channel: channel,
-                            guildId: widget.guildId,
-                            guild: widget.guild,
+                            child: _ChannelTile(
+                              key: ValueKey<String>(channel.id),
+                              tileKey: _channelKeys.putIfAbsent(
+                                channel.id,
+                                GlobalKey.new,
+                              ),
+                              channel: channel,
+                              guildId: widget.guildId,
+                              guild: widget.guild,
+                            ),
                           ),
                         ),
                       );
                     case GuildSidebarEntryKind.thread:
                       final String threadId = entry.channel!.id;
-                      return RepaintBoundary(
-                        child: ChannelHoverPreload(
-                          channelId: threadId,
-                          child: ThreadSidebarTile(
-                            key: ValueKey<String>('thread:$threadId'),
-                            tileKey: _channelKeys.putIfAbsent(
-                              threadId,
-                              GlobalKey.new,
+                      return FluxerRovingFocusItem(
+                        child: RepaintBoundary(
+                          child: ChannelHoverPreload(
+                            channelId: threadId,
+                            child: ThreadSidebarTile(
+                              key: ValueKey<String>('thread:$threadId'),
+                              tileKey: _channelKeys.putIfAbsent(
+                                threadId,
+                                GlobalKey.new,
+                              ),
+                              thread: entry.channel!,
+                              guildId: widget.guildId,
+                              isLast: entry.isLastThread,
                             ),
-                            thread: entry.channel!,
-                            guildId: widget.guildId,
-                            isLast: entry.isLastThread,
                           ),
                         ),
                       );
@@ -579,6 +610,13 @@ class _GuildSidebarChannelListState
                 }, childCount: membersOffset + sidebarEntries.length),
               ),
             ),
+            if (desktopPointer && sidebarEntries.isNotEmpty)
+              SliverToBoxAdapter(
+                child: SidebarNullSpaceDropTarget(
+                  trailing: true,
+                  onChannelDrop: _handleNullSpaceDrop,
+                ),
+              ),
           ],
         );
       },
@@ -596,7 +634,18 @@ class _GuildSidebarChannelListState
           topInset: kGuildSidebarScrollIndicatorTopInset,
           child: Opacity(
             opacity: _needsSelectedReveal && _indicatorOrder.isNotEmpty ? 0 : 1,
-            child: channelListView,
+            child: SidebarDragScope(
+              controller: _dragController,
+              child: SidebarDragAutoScroll(
+                controller: _dragController,
+                scrollController: _scrollController,
+                topInset: kGuildSidebarHeaderMinHeight,
+                child: FluxerRovingFocusList(
+                  enabled: ref.watch(keyboardModeProvider),
+                  child: channelListView,
+                ),
+              ),
+            ),
           ),
         ),
       ),

@@ -10197,6 +10197,36 @@ abstract class FluxerLocalizations {
   /// **'{count, plural, =1{Show 1 more device} other{Show {count} more devices}}'**
   String voiceParticipantOtherDevicesLabel(int count);
 
+  /// Accessible label for the menu button on a voice participant tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant options for {name}'**
+  String voiceParticipantOptionsFor(String name);
+
+  /// Tooltip for the chip on a participant tile that collapses that participant's expanded devices back into one tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse devices'**
+  String get voiceParticipantCollapseDevices;
+
+  /// Tooltip for the button that shows the row of call members below a focused tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Show members'**
+  String get voiceFocusShowMembers;
+
+  /// Tooltip for the button that hides the row of call members below a focused tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide members'**
+  String get voiceFocusHideMembers;
+
+  /// Accessible label for the draggable divider between a focused tile and the row of call members below it.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize members row'**
+  String get voiceFocusResizeMembersRow;
+
   /// Screen reader label for the floating picture-in-picture call window.
   ///
   /// In en, this message translates to:
@@ -10700,6 +10730,174 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Exit full screen'**
   String get voiceScreenShareExitFullscreenTooltip;
+
+  /// Accessible title of the screen share source picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose something to share'**
+  String get voiceScreenSharePickerTitle;
+
+  /// Accessible title of the screen share source picker when switching what is being shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Change stream source'**
+  String get voiceScreenSharePickerChangeTitle;
+
+  /// Picker tab listing application windows to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get voiceScreenSharePickerApplicationsTab;
+
+  /// Picker tab listing whole displays to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Entire screen'**
+  String get voiceScreenSharePickerEntireScreenTab;
+
+  /// Label shown over a source card when hovering it in the screen share picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Share screen'**
+  String get voiceScreenSharePickerShareAction;
+
+  /// Name shown for an application window that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'App window'**
+  String get voiceScreenSharePickerWindowFallback;
+
+  /// Name shown for a display that has no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get voiceScreenSharePickerDisplayFallback;
+
+  /// Empty state title when there are no windows to share.
+  ///
+  /// In en, this message translates to:
+  /// **'No application windows found'**
+  String get voiceScreenSharePickerNoWindowsTitle;
+
+  /// Empty state body when there are no windows to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an application window, then try again.'**
+  String get voiceScreenSharePickerNoWindowsBody;
+
+  /// Empty state title when there are no displays to share.
+  ///
+  /// In en, this message translates to:
+  /// **'No displays found'**
+  String get voiceScreenSharePickerNoDisplaysTitle;
+
+  /// Empty state body when there are no displays to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a display, then try again.'**
+  String get voiceScreenSharePickerNoDisplaysBody;
+
+  /// Error shown when the list of windows and displays could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load shareable sources.'**
+  String get voiceScreenSharePickerLoadFailed;
+
+  /// Tooltip for the gear button in the screen share picker footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stream settings'**
+  String get voiceScreenSharePickerStreamSettings;
+
+  /// Picker footer chip describing the Gaming streaming mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoother video'**
+  String get voiceScreenSharePickerSmootherVideo;
+
+  /// Picker footer chip describing the Screen share streaming mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearer text'**
+  String get voiceScreenSharePickerClearerText;
+
+  /// Picker footer chip saying the stream includes all system audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Entire system'**
+  String get voiceScreenShareAudioEntireSystem;
+
+  /// Picker footer chip saying the stream has no audio.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio'**
+  String get voiceScreenShareAudioNone;
+
+  /// Loading state in the screen share picker while checking macOS screen recording permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking screen recording permission...'**
+  String get voiceScreenSharePickerCheckingPermission;
+
+  /// Heading in the screen share picker when macOS screen recording permission is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen recording permission required'**
+  String get voiceScreenSharePickerPermissionRequired;
+
+  /// Body in the screen share picker when macOS screen recording permission is missing. Keep System Settings, Privacy & Security and Screen Recording as macOS shows them in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Open System Settings → Privacy & Security → Screen Recording, then allow {productName}.'**
+  String voiceScreenSharePickerPermissionBody(String productName);
+
+  /// Heading in the screen share picker after the user opened macOS screen recording settings and the permission is not active yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting for screen recording access'**
+  String get voiceScreenSharePickerPermissionWaiting;
+
+  /// Body in the screen share picker after the user opened macOS screen recording settings and the permission is not active yet. Keep Screen Recording and System Settings as macOS shows them in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow {productName} under Screen Recording in System Settings. If it is already allowed, relaunch {productName} so macOS applies it.'**
+  String voiceScreenSharePickerPermissionRelaunchBody(String productName);
+
+  /// Checkbox in the stream settings menu that stops sharing a preview image of your stream.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide preview thumbnail'**
+  String get voiceScreenShareHidePreviewThumbnail;
+
+  /// Menu item that reopens the picker to share a different window or display.
+  ///
+  /// In en, this message translates to:
+  /// **'Change stream'**
+  String get voiceScreenShareChangeStream;
+
+  /// Submenu that holds the live frame rate and resolution options while streaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Stream quality'**
+  String get voiceScreenShareStreamQuality;
+
+  /// Section header for screen share resolution options.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution'**
+  String get voiceScreenShareResolution;
+
+  /// Tooltip for the screen share button while sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'End screen share'**
+  String get voiceScreenShareEndTooltip;
+
+  /// Tooltip for the sidebar screen share button while sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure or end screen share'**
+  String get voiceScreenShareConfigureTooltip;
 
   /// Accessibility label for the fullscreen call video pinch-zoom level indicator.
   ///
@@ -11844,6 +12042,12 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Add reaction'**
   String get chatMessageAddReaction;
+
+  /// Last item in the Add reaction submenu that opens the full emoji picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Other reaction…'**
+  String get chatMessageOtherReaction;
 
   /// Hint under quick reactions explaining double-tap to react.
   ///
@@ -17283,6 +17487,12 @@ abstract class FluxerLocalizations {
   /// **'Control confirmation prompts during voice and video calls.'**
   String get audioAndVideoInCallBehaviorSectionDescription;
 
+  /// Subsection title above the input and output device pickers in voice settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Input and output'**
+  String get audioAndVideoInputAndOutputTitle;
+
   /// Label for microphone input device selection.
   ///
   /// In en, this message translates to:
@@ -17568,11 +17778,176 @@ abstract class FluxerLocalizations {
   /// **'60 FPS'**
   String get audioAndVideoFrameRate60Label;
 
-  /// Note shown when instance limits block higher screen share quality.
+  /// Screen share frame rate option for 120 FPS.
   ///
   /// In en, this message translates to:
-  /// **'This instance currently allows screen share up to 720p at 30 FPS.'**
-  String get audioAndVideoInstanceVideoQualityLimit;
+  /// **'120 FPS'**
+  String get audioAndVideoFrameRate120Label;
+
+  /// Screen share quality option for 1440p resolution.
+  ///
+  /// In en, this message translates to:
+  /// **'1440p'**
+  String get audioAndVideoQuality1440pLabel;
+
+  /// Screen share quality option that sends the native screen resolution, up to 4K. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get audioAndVideoQualitySourceLabel;
+
+  /// Subsection title for picking a screen share quality preset.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming mode'**
+  String get audioAndVideoStreamingModeSectionTitle;
+
+  /// Screen share preset that favours smooth motion.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get audioAndVideoStreamingModeGaming;
+
+  /// Screen share preset that favours sharp text.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen share'**
+  String get audioAndVideoStreamingModeScreenShare;
+
+  /// Screen share preset where the user picks resolution and frame rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get audioAndVideoStreamingModeCustom;
+
+  /// Description of the Gaming preset. FPS is a technical token.
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth {frameRate} FPS at up to {resolution}'**
+  String audioAndVideoStreamingModeGamingDescription(
+    int frameRate,
+    String resolution,
+  );
+
+  /// Description of the Screen share preset. FPS is a technical token.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp text at up to {resolution}, {frameRate} FPS'**
+  String audioAndVideoStreamingModeScreenShareDescription(
+    String resolution,
+    int frameRate,
+  );
+
+  /// Description of the Custom preset. Lightly playful.
+  ///
+  /// In en, this message translates to:
+  /// **'Dial in your own numbers'**
+  String get audioAndVideoStreamingModeCustomDescription;
+
+  /// Note under screen share quality while a preset decides resolution and frame rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by the {preset} preset. Picking a value here switches to Custom.'**
+  String audioAndVideoScreenSharePresetOwned(String preset);
+
+  /// Note shown when the saved screen share quality is above what this account can send. FPS is a technical token.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved {savedResolution} at {savedFrameRate} FPS needs {premiumProductName}, so shares use {resolution} at {frameRate} FPS.'**
+  String audioAndVideoScreenShareSavedNeedsPremium(
+    String savedResolution,
+    int savedFrameRate,
+    String premiumProductName,
+    String resolution,
+    int frameRate,
+  );
+
+  /// Video settings group title for screen share quality options.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen share'**
+  String get audioAndVideoScreenShareGroupTitle;
+
+  /// Premium upsell title in video settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock HD screen share with {premiumProductName}'**
+  String audioAndVideoScreenShareUpsellTitle(String premiumProductName);
+
+  /// Premium upsell body in video settings. FPS is a technical token.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your screen in high definition (1080p), quad HD (1440p), or native source resolution, at up to 60 FPS.'**
+  String get audioAndVideoScreenShareUpsellDescription;
+
+  /// Premium upsell body in video settings on phones, where screen share stops at 1080p. FPS is a technical token.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your screen in 1080p in the app, and in quad HD (1440p) or native source resolution at up to 60 FPS in the desktop app.'**
+  String get audioAndVideoScreenShareUpsellDescriptionMobile;
+
+  /// Button in the video settings upsell that opens the premium page.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {premiumProductName}'**
+  String audioAndVideoGetPremium(String premiumProductName);
+
+  /// Row label in video settings that leads to advanced media settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced video settings'**
+  String get audioAndVideoAdvancedVideoSettingsLabel;
+
+  /// Button in video settings that jumps to the advanced media settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open advanced media settings'**
+  String get audioAndVideoOpenAdvancedMediaSettings;
+
+  /// Video settings note shown when higher frame rates need premium. FPS is a technical token.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame rates above 30 FPS require {premiumProductName}'**
+  String audioAndVideoHighFrameRateRequiresPremium(String premiumProductName);
+
+  /// Neutral note shown when instance limits cap screen share quality. FPS is a technical token.
+  ///
+  /// In en, this message translates to:
+  /// **'This instance currently allows screen sharing up to {resolution} at {frameRate} FPS.'**
+  String audioAndVideoInstanceScreenShareLimit(
+    String resolution,
+    int frameRate,
+  );
+
+  /// Note in video settings on iOS, where the system broadcast sends at most 1080p.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen sharing on iOS is limited to 1080p.'**
+  String get audioAndVideoIosScreenShareLimit;
+
+  /// Label for the screen share video bitrate select.
+  ///
+  /// In en, this message translates to:
+  /// **'Bitrate'**
+  String get audioAndVideoScreenShareBitrateLabel;
+
+  /// Description under the screen share bitrate select. Automatic is the default option label.
+  ///
+  /// In en, this message translates to:
+  /// **'With Automatic, the bitrate follows your resolution and frame rate. Higher values keep fast motion sharper and use more upload bandwidth.'**
+  String get audioAndVideoScreenShareBitrateDescription;
+
+  /// Default option of the screen share bitrate select.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get audioAndVideoScreenShareBitrateAutomatic;
+
+  /// Option of the screen share bitrate select. Mbps is a technical unit token.
+  ///
+  /// In en, this message translates to:
+  /// **'{bitrate} Mbps'**
+  String audioAndVideoScreenShareBitrateMbps(String bitrate);
 
   /// Toggle to skip confirmation when hiding own camera during a call.
   ///
@@ -18059,6 +18434,24 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'echowire push relay'**
   String get notificationsPushDeliveryRelayLabel;
+
+  /// Label for the UnifiedPush background delivery status row on notification settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Background delivery'**
+  String get notificationsPushDeliveryBackgroundLabel;
+
+  /// Shown when Android blocked Fluxer from handling a push in the background because of battery restrictions.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted'**
+  String get notificationsPushDeliveryBackgroundRestricted;
+
+  /// Accessibility label for the row that opens the system prompt to lift battery restrictions.
+  ///
+  /// In en, this message translates to:
+  /// **'Background delivery restricted. Allow echowire to run in the background so notifications arrive on time'**
+  String get notificationsPushDeliveryBackgroundAllowAccessibility;
 
   /// Fluxer relay is active for this device.
   ///
@@ -19806,6 +20199,18 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Reset'**
   String get uiReset;
+
+  /// Warning shown in the desktop settings header when the current page has unsaved edits.
+  ///
+  /// In en, this message translates to:
+  /// **'Careful — you have unsaved changes'**
+  String get uiUnsavedChangesCareful;
+
+  /// Primary action in the desktop settings header that saves unsaved edits.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get uiSaveChanges;
 
   /// Accessible label for the color picker trigger button.
   ///
@@ -29142,10 +29547,10 @@ abstract class FluxerLocalizations {
   /// **'Record keybind'**
   String get keybindRecorderSemanticLabel;
 
-  /// Shown inside the keybind recorder while it is waiting for keys. Escape cancels, Backspace clears.
+  /// Shown inside the keybind recorder while it is waiting for keys or a mouse button. Escape cancels, Backspace clears.
   ///
   /// In en, this message translates to:
-  /// **'Press a key combination…'**
+  /// **'Press a key combination or mouse button…'**
   String get keybindRecorderRecording;
 
   /// Shown inside the keybind recorder when no keys are set.
@@ -29153,6 +29558,42 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Not assigned'**
   String get keybindRecorderUnassigned;
+
+  /// Keybind chip label for a shortcut bound to the left mouse button.
+  ///
+  /// In en, this message translates to:
+  /// **'Left mouse button'**
+  String get keybindMouseButtonLeft;
+
+  /// Keybind chip label for a shortcut bound to the middle mouse button (scroll wheel click).
+  ///
+  /// In en, this message translates to:
+  /// **'Middle mouse button'**
+  String get keybindMouseButtonMiddle;
+
+  /// Keybind chip label for a shortcut bound to the right mouse button.
+  ///
+  /// In en, this message translates to:
+  /// **'Right mouse button'**
+  String get keybindMouseButtonRight;
+
+  /// Keybind chip label for a shortcut bound to the mouse side button that navigates back.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse back button'**
+  String get keybindMouseButtonBack;
+
+  /// Keybind chip label for a shortcut bound to the mouse side button that navigates forward.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse forward button'**
+  String get keybindMouseButtonForward;
+
+  /// Keybind chip label for a shortcut bound to an extra mouse button without a common name.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse button {button}'**
+  String keybindMouseButtonNumber(int button);
 
   /// Section title in keyboard shortcut settings for user-defined keybinds.
   ///
@@ -29927,6 +30368,363 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Member added'**
   String get threadsMemberAddedToast;
+
+  /// Name of the macOS Microphone permission. Use the name macOS shows under System Settings, Privacy & Security in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get macPermissionMicrophone;
+
+  /// Name of the macOS Camera permission. Use the name macOS shows under System Settings, Privacy & Security in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get macPermissionCamera;
+
+  /// Name of the macOS screen recording permission. Use the name macOS shows under System Settings, Privacy & Security in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen Recording'**
+  String get macPermissionScreenRecording;
+
+  /// Name of the macOS Input Monitoring permission. Use the name macOS shows under System Settings, Privacy & Security in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Input Monitoring'**
+  String get macPermissionInputMonitoring;
+
+  /// One sentence explaining what the macOS Microphone permission is used for.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets people hear you in calls.'**
+  String get macPermissionMicrophonePurpose;
+
+  /// One sentence explaining what the macOS Camera permission is used for.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets people see you on video.'**
+  String get macPermissionCameraPurpose;
+
+  /// One sentence explaining what the macOS screen recording permission is used for.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets you share your screen or a window.'**
+  String get macPermissionScreenRecordingPurpose;
+
+  /// One sentence explaining what the macOS Input Monitoring permission is used for.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets push-to-talk and keybinds work in other apps.'**
+  String get macPermissionInputMonitoringPurpose;
+
+  /// Button label that makes macOS ask the user for a permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get macPermissionAllow;
+
+  /// Button label that opens the macOS System Settings app at the pane for one permission. Use the name macOS gives System Settings in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Open System Settings'**
+  String get macPermissionOpenSystemSettings;
+
+  /// Advice shown after the user asks for the macOS Screen Recording or Input Monitoring permission. macOS then shows its own dialog with the buttons Quit & Reopen and Later. Use the button name macOS shows in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'If macOS asks to quit and reopen {productName}, choose Later.'**
+  String macPermissionQuitPromptAdvice(String productName);
+
+  /// Short status shown once a macOS permission has been granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get macPermissionAllowed;
+
+  /// Screen reader status for a macOS permission that has not been granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed'**
+  String get macPermissionNotAllowed;
+
+  /// Quiet secondary button that skips one macOS permission for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get macPermissionNotNow;
+
+  /// Button label that restarts the desktop app so macOS applies a permission change.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaunch to apply'**
+  String get macPermissionRelaunchToApply;
+
+  /// Screen reader text for the progress dots under a macOS permission screen in the desktop first-run setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String macPermissionProgress(int current, int total);
+
+  /// Title of the macOS permissions section in desktop settings.
+  ///
+  /// In en, this message translates to:
+  /// **'macOS permissions'**
+  String get macPermissionsSettingsTitle;
+
+  /// Description of the macOS permissions section in user settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the permissions {productName} uses for voice, video, screen sharing, and keybinds.'**
+  String macPermissionsSettingsDescription(String productName);
+
+  /// Voice settings button that opens a platform permission prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable {permissionName} permission'**
+  String audioAndVideoEnablePlatformPermission(String permissionName);
+
+  /// Voice settings warning shown when macOS Input Monitoring is required for system-wide push-to-talk.
+  ///
+  /// In en, this message translates to:
+  /// **'Push-to-talk only works while {productName} is focused until {permissionName} is enabled.'**
+  String audioAndVideoPushToTalkPermissionLimited(
+    String productName,
+    String permissionName,
+  );
+
+  /// Description under the push-to-talk toggle on platforms where push-to-talk also works while other apps are focused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your microphone only transmits while you hold the push-to-talk key.'**
+  String get audioAndVideoPushToTalkGlobalDescription;
+
+  /// Title of the modal shown when microphone permission is denied. Keep tone plain.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission required'**
+  String get mediaPermissionBlockedMicrophoneTitle;
+
+  /// Title of the modal shown when camera permission is denied. Keep tone plain.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission required'**
+  String get mediaPermissionBlockedCameraTitle;
+
+  /// Title of the modal shown when screen recording permission is denied. Keep tone plain.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen recording permission required'**
+  String get mediaPermissionBlockedScreenTitle;
+
+  /// Body of the microphone-permission-denied modal on Windows and Linux.
+  ///
+  /// In en, this message translates to:
+  /// **'{productName} needs access to your microphone. Allow microphone access in your operating system privacy settings and restart the app.'**
+  String mediaPermissionBlockedMicrophoneBody(String productName);
+
+  /// Body of the camera-permission-denied modal on Windows and Linux.
+  ///
+  /// In en, this message translates to:
+  /// **'{productName} needs access to your camera. Allow camera access in your operating system privacy settings and restart the app.'**
+  String mediaPermissionBlockedCameraBody(String productName);
+
+  /// Body of the screen-permission-denied modal on Windows and Linux.
+  ///
+  /// In en, this message translates to:
+  /// **'{productName} needs screen recording access. Allow screen recording in your operating system privacy settings and restart the app.'**
+  String mediaPermissionBlockedScreenBody(String productName);
+
+  /// Context menu item on a message author that inserts a mention of them into the composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention'**
+  String get messageAuthorMenuMention;
+
+  /// Context menu item on a webhook message author that copies the webhook ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy webhook ID'**
+  String get messageAuthorMenuCopyWebhookId;
+
+  /// Reaction pill tooltip. Order the parts so the emoji never reads as the one doing the reacting.
+  ///
+  /// In en, this message translates to:
+  /// **'{emojiName} reacted by {reactors}'**
+  String reactionTooltipReactedBy(String emojiName, String reactors);
+
+  /// Count of additional reactors appended to the reaction tooltip list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 other} other{{count} others}}'**
+  String reactionTooltipOthers(int count);
+
+  /// Joins two reactor names in the reaction tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String reactionTooltipListPair(String first, String second);
+
+  /// Joins three or more reactor names in the reaction tooltip; items is already comma-separated.
+  ///
+  /// In en, this message translates to:
+  /// **'{items}, and {last}'**
+  String reactionTooltipListMany(String items, String last);
+
+  /// Second line in the reaction pill tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to view all reactions'**
+  String get reactionTooltipViewAll;
+
+  /// Emoji context menu action that adds the emoji to favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite emoji'**
+  String get emojiMenuFavorite;
+
+  /// Emoji context menu action that removes the emoji from favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfavorite emoji'**
+  String get emojiMenuUnfavorite;
+
+  /// Emoji context menu action that copies the emoji image URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy emoji URL'**
+  String get emojiMenuCopyUrl;
+
+  /// Emoji context menu action that opens the emoji image URL in a browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open emoji in browser'**
+  String get emojiMenuOpenInBrowser;
+
+  /// Developer-mode emoji context menu action that copies the emoji ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy emoji ID'**
+  String get emojiMenuCopyId;
+
+  /// Tooltip on the media download button in the media viewer and on inline media.
+  ///
+  /// In en, this message translates to:
+  /// **'Download media'**
+  String get mediaViewerDownload;
+
+  /// Tooltip on the media viewer button that rotates the media 90 degrees clockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate clockwise'**
+  String get mediaViewerRotateClockwise;
+
+  /// Tooltip on the media viewer button that rotates the media 90 degrees counterclockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate counterclockwise'**
+  String get mediaViewerRotateCounterclockwise;
+
+  /// Tooltip on the media viewer button that resets zoom and pan.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset media position'**
+  String get mediaViewerResetPosition;
+
+  /// Keybind action label for replying to the previous or next message from the composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to messages above or below'**
+  String get keybindActionReplyAdjacent;
+
+  /// Keybind action label for editing your previous or next message from the composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your messages above or below'**
+  String get keybindActionEditAdjacent;
+
+  /// Keybind action label that hides or shows link previews on the focused message.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle embed suppression'**
+  String get keybindActionToggleEmbeds;
+
+  /// Toast shown when media is copied to the clipboard as its URL.
+  ///
+  /// In en, this message translates to:
+  /// **'URL copied to clipboard'**
+  String get chatMediaUrlCopied;
+
+  /// Message context menu submenu label with additional media actions.
+  ///
+  /// In en, this message translates to:
+  /// **'More media actions'**
+  String get chatMediaMoreActions;
+
+  /// Media context menu action that searches the web for the image.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse image search'**
+  String get chatMediaReverseImageSearch;
+
+  /// Media context menu action that copies the attachment ID to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy attachment ID'**
+  String get chatMediaCopyAttachmentId;
+
+  /// Message context menu submenu that removes every reaction of one emoji from a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reactions'**
+  String get chatMessageRemoveReactions;
+
+  /// Hint next to the default search provider in a provider submenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get searchProviderDefaultHint;
+
+  /// Message context menu action that copies the selected text.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get chatMessageCopySelection;
+
+  /// Message context menu action that searches the web for the selected text.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the web'**
+  String get chatMessageSearchWeb;
+
+  /// Media context menu action that copies the media. {kind} is the media type.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, image{Copy image} gif{Copy GIF} gifv{Copy GIF} video{Copy video} audio{Copy audio} file{Copy link} other{Copy media}}'**
+  String chatMediaCopy(String kind);
+
+  /// Media context menu action that copies the media URL. {kind} is the media type.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, image{Copy image link} gif{Copy GIF link} gifv{Copy GIF link} video{Copy video link} audio{Copy audio link} file{Copy file link} other{Copy link}}'**
+  String chatMediaCopyLink(String kind);
+
+  /// Media context menu action that opens the media URL in a browser. {kind} is the media type.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, image{Open image link} gif{Open GIF link} gifv{Open GIF link} video{Open video link} audio{Open audio link} file{Open file link} other{Open link}}'**
+  String chatMediaOpenLink(String kind);
+
+  /// Media context menu action that downloads the media. {kind} is the media type.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, image{Download image} gif{Download GIF} gifv{Download GIF} video{Download video} audio{Download audio} file{Download file} other{Download media}}'**
+  String chatMediaDownload(String kind);
+
+  /// Tooltip hint on a quick reaction in the message context menu. {shortcut} is a key such as 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Press {shortcut} to react'**
+  String chatMessagePressShortcutToReact(String shortcut);
 }
 
 class _FluxerLocalizationsDelegate

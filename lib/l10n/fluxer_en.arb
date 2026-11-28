@@ -8078,6 +8078,31 @@
       }
     }
   },
+  "voiceParticipantOptionsFor": "Participant options for {name}",
+  "@voiceParticipantOptionsFor": {
+    "description": "Accessible label for the menu button on a voice participant tile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceParticipantCollapseDevices": "Collapse devices",
+  "@voiceParticipantCollapseDevices": {
+    "description": "Tooltip for the chip on a participant tile that collapses that participant's expanded devices back into one tile."
+  },
+  "voiceFocusShowMembers": "Show members",
+  "@voiceFocusShowMembers": {
+    "description": "Tooltip for the button that shows the row of call members below a focused tile."
+  },
+  "voiceFocusHideMembers": "Hide members",
+  "@voiceFocusHideMembers": {
+    "description": "Tooltip for the button that hides the row of call members below a focused tile."
+  },
+  "voiceFocusResizeMembersRow": "Resize members row",
+  "@voiceFocusResizeMembersRow": {
+    "description": "Accessible label for the draggable divider between a focused tile and the row of call members below it."
+  },
   "voicePipReturnToCallLabel": "Return to call",
   "@voicePipReturnToCallLabel": {
     "description": "Screen reader label for the floating picture-in-picture call window."
@@ -8471,6 +8496,128 @@
   "voiceScreenShareExitFullscreenTooltip": "Exit full screen",
   "@voiceScreenShareExitFullscreenTooltip": {
     "description": "Tooltip for leaving full screen while watching a screen share."
+  },
+  "voiceScreenSharePickerTitle": "Choose something to share",
+  "@voiceScreenSharePickerTitle": {
+    "description": "Accessible title of the screen share source picker."
+  },
+  "voiceScreenSharePickerChangeTitle": "Change stream source",
+  "@voiceScreenSharePickerChangeTitle": {
+    "description": "Accessible title of the screen share source picker when switching what is being shared."
+  },
+  "voiceScreenSharePickerApplicationsTab": "Applications",
+  "@voiceScreenSharePickerApplicationsTab": {
+    "description": "Picker tab listing application windows to share."
+  },
+  "voiceScreenSharePickerEntireScreenTab": "Entire screen",
+  "@voiceScreenSharePickerEntireScreenTab": {
+    "description": "Picker tab listing whole displays to share."
+  },
+  "voiceScreenSharePickerShareAction": "Share screen",
+  "@voiceScreenSharePickerShareAction": {
+    "description": "Label shown over a source card when hovering it in the screen share picker."
+  },
+  "voiceScreenSharePickerWindowFallback": "App window",
+  "@voiceScreenSharePickerWindowFallback": {
+    "description": "Name shown for an application window that has no title."
+  },
+  "voiceScreenSharePickerDisplayFallback": "Display",
+  "@voiceScreenSharePickerDisplayFallback": {
+    "description": "Name shown for a display that has no name."
+  },
+  "voiceScreenSharePickerNoWindowsTitle": "No application windows found",
+  "@voiceScreenSharePickerNoWindowsTitle": {
+    "description": "Empty state title when there are no windows to share."
+  },
+  "voiceScreenSharePickerNoWindowsBody": "Open an application window, then try again.",
+  "@voiceScreenSharePickerNoWindowsBody": {
+    "description": "Empty state body when there are no windows to share."
+  },
+  "voiceScreenSharePickerNoDisplaysTitle": "No displays found",
+  "@voiceScreenSharePickerNoDisplaysTitle": {
+    "description": "Empty state title when there are no displays to share."
+  },
+  "voiceScreenSharePickerNoDisplaysBody": "Connect a display, then try again.",
+  "@voiceScreenSharePickerNoDisplaysBody": {
+    "description": "Empty state body when there are no displays to share."
+  },
+  "voiceScreenSharePickerLoadFailed": "Failed to load shareable sources.",
+  "@voiceScreenSharePickerLoadFailed": {
+    "description": "Error shown when the list of windows and displays could not be loaded."
+  },
+  "voiceScreenSharePickerStreamSettings": "Stream settings",
+  "@voiceScreenSharePickerStreamSettings": {
+    "description": "Tooltip for the gear button in the screen share picker footer."
+  },
+  "voiceScreenSharePickerSmootherVideo": "Smoother video",
+  "@voiceScreenSharePickerSmootherVideo": {
+    "description": "Picker footer chip describing the Gaming streaming mode."
+  },
+  "voiceScreenSharePickerClearerText": "Clearer text",
+  "@voiceScreenSharePickerClearerText": {
+    "description": "Picker footer chip describing the Screen share streaming mode."
+  },
+  "voiceScreenShareAudioEntireSystem": "Entire system",
+  "@voiceScreenShareAudioEntireSystem": {
+    "description": "Picker footer chip saying the stream includes all system audio."
+  },
+  "voiceScreenShareAudioNone": "No audio",
+  "@voiceScreenShareAudioNone": {
+    "description": "Picker footer chip saying the stream has no audio."
+  },
+  "voiceScreenSharePickerCheckingPermission": "Checking screen recording permission...",
+  "@voiceScreenSharePickerCheckingPermission": {
+    "description": "Loading state in the screen share picker while checking macOS screen recording permission."
+  },
+  "voiceScreenSharePickerPermissionRequired": "Screen recording permission required",
+  "@voiceScreenSharePickerPermissionRequired": {
+    "description": "Heading in the screen share picker when macOS screen recording permission is missing."
+  },
+  "voiceScreenSharePickerPermissionBody": "Open System Settings → Privacy & Security → Screen Recording, then allow {productName}.",
+  "@voiceScreenSharePickerPermissionBody": {
+    "description": "Body in the screen share picker when macOS screen recording permission is missing. Keep System Settings, Privacy & Security and Screen Recording as macOS shows them in this language.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceScreenSharePickerPermissionWaiting": "Still waiting for screen recording access",
+  "@voiceScreenSharePickerPermissionWaiting": {
+    "description": "Heading in the screen share picker after the user opened macOS screen recording settings and the permission is not active yet."
+  },
+  "voiceScreenSharePickerPermissionRelaunchBody": "Allow {productName} under Screen Recording in System Settings. If it is already allowed, relaunch {productName} so macOS applies it.",
+  "@voiceScreenSharePickerPermissionRelaunchBody": {
+    "description": "Body in the screen share picker after the user opened macOS screen recording settings and the permission is not active yet. Keep Screen Recording and System Settings as macOS shows them in this language.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceScreenShareHidePreviewThumbnail": "Hide preview thumbnail",
+  "@voiceScreenShareHidePreviewThumbnail": {
+    "description": "Checkbox in the stream settings menu that stops sharing a preview image of your stream."
+  },
+  "voiceScreenShareChangeStream": "Change stream",
+  "@voiceScreenShareChangeStream": {
+    "description": "Menu item that reopens the picker to share a different window or display."
+  },
+  "voiceScreenShareStreamQuality": "Stream quality",
+  "@voiceScreenShareStreamQuality": {
+    "description": "Submenu that holds the live frame rate and resolution options while streaming."
+  },
+  "voiceScreenShareResolution": "Resolution",
+  "@voiceScreenShareResolution": {
+    "description": "Section header for screen share resolution options."
+  },
+  "voiceScreenShareEndTooltip": "End screen share",
+  "@voiceScreenShareEndTooltip": {
+    "description": "Tooltip for the screen share button while sharing."
+  },
+  "voiceScreenShareConfigureTooltip": "Configure or end screen share",
+  "@voiceScreenShareConfigureTooltip": {
+    "description": "Tooltip for the sidebar screen share button while sharing."
   },
   "voiceVideoZoomLevel": "Zoom {scale}",
   "@voiceVideoZoomLevel": {
@@ -9353,6 +9500,10 @@
   "chatMessageAddReaction": "Add reaction",
   "@chatMessageAddReaction": {
     "description": "Action label for opening reaction picker for a message."
+  },
+  "chatMessageOtherReaction": "Other reaction…",
+  "@chatMessageOtherReaction": {
+    "description": "Last item in the Add reaction submenu that opens the full emoji picker."
   },
   "doubleTapReactionHint": "Double tap a message to",
   "@doubleTapReactionHint": {
@@ -13015,6 +13166,10 @@
   "@audioAndVideoInCallBehaviorSectionDescription": {
     "description": "Settings section description for in-call behavior prompts."
   },
+  "audioAndVideoInputAndOutputTitle": "Input and output",
+  "@audioAndVideoInputAndOutputTitle": {
+    "description": "Subsection title above the input and output device pickers in voice settings."
+  },
   "audioAndVideoInputDeviceLabel": "Input device",
   "@audioAndVideoInputDeviceLabel": {
     "description": "Label for microphone input device selection."
@@ -13216,9 +13371,184 @@
   "@audioAndVideoFrameRate60Label": {
     "description": "Screen share frame rate option for 60 FPS."
   },
-  "audioAndVideoInstanceVideoQualityLimit": "This instance currently allows screen share up to 720p at 30 FPS.",
-  "@audioAndVideoInstanceVideoQualityLimit": {
-    "description": "Note shown when instance limits block higher screen share quality."
+  "audioAndVideoFrameRate120Label": "120 FPS",
+  "@audioAndVideoFrameRate120Label": {
+    "description": "Screen share frame rate option for 120 FPS."
+  },
+  "audioAndVideoQuality1440pLabel": "1440p",
+  "@audioAndVideoQuality1440pLabel": {
+    "description": "Screen share quality option for 1440p resolution."
+  },
+  "audioAndVideoQualitySourceLabel": "Source",
+  "@audioAndVideoQualitySourceLabel": {
+    "description": "Screen share quality option that sends the native screen resolution, up to 4K. Keep it short."
+  },
+  "audioAndVideoStreamingModeSectionTitle": "Streaming mode",
+  "@audioAndVideoStreamingModeSectionTitle": {
+    "description": "Subsection title for picking a screen share quality preset."
+  },
+  "audioAndVideoStreamingModeGaming": "Gaming",
+  "@audioAndVideoStreamingModeGaming": {
+    "description": "Screen share preset that favours smooth motion."
+  },
+  "audioAndVideoStreamingModeScreenShare": "Screen share",
+  "@audioAndVideoStreamingModeScreenShare": {
+    "description": "Screen share preset that favours sharp text."
+  },
+  "audioAndVideoStreamingModeCustom": "Custom",
+  "@audioAndVideoStreamingModeCustom": {
+    "description": "Screen share preset where the user picks resolution and frame rate."
+  },
+  "audioAndVideoStreamingModeGamingDescription": "Smooth {frameRate} FPS at up to {resolution}",
+  "@audioAndVideoStreamingModeGamingDescription": {
+    "description": "Description of the Gaming preset. FPS is a technical token.",
+    "placeholders": {
+      "frameRate": {
+        "type": "int"
+      },
+      "resolution": {
+        "type": "String",
+        "example": "1440p"
+      }
+    }
+  },
+  "audioAndVideoStreamingModeScreenShareDescription": "Sharp text at up to {resolution}, {frameRate} FPS",
+  "@audioAndVideoStreamingModeScreenShareDescription": {
+    "description": "Description of the Screen share preset. FPS is a technical token.",
+    "placeholders": {
+      "resolution": {
+        "type": "String",
+        "example": "1080p"
+      },
+      "frameRate": {
+        "type": "int"
+      }
+    }
+  },
+  "audioAndVideoStreamingModeCustomDescription": "Dial in your own numbers",
+  "@audioAndVideoStreamingModeCustomDescription": {
+    "description": "Description of the Custom preset. Lightly playful."
+  },
+  "audioAndVideoScreenSharePresetOwned": "Set by the {preset} preset. Picking a value here switches to Custom.",
+  "@audioAndVideoScreenSharePresetOwned": {
+    "description": "Note under screen share quality while a preset decides resolution and frame rate.",
+    "placeholders": {
+      "preset": {
+        "type": "String",
+        "example": "Gaming"
+      }
+    }
+  },
+  "audioAndVideoScreenShareSavedNeedsPremium": "Your saved {savedResolution} at {savedFrameRate} FPS needs {premiumProductName}, so shares use {resolution} at {frameRate} FPS.",
+  "@audioAndVideoScreenShareSavedNeedsPremium": {
+    "description": "Note shown when the saved screen share quality is above what this account can send. FPS is a technical token.",
+    "placeholders": {
+      "savedResolution": {
+        "type": "String"
+      },
+      "savedFrameRate": {
+        "type": "int"
+      },
+      "premiumProductName": {
+        "type": "String",
+        "example": "Plutonium"
+      },
+      "resolution": {
+        "type": "String"
+      },
+      "frameRate": {
+        "type": "int"
+      }
+    }
+  },
+  "audioAndVideoScreenShareGroupTitle": "Screen share",
+  "@audioAndVideoScreenShareGroupTitle": {
+    "description": "Video settings group title for screen share quality options."
+  },
+  "audioAndVideoScreenShareUpsellTitle": "Unlock HD screen share with {premiumProductName}",
+  "@audioAndVideoScreenShareUpsellTitle": {
+    "description": "Premium upsell title in video settings.",
+    "placeholders": {
+      "premiumProductName": {
+        "type": "String",
+        "example": "Plutonium"
+      }
+    }
+  },
+  "audioAndVideoScreenShareUpsellDescription": "Share your screen in high definition (1080p), quad HD (1440p), or native source resolution, at up to 60 FPS.",
+  "@audioAndVideoScreenShareUpsellDescription": {
+    "description": "Premium upsell body in video settings. FPS is a technical token."
+  },
+  "audioAndVideoScreenShareUpsellDescriptionMobile": "Share your screen in 1080p in the app, and in quad HD (1440p) or native source resolution at up to 60 FPS in the desktop app.",
+  "@audioAndVideoScreenShareUpsellDescriptionMobile": {
+    "description": "Premium upsell body in video settings on phones, where screen share stops at 1080p. FPS is a technical token."
+  },
+  "audioAndVideoGetPremium": "Get {premiumProductName}",
+  "@audioAndVideoGetPremium": {
+    "description": "Button in the video settings upsell that opens the premium page.",
+    "placeholders": {
+      "premiumProductName": {
+        "type": "String",
+        "example": "Plutonium"
+      }
+    }
+  },
+  "audioAndVideoAdvancedVideoSettingsLabel": "Advanced video settings",
+  "@audioAndVideoAdvancedVideoSettingsLabel": {
+    "description": "Row label in video settings that leads to advanced media settings."
+  },
+  "audioAndVideoOpenAdvancedMediaSettings": "Open advanced media settings",
+  "@audioAndVideoOpenAdvancedMediaSettings": {
+    "description": "Button in video settings that jumps to the advanced media settings."
+  },
+  "audioAndVideoHighFrameRateRequiresPremium": "Frame rates above 30 FPS require {premiumProductName}",
+  "@audioAndVideoHighFrameRateRequiresPremium": {
+    "description": "Video settings note shown when higher frame rates need premium. FPS is a technical token.",
+    "placeholders": {
+      "premiumProductName": {
+        "type": "String",
+        "example": "Plutonium"
+      }
+    }
+  },
+  "audioAndVideoInstanceScreenShareLimit": "This instance currently allows screen sharing up to {resolution} at {frameRate} FPS.",
+  "@audioAndVideoInstanceScreenShareLimit": {
+    "description": "Neutral note shown when instance limits cap screen share quality. FPS is a technical token.",
+    "placeholders": {
+      "resolution": {
+        "type": "String",
+        "example": "1080p"
+      },
+      "frameRate": {
+        "type": "int"
+      }
+    }
+  },
+  "audioAndVideoIosScreenShareLimit": "Screen sharing on iOS is limited to 1080p.",
+  "@audioAndVideoIosScreenShareLimit": {
+    "description": "Note in video settings on iOS, where the system broadcast sends at most 1080p."
+  },
+  "audioAndVideoScreenShareBitrateLabel": "Bitrate",
+  "@audioAndVideoScreenShareBitrateLabel": {
+    "description": "Label for the screen share video bitrate select."
+  },
+  "audioAndVideoScreenShareBitrateDescription": "With Automatic, the bitrate follows your resolution and frame rate. Higher values keep fast motion sharper and use more upload bandwidth.",
+  "@audioAndVideoScreenShareBitrateDescription": {
+    "description": "Description under the screen share bitrate select. Automatic is the default option label."
+  },
+  "audioAndVideoScreenShareBitrateAutomatic": "Automatic",
+  "@audioAndVideoScreenShareBitrateAutomatic": {
+    "description": "Default option of the screen share bitrate select."
+  },
+  "audioAndVideoScreenShareBitrateMbps": "{bitrate} Mbps",
+  "@audioAndVideoScreenShareBitrateMbps": {
+    "description": "Option of the screen share bitrate select. Mbps is a technical unit token.",
+    "placeholders": {
+      "bitrate": {
+        "type": "String",
+        "example": "4.5"
+      }
+    }
   },
   "audioAndVideoSkipHideOwnCameraConfirmLabel": "Don't ask when hiding my camera",
   "@audioAndVideoSkipHideOwnCameraConfirmLabel": {
@@ -13595,6 +13925,18 @@
     "description": "Label for the UnifiedPush gateway host on notification settings."
   },
   "notificationsPushDeliveryRelayLabel": "echowire push relay",
+  "notificationsPushDeliveryBackgroundLabel": "Background delivery",
+  "@notificationsPushDeliveryBackgroundLabel": {
+    "description": "Label for the UnifiedPush background delivery status row on notification settings."
+  },
+  "notificationsPushDeliveryBackgroundRestricted": "Restricted",
+  "@notificationsPushDeliveryBackgroundRestricted": {
+    "description": "Shown when Android blocked Fluxer from handling a push in the background because of battery restrictions."
+  },
+  "notificationsPushDeliveryBackgroundAllowAccessibility": "Background delivery restricted. Allow echowire to run in the background so notifications arrive on time",
+  "@notificationsPushDeliveryBackgroundAllowAccessibility": {
+    "description": "Accessibility label for the row that opens the system prompt to lift battery restrictions."
+  },
   "@notificationsPushDeliveryRelayLabel": {
     "description": "Label for Fluxer Push relay status on notification settings."
   },
@@ -14399,6 +14741,14 @@
   "uiReset": "Reset",
   "@uiReset": {
     "description": "Reset action label for settings save bars."
+  },
+  "uiUnsavedChangesCareful": "Careful — you have unsaved changes",
+  "@uiUnsavedChangesCareful": {
+    "description": "Warning shown in the desktop settings header when the current page has unsaved edits."
+  },
+  "uiSaveChanges": "Save changes",
+  "@uiSaveChanges": {
+    "description": "Primary action in the desktop settings header that saves unsaved edits."
   },
   "uiOpenColorPicker": "Open color picker",
   "@uiOpenColorPicker": {
@@ -21104,13 +21454,42 @@
   "@keybindRecorderSemanticLabel": {
     "description": "Accessibility label for the button that records a new keyboard shortcut."
   },
-  "keybindRecorderRecording": "Press a key combination…",
+  "keybindRecorderRecording": "Press a key combination or mouse button…",
   "@keybindRecorderRecording": {
-    "description": "Shown inside the keybind recorder while it is waiting for keys. Escape cancels, Backspace clears."
+    "description": "Shown inside the keybind recorder while it is waiting for keys or a mouse button. Escape cancels, Backspace clears."
   },
   "keybindRecorderUnassigned": "Not assigned",
   "@keybindRecorderUnassigned": {
     "description": "Shown inside the keybind recorder when no keys are set."
+  },
+  "keybindMouseButtonLeft": "Left mouse button",
+  "@keybindMouseButtonLeft": {
+    "description": "Keybind chip label for a shortcut bound to the left mouse button."
+  },
+  "keybindMouseButtonMiddle": "Middle mouse button",
+  "@keybindMouseButtonMiddle": {
+    "description": "Keybind chip label for a shortcut bound to the middle mouse button (scroll wheel click)."
+  },
+  "keybindMouseButtonRight": "Right mouse button",
+  "@keybindMouseButtonRight": {
+    "description": "Keybind chip label for a shortcut bound to the right mouse button."
+  },
+  "keybindMouseButtonBack": "Mouse back button",
+  "@keybindMouseButtonBack": {
+    "description": "Keybind chip label for a shortcut bound to the mouse side button that navigates back."
+  },
+  "keybindMouseButtonForward": "Mouse forward button",
+  "@keybindMouseButtonForward": {
+    "description": "Keybind chip label for a shortcut bound to the mouse side button that navigates forward."
+  },
+  "keybindMouseButtonNumber": "Mouse button {button}",
+  "@keybindMouseButtonNumber": {
+    "description": "Keybind chip label for a shortcut bound to an extra mouse button without a common name.",
+    "placeholders": {
+      "button": {
+        "type": "int"
+      }
+    }
   },
   "keybindsCustomSectionTitle": "Custom keybinds",
   "@keybindsCustomSectionTitle": {
@@ -21649,5 +22028,341 @@
   "threadsMemberAddedToast": "Member added",
   "@threadsMemberAddedToast": {
     "description": "Toast confirming someone was added to a thread."
+  },
+  "macPermissionMicrophone": "Microphone",
+  "@macPermissionMicrophone": {
+    "description": "Name of the macOS Microphone permission. Use the name macOS shows under System Settings, Privacy & Security in this language."
+  },
+  "macPermissionCamera": "Camera",
+  "@macPermissionCamera": {
+    "description": "Name of the macOS Camera permission. Use the name macOS shows under System Settings, Privacy & Security in this language."
+  },
+  "macPermissionScreenRecording": "Screen Recording",
+  "@macPermissionScreenRecording": {
+    "description": "Name of the macOS screen recording permission. Use the name macOS shows under System Settings, Privacy & Security in this language."
+  },
+  "macPermissionInputMonitoring": "Input Monitoring",
+  "@macPermissionInputMonitoring": {
+    "description": "Name of the macOS Input Monitoring permission. Use the name macOS shows under System Settings, Privacy & Security in this language."
+  },
+  "macPermissionMicrophonePurpose": "Lets people hear you in calls.",
+  "@macPermissionMicrophonePurpose": {
+    "description": "One sentence explaining what the macOS Microphone permission is used for."
+  },
+  "macPermissionCameraPurpose": "Lets people see you on video.",
+  "@macPermissionCameraPurpose": {
+    "description": "One sentence explaining what the macOS Camera permission is used for."
+  },
+  "macPermissionScreenRecordingPurpose": "Lets you share your screen or a window.",
+  "@macPermissionScreenRecordingPurpose": {
+    "description": "One sentence explaining what the macOS screen recording permission is used for."
+  },
+  "macPermissionInputMonitoringPurpose": "Lets push-to-talk and keybinds work in other apps.",
+  "@macPermissionInputMonitoringPurpose": {
+    "description": "One sentence explaining what the macOS Input Monitoring permission is used for."
+  },
+  "macPermissionAllow": "Allow",
+  "@macPermissionAllow": {
+    "description": "Button label that makes macOS ask the user for a permission."
+  },
+  "macPermissionOpenSystemSettings": "Open System Settings",
+  "@macPermissionOpenSystemSettings": {
+    "description": "Button label that opens the macOS System Settings app at the pane for one permission. Use the name macOS gives System Settings in this language."
+  },
+  "macPermissionQuitPromptAdvice": "If macOS asks to quit and reopen {productName}, choose Later.",
+  "@macPermissionQuitPromptAdvice": {
+    "description": "Advice shown after the user asks for the macOS Screen Recording or Input Monitoring permission. macOS then shows its own dialog with the buttons Quit & Reopen and Later. Use the button name macOS shows in this language.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "macPermissionAllowed": "Allowed",
+  "@macPermissionAllowed": {
+    "description": "Short status shown once a macOS permission has been granted."
+  },
+  "macPermissionNotAllowed": "Not allowed",
+  "@macPermissionNotAllowed": {
+    "description": "Screen reader status for a macOS permission that has not been granted."
+  },
+  "macPermissionNotNow": "Not now",
+  "@macPermissionNotNow": {
+    "description": "Quiet secondary button that skips one macOS permission for now."
+  },
+  "macPermissionRelaunchToApply": "Relaunch to apply",
+  "@macPermissionRelaunchToApply": {
+    "description": "Button label that restarts the desktop app so macOS applies a permission change."
+  },
+  "macPermissionProgress": "Step {current} of {total}",
+  "@macPermissionProgress": {
+    "description": "Screen reader text for the progress dots under a macOS permission screen in the desktop first-run setup.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "macPermissionsSettingsTitle": "macOS permissions",
+  "@macPermissionsSettingsTitle": {
+    "description": "Title of the macOS permissions section in desktop settings."
+  },
+  "macPermissionsSettingsDescription": "Review the permissions {productName} uses for voice, video, screen sharing, and keybinds.",
+  "@macPermissionsSettingsDescription": {
+    "description": "Description of the macOS permissions section in user settings.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "audioAndVideoEnablePlatformPermission": "Enable {permissionName} permission",
+  "@audioAndVideoEnablePlatformPermission": {
+    "description": "Voice settings button that opens a platform permission prompt.",
+    "placeholders": {
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "audioAndVideoPushToTalkPermissionLimited": "Push-to-talk only works while {productName} is focused until {permissionName} is enabled.",
+  "@audioAndVideoPushToTalkPermissionLimited": {
+    "description": "Voice settings warning shown when macOS Input Monitoring is required for system-wide push-to-talk.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      },
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "audioAndVideoPushToTalkGlobalDescription": "Your microphone only transmits while you hold the push-to-talk key.",
+  "@audioAndVideoPushToTalkGlobalDescription": {
+    "description": "Description under the push-to-talk toggle on platforms where push-to-talk also works while other apps are focused."
+  },
+  "mediaPermissionBlockedMicrophoneTitle": "Microphone permission required",
+  "@mediaPermissionBlockedMicrophoneTitle": {
+    "description": "Title of the modal shown when microphone permission is denied. Keep tone plain."
+  },
+  "mediaPermissionBlockedCameraTitle": "Camera permission required",
+  "@mediaPermissionBlockedCameraTitle": {
+    "description": "Title of the modal shown when camera permission is denied. Keep tone plain."
+  },
+  "mediaPermissionBlockedScreenTitle": "Screen recording permission required",
+  "@mediaPermissionBlockedScreenTitle": {
+    "description": "Title of the modal shown when screen recording permission is denied. Keep tone plain."
+  },
+  "mediaPermissionBlockedMicrophoneBody": "{productName} needs access to your microphone. Allow microphone access in your operating system privacy settings and restart the app.",
+  "@mediaPermissionBlockedMicrophoneBody": {
+    "description": "Body of the microphone-permission-denied modal on Windows and Linux.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaPermissionBlockedCameraBody": "{productName} needs access to your camera. Allow camera access in your operating system privacy settings and restart the app.",
+  "@mediaPermissionBlockedCameraBody": {
+    "description": "Body of the camera-permission-denied modal on Windows and Linux.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaPermissionBlockedScreenBody": "{productName} needs screen recording access. Allow screen recording in your operating system privacy settings and restart the app.",
+  "@mediaPermissionBlockedScreenBody": {
+    "description": "Body of the screen-permission-denied modal on Windows and Linux.",
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "messageAuthorMenuMention": "Mention",
+  "@messageAuthorMenuMention": {
+    "description": "Context menu item on a message author that inserts a mention of them into the composer."
+  },
+  "messageAuthorMenuCopyWebhookId": "Copy webhook ID",
+  "@messageAuthorMenuCopyWebhookId": {
+    "description": "Context menu item on a webhook message author that copies the webhook ID."
+  },
+  "reactionTooltipReactedBy": "{emojiName} reacted by {reactors}",
+  "@reactionTooltipReactedBy": {
+    "description": "Reaction pill tooltip. Order the parts so the emoji never reads as the one doing the reacting.",
+    "placeholders": {
+      "emojiName": {
+        "type": "String"
+      },
+      "reactors": {
+        "type": "String"
+      }
+    }
+  },
+  "reactionTooltipOthers": "{count, plural, =1{1 other} other{{count} others}}",
+  "@reactionTooltipOthers": {
+    "description": "Count of additional reactors appended to the reaction tooltip list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reactionTooltipListPair": "{first} and {second}",
+  "@reactionTooltipListPair": {
+    "description": "Joins two reactor names in the reaction tooltip.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "reactionTooltipListMany": "{items}, and {last}",
+  "@reactionTooltipListMany": {
+    "description": "Joins three or more reactor names in the reaction tooltip; items is already comma-separated.",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "reactionTooltipViewAll": "Click to view all reactions",
+  "@reactionTooltipViewAll": {
+    "description": "Second line in the reaction pill tooltip."
+  },
+  "emojiMenuFavorite": "Favorite emoji",
+  "@emojiMenuFavorite": {
+    "description": "Emoji context menu action that adds the emoji to favorites."
+  },
+  "emojiMenuUnfavorite": "Unfavorite emoji",
+  "@emojiMenuUnfavorite": {
+    "description": "Emoji context menu action that removes the emoji from favorites."
+  },
+  "emojiMenuCopyUrl": "Copy emoji URL",
+  "@emojiMenuCopyUrl": {
+    "description": "Emoji context menu action that copies the emoji image URL."
+  },
+  "emojiMenuOpenInBrowser": "Open emoji in browser",
+  "@emojiMenuOpenInBrowser": {
+    "description": "Emoji context menu action that opens the emoji image URL in a browser."
+  },
+  "emojiMenuCopyId": "Copy emoji ID",
+  "@emojiMenuCopyId": {
+    "description": "Developer-mode emoji context menu action that copies the emoji ID."
+  },
+  "mediaViewerDownload": "Download media",
+  "@mediaViewerDownload": {
+    "description": "Tooltip on the media download button in the media viewer and on inline media."
+  },
+  "mediaViewerRotateClockwise": "Rotate clockwise",
+  "@mediaViewerRotateClockwise": {
+    "description": "Tooltip on the media viewer button that rotates the media 90 degrees clockwise."
+  },
+  "mediaViewerRotateCounterclockwise": "Rotate counterclockwise",
+  "@mediaViewerRotateCounterclockwise": {
+    "description": "Tooltip on the media viewer button that rotates the media 90 degrees counterclockwise."
+  },
+  "mediaViewerResetPosition": "Reset media position",
+  "@mediaViewerResetPosition": {
+    "description": "Tooltip on the media viewer button that resets zoom and pan."
+  },
+  "keybindActionReplyAdjacent": "Reply to messages above or below",
+  "@keybindActionReplyAdjacent": {
+    "description": "Keybind action label for replying to the previous or next message from the composer."
+  },
+  "keybindActionEditAdjacent": "Edit your messages above or below",
+  "@keybindActionEditAdjacent": {
+    "description": "Keybind action label for editing your previous or next message from the composer."
+  },
+  "keybindActionToggleEmbeds": "Toggle embed suppression",
+  "@keybindActionToggleEmbeds": {
+    "description": "Keybind action label that hides or shows link previews on the focused message."
+  },
+  "chatMediaUrlCopied": "URL copied to clipboard",
+  "@chatMediaUrlCopied": {
+    "description": "Toast shown when media is copied to the clipboard as its URL."
+  },
+  "chatMediaMoreActions": "More media actions",
+  "@chatMediaMoreActions": {
+    "description": "Message context menu submenu label with additional media actions."
+  },
+  "chatMediaReverseImageSearch": "Reverse image search",
+  "@chatMediaReverseImageSearch": {
+    "description": "Media context menu action that searches the web for the image."
+  },
+  "chatMediaCopyAttachmentId": "Copy attachment ID",
+  "@chatMediaCopyAttachmentId": {
+    "description": "Media context menu action that copies the attachment ID to the clipboard."
+  },
+  "chatMessageRemoveReactions": "Remove reactions",
+  "@chatMessageRemoveReactions": {
+    "description": "Message context menu submenu that removes every reaction of one emoji from a message."
+  },
+  "searchProviderDefaultHint": "Default",
+  "@searchProviderDefaultHint": {
+    "description": "Hint next to the default search provider in a provider submenu."
+  },
+  "chatMessageCopySelection": "Copy",
+  "@chatMessageCopySelection": {
+    "description": "Message context menu action that copies the selected text."
+  },
+  "chatMessageSearchWeb": "Search the web",
+  "@chatMessageSearchWeb": {
+    "description": "Message context menu action that searches the web for the selected text."
+  },
+  "chatMediaCopy": "{kind, select, image{Copy image} gif{Copy GIF} gifv{Copy GIF} video{Copy video} audio{Copy audio} file{Copy link} other{Copy media}}",
+  "@chatMediaCopy": {
+    "description": "Media context menu action that copies the media. {kind} is the media type.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMediaCopyLink": "{kind, select, image{Copy image link} gif{Copy GIF link} gifv{Copy GIF link} video{Copy video link} audio{Copy audio link} file{Copy file link} other{Copy link}}",
+  "@chatMediaCopyLink": {
+    "description": "Media context menu action that copies the media URL. {kind} is the media type.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMediaOpenLink": "{kind, select, image{Open image link} gif{Open GIF link} gifv{Open GIF link} video{Open video link} audio{Open audio link} file{Open file link} other{Open link}}",
+  "@chatMediaOpenLink": {
+    "description": "Media context menu action that opens the media URL in a browser. {kind} is the media type.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMediaDownload": "{kind, select, image{Download image} gif{Download GIF} gifv{Download GIF} video{Download video} audio{Download audio} file{Download file} other{Download media}}",
+  "@chatMediaDownload": {
+    "description": "Media context menu action that downloads the media. {kind} is the media type.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMessagePressShortcutToReact": "Press {shortcut} to react",
+  "@chatMessagePressShortcutToReact": {
+    "description": "Tooltip hint on a quick reaction in the message context menu. {shortcut} is a key such as 1.",
+    "placeholders": {
+      "shortcut": {
+        "type": "String"
+      }
+    }
   }
 }

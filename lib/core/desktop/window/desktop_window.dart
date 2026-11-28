@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:fluxer_app/core/desktop/autostart/desktop_autostart.dart';
+import 'package:fluxer_app/core/desktop/permissions/mac_permissions_controller.dart';
 import 'package:fluxer_app/core/desktop/window/desktop_main_window.dart';
 import 'package:fluxer_app/core/desktop/window/desktop_window_placement.dart';
 import 'package:fluxer_app/core/desktop/window/desktop_window_state.dart';
@@ -10,7 +11,7 @@ import 'package:fluxer_app/core/local_settings/local_settings_store.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/desktop_behavior_preferences_provider.dart';
 import 'package:window_manager/window_manager.dart';
 
-const Size _kDefaultSize = Size(1280, 720);
+const Size _kDefaultSize = Size(1280, 800);
 
 bool _usesNativeTitleBar = false;
 
@@ -69,6 +70,7 @@ Future<void> configureDesktopWindow(
   }
 
   await desktopMainWindow.attach();
+  unawaited(macPermissions.attach());
   windowManager.addListener(
     DesktopWindowStateTracker(await windowManager.getBounds(), localSettings),
   );

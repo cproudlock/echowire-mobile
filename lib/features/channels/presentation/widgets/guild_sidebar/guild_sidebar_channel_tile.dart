@@ -9,6 +9,9 @@ class _ChannelTile extends ConsumerWidget {
     super.key,
   });
 
+  static const double _kDragSourceOpacity = 0.3;
+  static const double _kVoiceDragDimOpacity = 0.6;
+
   final Channel channel;
   final String guildId;
   final Guild guild;
@@ -78,17 +81,19 @@ class _ChannelTile extends ConsumerWidget {
         );
 
     final bool desktopPointer = usesDesktopPointerUi(context);
-    final bool joinsVoiceOnDoubleClick =
+    final bool voiceJoinRequiresDoubleClick =
         isVoice &&
         desktopPointer &&
-        !(connectedVoiceGuildId == guildId &&
-            connectedVoiceChannelId == channel.id) &&
         ref.watch(
           advancedPreferencesProvider.select(
             (AdvancedPreferencesState state) =>
                 state.voiceChannelJoinRequiresDoubleClick,
           ),
         );
+    final bool joinsVoiceOnDoubleClick =
+        voiceJoinRequiresDoubleClick &&
+        !(connectedVoiceGuildId == guildId &&
+            connectedVoiceChannelId == channel.id);
     final double rowOpacity = isChannelDirectlyMuted && !isSelected ? 0.5 : 1.0;
     Color faded(Color color) =>
         rowOpacity < 1 ? color.withValues(alpha: color.a * rowOpacity) : color;
@@ -123,7 +128,43 @@ class _ChannelTile extends ConsumerWidget {
           )
         : 0;
 
-    return Stack(
+    final Object? activeDrag = desktopPointer
+        ? SidebarDragScope.activeItemOf(context)
+        : null;
+    bool hasChannelPermission(Permission permission) =>
+        effectivePermissionBits != null &&
+        hasPermission(effectivePermissionBits, permission);
+    final bool canManageChannels = hasChannelPermission(
+      Permission.manageChannels,
+    );
+    final bool isDragSource =
+        activeDrag is ChannelReorderDragItem && activeDrag.id == channel.id;
+    final ChannelInviteCapability inviteCapability = desktopPointer
+        ? resolveChannelInviteCapability(
+            permissionBits: effectivePermissionBits,
+            channel: channel,
+            guildId: guildId,
+            vanityUrlCode: guild.vanityUrlCode,
+          )
+        : const ChannelInviteCapability(canInvite: false);
+    final bool showOpenChatAction =
+        desktopPointer && isVoice && !voiceJoinRequiresDoubleClick;
+    final bool showEditAction =
+        desktopPointer &&
+        (canManageChannels ||
+            (isVoice && hasChannelPermission(Permission.updateRtcRegion)));
+    final bool hasRowActions =
+        activeDrag == null &&
+        (showOpenChatAction || inviteCapability.canInvite || showEditAction);
+    final FluxerLocalizations l10n = FluxerLocalizations.of(context);
+    final bool dimForVoiceDrag =
+        activeDrag is ChannelReorderDragItem &&
+        activeDrag.channelType == ChannelType.guildVoice.wireValue &&
+        !isVoice &&
+        channel.parentId != null &&
+        !isSelected;
+
+    Widget buildTile({required bool isOver}) => Stack(
       key: tileKey,
       clipBehavior: Clip.none,
       children: [
@@ -133,6 +174,7 @@ class _ChannelTile extends ConsumerWidget {
           ),
         FluxerSelectableRow(
           isSelected: isSelected,
+          isActive: isOver,
           selectedColor: context.colors.backgroundModifierSelected,
           borderRadius: context.layout.radiusLg,
           margin: EdgeInsets.symmetric(
@@ -147,7 +189,7 @@ class _ChannelTile extends ConsumerWidget {
             top: 1,
           ),
           semanticLabel: navigationItemSemanticLabel(
-            l10n: FluxerLocalizations.of(context),
+            l10n: l10n,
             name: channel.name,
             isSelected: isSelected,
             hasUnread: showUnreadIndicator,
@@ -189,65 +231,166 @@ class _ChannelTile extends ConsumerWidget {
               effectivePermissionBits: effectivePermissionBits,
             );
           },
-          childBuilder: (BuildContext context, Set<WidgetState> states) => Row(
-            children: [
-              ChannelIcon(
-                type: channel.type,
-                channel: channel,
-                effectivePermissionBits: connectPermissionBits,
-                canConnectPermissionBits: connectPermissionBits,
-                color: desktopPointer ? desktopIconColor : textColor,
-                e2eeEncrypted: showE2eeVoiceIcon,
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  channel.name,
-                  style: context.textStyles.channelName.copyWith(
-                    color: !desktopPointer
-                        ? textColor
-                        : faded(
-                            _desktopSidebarRowTextColor(
-                              context,
-                              hovered: states.contains(WidgetState.hovered),
-                              selected: isSelected,
-                              unread: channelUnreadState.isHighlight,
+          childBuilder: (BuildContext context, Set<WidgetState> states) {
+            final bool hoverActive =
+                desktopPointer &&
+                (isSelected ||
+                    states.contains(WidgetState.hovered) ||
+                    states.contains(WidgetState.focused));
+            final bool showRowActions = hasRowActions && hoverActive;
+            final bool hideMentionBadge =
+                desktopPointer && (hoverActive || activeDrag != null);
+            return Row(
+              children: [
+                ChannelIcon(
+                  type: channel.type,
+                  channel: channel,
+                  effectivePermissionBits: connectPermissionBits,
+                  canConnectPermissionBits: connectPermissionBits,
+                  color: desktopPointer ? desktopIconColor : textColor,
+                  e2eeEncrypted: showE2eeVoiceIcon,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    channel.name,
+                    style: context.textStyles.channelName.copyWith(
+                      color: !desktopPointer
+                          ? textColor
+                          : faded(
+                              _desktopSidebarRowTextColor(
+                                context,
+                                hovered: states.contains(WidgetState.hovered),
+                                selected: isSelected,
+                                unread: channelUnreadState.isHighlight,
+                              ),
                             ),
-                          ),
-                    fontWeight:
-                        channelUnreadState.isHighlight &&
-                            !isSelected &&
-                            !desktopPointer
-                        ? FontWeight.w600
-                        : FontWeight.w500,
-                    height: 20 / 16,
+                      fontWeight:
+                          channelUnreadState.isHighlight &&
+                              !isSelected &&
+                              !desktopPointer
+                          ? FontWeight.w600
+                          : FontWeight.w500,
+                      height: 20 / 16,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              ChannelListTypingIndicator(
-                channelId: channel.id,
-                guildId: guildId,
-                isSelected: isSelected,
-              ),
-              if (showMentionBadge) ...[
-                const SizedBox(width: 4),
-                FluxerBadgeEntrance(
-                  child: FluxerBadge.count(count: mentionCount),
+                ChannelListTypingIndicator(
+                  channelId: channel.id,
+                  guildId: guildId,
+                  isSelected: isSelected,
                 ),
+                if (showMentionBadge && !hideMentionBadge) ...[
+                  const SizedBox(width: 4),
+                  FluxerBadgeEntrance(
+                    child: FluxerBadge.count(count: mentionCount),
+                  ),
+                ],
+                if (showVoiceUserCount &&
+                    activeDrag == null &&
+                    !showRowActions) ...[
+                  const SizedBox(width: 4),
+                  VoiceChannelUserCount(
+                    currentUserCount: voiceCurrentCount,
+                    userLimit: voiceUserLimit,
+                  ),
+                ],
+                if (showRowActions) ...[
+                  if (showOpenChatAction) ...[
+                    const SizedBox(width: 4),
+                    _SidebarRowAction(
+                      icon: PhosphorIconsFill.chatTeardrop,
+                      label: l10n.channelMenuOpenChat,
+                      selected: isSelected,
+                      onPressed: () =>
+                          unawaited(_openVoiceChannelChat(context, ref)),
+                    ),
+                  ],
+                  if (inviteCapability.canInvite) ...[
+                    const SizedBox(width: 4),
+                    _SidebarRowAction(
+                      icon: PhosphorIconsFill.userPlus,
+                      label: l10n.guildMenuInviteMembers,
+                      selected: isSelected,
+                      onPressed: () => unawaited(
+                        showChannelInviteModal(
+                          context,
+                          ref,
+                          channelId: channel.id,
+                          channelName: channel.name,
+                          guildId: guildId,
+                          useVanityUrl: inviteCapability.useVanityUrl,
+                          vanityUrlCode: inviteCapability.vanityUrlCode,
+                        ),
+                      ),
+                    ),
+                  ],
+                  if (showEditAction) ...[
+                    const SizedBox(width: 4),
+                    _SidebarRowAction(
+                      icon: PhosphorIconsFill.gear,
+                      label: l10n.channelDetailsChannelSettingsTitle,
+                      selected: isSelected,
+                      onPressed: () => unawaited(
+                        ChannelSettingsFlow.show(
+                          context,
+                          channelId: channel.id,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ],
-              if (showVoiceUserCount) ...[
-                const SizedBox(width: 4),
-                VoiceChannelUserCount(
-                  currentUserCount: voiceCurrentCount,
-                  userLimit: voiceUserLimit,
-                ),
-              ],
-            ],
-          ),
+            );
+          },
         ),
       ],
+    );
+
+    if (!desktopPointer) {
+      return buildTile(isOver: false);
+    }
+    return SidebarChannelDropTarget(
+      target: ChannelReorderTarget(
+        id: channel.id,
+        channelType: channel.typeWire,
+        parentId: channel.parentId,
+      ),
+      onChannelDrop:
+          (ChannelReorderDragItem item, ChannelReorderDropResult result) =>
+              unawaited(
+                moveChannelFromSidebarDrop(
+                  ref,
+                  guildId: guildId,
+                  item: item,
+                  result: result,
+                ),
+              ),
+      onParticipantDrop: isVoice
+          ? (VoiceParticipantDragItem item) => unawaited(
+              moveVoiceParticipantFromSidebarDrop(
+                context,
+                ref,
+                item: item,
+                channel: channel,
+              ),
+            )
+          : null,
+      builder: (BuildContext context, bool isOver) =>
+          SidebarDraggable<ChannelReorderDragItem>(
+            data: ChannelReorderDragItem.fromChannel(channel),
+            enabled: canManageChannels,
+            child: Opacity(
+              opacity: isDragSource
+                  ? _kDragSourceOpacity
+                  : dimForVoiceDrag
+                  ? _kVoiceDragDimOpacity
+                  : 1,
+              child: buildTile(isOver: isOver),
+            ),
+          ),
     );
   }
 
@@ -361,6 +504,9 @@ class _ChannelTile extends ConsumerWidget {
         context: menuContext,
         groups: groups,
         menuState: menuState,
+        onMuteFor: (int? durationSeconds) => unawaited(
+          _muteChannel(ref, close: close, durationSeconds: durationSeconds),
+        ),
         onAction: (ChannelMenuAction action) => _handleChannelMenuAction(
           action,
           hostContext: context,
@@ -580,9 +726,7 @@ class _ChannelTile extends ConsumerWidget {
     required VoidCallback close,
     required bool isMuted,
   }) async {
-    final String resolvedGuildId = guildId.isNotEmpty
-        ? guildId
-        : channel.guildId;
+    final String resolvedGuildId = _resolvedGuildId;
     if (resolvedGuildId.isEmpty) {
       close();
       return;
@@ -606,12 +750,31 @@ class _ChannelTile extends ConsumerWidget {
     if (selection == null) {
       return;
     }
+    await _muteChannel(
+      ref,
+      close: close,
+      durationSeconds: selection.durationSeconds,
+    );
+  }
+
+  String get _resolvedGuildId => guildId.isNotEmpty ? guildId : channel.guildId;
+
+  Future<void> _muteChannel(
+    WidgetRef ref, {
+    required VoidCallback close,
+    required int? durationSeconds,
+  }) async {
+    final String resolvedGuildId = _resolvedGuildId;
+    final repository = ref.read(guildUserSettingsRepositoryProvider);
     close();
+    if (resolvedGuildId.isEmpty) {
+      return;
+    }
     await repository.updateChannelOverride(
       guildId: resolvedGuildId,
       channelId: channel.id,
       muted: true,
-      durationSeconds: selection.durationSeconds,
+      durationSeconds: durationSeconds,
     );
   }
 

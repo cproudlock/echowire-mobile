@@ -127,9 +127,9 @@ void main() {
       expect(find.text('Screen share quality'), findsOneWidget);
       expect(find.text('720p'), findsWidgets);
       expect(find.byType(VoiceScreenSharePremiumCard), findsOneWidget);
-      expect(find.text('Get Plutonium'), findsOneWidget);
+      expect(find.text('Get Reverb'), findsOneWidget);
       expect(
-        find.text('Frame rates above 30 FPS require Plutonium'),
+        find.text('Frame rates above 30 FPS require Reverb'),
         findsOneWidget,
       );
       expect(find.text('Bitrate'), findsNothing);
@@ -223,7 +223,7 @@ void main() {
 
       expect(find.byType(FluxerPlutoniumUpsell), findsOneWidget);
       expect(
-        find.text('Unlock HD screen share with Plutonium'),
+        find.text('Unlock HD screen share with Reverb'),
         findsOneWidget,
       );
     });

@@ -270,8 +270,8 @@ void main() {
       () {
         for (final String url in <String>[
           'https://CHAT.example.org/channels/123/456',
-          'https://web.fluxer.app/channels/@me',
-          'https://fluxer.gg/abcd',
+          'https://echowire.org/channels/@me',
+          'https://echowire.org/abcd',
           'fluxer://channels/@me',
           '/channels/@me',
         ]) {

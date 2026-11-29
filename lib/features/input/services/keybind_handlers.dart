@@ -36,6 +36,7 @@ import 'package:fluxer_app/features/input/providers/focused_message_provider.dar
 import 'package:fluxer_app/features/input/providers/keybind_handler_registry.dart';
 import 'package:fluxer_app/features/input/providers/keybind_preferences_provider.dart';
 import 'package:fluxer_app/features/input/providers/keyboard_mode_provider.dart';
+import 'package:fluxer_app/features/input/services/keybind_app_handlers.dart';
 import 'package:fluxer_app/features/input/services/keybind_message_actions.dart';
 import 'package:fluxer_app/features/input/services/keybind_navigation.dart';
 import 'package:fluxer_app/features/notifications/data/notifications_repository.dart';
@@ -43,10 +44,10 @@ import 'package:fluxer_app/features/notifications/domain/unread_inbox_entry.dart
 import 'package:fluxer_app/features/notifications/providers/notifications_providers.dart';
 import 'package:fluxer_app/features/quick_switcher/domain/quick_switcher_unread_channel.dart';
 import 'package:fluxer_app/features/quick_switcher/presentation/sheets/quick_switcher_bottom_sheet.dart';
-import 'package:fluxer_app/features/quick_switcher/providers/quick_switcher_provider.dart';
 import 'package:fluxer_app/features/quick_switcher/providers/quick_switcher_providers.dart';
 import 'package:fluxer_app/features/settings/presentation/user_settings_modal.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/appearance_preferences_provider.dart';
+import 'package:fluxer_app/features/shell/presentation/responsive_layout.dart';
 import 'package:fluxer_app/features/voice/providers/pending_incoming_voice_calls_provider.dart';
 import 'package:fluxer_app/features/voice/providers/voice_priority_speaker_provider.dart';
 import 'package:fluxer_app/features/voice/providers/voice_session_provider.dart';
@@ -72,6 +73,34 @@ void registerKeybindHandlers({
     composerFocusCoordinatorProvider,
   );
 
+  bool toggleExpressionPicker(ExpressionPickerTab tab) {
+    if (!isMobileLayout(context)) {
+      return composerFocus.toggleExpressionPicker(tab);
+    }
+    ref.read(expressionPanelTabProvider.notifier).setTab(tab);
+    ref.read(expressionPanelProvider.notifier).open();
+    return true;
+  }
+
+  Future<bool> jumpUnread({
+    required bool previous,
+    required bool mentionsOnly,
+  }) async {
+    if (!context.mounted) {
+      return false;
+    }
+    final List<QuickSwitcherUnreadChannel> unread = await _loadUnread(ref);
+    if (!context.mounted) {
+      return false;
+    }
+    return await nav.goUnreadChannel(
+      context: context,
+      previous: previous,
+      mentionsOnly: mentionsOnly,
+      unread: unread,
+    );
+  }
+
   Message? focusedMessage() {
     return lookupFocusedMessage(
       ref.read(focusedMessageProvider),
@@ -91,7 +120,12 @@ void registerKeybindHandlers({
 
   registry
     ..register(KeybindAction.systemToggleShortcutsOverlay, () async {
-      if (!context.mounted) {
+      if (KeyboardShortcutsCheatsheetModal.closeIfOpen()) {
+        return true;
+      }
+      final BuildContext? rootContext = rootNavigatorKey.currentContext;
+      if (!context.mounted ||
+          (rootContext != null && Navigator.of(rootContext).canPop())) {
         return false;
       }
       await KeyboardShortcutsCheatsheetModal.show(context);
@@ -108,10 +142,7 @@ void registerKeybindHandlers({
       if (!context.mounted) {
         return false;
       }
-      if (ref.read(quickSwitcherProvider).isOpen) {
-        return false;
-      }
-      await QuickSwitcherBottomSheet.show(context, ref);
+      await QuickSwitcherBottomSheet.toggle(context, ref);
       return true;
     })
     ..register(KeybindAction.navAddGuild, () async {
@@ -147,15 +178,13 @@ void registerKeybindHandlers({
       if (!context.mounted) {
         return false;
       }
-      await nav.goHistory(context: context, back: true);
-      return true;
+      return await nav.goHistory(context: context, back: true);
     })
     ..register(KeybindAction.navHistoryForward, () async {
       if (!context.mounted) {
         return false;
       }
-      await nav.goHistory(context: context, back: false);
-      return true;
+      return await nav.goHistory(context: context, back: false);
     })
     ..register(KeybindAction.navToggleLastGuildDms, () async {
       nav.toggleLastGuildAndDms();
@@ -227,27 +256,22 @@ void registerKeybindHandlers({
           .toggleMemberList(channelId: channelId, channelType: channel?.type);
       return true;
     })
-    ..register(KeybindAction.chatToggleEmoji, () async {
-      ref
-          .read(expressionPanelTabProvider.notifier)
-          .setTab(ExpressionPickerTab.emojis);
-      ref.read(expressionPanelProvider.notifier).open();
-      return true;
-    })
-    ..register(KeybindAction.chatToggleGif, () async {
-      ref
-          .read(expressionPanelTabProvider.notifier)
-          .setTab(ExpressionPickerTab.gifs);
-      ref.read(expressionPanelProvider.notifier).open();
-      return true;
-    })
-    ..register(KeybindAction.chatToggleSticker, () async {
-      ref
-          .read(expressionPanelTabProvider.notifier)
-          .setTab(ExpressionPickerTab.stickers);
-      ref.read(expressionPanelProvider.notifier).open();
-      return true;
-    })
+    ..register(
+      KeybindAction.chatToggleEmoji,
+      () async => toggleExpressionPicker(ExpressionPickerTab.emojis),
+    )
+    ..register(
+      KeybindAction.chatToggleGif,
+      () async => toggleExpressionPicker(ExpressionPickerTab.gifs),
+    )
+    ..register(
+      KeybindAction.chatToggleSticker,
+      () async => toggleExpressionPicker(ExpressionPickerTab.stickers),
+    )
+    ..register(
+      KeybindAction.chatToggleSavedMedia,
+      () async => toggleExpressionPicker(ExpressionPickerTab.memes),
+    )
     ..register(KeybindAction.chatTogglePins, () async {
       ref
           .read(chatKeybindEffectsProvider.notifier)
@@ -479,8 +503,11 @@ void registerKeybindHandlers({
     })
     ..register(KeybindAction.messageEdit, () {
       return withFocusedMessage((Message message) {
-        ref.read(chatViewModelProvider.notifier).startEdit(message);
-        composerFocus.requestComposerFocus();
+        final ChatViewModel chat = ref.read(chatViewModelProvider.notifier)
+          ..startEdit(message);
+        if (!chat.isInlineEditActive) {
+          composerFocus.requestComposerFocus();
+        }
         return true;
       });
     })
@@ -651,70 +678,23 @@ void registerKeybindHandlers({
       composerFocus.requestComposerFocus();
       return true;
     })
-    ..register(KeybindAction.navUnreadPrev, () async {
-      if (!context.mounted) {
-        return false;
-      }
-      final List<QuickSwitcherUnreadChannel> unread = await _loadUnread(ref);
-      if (!context.mounted) {
-        return false;
-      }
-      await nav.goUnreadChannel(
-        context: context,
-        previous: true,
-        mentionsOnly: false,
-        unread: unread,
-      );
-      return true;
-    })
-    ..register(KeybindAction.navUnreadNext, () async {
-      if (!context.mounted) {
-        return false;
-      }
-      final List<QuickSwitcherUnreadChannel> unread = await _loadUnread(ref);
-      if (!context.mounted) {
-        return false;
-      }
-      await nav.goUnreadChannel(
-        context: context,
-        previous: false,
-        mentionsOnly: false,
-        unread: unread,
-      );
-      return true;
-    })
-    ..register(KeybindAction.navMentionPrev, () async {
-      if (!context.mounted) {
-        return false;
-      }
-      final List<QuickSwitcherUnreadChannel> unread = await _loadUnread(ref);
-      if (!context.mounted) {
-        return false;
-      }
-      await nav.goUnreadChannel(
-        context: context,
-        previous: true,
-        mentionsOnly: true,
-        unread: unread,
-      );
-      return true;
-    })
-    ..register(KeybindAction.navMentionNext, () async {
-      if (!context.mounted) {
-        return false;
-      }
-      final List<QuickSwitcherUnreadChannel> unread = await _loadUnread(ref);
-      if (!context.mounted) {
-        return false;
-      }
-      await nav.goUnreadChannel(
-        context: context,
-        previous: false,
-        mentionsOnly: true,
-        unread: unread,
-      );
-      return true;
-    });
+    ..register(
+      KeybindAction.navUnreadPrev,
+      () => jumpUnread(previous: true, mentionsOnly: false),
+    )
+    ..register(
+      KeybindAction.navUnreadNext,
+      () => jumpUnread(previous: false, mentionsOnly: false),
+    )
+    ..register(
+      KeybindAction.navMentionPrev,
+      () => jumpUnread(previous: true, mentionsOnly: true),
+    )
+    ..register(
+      KeybindAction.navMentionNext,
+      () => jumpUnread(previous: false, mentionsOnly: true),
+    );
+  registerAppKeybindHandlers(ref: ref, context: context, registry: registry);
 }
 
 Future<List<QuickSwitcherUnreadChannel>> _loadUnread(WidgetRef ref) {

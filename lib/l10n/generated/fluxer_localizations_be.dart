@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'fluxer_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -354,10 +353,12 @@ class FluxerLocalizationsBe extends FluxerLocalizations {
   @override
   String loginLegalAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both': 'Уваходзячы, вы згаджаецеся з <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>.',
+      'both':
+          'Уваходзячы, вы згаджаецеся з <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>.',
       'terms':
           'Уваходзячы, вы згаджаецеся з <terms>Умовамі выкарыстання</terms>.',
-      'other': 'Уваходзячы, вы згаджаецеся з <privacy>Палітыкай прыватнасці</privacy>.',
+      'other':
+          'Уваходзячы, вы згаджаецеся з <privacy>Палітыкай прыватнасці</privacy>.',
     });
     return '$_temp0';
   }
@@ -923,7 +924,8 @@ class FluxerLocalizationsBe extends FluxerLocalizations {
   @override
   String registerConsentLinks(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both': 'Я згаджаюся з <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>',
+      'both':
+          'Я згаджаюся з <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>',
       'terms': 'Я згаджаюся з <terms>Умовамі выкарыстання</terms>',
       'other': 'Я згаджаюся з <privacy>Палітыкай прыватнасці</privacy>',
     });
@@ -4179,10 +4181,14 @@ class FluxerLocalizationsBe extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
-      many: 'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
-      few: 'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
-      one: 'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
+      other:
+          'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
+      many:
+          'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
+      few:
+          'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
+      one:
+          'Выбраныя прылады выйдуць з вашага ўліковага запісу. На іх трэба будзе ўвайсці зноў.',
     );
     return '$_temp0';
   }
@@ -10445,9 +10451,12 @@ class FluxerLocalizationsBe extends FluxerLocalizations {
   @override
   String premiumDisclaimerAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both': 'Купляючы, вы згаджаецеся з нашымі <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>.',
-      'terms': 'Купляючы, вы згаджаецеся з нашымі <terms>Умовамі выкарыстання</terms>.',
-      'other': 'Купляючы, вы згаджаецеся з нашай <privacy>Палітыкай прыватнасці</privacy>.',
+      'both':
+          'Купляючы, вы згаджаецеся з нашымі <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>.',
+      'terms':
+          'Купляючы, вы згаджаецеся з нашымі <terms>Умовамі выкарыстання</terms>.',
+      'other':
+          'Купляючы, вы згаджаецеся з нашай <privacy>Палітыкай прыватнасці</privacy>.',
     });
     return '$_temp0';
   }
@@ -10455,9 +10464,12 @@ class FluxerLocalizationsBe extends FluxerLocalizations {
   @override
   String premiumDisclaimerAgreementPast(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both': 'Купляючы, вы пагадзіліся з нашымі <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>.',
-      'terms': 'Купляючы, вы пагадзіліся з нашымі <terms>Умовамі выкарыстання</terms>.',
-      'other': 'Купляючы, вы пагадзіліся з нашай <privacy>Палітыкай прыватнасці</privacy>.',
+      'both':
+          'Купляючы, вы пагадзіліся з нашымі <terms>Умовамі выкарыстання</terms> і <privacy>Палітыкай прыватнасці</privacy>.',
+      'terms':
+          'Купляючы, вы пагадзіліся з нашымі <terms>Умовамі выкарыстання</terms>.',
+      'other':
+          'Купляючы, вы пагадзіліся з нашай <privacy>Палітыкай прыватнасці</privacy>.',
     });
     return '$_temp0';
   }
@@ -10465,7 +10477,8 @@ class FluxerLocalizationsBe extends FluxerLocalizations {
   @override
   String instanceLegalLinksList(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both': '<terms>Умовы выкарыстання</terms> і <privacy>Палітыка прыватнасці</privacy>',
+      'both':
+          '<terms>Умовы выкарыстання</terms> і <privacy>Палітыка прыватнасці</privacy>',
       'terms': '<terms>Умовы выкарыстання</terms>',
       'other': '<privacy>Палітыка прыватнасці</privacy>',
     });

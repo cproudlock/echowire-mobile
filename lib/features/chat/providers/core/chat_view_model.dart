@@ -40,6 +40,7 @@ import 'package:fluxer_app/features/channels/providers/read_state_write_batcher_
 import 'package:fluxer_app/features/chat/data/message_repository.dart';
 import 'package:fluxer_app/features/chat/domain/api_attachment_metadata.dart';
 import 'package:fluxer_app/features/chat/domain/favorite_meme.dart';
+import 'package:fluxer_app/features/chat/domain/inline_message_edit.dart';
 import 'package:fluxer_app/features/chat/domain/message.dart';
 import 'package:fluxer_app/features/chat/domain/message_attachment_update.dart';
 import 'package:fluxer_app/features/chat/domain/message_translation.dart';
@@ -56,6 +57,7 @@ import 'package:fluxer_app/features/chat/providers/core/chat_read_viewport_provi
 import 'package:fluxer_app/features/chat/providers/guild/guild_composer_access_provider.dart';
 import 'package:fluxer_app/features/chat/providers/messages/abandoned_message_sends_provider.dart';
 import 'package:fluxer_app/features/chat/providers/messages/channel_message_stream_provider.dart';
+import 'package:fluxer_app/features/chat/providers/messages/inline_message_edit_provider.dart';
 import 'package:fluxer_app/features/chat/providers/messages/message_length_limits_provider.dart';
 import 'package:fluxer_app/features/chat/providers/messages/message_realtime_events.dart';
 import 'package:fluxer_app/features/chat/providers/messages/message_realtime_frame_batcher.dart';
@@ -4443,6 +4445,65 @@ class ChatViewModel extends _$ChatViewModel {
     }
   }
 
+  ({String channelId, String pointer, String? tailId, Future<bool> deleted})?
+  _pointerDeletionProbe;
+
+  Future<String?> _deletedPointerPastTail(
+    String channelId,
+    String? tailId,
+  ) async {
+    final String? pointer = await _channelLastMessagePointer(channelId);
+    if (pointer == null ||
+        pointer.isEmpty ||
+        compareSnowflakeIds(pointer, tailId) <= 0) {
+      return null;
+    }
+    final probe = _pointerDeletionProbe;
+    final Future<bool> deleted;
+    if (probe != null &&
+        probe.channelId == channelId &&
+        probe.pointer == pointer &&
+        probe.tailId == tailId) {
+      deleted = probe.deleted;
+    } else {
+      deleted = _serverHasNothingPastTail(channelId, tailId);
+      _pointerDeletionProbe = (
+        channelId: channelId,
+        pointer: pointer,
+        tailId: tailId,
+        deleted: deleted,
+      );
+    }
+    if (!await deleted) {
+      if (identical(_pointerDeletionProbe?.deleted, deleted)) {
+        _pointerDeletionProbe = null;
+      }
+      return null;
+    }
+    if (!ref.mounted) {
+      return null;
+    }
+    final String? current = await _channelLastMessagePointer(channelId);
+    return current == pointer ? pointer : null;
+  }
+
+  Future<bool> _serverHasNothingPastTail(
+    String channelId,
+    String? tailId,
+  ) async {
+    try {
+      final MessageListLoadResult page = await ref
+          .read(messageRepositoryProvider)
+          .loadMessagePage(channelId: channelId, limit: _kPageSize);
+      final String? newestId = newestServerBackedMessageId(page.messages);
+      return newestId == null ||
+          (tailId != null && compareSnowflakeIds(newestId, tailId) <= 0);
+    } on Exception catch (e) {
+      talker.warning('[ChatViewModel] pointer deletion probe failed', e);
+      return false;
+    }
+  }
+
   Future<void> ackCurrentChannel({bool force = false}) async {
     final channelId = state.channelId;
     if (channelId.isEmpty) {
@@ -4470,18 +4531,29 @@ class ChatViewModel extends _$ChatViewModel {
     final String? loadedTarget = force
         ? visibleTailId
         : ackTargetForLiveTail(eligible: autoAck, loadedTailId: visibleTailId);
-    if (!force && loadedTarget == null) {
+    final bool emptyLiveTail = !force && autoAck && visibleTailId == null;
+    if (!force && loadedTarget == null && !emptyLiveTail) {
       return;
     }
-    if (!force && loadedTarget != null) {
+    String? deletedPointer;
+    if (!force) {
       final peeked = ref
           .read(readStateWriteBatcherProvider)
           .peekCursor(channelId);
       if (peeked != null &&
           !peeked.manual &&
           peeked.mentionCount == 0 &&
-          compareSnowflakeIds(peeked.lastMessageId, loadedTarget) >= 0) {
-        return;
+          (loadedTarget == null ||
+              compareSnowflakeIds(peeked.lastMessageId, loadedTarget) >= 0)) {
+        deletedPointer = await _deletedPointerPastTail(channelId, loadedTarget);
+        if (deletedPointer == null ||
+            !ref.mounted ||
+            state.channelId != channelId ||
+            state.hasMoreNewerMessages ||
+            newestServerBackedMessageId(state.messages) != visibleTailId ||
+            compareSnowflakeIds(peeked.lastMessageId, deletedPointer) >= 0) {
+          return;
+        }
       }
     }
     final now = DateTime.now();
@@ -4544,7 +4616,21 @@ class ChatViewModel extends _$ChatViewModel {
           }
         }
       }
+      if (!force) {
+        deletedPointer ??= await _deletedPointerPastTail(
+          channelId,
+          loadedTarget,
+        );
+        if (!ref.mounted ||
+            state.channelId != channelId ||
+            state.hasMoreNewerMessages ||
+            newestServerBackedMessageId(state.messages) != visibleTailId ||
+            (loadedTarget == null && deletedPointer == null)) {
+          return;
+        }
+      }
       final String? ackTargetId =
+          deletedPointer ??
           loadedTarget ??
           await ref
               .read(readStateRepositoryProvider)
@@ -4898,11 +4984,16 @@ class ChatViewModel extends _$ChatViewModel {
     }
   }
 
-  Future<void> sendMessage({String? text, bool tts = false}) async {
+  Future<void> sendMessage({
+    String? text,
+    bool tts = false,
+    List<String> stickerIds = const <String>[],
+  }) async {
     await _sendContent(
       text ?? state.messageText.trim(),
       clearMessageText: true,
       tts: tts,
+      stickerIds: stickerIds,
     );
   }
 
@@ -7259,7 +7350,22 @@ class ChatViewModel extends _$ChatViewModel {
     return null;
   }
 
+  String? get currentEditMessageId =>
+      ref.read(inlineMessageEditProvider)[state.channelId]?.messageId ??
+      state.editingMessage?.id;
+
+  bool get isInlineEditActive =>
+      ref.read(inlineMessageEditProvider)[state.channelId] != null;
+
   void startEdit(Message message) {
+    if (readInlineMessageEditEnabled(ref)) {
+      final Message? composerEdit = state.editingMessage;
+      if (composerEdit != null) {
+        unawaited(_endEditRestoringDraft(composerEdit));
+      }
+      ref.read(inlineMessageEditProvider.notifier).start(message);
+      return;
+    }
     _endingEdit = null;
     unawaited(_flushComposerDraftSave());
     state = state.copyWith(
@@ -7277,14 +7383,58 @@ class ChatViewModel extends _$ChatViewModel {
     }
   }
 
+  void cancelInlineEdit() {
+    final InlineMessageEdit? active = ref.read(
+      inlineMessageEditProvider,
+    )[state.channelId];
+    if (active == null) {
+      return;
+    }
+    ref
+        .read(inlineMessageEditProvider.notifier)
+        .end(active.channelId, active.messageId);
+  }
+
   Future<void> saveEditedMessage({String? text}) async {
     final Message? editingMessage = state.editingMessage;
     if (editingMessage == null || identical(editingMessage, _endingEdit)) {
       return;
     }
-    final String sanitized = _maybeSanitizeOutgoing(
-      (text ?? state.messageText).trim(),
+    await _commitMessageEdit(
+      editingMessage: editingMessage,
+      text: text ?? state.messageText,
+      inline: false,
     );
+  }
+
+  Future<void> saveInlineEdit({
+    required Message message,
+    required String text,
+  }) async {
+    if (!ref
+        .read(inlineMessageEditProvider.notifier)
+        .isEditing(message.channelId, message.id)) {
+      return;
+    }
+    await _commitMessageEdit(editingMessage: message, text: text, inline: true);
+  }
+
+  Future<bool> _endEdit(Message editing, {required bool inline}) {
+    if (!inline) {
+      return _endEditRestoringDraft(editing);
+    }
+    ref
+        .read(inlineMessageEditProvider.notifier)
+        .end(editing.channelId, editing.id);
+    return Future<bool>.value(true);
+  }
+
+  Future<void> _commitMessageEdit({
+    required Message editingMessage,
+    required String text,
+    required bool inline,
+  }) async {
+    final String sanitized = _maybeSanitizeOutgoing(text.trim());
     final String editedContent = hasVisibleContent(sanitized) ? sanitized : '';
     final bool keepAttachmentsOnly =
         editedContent.isEmpty &&
@@ -7307,7 +7457,7 @@ class ChatViewModel extends _$ChatViewModel {
               variant: FluxerToastVariant.warning,
             ),
           );
-      await _endEditRestoringDraft(editingMessage);
+      await _endEdit(editingMessage, inline: inline);
       return;
     }
     final int maxMessageLength = ref.read(maxMessageLengthProvider);
@@ -7350,7 +7500,7 @@ class ChatViewModel extends _$ChatViewModel {
         ),
       );
     }
-    final Future<bool> editEnded = _endEditRestoringDraft(editingMessage);
+    final Future<bool> editEnded = _endEdit(editingMessage, inline: inline);
     try {
       final Message updatedMessage = await ref
           .read(messageRepositoryProvider)
@@ -7411,6 +7561,7 @@ class ChatViewModel extends _$ChatViewModel {
       await editEnded;
       _recoverFailedEdit(
         channelId: channelId,
+        inline: inline,
         messageId: messageId,
         editedContent: editedContent,
         announce: !explained,
@@ -7426,6 +7577,7 @@ class ChatViewModel extends _$ChatViewModel {
       await editEnded;
       _recoverFailedEdit(
         channelId: channelId,
+        inline: inline,
         messageId: messageId,
         editedContent: editedContent,
       );
@@ -7444,16 +7596,18 @@ class ChatViewModel extends _$ChatViewModel {
     required String channelId,
     required String messageId,
     required String editedContent,
+    required bool inline,
     bool announce = true,
   }) {
     final FluxerLocalizations l10n = ref.read(appLocalizationsProvider);
     final bool inChannel =
         state.channelId == channelId &&
         state.messages.any((Message m) => m.id == messageId);
-    final bool composerEmpty =
-        state.editingMessage == null &&
-        state.replyingTo == null &&
-        state.messageText.trim().isEmpty;
+    final bool composerEmpty = inline
+        ? ref.read(inlineMessageEditProvider)[channelId] == null
+        : state.editingMessage == null &&
+              state.replyingTo == null &&
+              state.messageText.trim().isEmpty;
     final FluxerToastAction? action;
     if (!inChannel) {
       action = FluxerToastAction(
@@ -7461,7 +7615,7 @@ class ChatViewModel extends _$ChatViewModel {
         onPressed: () => unawaited(_copyFailedEdit(editedContent)),
       );
     } else if (composerEmpty) {
-      _resumeFailedEdit(channelId, messageId, editedContent);
+      _resumeFailedEdit(channelId, messageId, editedContent, inline: inline);
       if (!announce) {
         return;
       }
@@ -7471,7 +7625,12 @@ class ChatViewModel extends _$ChatViewModel {
     } else {
       action = FluxerToastAction(
         label: l10n.chatEditFailedEditAgain,
-        onPressed: () => _resumeFailedEdit(channelId, messageId, editedContent),
+        onPressed: () => _resumeFailedEdit(
+          channelId,
+          messageId,
+          editedContent,
+          inline: inline,
+        ),
       );
     }
     ref
@@ -7488,8 +7647,9 @@ class ChatViewModel extends _$ChatViewModel {
   void _resumeFailedEdit(
     String channelId,
     String messageId,
-    String editedContent,
-  ) {
+    String editedContent, {
+    required bool inline,
+  }) {
     if (state.channelId != channelId) {
       return;
     }
@@ -7499,8 +7659,16 @@ class ChatViewModel extends _$ChatViewModel {
     if (message == null) {
       return;
     }
-    startEdit(message);
-    state = state.copyWith(messageText: editedContent);
+    if (!inline) {
+      startEdit(message);
+      if (state.editingMessage?.id == messageId) {
+        state = state.copyWith(messageText: editedContent);
+        return;
+      }
+    }
+    ref
+        .read(inlineMessageEditProvider.notifier)
+        .start(message, text: editedContent);
   }
 
   Future<void> _copyFailedEdit(String editedContent) async {

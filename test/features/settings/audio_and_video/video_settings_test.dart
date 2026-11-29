@@ -222,10 +222,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(FluxerPlutoniumUpsell), findsOneWidget);
-      expect(
-        find.text('Unlock HD screen share with Reverb'),
-        findsOneWidget,
-      );
+      expect(find.text('Unlock HD screen share with Reverb'), findsOneWidget);
     });
   });
 }

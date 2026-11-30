@@ -8,6 +8,7 @@ const PlayerConfiguration gifPreviewPlayerConfiguration = PlayerConfiguration(
   muted: true,
   bufferSize: gifPreviewPlayerBufferSize,
   title: 'echowire GIF preview',
+  iosManageAudioSession: false,
 );
 
 mkv.VideoControllerConfiguration gifPreviewVideoControllerConfiguration() =>

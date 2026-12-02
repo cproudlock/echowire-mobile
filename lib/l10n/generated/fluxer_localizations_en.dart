@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'fluxer_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -348,8 +349,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String loginLegalAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By signing in, you agree to the <terms>Terms of service</terms>.',
       'other':
@@ -470,6 +470,10 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String get mfaPasskeyUnavailable =>
       'Passkeys from this instance don\'t work in this app, and your account has no other verification method. Sign in with your browser instead.';
+
+  @override
+  String get mfaPasskeyUnavailableOnLinux =>
+      'This app can\'t use passkeys on Linux, and your account has no other verification method. Add an authenticator app to your account on another device, then sign in here with its code.';
 
   @override
   String get mfaUseSecurityKey => 'Try security key / passkey instead';
@@ -914,8 +918,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String registerConsentLinks(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'I agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
+      'both': 'I agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
       'terms': 'I agree to the <terms>Terms of service</terms>',
       'other': 'I agree to the <privacy>Privacy policy</privacy>',
     });
@@ -2387,6 +2390,10 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String get sudoPasskeyUnavailable =>
       'Passkeys from this instance don\'t work in this app. Use your authenticator app or a backup code, or confirm on the web.';
+
+  @override
+  String get sudoPasskeyUnavailableOnLinux =>
+      'This app can\'t use passkeys on Linux. Confirm this action on the web or on another device instead.';
 
   @override
   String get securityAccountTitle => 'Account';
@@ -4075,10 +4082,8 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'This will log out the selected devices from your account. You will need to log in again on those devices.',
-      one:
-          'This will log out the selected device from your account. You will need to log in again on that device.',
+      other: 'This will log out the selected devices from your account. You will need to log in again on those devices.',
+      one: 'This will log out the selected device from your account. You will need to log in again on that device.',
     );
     return '$_temp0';
   }
@@ -5211,8 +5216,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
       locale: localeName,
       other:
           '$count communities are temporarily unavailable due to a flux capacitor malfunction.',
-      one:
-          '1 community is temporarily unavailable due to a flux capacitor malfunction.',
+      one: '1 community is temporarily unavailable due to a flux capacitor malfunction.',
     );
     return '$_temp0';
   }
@@ -6156,8 +6160,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
       locale: localeName,
       other:
           'You\'re already connected to this voice channel from $count other devices. What would you like to do?',
-      one:
-          'You\'re already connected to this voice channel from 1 other device. What would you like to do?',
+      one: 'You\'re already connected to this voice channel from 1 other device. What would you like to do?',
     );
     return '$_temp0';
   }
@@ -7620,6 +7623,9 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   String notificationStickerPreview(String name) {
     return 'Sticker: $name';
   }
+
+  @override
+  String get notificationOpenAction => 'Open';
 
   @override
   String get chatMessageForward => 'Forward';
@@ -10088,6 +10094,518 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   String get giftSettingsShareWithFriend => 'Share with a friend';
 
   @override
+  String get giftLinkExpiredMessage => 'This gift link has expired.';
+
+  @override
+  String get giftForSomeoneElse => 'This gift is for someone else.';
+
+  @override
+  String giftCommunityMembersOnly(String communityName) {
+    return 'Only members of $communityName can claim this gift.';
+  }
+
+  @override
+  String get giftCommunityMembersOnlyUnknown =>
+      'Only members of the community this gift is for can claim it.';
+
+  @override
+  String giftNonPremiumOnlyMessage(String productName) {
+    return 'This gift is for people who don\'t have $productName yet.';
+  }
+
+  @override
+  String giftForUser(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String giftForCommunityMembers(String communityName) {
+    return 'For members of $communityName';
+  }
+
+  @override
+  String get giftForAnyone => 'Anyone with the link';
+
+  @override
+  String giftOnlyWithoutPremium(String productName) {
+    return 'Only people without $productName';
+  }
+
+  @override
+  String get giftBusy =>
+      'Someone is claiming this gift right now. Try again in a moment.';
+
+  @override
+  String get giftUpdateFailedTitle => 'Couldn\'t update gift';
+
+  @override
+  String get giftUpdateFailedMessage => 'Try again in a moment.';
+
+  @override
+  String get giftManage => 'Manage gift';
+
+  @override
+  String giftLinkExpiresInMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Link stops working in $count minutes',
+      one: 'Link stops working in 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftLinkExpiresInHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Link stops working in $count hours',
+      one: 'Link stops working in 1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftLinkExpiresInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Link stops working in $count days',
+      one: 'Link stops working in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLinkExpiredShort => 'Link expired';
+
+  @override
+  String get giftNewLinkMade => 'New link made. The old link no longer works.';
+
+  @override
+  String giftLengthDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftLengthWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftLengthMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftLengthYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftInventoryReadyTitle => 'Ready to send';
+
+  @override
+  String get giftInventoryReadyDescription =>
+      'Nobody can claim these until you send them.';
+
+  @override
+  String giftInventoryReadyCount(int count) {
+    return '$count ready';
+  }
+
+  @override
+  String giftInventoryReadyMenuTitle(String length, int count) {
+    return '$length, $count ready';
+  }
+
+  @override
+  String giftInventorySentMenuTitleForUser(String length, String name) {
+    return '$length for $name';
+  }
+
+  @override
+  String giftInventorySentMenuTitleForCommunity(
+    String length,
+    String communityName,
+  ) {
+    return '$length for members of $communityName';
+  }
+
+  @override
+  String giftInventorySentMenuTitleForAnyone(String length) {
+    return '$length, anyone with the link';
+  }
+
+  @override
+  String get giftInventorySendOne => 'Send one';
+
+  @override
+  String get giftInventorySendSeveral => 'Send several';
+
+  @override
+  String get giftInventoryCopyLinks => 'Copy links';
+
+  @override
+  String get giftInventoryDownloadLinks => 'Download links';
+
+  @override
+  String get giftInventoryLinksSaved => 'Gift links saved';
+
+  @override
+  String get giftInventoryMoreActions => 'More actions';
+
+  @override
+  String get giftInventoryRedeemOneForYourself => 'Redeem one for yourself';
+
+  @override
+  String get giftInventoryRedeemConfirmTitle =>
+      'Redeem this gift for yourself?';
+
+  @override
+  String giftInventoryRedeemConfirmBody(String duration) {
+    return 'It adds $duration to your account, and you can\'t send it to anyone afterwards.';
+  }
+
+  @override
+  String get giftInventorySentTitle => 'Sent';
+
+  @override
+  String get giftInventoryClaimedTitle => 'Claimed';
+
+  @override
+  String get giftInventoryClaimedDescription =>
+      'Gifts claimed in the last 7 days.';
+
+  @override
+  String giftInventoryClaimedBy(String name, String date) {
+    return 'Claimed by $name on $date';
+  }
+
+  @override
+  String giftInventoryClaimedOn(String date) {
+    return 'Claimed on $date';
+  }
+
+  @override
+  String get giftInventoryCopyLink => 'Copy link';
+
+  @override
+  String get giftInventoryEdit => 'Edit';
+
+  @override
+  String get giftInventoryNewLink => 'New link';
+
+  @override
+  String get giftInventoryStopLink => 'Stop link';
+
+  @override
+  String get giftInventoryLinkStopped =>
+      'Link stopped. The gift is ready to send again.';
+
+  @override
+  String get giftInventoryCantBeClaimed =>
+      'Can\'t be claimed right now. Edit it to choose someone else.';
+
+  @override
+  String get giftInventoryLinkCopied => 'Gift link copied';
+
+  @override
+  String get giftSendTitle => 'Send a gift';
+
+  @override
+  String giftSendDurationTitle(String duration) {
+    return 'Send $duration';
+  }
+
+  @override
+  String get giftEditTitle => 'Edit gift';
+
+  @override
+  String get giftSendGiftField => 'Gift';
+
+  @override
+  String giftSendReadyOption(String duration, int count) {
+    return '$duration, $count ready';
+  }
+
+  @override
+  String get giftSendWhoCanClaim => 'Who can claim it';
+
+  @override
+  String get giftSendSpecificPerson => 'A specific person';
+
+  @override
+  String get giftSendCommunityMembers => 'Members of a community';
+
+  @override
+  String get giftSendPersonField => 'Person';
+
+  @override
+  String get giftSendChoosePerson => 'Choose a person';
+
+  @override
+  String get giftSendSearchPeople => 'Search people';
+
+  @override
+  String get giftSendNoPeople => 'No people found';
+
+  @override
+  String get giftSendCommunityField => 'Community';
+
+  @override
+  String get giftSendChooseCommunity => 'Choose a community';
+
+  @override
+  String get giftSendAnyoneNote =>
+      'Anyone who sees the link can claim it, even with a script.';
+
+  @override
+  String get giftSendLinkExpires => 'Link stops working';
+
+  @override
+  String get giftSendKeepCurrent => 'Keep current';
+
+  @override
+  String get giftSendNever => 'Never';
+
+  @override
+  String get giftSendOneHour => '1 hour';
+
+  @override
+  String get giftSendOneDay => '1 day';
+
+  @override
+  String get giftSendSevenDays => '7 days';
+
+  @override
+  String get giftSendThirtyDays => '30 days';
+
+  @override
+  String giftSendPostInChannel(String channelName) {
+    return 'Post in #$channelName';
+  }
+
+  @override
+  String get giftSendSend => 'Send';
+
+  @override
+  String get giftSendAsDm => 'Send as DM';
+
+  @override
+  String get giftSendAnother => 'Send another';
+
+  @override
+  String get giftSendBuyMore => 'Buy more';
+
+  @override
+  String get giftSendBuyGift => 'Buy a gift';
+
+  @override
+  String get giftSendNoGiftsReady => 'You have no gifts ready to send.';
+
+  @override
+  String get giftSendSentTitle => 'Gift sent';
+
+  @override
+  String get giftSendLinkCopiedTitle => 'Gift link copied';
+
+  @override
+  String get giftSendLinkReadyTitle => 'Gift link ready';
+
+  @override
+  String get giftSendNotDelivered =>
+      'The gift link is ready, but it couldn\'t be sent. Copy it and send it yourself.';
+
+  @override
+  String get giftSendCopy => 'Copy';
+
+  @override
+  String get giftSendUpdated => 'Gift updated';
+
+  @override
+  String get giftSendSave => 'Save';
+
+  @override
+  String get giftSendCancel => 'Cancel';
+
+  @override
+  String get giftSendDone => 'Done';
+
+  @override
+  String get giftSendHowMany => 'How many';
+
+  @override
+  String giftSendMakeLinks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Make $count links',
+      one: 'Make 1 link',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftSendLinksReadyTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count links ready',
+      one: '1 link ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftSendFewerReady(int requested) {
+    String _temp0 = intl.Intl.pluralLogic(
+      requested,
+      locale: localeName,
+      other: 'You chose $requested gifts, but fewer were ready.',
+      one: 'You chose 1 gift, but fewer were ready.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftSendDownload => 'Download';
+
+  @override
+  String get giftSendPostFailedTitle => 'Couldn\'t post the gift';
+
+  @override
+  String get giftSendPostFailedMessage => 'Try again in a moment.';
+
+  @override
+  String get giftQuantityLabel => 'How many';
+
+  @override
+  String get giftQuantityDecrease => 'One gift fewer';
+
+  @override
+  String get giftQuantityIncrease => 'One gift more';
+
+  @override
+  String giftPurchaseTitle(String productName) {
+    return 'Gift $productName';
+  }
+
+  @override
+  String get giftPurchaseLength => 'Gift length';
+
+  @override
+  String get giftPurchaseOneYear => '1 year';
+
+  @override
+  String get giftPurchaseSixMonths => '6 months';
+
+  @override
+  String get giftPurchaseOneMonth => '1 month';
+
+  @override
+  String giftPurchaseSavePercent(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String giftPurchaseBuyGifts(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Buy $count gifts for $total',
+      one: 'Buy 1 gift for $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftPurchaseUnavailable => 'Gifts aren\'t available right now.';
+
+  @override
+  String get premiumSixMonthGift => '6 month gift';
+
+  @override
+  String giftChatSendToPerson(int count, String length, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send your $count gifts to $name?',
+      one: 'Send your $length gift to $name?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giftChatSendHere(int count, String length) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send your $count gifts here?',
+      one: 'Send your $length gift here?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftChatSend => 'Send';
+
+  @override
+  String get giftChatNotNow => 'Not now';
+
+  @override
+  String get giftCsvLength => 'Length';
+
+  @override
+  String get giftCsvLink => 'Link';
+
+  @override
+  String get giftCsvRules => 'Who can claim it';
+
+  @override
+  String get giftCsvExpires => 'Link stops working';
+
+  @override
+  String get giftCsvStatus => 'Status';
+
+  @override
+  String get giftCsvNotClaimed => 'Not claimed yet';
+
+  @override
+  String get giftCsvClaimed => 'Claimed';
+
+  @override
+  String get giftCsvReady => 'Ready to send';
+
+  @override
+  String get giftCsvNever => 'Never';
+
+  @override
   String get premiumPlutoniumTagline =>
       'Unlock higher limits and exclusive features while supporting an independent communication platform.';
 
@@ -10200,8 +10718,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String premiumDisclaimerAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By purchasing, you agree to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By purchasing, you agree to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By purchasing, you agree to our <terms>Terms of service</terms>.',
       'other':
@@ -10213,8 +10730,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String premiumDisclaimerAgreementPast(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By purchasing, you agreed to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By purchasing, you agreed to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By purchasing, you agreed to our <terms>Terms of service</terms>.',
       'other':
@@ -10226,8 +10742,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String instanceLegalLinksList(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          '<terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
+      'both': '<terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
       'terms': '<terms>Terms of service</terms>',
       'other': '<privacy>Privacy policy</privacy>',
     });
@@ -11119,6 +11634,16 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String get notificationsDisableAllSoundsDescription =>
       'Your existing notification sound settings will be preserved.';
+
+  @override
+  String get notificationsSoundCooldownLabel => 'Quiet follow-up messages';
+
+  @override
+  String get notificationsSoundCooldownDescription =>
+      'Only the first message in a conversation plays a sound. Messages that follow soon after arrive silently until you open it. While the app is open, messages that mention you always play a sound.';
+
+  @override
+  String get notificationsSoundCooldownDurationLabel => 'Stay quiet for';
 
   @override
   String get notificationsShowMoreSoundEffects => 'Show more sound effects';
@@ -16185,8 +16710,7 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
       locale: localeName,
       other:
           '$count channels follow this channel. Converting it to a text channel removes those follows.',
-      one:
-          '1 channel follows this channel. Converting it to a text channel removes that follow.',
+      one: '1 channel follows this channel. Converting it to a text channel removes that follow.',
     );
     return '$_temp0';
   }
@@ -19463,6 +19987,300 @@ class FluxerLocalizationsEn extends FluxerLocalizations {
   @override
   String get voiceScreenSharePreviewsDisableBody =>
       'Disabling previews stops future preview uploads. Existing preview images may remain visible until the stream ends or the preview refreshes.';
+
+  @override
+  String stageListeningCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString listening',
+      one: '$countString listening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stageAudienceHeading => 'Audience';
+
+  @override
+  String stageRequestCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString requests to speak',
+      one: '$countString request to speak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stageNotStarted => 'This stage hasn\'t started yet';
+
+  @override
+  String get stageEnded => 'The stage has ended';
+
+  @override
+  String get stageNotStartedModeratorHint =>
+      'Join the stage, then start it when you are ready. Anyone who joins before then can already hear the speakers.';
+
+  @override
+  String get stageNotEncrypted => 'Stages are not end-to-end encrypted';
+
+  @override
+  String get stageJoin => 'Join stage';
+
+  @override
+  String get stageStart => 'Start stage';
+
+  @override
+  String get stageEnd => 'End stage';
+
+  @override
+  String get stageEndConfirmTitle => 'End the stage for everyone?';
+
+  @override
+  String get stageEndConfirmBody =>
+      'Everyone in the stage is disconnected, and the topic is cleared.';
+
+  @override
+  String get stageEditTopic => 'Edit topic';
+
+  @override
+  String get stageTopicLabel => 'Topic';
+
+  @override
+  String get stageTopicPlaceholder => 'What is this stage about?';
+
+  @override
+  String get stageTopicRequired => 'Add a topic for the stage.';
+
+  @override
+  String stageTopicTooLong(int max) {
+    return 'Keep the topic to $max characters or fewer.';
+  }
+
+  @override
+  String get stageNotifyEveryone => 'Notify everyone';
+
+  @override
+  String get stageNotifyEveryoneDescription =>
+      'Posts a message that mentions everyone in this community.';
+
+  @override
+  String get stageSaveTopic => 'Save topic';
+
+  @override
+  String get stageRequestToSpeak => 'Request to speak';
+
+  @override
+  String get stageCancelRequest => 'Cancel request';
+
+  @override
+  String get stageLeaveQuietly => 'Leave quietly';
+
+  @override
+  String get stageMoveToAudience => 'Move to audience';
+
+  @override
+  String get stageBecomeSpeaker => 'Become a speaker';
+
+  @override
+  String get stageInviteToSpeak => 'Invite to speak';
+
+  @override
+  String get stageCancelInvite => 'Cancel invite';
+
+  @override
+  String get stageDismissRequest => 'Dismiss';
+
+  @override
+  String get stageRemoveFromStage => 'Remove from stage';
+
+  @override
+  String get stageInvitedToSpeak => 'You\'re invited to speak';
+
+  @override
+  String get stageJoinAsSpeaker => 'Join as speaker';
+
+  @override
+  String get stageStayInAudience => 'Stay in the audience';
+
+  @override
+  String get stageHandRaised => 'Asked to speak';
+
+  @override
+  String get stageInvitedStatus => 'Invited to speak';
+
+  @override
+  String get stageYouAreListening => 'You\'re in the audience';
+
+  @override
+  String get stageYouAskedToSpeak =>
+      'You asked to speak. A moderator will see your request.';
+
+  @override
+  String get stageYouAreSpeaker => 'You\'re a speaker';
+
+  @override
+  String stageVideoLimit(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Video is off while more than $countString people are in this stage.';
+  }
+
+  @override
+  String get stageLive => 'Live';
+
+  @override
+  String get stageActionFailedTitle => 'Couldn\'t update the stage';
+
+  @override
+  String get stageSpeakersFull =>
+      'This stage already has as many speakers as it can have. Move someone to the audience first.';
+
+  @override
+  String get stageRequestQueueFull =>
+      'Too many people are asking to speak right now. Try again in a moment.';
+
+  @override
+  String get stageNotLive => 'This stage isn\'t live.';
+
+  @override
+  String get stageUnavailable =>
+      'Stages aren\'t available in this community right now.';
+
+  @override
+  String get stageNotInStage => 'This member isn\'t in the stage anymore.';
+
+  @override
+  String get stageRequestClock =>
+      'Your device\'s clock is set too far ahead. Check its date and time, then raise your hand again.';
+
+  @override
+  String get stageJoinFull =>
+      'This stage is full right now. Try again in a little while.';
+
+  @override
+  String get stageJoinClientUnsupported =>
+      'This stage can\'t be joined from this connection yet. Restart echowire and try again.';
+
+  @override
+  String get channelTypeStage => 'Stage';
+
+  @override
+  String get stageChannelLabel => 'Stage channel';
+
+  @override
+  String get createChannelTypeStageDescription =>
+      'Host talks and events for a large audience';
+
+  @override
+  String get channelA11yStageKind => 'stage channel';
+
+  @override
+  String get channelA11yStageLive => 'live';
+
+  @override
+  String duplicateChannelStageHelper(String channel) {
+    return 'The new stage channel will reuse the permissions, participant limit, and bitrate from $channel.';
+  }
+
+  @override
+  String systemStageStartedWithTopic(String username, String topic) {
+    return '$username started the stage $topic.';
+  }
+
+  @override
+  String systemStageStarted(String username) {
+    return '$username started the stage.';
+  }
+
+  @override
+  String systemStageEnded(String username) {
+    return '$username ended the stage.';
+  }
+
+  @override
+  String systemStageEndedWithTopic(String username, String topic) {
+    return '$username ended the stage $topic.';
+  }
+
+  @override
+  String get systemStageEndedAutomatically => 'The stage ended.';
+
+  @override
+  String systemStageEndedAutomaticallyWithTopic(String topic) {
+    return 'The stage $topic ended.';
+  }
+
+  @override
+  String systemStageSpeaker(String username) {
+    return '$username is now a speaker.';
+  }
+
+  @override
+  String systemStageRaiseHand(String username) {
+    return '$username requested to speak.';
+  }
+
+  @override
+  String systemStageTopic(String username, String topic) {
+    return '$username changed the stage topic to $topic.';
+  }
+
+  @override
+  String get permissionRequestToSpeak => 'Request to speak';
+
+  @override
+  String get permissionRequestToSpeakDescription =>
+      'Ask to speak in stage channels. Stage moderators decide who becomes a speaker.';
+
+  @override
+  String get permissionRequestToSpeakChannelDescription =>
+      'Ask to speak in this stage. Stage moderators decide who becomes a speaker.';
+
+  @override
+  String get permissionCategoryStage => 'Stage';
+
+  @override
+  String get auditLogActionStageInstanceCreate => 'Stage started';
+
+  @override
+  String get auditLogActionStageInstanceUpdate => 'Stage updated';
+
+  @override
+  String get auditLogActionStageInstanceDelete => 'Stage ended';
+
+  @override
+  String auditLogSummaryStageInstanceCreate(String actor, String channel) {
+    return '$actor started the stage in $channel.';
+  }
+
+  @override
+  String auditLogSummaryStageInstanceUpdate(String actor, String channel) {
+    return '$actor updated the stage in $channel.';
+  }
+
+  @override
+  String auditLogSummaryStageInstanceDelete(String actor, String channel) {
+    return '$actor ended the stage in $channel.';
+  }
+
+  @override
+  String get stageJoinConnect => 'Connect to stage';
+
+  @override
+  String get stageNoSpeakers => 'No one is speaking yet';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -19768,8 +20586,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
   @override
   String loginLegalAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By signing in, you agree to the <terms>Terms of service</terms>.',
       'other':
@@ -20321,8 +21138,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
   @override
   String registerConsentLinks(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'I agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
+      'both': 'I agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
       'terms': 'I agree to the <terms>Terms of service</terms>',
       'other': 'I agree to the <privacy>Privacy policy</privacy>',
     });
@@ -23473,10 +24289,8 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'This will log out the selected devices from your account. You will need to log in again on those devices.',
-      one:
-          'This will log out the selected device from your account. You will need to log in again on that device.',
+      other: 'This will log out the selected devices from your account. You will need to log in again on those devices.',
+      one: 'This will log out the selected device from your account. You will need to log in again on that device.',
     );
     return '$_temp0';
   }
@@ -24522,8 +25336,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
       locale: localeName,
       other:
           '$count communities are temporarily unavailable due to a flux capacitor malfunction.',
-      one:
-          '1 community is temporarily unavailable due to a flux capacitor malfunction.',
+      one: '1 community is temporarily unavailable due to a flux capacitor malfunction.',
     );
     return '$_temp0';
   }
@@ -25467,8 +26280,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
       locale: localeName,
       other:
           'You\'re already connected to this voice channel from $count other devices. What would you like to do?',
-      one:
-          'You\'re already connected to this voice channel from 1 other device. What would you like to do?',
+      one: 'You\'re already connected to this voice channel from 1 other device. What would you like to do?',
     );
     return '$_temp0';
   }
@@ -29247,8 +30059,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
   @override
   String premiumDisclaimerAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By purchasing, you agree to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By purchasing, you agree to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By purchasing, you agree to our <terms>Terms of service</terms>.',
       'other':
@@ -29260,8 +30071,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
   @override
   String premiumDisclaimerAgreementPast(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By purchasing, you agreed to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By purchasing, you agreed to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By purchasing, you agreed to our <terms>Terms of service</terms>.',
       'other':
@@ -29273,8 +30083,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
   @override
   String instanceLegalLinksList(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          '<terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
+      'both': '<terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
       'terms': '<terms>Terms of service</terms>',
       'other': '<privacy>Privacy policy</privacy>',
     });
@@ -34951,8 +35760,7 @@ class FluxerLocalizationsEnGb extends FluxerLocalizationsEn {
       locale: localeName,
       other:
           '$count channels follow this channel. Converting it to a text channel removes those follows.',
-      one:
-          '1 channel follows this channel. Converting it to a text channel removes that follow.',
+      one: '1 channel follows this channel. Converting it to a text channel removes that follow.',
     );
     return '$_temp0';
   }
@@ -36589,8 +37397,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
   @override
   String loginLegalAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By signing in, you agree to the <terms>Terms of service</terms>.',
       'other':
@@ -37142,8 +37949,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
   @override
   String registerConsentLinks(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'I agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
+      'both': 'I agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
       'terms': 'I agree to the <terms>Terms of service</terms>',
       'other': 'I agree to the <privacy>Privacy policy</privacy>',
     });
@@ -40294,10 +41100,8 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'This will log out the selected devices from your account. You will need to log in again on those devices.',
-      one:
-          'This will log out the selected device from your account. You will need to log in again on that device.',
+      other: 'This will log out the selected devices from your account. You will need to log in again on those devices.',
+      one: 'This will log out the selected device from your account. You will need to log in again on that device.',
     );
     return '$_temp0';
   }
@@ -41343,8 +42147,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
       locale: localeName,
       other:
           '$count communities are temporarily unavailable due to a flux capacitor malfunction.',
-      one:
-          '1 community is temporarily unavailable due to a flux capacitor malfunction.',
+      one: '1 community is temporarily unavailable due to a flux capacitor malfunction.',
     );
     return '$_temp0';
   }
@@ -42288,8 +43091,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
       locale: localeName,
       other:
           'You\'re already connected to this voice channel from $count other devices. What would you like to do?',
-      one:
-          'You\'re already connected to this voice channel from 1 other device. What would you like to do?',
+      one: 'You\'re already connected to this voice channel from 1 other device. What would you like to do?',
     );
     return '$_temp0';
   }
@@ -46068,8 +46870,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
   @override
   String premiumDisclaimerAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By purchasing, you agree to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By purchasing, you agree to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By purchasing, you agree to our <terms>Terms of service</terms>.',
       'other':
@@ -46081,8 +46882,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
   @override
   String premiumDisclaimerAgreementPast(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          'By purchasing, you agreed to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
+      'both': 'By purchasing, you agreed to our <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.',
       'terms':
           'By purchasing, you agreed to our <terms>Terms of service</terms>.',
       'other':
@@ -46094,8 +46894,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
   @override
   String instanceLegalLinksList(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
-      'both':
-          '<terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
+      'both': '<terms>Terms of service</terms> and <privacy>Privacy policy</privacy>',
       'terms': '<terms>Terms of service</terms>',
       'other': '<privacy>Privacy policy</privacy>',
     });
@@ -51773,8 +52572,7 @@ class FluxerLocalizationsEnUs extends FluxerLocalizationsEn {
       locale: localeName,
       other:
           '$count channels follow this channel. Converting it to a text channel removes those follows.',
-      one:
-          '1 channel follows this channel. Converting it to a text channel removes that follow.',
+      one: '1 channel follows this channel. Converting it to a text channel removes that follow.',
     );
     return '$_temp0';
   }

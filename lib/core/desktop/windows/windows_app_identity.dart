@@ -51,20 +51,8 @@ String windowsNotificationActivatorGuidFor(AppBuildEnvironment environment) {
   };
 }
 
-@visibleForTesting
-String windowsAppDisplayNameFor(AppBuildEnvironment environment) {
-  return switch (environment) {
-    AppBuildEnvironment.stable => 'echowire',
-    AppBuildEnvironment.beta => 'echowire Beta',
-    AppBuildEnvironment.canary => 'echowire Canary',
-  };
-}
-
 String windowsNotificationActivatorGuid() =>
     windowsNotificationActivatorGuidFor(AppBuildConfig.environment);
-
-String windowsAppDisplayName() =>
-    windowsAppDisplayNameFor(AppBuildConfig.environment);
 
 String? windowsNotificationIconPath() {
   final String path = p.join(

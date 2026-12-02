@@ -64,7 +64,7 @@ void main() {
             l10n: testL10n,
           ),
         ),
-        containsPair('x-kde-display-appname', 'Fluxer Oxygen Canary'),
+        containsPair('x-kde-display-appname', 'echowire Canary'),
         reason: 'Plasma heads the notification with this name over app_name',
       );
     });

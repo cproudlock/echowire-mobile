@@ -20,7 +20,6 @@ import 'package:fluxer_app/features/voice/providers/voice_session_provider.dart'
 import 'package:fluxer_app/features/voice/providers/voice_session_state.dart';
 import 'package:fluxer_app/features/voice/utils/stage/permissions.dart';
 import 'package:fluxer_app/features/voice/utils/stage/role.dart';
-import 'package:fluxer_app/features/voice/utils/stage/video_limit.dart';
 import 'package:fluxer_dart/gateway.dart';
 import 'package:fluxer_dart/models/guild_response.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -330,14 +329,6 @@ bool stageGuildEnabled(Ref ref, String guildId) {
 }
 
 @riverpod
-bool stageVideoAllowed(Ref ref, String guildId, String channelId) {
-  return resolveStageVideoAllowed(
-    counts: ref.watch(stageCountsProvider(channelId)),
-    maxVideoUsers: ref.watch(stageMaxVideoUsersProvider(guildId)),
-  );
-}
-
-@riverpod
 StagePermissions stagePermissions(Ref ref, String channelId) {
   final int? bits = ref.watch(
     channelPermissionCacheProvider(
@@ -348,7 +339,7 @@ StagePermissions stagePermissions(Ref ref, String channelId) {
 }
 
 @riverpod
-StageRole stageSelfRole(Ref ref, String guildId, String channelId) {
+VoiceState? stageSelfState(Ref ref, String guildId, String channelId) {
   final String? connectionId = ref.watch(
     voiceSessionProvider.select(
       (VoiceSessionState s) => s.guildId == guildId && s.channelId == channelId
@@ -356,46 +347,18 @@ StageRole stageSelfRole(Ref ref, String guildId, String channelId) {
           : null,
     ),
   );
-  return resolveStageRole(
-    connectionId == null
-        ? null
-        : ref.watch(voiceStateForConnectionProvider(connectionId)),
+  if (connectionId == null) {
+    return null;
+  }
+  final VoiceState? self = ref.watch(
+    voiceStateForConnectionProvider(connectionId),
   );
-}
-
-@Riverpod(keepAlive: true)
-class StageBarsShown extends _$StageBarsShown {
-  @override
-  Map<String, int> build() => const <String, int>{};
-
-  void show(String channelId) {
-    if (!ref.mounted) {
-      return;
-    }
-    state = <String, int>{...state, channelId: (state[channelId] ?? 0) + 1};
-  }
-
-  void hide(String channelId) {
-    if (!ref.mounted) {
-      return;
-    }
-    final int shown = (state[channelId] ?? 0) - 1;
-    final Map<String, int> next = Map<String, int>.of(state);
-    if (shown > 0) {
-      next[channelId] = shown;
-    } else {
-      next.remove(channelId);
-    }
-    state = next;
-  }
+  return self?.channelId == channelId ? self : null;
 }
 
 @riverpod
-bool stageBarShown(Ref ref, String channelId) => ref.watch(
-  stageBarsShownProvider.select(
-    (Map<String, int> shown) => (shown[channelId] ?? 0) > 0,
-  ),
-);
+StageRole stageSelfRole(Ref ref, String guildId, String channelId) =>
+    resolveStageRole(ref.watch(stageSelfStateProvider(guildId, channelId)));
 
 @riverpod
 StageSessionChannel? stageSessionChannel(Ref ref) {
@@ -423,34 +386,42 @@ StageListenerAction? stageSessionListenerAction(Ref ref) {
   final StageRole role = ref.watch(
     stageSelfRoleProvider(stage.guildId, stage.channelId),
   );
-  if (role == StageRole.speaker) {
-    return null;
-  }
-  final StagePermissions permissions = ref.watch(
-    stagePermissionsProvider(stage.channelId),
-  );
   return switch (role) {
-    StageRole.invited => StageListenerAction.acceptInvite,
+    StageRole.speaker => null,
+    StageRole.invited => StageListenerAction.declineInvite,
     StageRole.requesting => StageListenerAction.lowerHand,
-    _ when permissions.canManageSpeakers => StageListenerAction.becomeSpeaker,
-    _
-        when permissions.canRaiseHand &&
-            ref.watch(stageLiveProvider(stage.channelId)) =>
+    StageRole.audience when !ref.watch(stageLiveProvider(stage.channelId)) =>
+      StageListenerAction.none,
+    StageRole.audience
+        when ref
+            .watch(stagePermissionsProvider(stage.channelId))
+            .canRequestToSpeak =>
       StageListenerAction.raiseHand,
-    _ => StageListenerAction.none,
+    StageRole.audience => StageListenerAction.raiseHandDisabled,
   };
 }
 
 @riverpod
-bool stageSessionMediaBlocked(Ref ref) {
+bool stageSessionCanSpeakOnStage(Ref ref) {
   final StageSessionChannel? stage = ref.watch(stageSessionChannelProvider);
   if (stage == null) {
     return false;
   }
-  if (ref.watch(stageSelfRoleProvider(stage.guildId, stage.channelId)) !=
-      StageRole.speaker) {
-    return true;
-  }
-  return !ref.watch(stagePermissionsProvider(stage.channelId)).canStream ||
-      !ref.watch(stageVideoAllowedProvider(stage.guildId, stage.channelId));
+  return ref.watch(stageSelfRoleProvider(stage.guildId, stage.channelId)) !=
+          StageRole.speaker &&
+      ref.watch(stagePermissionsProvider(stage.channelId)).canManageSpeakers;
+}
+
+@riverpod
+List<StageInstance> stageLiveInstances(Ref ref, String guildId) {
+  final Iterable<StageInstance> instances = ref
+      .watch(
+        stageChannelsProvider(
+          watchAccountUserId(ref),
+        ).select((StageChannelsState s) => s.instances),
+      )
+      .values;
+  return List<StageInstance>.unmodifiable(
+    instances.where((StageInstance instance) => instance.guildId == guildId),
+  );
 }

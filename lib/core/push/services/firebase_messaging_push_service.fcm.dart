@@ -4,7 +4,7 @@
 // template of the same name decodes relay ciphertext in its own pipeline instead, and
 // would silently stop echowire push. Keep this file at the fork version when merging; the
 // guard test in test/build/conditional_compilation_test.dart fails if it is replaced.
-import 'package:fluxer_app/core/push/fcm/fcm_tap_binding_host.dart';
+import 'package:fluxer_app/core/push/fcm/tap_binding_host.dart';
 import 'package:fluxer_app/core/push/push_message.dart';
 import 'package:fluxer_app/core/push/push_service.dart';
 import 'package:fluxer_fcm/fcm_push_message.dart';

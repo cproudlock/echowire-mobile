@@ -2,13 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fluxer_app/core/desktop/web_view_available_provider.dart';
 import 'package:fluxer_app/core/theme/fluxer_layout_theme.dart';
 import 'package:fluxer_app/core/theme/fluxer_text_theme.dart';
 import 'package:fluxer_app/core/theme/fluxer_theme.dart';
 import 'package:fluxer_app/core/theme/themes/dark.dart';
 import 'package:fluxer_app/features/auth/domain/mfa_challenge.dart';
 import 'package:fluxer_app/features/auth/presentation/mfa_screen.dart';
-import 'package:fluxer_app/features/auth/providers/auth_instance_snapshot_provider.dart';
+import 'package:fluxer_app/features/auth/providers/instance_snapshot_provider.dart';
 import 'package:fluxer_app/features/auth/providers/mfa_view_model.dart';
 import 'package:fluxer_app/material_ui.dart';
 
@@ -285,6 +286,7 @@ void main() {
         ProviderScope(
           overrides: [
             authInstanceSupportsPasskeysProvider.overrideWithValue(false),
+            webViewAvailableProvider.overrideWith((Ref ref) => true),
           ],
           child: _app(
             MfaScreen(

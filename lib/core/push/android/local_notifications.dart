@@ -7,7 +7,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fluxer_app/core/badge/push_badge_count_parser.dart';
 import 'package:fluxer_app/core/build/app_build_config.dart';
 import 'package:fluxer_app/core/desktop/notifications/linux_notification_details.dart';
-import 'package:fluxer_app/core/desktop/windows/windows_app_identity.dart';
+import 'package:fluxer_app/core/desktop/windows/app_identity.dart';
 import 'package:fluxer_app/core/push/android/channels.dart';
 import 'package:fluxer_app/core/push/android/conversation/history.dart';
 import 'package:fluxer_app/core/push/android/conversation/identity.dart';
@@ -52,14 +52,17 @@ final class LocalPushNotifications {
       FlutterLocalNotificationsPlugin();
   bool _initialized = false;
   bool _launchDispatched = false;
+  bool _launchPayloadTaken = false;
   Future<bool>? _initializing;
   Future<void> _publishTail = Future<void>.value();
   void Function(String? payloadJson)? _onNotificationTap;
 
-  Future<String?> peekLaunchPayload() async {
-    if (defaultTargetPlatform != TargetPlatform.android) {
+  Future<String?> takeLaunchPayload() async {
+    if (defaultTargetPlatform != TargetPlatform.android ||
+        _launchPayloadTaken) {
       return null;
     }
+    _launchPayloadTaken = true;
     final bool ready = await _initializePlugin();
     if (!ready) {
       return null;
@@ -407,11 +410,12 @@ final class LocalPushNotifications {
       title: title,
     );
     final PushMediaInstanceUrls mediaEndpoints = context.endpoints;
+    final String? authorAvatarUrl = pushAuthorAvatarUrl(
+      payload,
+      endpoints: mediaEndpoints,
+    );
     final List<String?> media = await Future.wait<String?>(<Future<String?>>[
-      _downloadOptional(
-        pushAuthorAvatarUrl(payload, endpoints: mediaEndpoints),
-        downloadPushNotificationAvatar,
-      ),
+      _downloadOptional(authorAvatarUrl, downloadPushNotificationAvatar),
       _downloadOptional(
         pushAttachmentImageUrl(payload, endpoints: mediaEndpoints),
         downloadPushNotificationImage,
@@ -433,6 +437,7 @@ final class LocalPushNotifications {
       body: body,
       timestampMs: whenMillis ?? DateTime.now().millisecondsSinceEpoch,
       authorId: payload['author_id'],
+      avatarUrl: authorAvatarUrl,
       avatarPath: media[0],
       imagePath: media[1],
     );

@@ -71,7 +71,7 @@ jobs:
         uses: axi92/flutter-action@72633a794ba0b23276fa4fc465a6cacb758a90c5
         with:
           channel: stable
-          flutter-version: 3.50.0
+          flutter-version: 3.50.2
 
       - name: Set up Rust and native asset build hooks
         run: |
@@ -87,6 +87,11 @@ jobs:
 
       - name: Configure dev build tree
         run: dart tool/configure_build.dart --profile=dev
+
+      - name: Install GTK, X11 and Xi headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libx11-dev libxi-dev pkg-config
 
       - name: Verify emoji registry
         run: flutter test test/shared/utils/emoji/emoji_registry_test.dart

@@ -8,12 +8,13 @@ import 'package:fluxer_app/core/theme/themes/dark.dart';
 import 'package:fluxer_app/features/channels/domain/channel.dart';
 import 'package:fluxer_app/features/channels/providers/channel_providers.dart';
 import 'package:fluxer_app/features/chat/domain/message.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/messages/message_reactions_bar.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/messages/item/mention_highlight.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/messages/reactions_bar.dart';
 import 'package:fluxer_app/features/chat/presentation/widgets/messages/system_message.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/time_format_providers.dart';
 import 'package:fluxer_app/features/settings/providers/view_models/user_settings_view_model.dart';
-import 'package:fluxer_app/features/voice/providers/voice_session_provider.dart';
-import 'package:fluxer_app/features/voice/providers/voice_session_state.dart';
+import 'package:fluxer_app/features/voice/providers/session_provider.dart';
+import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/material_ui.dart';
 import 'package:fluxer_app/shared/providers/guild_user_display_provider.dart';
 import 'package:fluxer_app/shared/providers/member_role_color.dart';
@@ -89,6 +90,7 @@ Message _systemMessage(
   String content = '',
   List<String> mentionedUserIds = const [],
   MessageCall? call,
+  bool isMentioned = false,
 }) => Message(
   id: '1',
   channelId: 'c1',
@@ -100,6 +102,7 @@ Message _systemMessage(
   reactions: reactions,
   mentionedUserIds: mentionedUserIds,
   call: call,
+  isMentioned: isMentioned,
 );
 
 const MessageCall _sampleCall = MessageCall(
@@ -115,6 +118,7 @@ Future<void> _pumpSystemMessage(
   VoidCallback? onJumpToPinnedMessage,
   VoidCallback? onViewAllPins,
   UserSettingsViewModel Function()? userSettingsOverride,
+  bool hideMentionHighlight = false,
 }) async {
   final colorTheme = buildDarkColorTheme();
   await tester.pumpWidget(
@@ -169,6 +173,7 @@ Future<void> _pumpSystemMessage(
             onReaction: onReaction,
             onJumpToPinnedMessage: onJumpToPinnedMessage,
             onViewAllPins: onViewAllPins,
+            hideMentionHighlight: hideMentionHighlight,
           ),
         ),
       ),
@@ -183,6 +188,89 @@ Future<void> _pumpSystemMessage(
 }
 
 void main() {
+  testWidgets('poll results render the question and winner as markdown', (
+    tester,
+  ) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    await _pumpSystemMessage(
+      tester,
+      message: Message(
+        id: '1',
+        channelId: 'c1',
+        authorId: 'u1',
+        authorName: 'Sample User',
+        content: '',
+        timestamp: DateTime(2026),
+        type: messageTypePollResult,
+        embeds: const <Embed>[
+          Embed(
+            type: EmbedType.pollResult,
+            fields: <EmbedField>[
+              EmbedField(name: 'poll_question_text', value: '**Lunch** today?'),
+              EmbedField(name: 'total_votes', value: '4'),
+              EmbedField(name: 'victor_answer_id', value: '1'),
+              EmbedField(name: 'victor_answer_votes', value: '3'),
+              EmbedField(
+                name: 'victor_answer_text',
+                value: '*Pizza* <:blob:9>',
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    final List<String> texts = renderedTextContents(tester);
+    expect(texts, contains('Lunch today?'));
+    expect(texts.where((String text) => text.contains('**')), isEmpty);
+    expect(texts.where((String text) => text.startsWith('Pizza')), isNotEmpty);
+    expect(find.bySemanticsLabel('Pizza :blob:'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  group('mention highlight', () {
+    testWidgets('highlights a poll result that mentions the viewer', (
+      tester,
+    ) async {
+      await _pumpSystemMessage(
+        tester,
+        message: _systemMessage(messageTypePollResult, isMentioned: true),
+      );
+
+      expect(find.byType(MessageMentionHighlight), findsOneWidget);
+    });
+
+    testWidgets('leaves poll results without a mention unhighlighted', (
+      tester,
+    ) async {
+      await _pumpSystemMessage(
+        tester,
+        message: _systemMessage(messageTypePollResult),
+      );
+
+      expect(find.byType(MessageMentionHighlight), findsNothing);
+    });
+
+    testWidgets('never highlights stage system messages', (tester) async {
+      await _pumpSystemMessage(
+        tester,
+        message: _systemMessage(messageTypeStageStart, isMentioned: true),
+      );
+
+      expect(find.byType(MessageMentionHighlight), findsNothing);
+    });
+
+    testWidgets('previews can hide the highlight', (tester) async {
+      await _pumpSystemMessage(
+        tester,
+        message: _systemMessage(messageTypePollResult, isMentioned: true),
+        hideMentionHighlight: true,
+      );
+
+      expect(find.byType(MessageMentionHighlight), findsNothing);
+    });
+  });
+
   testWidgets('pin links invoke jump and view-all callbacks', (tester) async {
     var jumped = false;
     var viewedAll = false;
@@ -238,6 +326,20 @@ void main() {
         expect(find.text('3'), findsOneWidget);
       });
     }
+
+    testWidgets('stage system messages show the clock time only', (
+      tester,
+    ) async {
+      await _pumpSystemMessage(
+        tester,
+        message: _systemMessage(messageTypeStageSpeaker),
+      );
+
+      final String rendered = renderedTextContents(tester).join(' ');
+      expect(rendered, contains('00:00'));
+      expect(rendered, isNot(contains('2026')));
+      expect(rendered, isNot(contains('01/01')));
+    });
 
     testWidgets('renders localized recipient add text', (tester) async {
       await _pumpSystemMessage(

@@ -326,7 +326,7 @@ class FluxerObservability {
         'exception.context': StringAttr(scrubForMeasure(trimmedContext)),
     };
     final StackTrace effectiveStack = stackTrace ?? StackTrace.current;
-    _measure.trackHandledError(
+    _measure.trackError(
       sanitizeErrorForMeasure(error),
       sanitizeStackTraceForMeasure(effectiveStack),
       attributes: attributes,
@@ -475,7 +475,7 @@ class FluxerObservability {
     if (!_shouldSendErrorsToMeasure) {
       return;
     }
-    _measure.trackHandledError(
+    _measure.trackError(
       sanitizeErrorForMeasure(error),
       sanitizeStackTraceForMeasure(stackTrace),
     );

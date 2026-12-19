@@ -59,6 +59,10 @@ abstract final class LocalSettingKeys {
     'notification_prefs_enabled',
     defaultValue: true,
   );
+  static const DeviceFlag inAppNotificationsEnabled = DeviceFlag(
+    'notification_prefs_in_app_enabled',
+    defaultValue: true,
+  );
   static const DeviceSettingKey<int> ttsNotificationMode =
       DeviceSettingKey<int>(
         'notification_prefs_tts_mode',
@@ -268,6 +272,34 @@ abstract final class LocalSettingKeys {
   static const AccountSettingKey<LocalSettingJson> stageNotifyEveryone =
       AccountSettingKey<LocalSettingJson>(
         'stage_notify_everyone',
+        defaultValue: <String, Object?>{},
+        codec: JsonSettingCodec(),
+      );
+  static const AccountSettingKey<bool> stageWelcomeSeen =
+      AccountSettingKey<bool>(
+        'stage_welcome_seen',
+        defaultValue: false,
+        codec: BoolSettingCodec(),
+      );
+  static const AccountSettingKey<double?> stageChatPanelWidth =
+      AccountSettingKey<double?>(
+        'stage_chat_panel_width',
+        defaultValue: null,
+        codec: NullableDoubleSettingCodec(),
+      );
+
+  static const AccountFlag favoritesRolloutEnabled = AccountFlag(
+    'favorites_rollout_enabled',
+  );
+  static const DeviceSettingKey<String?> favoritesPickerSort =
+      DeviceSettingKey<String?>(
+        'favorites_picker_sort',
+        defaultValue: null,
+        codec: NullableStringSettingCodec(),
+      );
+  static const AccountSettingKey<LocalSettingJson> favoritesLocalCopies =
+      AccountSettingKey<LocalSettingJson>(
+        'favorites_local_copies',
         defaultValue: <String, Object?>{},
         codec: JsonSettingCodec(),
       );

@@ -18,7 +18,6 @@ list(APPEND FLUTTER_PLUGIN_LIST
   record_linux
   screen_retriever_linux
   sentry_flutter
-  tray_manager
   url_launcher_linux
   media_kit_video
   window_manager

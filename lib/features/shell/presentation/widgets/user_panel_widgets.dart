@@ -1,12 +1,15 @@
 import 'package:flutter/semantics.dart';
+import 'package:fluxer_app/core/platform/fluxer_platform.dart';
 import 'package:fluxer_app/core/theme/fluxer_theme_extension.dart';
 import 'package:fluxer_app/features/input/domain/keybind_action.dart';
 import 'package:fluxer_app/features/ui/desktop_surface/fluxer_desktop_surface.dart';
+import 'package:fluxer_app/features/ui/tappable/fluxer_gesture_detector.dart';
 import 'package:fluxer_app/features/ui/tappable/fluxer_tappable.dart';
 import 'package:fluxer_app/features/ui/tooltip/fluxer_tooltip.dart';
 import 'package:fluxer_app/l10n/generated/fluxer_localizations.dart';
 import 'package:fluxer_app/material_ui.dart';
 import 'package:fluxer_app/shared/providers/input_modality_provider.dart';
+import 'package:fluxer_app/shared/widgets/window_hover_controls.dart';
 
 const double kUserAreaContentHeight = 36;
 const double kUserPanelControlSize = 32;
@@ -63,8 +66,34 @@ class UserPanelControlButton extends StatefulWidget {
   State<UserPanelControlButton> createState() => _UserPanelControlButtonState();
 }
 
-class _UserPanelControlButtonState extends State<UserPanelControlButton> {
+class _UserPanelControlButtonState extends State<UserPanelControlButton>
+    with WindowHoverGate<UserPanelControlButton> {
   bool _hovered = false;
+
+  void _setHovered(bool value) {
+    syncHoverGate(hovered: value);
+    setState(() => _hovered = value);
+  }
+
+  Color _resolvedBackground(
+    BuildContext context, {
+    required bool hovered,
+    required bool lockedHover,
+  }) => lockedHover
+      ? _mixColor(
+          Colors.transparent,
+          context.colors.controlButtonDangerText,
+          0.15,
+        )
+      : _background(context, hovered: hovered);
+
+  Color _resolvedForeground(
+    BuildContext context, {
+    required bool hovered,
+    required bool lockedHover,
+  }) => lockedHover
+      ? context.colors.controlButtonDangerText
+      : _foreground(context, hovered: hovered);
 
   Color _background(BuildContext context, {required bool hovered}) {
     final colors = context.colors;
@@ -119,17 +148,27 @@ class _UserPanelControlButtonState extends State<UserPanelControlButton> {
         final bool hovered =
             (enabled && states.contains(WidgetState.hovered)) ||
             (widget.forceHover && !widget.locked);
+        final bool lockedHover =
+            widget.locked && states.contains(WidgetState.hovered);
         final Widget box = SizedBox.square(
           dimension: kUserPanelControlSize,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: _background(context, hovered: hovered),
+              color: _resolvedBackground(
+                context,
+                hovered: hovered,
+                lockedHover: lockedHover,
+              ),
               borderRadius: context.layout.radiusMd,
             ),
             child: Center(
               child: IconTheme(
                 data: IconThemeData(
-                  color: _foreground(context, hovered: hovered),
+                  color: _resolvedForeground(
+                    context,
+                    hovered: hovered,
+                    lockedHover: lockedHover,
+                  ),
                   size: kUserPanelControlIconSize,
                 ),
                 child: widget.icon,
@@ -164,7 +203,10 @@ class _UserPanelControlButtonState extends State<UserPanelControlButton> {
     }
     final layout = context.layout;
     final bool enabled = widget.onPressed != null;
-    final bool hovered = enabled && _hovered;
+    final bool pointerOver = _hovered && hoverAllowed;
+    final bool hovered = enabled && pointerOver;
+    final bool lockedHover = widget.locked && pointerOver;
+    final GestureTapUpCallback? onContextMenu = widget.onContextMenu;
 
     final String? toggleLabel = widget.toggleSemanticLabel;
     final String? tooltip = widget.tooltip;
@@ -179,23 +221,42 @@ class _UserPanelControlButtonState extends State<UserPanelControlButton> {
       child: Opacity(
         opacity: widget.locked ? 0.5 : 1,
         child: MouseRegion(
-          onEnter: enabled ? (_) => setState(() => _hovered = true) : null,
-          onExit: enabled ? (_) => setState(() => _hovered = false) : null,
+          cursor: widget.locked
+              ? SystemMouseCursors.forbidden
+              : MouseCursor.defer,
+          onEnter: (_) => _setHovered(true),
+          onExit: (_) => _setHovered(false),
           child: SizedBox(
             width: kUserPanelControlSize,
             height: kUserPanelControlSize,
             child: Material(
-              color: _background(context, hovered: hovered),
+              color: _resolvedBackground(
+                context,
+                hovered: hovered,
+                lockedHover: lockedHover,
+              ),
               borderRadius: layout.radiusMd,
               child: InkWell(
                 borderRadius: layout.radiusMd,
+                hoverColor: Colors.transparent,
                 onTap: widget.onPressed,
                 onLongPress: widget.onLongPress,
-                onSecondaryTapUp: widget.onContextMenu,
+                onSecondaryTapDown:
+                    onContextMenu != null && fluxerContextMenuOnPointerDown
+                    ? (TapDownDetails details) =>
+                          onContextMenu(fluxerTapUpFromDown(details))
+                    : null,
+                onSecondaryTapUp: fluxerContextMenuOnPointerDown
+                    ? null
+                    : onContextMenu,
                 child: Center(
                   child: IconTheme(
                     data: IconThemeData(
-                      color: _foreground(context, hovered: hovered),
+                      color: _resolvedForeground(
+                        context,
+                        hovered: hovered,
+                        lockedHover: lockedHover,
+                      ),
                       size: kUserPanelControlIconSize,
                     ),
                     child: widget.icon,
@@ -229,6 +290,8 @@ class UserPanelMediaButton extends StatefulWidget {
     this.semanticLabel,
     this.onContextMenu,
     this.onLongPress,
+    this.label,
+    this.ariaDisabled = false,
     super.key,
   });
 
@@ -240,19 +303,84 @@ class UserPanelMediaButton extends StatefulWidget {
   final String? semanticLabel;
   final void Function(TapDownDetails details)? onContextMenu;
   final VoidCallback? onLongPress;
+  final String? label;
+  final bool ariaDisabled;
 
   @override
   State<UserPanelMediaButton> createState() => _UserPanelMediaButtonState();
 }
 
-class _UserPanelMediaButtonState extends State<UserPanelMediaButton> {
+class _UserPanelMediaButtonState extends State<UserPanelMediaButton>
+    with WindowHoverGate<UserPanelMediaButton> {
   bool _hovered = false;
+
+  static const double _kLabeledIconSize = 18;
+  static const double _kLabelGap = 8;
+  static const double _kLabelPadding = 8;
+  static const double _kLabelFontSize = 13;
+  static const double _kLabelLineHeight = 16;
+
+  bool get _enabled => widget.enabled && !widget.ariaDisabled;
+
+  VoidCallback? _onTap({required bool canInteract}) {
+    if (canInteract) {
+      return widget.onPressed;
+    }
+    return widget.ariaDisabled ? () {} : null;
+  }
+
+  void _setHovered(bool value) {
+    syncHoverGate(hovered: value);
+    setState(() => _hovered = value);
+  }
+
+  Widget _content(BuildContext context, Color foreground) {
+    final String? label = widget.label;
+    if (label == null) {
+      return Center(
+        child: IconTheme(
+          data: IconThemeData(
+            color: foreground,
+            size: kUserPanelControlIconSize,
+          ),
+          child: widget.icon,
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: _kLabelPadding),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: _kLabelGap,
+        children: <Widget>[
+          IconTheme(
+            data: IconThemeData(color: foreground, size: _kLabeledIconSize),
+            child: widget.icon,
+          ),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              softWrap: false,
+              style: context.textStyles.bodySmall.copyWith(
+                color: foreground,
+                fontSize: _kLabelFontSize,
+                fontWeight: FontWeight.w600,
+                height: _kLabelLineHeight / _kLabelFontSize,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final layout = context.layout;
-    final bool canInteract = widget.enabled && widget.onPressed != null;
+    final bool canInteract = _enabled && widget.onPressed != null;
     if (usesDesktopPointerUi(context)) {
       return _buildDesktop(context, canInteract: canInteract);
     }
@@ -261,25 +389,25 @@ class _UserPanelMediaButtonState extends State<UserPanelMediaButton> {
     Color border;
     Color foreground;
 
-    if (!widget.enabled) {
+    if (!_enabled) {
       background = Colors.transparent;
       border = colors.panelControlBorder.withValues(alpha: 0.45);
       foreground = colors.controlButtonNormalText.withValues(alpha: 0.3);
     } else {
-      background = _mixColor(
-        Colors.transparent,
+      background = fluxerCssColorMix(
         colors.backgroundModifierHover,
+        Colors.transparent,
         0.7,
       );
       border = colors.backgroundModifierHover;
       foreground = colors.controlButtonNormalText;
     }
 
-    if (widget.enabled && widget.isActive) {
+    if (_enabled && widget.isActive) {
       background = _mixColor(Colors.transparent, colors.statusOnline, 0.15);
       border = _mixColor(Colors.transparent, colors.statusOnline, 0.3);
       foreground = colors.statusOnline;
-    } else if (widget.enabled && canInteract && _hovered) {
+    } else if (_enabled && canInteract && _hovered && hoverAllowed) {
       background = _mixColor(
         Colors.transparent,
         colors.controlButtonNormalText,
@@ -295,8 +423,8 @@ class _UserPanelMediaButtonState extends State<UserPanelMediaButton> {
       toggled: widget.isActive,
       label: widget.semanticLabel ?? widget.tooltip,
       child: MouseRegion(
-        onEnter: canInteract ? (_) => setState(() => _hovered = true) : null,
-        onExit: canInteract ? (_) => setState(() => _hovered = false) : null,
+        onEnter: canInteract ? (_) => _setHovered(true) : null,
+        onExit: canInteract ? (_) => _setHovered(false) : null,
         child: SizedBox(
           height: kUserPanelControlSize,
           width: double.infinity,
@@ -308,18 +436,11 @@ class _UserPanelMediaButtonState extends State<UserPanelMediaButton> {
             ),
             child: InkWell(
               borderRadius: layout.radiusMd,
-              onTap: canInteract ? widget.onPressed : null,
+              hoverColor: Colors.transparent,
+              onTap: _onTap(canInteract: canInteract),
               onLongPress: widget.onLongPress,
               onSecondaryTapDown: widget.onContextMenu,
-              child: Center(
-                child: IconTheme(
-                  data: IconThemeData(
-                    color: foreground,
-                    size: kUserPanelControlIconSize,
-                  ),
-                  child: widget.icon,
-                ),
-              ),
+              child: _content(context, foreground),
             ),
           ),
         ),
@@ -339,7 +460,7 @@ class _UserPanelMediaButtonState extends State<UserPanelMediaButton> {
   Widget _buildDesktop(BuildContext context, {required bool canInteract}) {
     final colors = context.colors;
     final layout = context.layout;
-    final bool hovered = canInteract && _hovered;
+    final bool hovered = canInteract && _hovered && hoverAllowed;
 
     Color background = fluxerCssColorMix(
       colors.backgroundModifierHover,
@@ -383,13 +504,13 @@ class _UserPanelMediaButtonState extends State<UserPanelMediaButton> {
                   onContextMenu(_centerTapDown(context)),
             },
       child: MouseRegion(
-        cursor: widget.enabled
+        cursor: _enabled
             ? SystemMouseCursors.click
             : SystemMouseCursors.forbidden,
-        onEnter: canInteract ? (_) => setState(() => _hovered = true) : null,
-        onExit: canInteract ? (_) => setState(() => _hovered = false) : null,
+        onEnter: canInteract ? (_) => _setHovered(true) : null,
+        onExit: canInteract ? (_) => _setHovered(false) : null,
         child: Opacity(
-          opacity: widget.enabled ? 1 : 0.5,
+          opacity: _enabled ? 1 : 0.5,
           child: SizedBox(
             height: kUserPanelControlSize,
             width: double.infinity,
@@ -404,20 +525,12 @@ class _UserPanelMediaButtonState extends State<UserPanelMediaButton> {
                 hoverColor: Colors.transparent,
                 splashFactory: NoSplash.splashFactory,
                 highlightColor: Colors.transparent,
-                mouseCursor: widget.enabled
+                mouseCursor: _enabled
                     ? SystemMouseCursors.click
                     : SystemMouseCursors.forbidden,
-                onTap: canInteract ? widget.onPressed : null,
+                onTap: _onTap(canInteract: canInteract),
                 onSecondaryTapDown: widget.onContextMenu,
-                child: Center(
-                  child: IconTheme(
-                    data: IconThemeData(
-                      color: foreground,
-                      size: kUserPanelControlIconSize,
-                    ),
-                    child: widget.icon,
-                  ),
-                ),
+                child: _content(context, foreground),
               ),
             ),
           ),

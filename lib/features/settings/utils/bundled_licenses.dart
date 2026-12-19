@@ -7,8 +7,13 @@ List<BundledLicense> bundledLicenses(TargetPlatform platform) {
   final bool apple =
       platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
   final bool ios = platform == TargetPlatform.iOS;
+  final bool linux = platform == TargetPlatform.linux;
   return <BundledLicense>[
     (packages: <String>['IBM Plex'], asset: 'assets/licenses/ibm-plex.txt'),
+    (
+      packages: <String>['Radio Canada Big'],
+      asset: 'assets/licenses/radio-canada-big.txt',
+    ),
     (packages: <String>['Twemoji'], asset: 'assets/licenses/twemoji.txt'),
     (
       packages: <String>['Hero Patterns'],
@@ -16,12 +21,20 @@ List<BundledLicense> bundledLicenses(TargetPlatform platform) {
     ),
     (packages: <String>['oneko.js'], asset: 'assets/licenses/oneko.txt'),
     (
+      packages: <String>['Elevator Music 2'],
+      asset: 'assets/licenses/elevator-music-2.txt',
+    ),
+    (
       packages: <String>['serde', 'serde_json', 'itoa', 'memchr', 'zmij'],
       asset: 'assets/licenses/serde.txt',
     ),
     (packages: <String>['WebRTC'], asset: 'assets/licenses/webrtc.txt'),
     (packages: <String>['RNNoise'], asset: 'assets/licenses/rnnoise.txt'),
     (packages: <String>['SpeexDSP'], asset: 'assets/licenses/speexdsp.txt'),
+    (
+      packages: <String>['Unicode Character Database'],
+      asset: 'assets/licenses/unicode.txt',
+    ),
     if (apple) ...<BundledLicense>[
       (packages: <String>['libmpv'], asset: 'assets/licenses/libmpv.txt'),
       (
@@ -29,6 +42,30 @@ List<BundledLicense> bundledLicenses(TargetPlatform platform) {
         asset: 'assets/licenses/swift-collections.txt',
       ),
     ],
+    if (linux) ...<BundledLicense>[
+      (
+        packages: <String>['WPE WebKit'],
+        asset: 'assets/licenses/linux-wpewebkit.txt',
+      ),
+      (
+        packages: <String>['libmpv', 'FFmpeg', 'libplacebo', 'dav1d'],
+        asset: 'assets/licenses/linux-libmpv.txt',
+      ),
+      (
+        packages: <String>['GStreamer', 'Ubuntu libraries'],
+        asset: 'assets/licenses/linux-ubuntu.txt',
+      ),
+    ],
+    if (platform == TargetPlatform.windows)
+      (
+        packages: <String>['libmpv', 'FFmpeg', 'ANGLE'],
+        asset: 'assets/licenses/windows-libmpv.txt',
+      ),
+    if (platform == TargetPlatform.android)
+      (
+        packages: <String>['libmpv', 'FFmpeg'],
+        asset: 'assets/licenses/android-libmpv.txt',
+      ),
     if (ios) ...<BundledLicense>[
       (
         packages: <String>['CryptoSwift'],

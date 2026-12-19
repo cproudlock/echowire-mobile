@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fluxer_app/core/permissions/permission.dart';
+import 'package:fluxer_dart/constants.dart';
 import 'package:fluxer_app/core/permissions/thread_permissions.dart';
 import 'package:fluxer_app/core/theme/fluxer_layout_theme.dart';
 import 'package:fluxer_app/core/theme/fluxer_text_theme.dart';
@@ -26,11 +26,11 @@ const String _threadId = '2000';
 const int _typePublic = 11;
 const int _typePrivate = 12;
 
-int _perms(List<Permission> permissions) =>
-    permissions.fold<int>(0, (int acc, Permission p) => acc | p.value);
+int _perms(List<int> permissions) =>
+    permissions.fold<int>(0, (int acc, int p) => acc | p);
 
 ThreadActorContext _actor({
-  required List<Permission> permissions,
+  required List<int> permissions,
   int type = _typePublic,
   bool archived = false,
   bool locked = false,
@@ -94,9 +94,9 @@ void main() {
       expect(
         echowireCanOfferAddMember(
           _actor(
-            permissions: <Permission>[
-              Permission.viewChannel,
-              Permission.sendMessagesInThreads,
+            permissions: <int>[
+              PermissionBits.viewChannel,
+              ThreadPermissionBits.sendMessagesInThreads,
             ],
           ),
         ),
@@ -108,9 +108,9 @@ void main() {
       expect(
         echowireCanOfferAddMember(
           _actor(
-            permissions: <Permission>[
-              Permission.viewChannel,
-              Permission.sendMessagesInThreads,
+            permissions: <int>[
+              PermissionBits.viewChannel,
+              ThreadPermissionBits.sendMessagesInThreads,
             ],
             archived: true,
           ),
@@ -122,16 +122,16 @@ void main() {
     test('is false for someone who cannot send messages', () {
       expect(
         echowireCanOfferAddMember(
-          _actor(permissions: <Permission>[Permission.viewChannel]),
+          _actor(permissions: <int>[PermissionBits.viewChannel]),
         ),
         isFalse,
       );
     });
 
     test('is false in a locked thread unless the actor moderates it', () {
-      final List<Permission> member = <Permission>[
-        Permission.viewChannel,
-        Permission.sendMessagesInThreads,
+      final List<int> member = <int>[
+        PermissionBits.viewChannel,
+        ThreadPermissionBits.sendMessagesInThreads,
       ];
       expect(
         echowireCanOfferAddMember(_actor(permissions: member, locked: true)),
@@ -140,7 +140,7 @@ void main() {
       expect(
         echowireCanOfferAddMember(
           _actor(
-            permissions: <Permission>[...member, Permission.manageThreads],
+            permissions: <int>[...member, ThreadPermissionBits.manageThreads],
             locked: true,
           ),
         ),
@@ -149,9 +149,9 @@ void main() {
     });
 
     test('a private thread that is not invitable needs a moderator', () {
-      final List<Permission> member = <Permission>[
-        Permission.viewChannel,
-        Permission.sendMessagesInThreads,
+      final List<int> member = <int>[
+        PermissionBits.viewChannel,
+        ThreadPermissionBits.sendMessagesInThreads,
       ];
       expect(
         echowireCanOfferAddMember(
@@ -168,7 +168,7 @@ void main() {
       expect(
         echowireCanOfferAddMember(
           _actor(
-            permissions: <Permission>[...member, Permission.manageThreads],
+            permissions: <int>[...member, ThreadPermissionBits.manageThreads],
             type: _typePrivate,
             invitable: false,
           ),
@@ -185,9 +185,9 @@ void main() {
       await tester.pumpWidget(
         _host(
           actor: _actor(
-            permissions: <Permission>[
-              Permission.viewChannel,
-              Permission.sendMessagesInThreads,
+            permissions: <int>[
+              PermissionBits.viewChannel,
+              ThreadPermissionBits.sendMessagesInThreads,
             ],
           ),
         ),
@@ -200,7 +200,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        _host(actor: _actor(permissions: <Permission>[Permission.viewChannel])),
+        _host(actor: _actor(permissions: <int>[PermissionBits.viewChannel])),
       );
       await tester.pump();
       expect(find.text('Add member'), findsNothing);

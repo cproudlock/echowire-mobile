@@ -1,5 +1,5 @@
 import 'package:fluxer_app/features/ui/voice/fluxer_live_badge.dart';
-import 'package:fluxer_app/features/voice/domain/voice_media_participant.dart';
+import 'package:fluxer_app/features/voice/domain/media_participant.dart';
 import 'package:fluxer_app/features/voice/utils/media/stream_info.dart';
 import 'package:fluxer_app/material_ui.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -23,11 +23,13 @@ class VoiceStreamStatusBadge extends StatefulWidget {
 class _VoiceStreamStatusBadgeState extends State<VoiceStreamStatusBadge> {
   static const double _kPadding = 6;
   static const double _kGap = 4;
+  static const double _kMinWidth = 92;
   static const TextStyle _kTextStyle = TextStyle(
     color: Colors.white,
     fontSize: 10,
     fontWeight: FontWeight.w600,
     height: 1.2,
+    fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
   );
 
   VoiceStreamQuality _quality = kEmptyVoiceStreamQuality;
@@ -128,6 +130,7 @@ class _VoiceStreamStatusBadgeState extends State<VoiceStreamStatusBadge> {
           decoration: voiceTileHudChipDecoration(color: Colors.black),
           child: ConstrainedBox(
             constraints: const BoxConstraints(
+              minWidth: _kMinWidth,
               minHeight: kVoiceTileHudChipHeight,
             ),
             child: Padding(

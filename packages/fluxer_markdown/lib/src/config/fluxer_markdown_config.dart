@@ -2,14 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:fluxer_markdown/src/utils/ansi_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum FluxerGuildNavigationType { customize, browse, guide, linkedRoles }
+enum FluxerGuildNavigationType { roles }
 
 FluxerGuildNavigationType? parseFluxerGuildNavigationType(String raw) {
   return switch (raw) {
-    'customize' => FluxerGuildNavigationType.customize,
-    'browse' => FluxerGuildNavigationType.browse,
-    'guide' => FluxerGuildNavigationType.guide,
-    'linked-roles' => FluxerGuildNavigationType.linkedRoles,
+    'roles' => FluxerGuildNavigationType.roles,
     _ => null,
   };
 }
@@ -49,7 +46,6 @@ typedef FluxerGuildNavigationMentionBuilder =
     Widget Function(
       BuildContext context,
       FluxerGuildNavigationType type,
-      String? navigationId,
       TextStyle style,
     );
 typedef FluxerLinkWidgetBuilder =
@@ -80,13 +76,25 @@ typedef FluxerSelectionContextMenuBuilder =
       BuildContext context,
       SelectableRegionState selectableRegionState,
     );
-typedef FluxerEmojiLongPressHandler =
-    void Function(
-      BuildContext context, {
-      required String? emojiId,
-      required String name,
-      required bool animated,
-      required bool isCustom,
+
+class FluxerMarkdownEmoji {
+  const FluxerMarkdownEmoji({
+    required this.name,
+    this.id,
+    this.animated = false,
+  });
+
+  final String? id;
+  final String name;
+  final bool animated;
+}
+
+typedef FluxerEmojiInteractionBuilder =
+    Widget Function(
+      BuildContext context,
+      FluxerMarkdownEmoji emoji,
+      Widget child, {
+      required bool inlinePreview,
     });
 
 class FluxerSpoilerSyncController extends ChangeNotifier {
@@ -132,6 +140,7 @@ class FluxerMarkdownConfig {
     this.linkColor,
     this.blockquoteBorderColor,
     this.blockquoteTextColor,
+    this.subtextTextColor,
     this.inlineCodeBackgroundColor,
     this.inlineCodeTextColor,
     this.codeTextStyle,
@@ -161,10 +170,13 @@ class FluxerMarkdownConfig {
     this.onCopyCode,
     this.timestampFormatter,
     this.selectionContextMenuBuilder,
-    this.onEmojiLongPress,
+    this.emojiInteractionBuilder,
     this.alwaysUnderlineLinks = false,
     this.dimStrikethroughText = true,
+    this.disableInteractions = false,
     this.ansiPalette,
+    this.highlightTerms = const <String>[],
+    this.highlightBackgroundColor,
   });
 
   final FluxerUnicodeEmojiUrlBuilder unicodeEmojiUrlBuilder;
@@ -174,6 +186,7 @@ class FluxerMarkdownConfig {
   final Color? linkColor;
   final Color? blockquoteBorderColor;
   final Color? blockquoteTextColor;
+  final Color? subtextTextColor;
   final Color? inlineCodeBackgroundColor;
   final Color? inlineCodeTextColor;
   final TextStyle? codeTextStyle;
@@ -203,16 +216,20 @@ class FluxerMarkdownConfig {
   final FluxerCodeCopyHandler? onCopyCode;
   final FluxerTimestampFormatter? timestampFormatter;
   final FluxerSelectionContextMenuBuilder? selectionContextMenuBuilder;
-  final FluxerEmojiLongPressHandler? onEmojiLongPress;
+  final FluxerEmojiInteractionBuilder? emojiInteractionBuilder;
   final bool alwaysUnderlineLinks;
   final bool dimStrikethroughText;
+  final bool disableInteractions;
   final AnsiPalette? ansiPalette;
+  final List<String> highlightTerms;
+  final Color? highlightBackgroundColor;
 
   Object get layoutCacheKey => (
     animateCustomEmoji,
     linkColor,
     blockquoteBorderColor,
     blockquoteTextColor,
+    subtextTextColor,
     inlineCodeBackgroundColor,
     inlineCodeTextColor,
     codeTextStyle,
@@ -227,10 +244,13 @@ class FluxerMarkdownConfig {
     spoilerHiddenSemanticsLabel,
     alwaysUnderlineLinks,
     dimStrikethroughText,
+    disableInteractions,
     ansiPalette,
     spoilerSyncController,
     unicodeEmojiMatcher,
     internalLinkPattern,
     selectionContextMenuBuilder,
+    highlightTerms.join('\u0000'),
+    highlightBackgroundColor,
   );
 }

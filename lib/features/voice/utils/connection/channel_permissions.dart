@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:fluxer_app/core/permissions/permission.dart';
+import 'package:fluxer_dart/constants.dart';
 
 @immutable
 class VoiceChannelPermissions {
@@ -39,15 +40,31 @@ class VoiceChannelPermissions {
 
 VoiceChannelPermissions resolveVoiceChannelPermissions(int permissionBits) {
   return VoiceChannelPermissions(
-    canSpeak: hasPermission(permissionBits, Permission.speak),
-    canStream: hasPermission(permissionBits, Permission.stream),
-    canUseVideo: hasPermission(permissionBits, Permission.stream),
-    canConnect: hasPermission(permissionBits, Permission.connect),
+    canSpeak: hasPermission(permissionBits, PermissionBits.speak),
+    canStream: hasPermission(permissionBits, PermissionBits.stream),
+    canUseVideo: hasPermission(permissionBits, PermissionBits.stream),
+    canConnect: hasPermission(permissionBits, PermissionBits.connect),
     canPrioritySpeaker: hasPermission(
       permissionBits,
-      Permission.prioritySpeaker,
+      PermissionBits.prioritySpeaker,
     ),
   );
+}
+
+bool resolveSelfCanStream({
+  required bool isStage,
+  required int? permissionBits,
+  required bool stageSpeaker,
+  required bool stageVideoAllowed,
+}) {
+  if (isStage) {
+    return stageSpeaker &&
+        permissionBits != null &&
+        hasPermission(permissionBits, PermissionBits.stream) &&
+        stageVideoAllowed;
+  }
+  return permissionBits == null ||
+      hasPermission(permissionBits, PermissionBits.stream);
 }
 
 VoiceChannelPermissions? resolveVoiceChannelPermissionsForChannel({

@@ -106,6 +106,10 @@ class UserPreferencesTable extends Table {
   TextColumn get emojiUsageJson => text().withDefault(const Constant('{}'))();
   TextColumn get stickerUsageJson => text().withDefault(const Constant('{}'))();
   TextColumn get memeUsageJson => text().withDefault(const Constant('{}'))();
+  TextColumn get emojiReactionUsageJson =>
+      text().withDefault(const Constant('{}'))();
+  TextColumn get pendingExpressionUsesJson =>
+      text().withDefault(const Constant('{}'))();
   TextColumn get favoriteMemeIdsJson =>
       text().withDefault(const Constant('[]'))();
   TextColumn get collapsedMemePickerCategoriesJson =>
@@ -151,6 +155,8 @@ class UserPreferencesTable extends Table {
   BoolColumn get escapeExitsKeyboardMode =>
       boolean().withDefault(const Constant(false))();
   BoolColumn get showContextMenuShortcuts =>
+      boolean().withDefault(const Constant(false))();
+  BoolColumn get stayInteractiveWhenUnfocused =>
       boolean().withDefault(const Constant(false))();
   BoolColumn get confirmBeforeStartingCalls =>
       boolean().withDefault(const Constant(true))();

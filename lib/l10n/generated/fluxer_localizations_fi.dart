@@ -88,14 +88,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get instanceUnavailableBody =>
-      'Fluxer keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
+      'echowire keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
 
   @override
   String get instanceMaintenanceTitle => 'Down for maintenance';
 
   @override
   String instanceMaintenanceBody(String domain) {
-    return '$domain is undergoing maintenance. Fluxer reconnects on its own once it\'s back.';
+    return '$domain is undergoing maintenance. echowire reconnects on its own once it\'s back.';
   }
 
   @override
@@ -117,7 +117,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get gatewayOfflineToast =>
-      'Olet offline-tilassa. Fluxer yhdistää uudelleen, kun olet taas verkossa.';
+      'Olet offline-tilassa. echowire yhdistää uudelleen, kun olet taas verkossa.';
 
   @override
   String get sessionExpiredToast =>
@@ -174,7 +174,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String nagbarMaintenanceScheduled(String localizedTime, String duration) {
-    return 'Huoltokatko alkaa $localizedTime. Arvioitu kesto: $duration.';
+    return 'Huoltokatko on ajoitettu alkamaan klo $localizedTime. Odotettu kesto: $duration.';
   }
 
   @override
@@ -187,7 +187,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String nagbarUnclaimedAccountMessage(String displayName) {
-    return 'Hei $displayName, viimeistele tilisi rekisteröinti, jotta et menetä käyttöoikeuttasi.';
+    return 'Hei $displayName, lunasta tilisi, jotta et menetä käyttöoikeutta.';
   }
 
   @override
@@ -361,10 +361,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get organizationSsoProvider =>
-      'Kirjaudu sisään organisaatiosi kertakirjautumispalvelun kautta.';
+      'Kirjaudu sisään organisaatiosi kertakirjautumispalveluntarjoajalla.';
 
   @override
-  String get failedToStartSso => 'SSO-kirjautumisen aloitus epäonnistui';
+  String get failedToStartSso => 'SSO:n aloitus epäonnistui';
 
   @override
   String get ssoCancelled => 'SSO-kirjautuminen peruutettiin';
@@ -442,7 +442,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get create => 'Luo';
 
   @override
-  String get mfaTitle => 'Kaksivaiheinen todennus';
+  String get mfaTitle => 'Kaksivaiheinen tunnistautuminen';
 
   @override
   String get mfaChooseMethod => 'Valitse vahvistusmenetelmä';
@@ -451,7 +451,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get mfaMethodTotp => 'Tunnistussovellus';
 
   @override
-  String get mfaMethodWebauthn => 'Turva-avain / pääsyavain';
+  String get mfaMethodWebauthn => 'Turva-avain / Tunnusavain';
 
   @override
   String get mfaTotpDescription =>
@@ -472,8 +472,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'This app can\'t use passkeys on Linux, and your account has no other verification method. Add an authenticator app to your account on another device, then sign in here with its code.';
 
   @override
-  String get mfaUseSecurityKey =>
-      'Käytä mieluummin turva-avainta tai pääsyavainta';
+  String get mfaUseSecurityKey => 'Kokeile turva-avainta / passia';
 
   @override
   String get mfaUseBackupCode => 'Käytä varakoodia';
@@ -486,14 +485,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accountSelectorDescription =>
-      'Valitse tili jatkaaksesi tai lisää toinen.';
+      'Jatka valitsemalla tili tai lisää toinen.';
 
   @override
   String get accountAdd => 'Lisää tili';
 
   @override
   String get accountRemoveDescription =>
-      'Tämä poistaa tallennetun istunnon tältä tililtä.';
+      'Tämä poistaa tallennetun istunnon tälle tilille.';
 
   @override
   String accountSignOutTitle(String identifier) {
@@ -509,14 +508,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get accountManageTitle => 'Hallinnoi tilejä';
+  String get accountManageTitle => 'Hallitse tilejä';
 
   @override
   String get accountSwitchFailed =>
-      'Tilien vaihtaminen epäonnistui. Yritä uudelleen.';
+      'Tilin vaihtaminen epäonnistui. Yritä uudelleen.';
 
   @override
-  String get profileTabMenuSwitchAccounts => 'Vaihda tiliä';
+  String get profileTabMenuSwitchAccounts => 'Vaihda tilejä';
 
   @override
   String get profileTabMenuFriends => 'Friends';
@@ -528,10 +527,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get statusOnlineStatusSection => 'Online-tila';
 
   @override
-  String get statusOnline => 'Paikalla';
+  String get statusOnline => 'Online';
 
   @override
-  String get statusIdle => 'Inaktiivinen';
+  String get statusIdle => 'Joutokäynti';
 
   @override
   String get statusDnd => 'Älä häiritse';
@@ -543,10 +542,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get statusOffline => 'Poissa verkosta';
 
   @override
-  String get statusUntilIChangeIt => 'Kunnes muutan sen';
+  String get statusUntilIChangeIt => 'Kunnes vaihdan sen';
 
   @override
-  String get statusDontClear => 'Älä tyhjennä';
+  String get statusDontClear => 'Älä poista';
 
   @override
   String get statusFor10Seconds => '10 sekunniksi';
@@ -579,10 +578,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get statusClearAfter3Days => '3 päivää';
 
   @override
-  String get statusDndDescription => 'Et saa ilmoituksia työpöytäsovellukseen';
+  String get statusDndDescription => 'Et saa ilmoituksia työpöydällä';
 
   @override
-  String get statusInvisibleDescription => 'Näyt offline-tilassa';
+  String get statusInvisibleDescription => 'Näytät olevasi offline';
 
   @override
   String get customStatusSetTitle => 'Aseta mukautettu tila';
@@ -591,16 +590,16 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get customStatusCurrentHint => 'Mukautettu tila';
 
   @override
-  String get customStatusClear => 'Tyhjennä oma tila';
+  String get customStatusClear => 'Poista mukautettu tila';
 
   @override
-  String get customStatusPlaceholder => 'Mitä kuuluu?';
+  String get customStatusPlaceholder => 'Mitä tapahtuu?';
 
   @override
   String get customStatusChooseEmoji => 'Valitse emoji';
 
   @override
-  String get customStatusClearAfter => 'Tyhjennä ajan kuluttua';
+  String get customStatusClearAfter => 'Poista jälkeen';
 
   @override
   String get customStatusSave => 'Tallenna';
@@ -680,10 +679,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get forgotPasswordDescription =>
-      'Anna sähköpostiosoitteesi, niin lähetämme sinulle linkin salasanan vaihtamista varten.';
+      'Anna sähköpostiosoitteesi, niin lähetämme sinulle linkin salasanan vaihtamiseksi.';
 
   @override
-  String get forgotPasswordSubmit => 'Lähetä linkki salasanan vaihtamiseen';
+  String get forgotPasswordSubmit => 'Lähetä salasanan vaihtolinkki';
 
   @override
   String get forgotPasswordSentTitle => 'Tarkista sähköpostisi';
@@ -709,7 +708,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get resetPasswordConfirm => 'Vahvista uusi salasana';
 
   @override
-  String get resetPasswordSubmit => 'Palauta salasana';
+  String get resetPasswordSubmit => 'Vaihda salasana';
 
   @override
   String get resetPasswordMismatch => 'Salasanat eivät täsmää.';
@@ -885,14 +884,15 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get registerDisplayName => 'Näyttönimi (valinnainen)';
 
   @override
-  String get registerDisplayNameHint => 'Millä nimellä sinua kutsutaan?';
+  String get registerDisplayNameHint =>
+      'Millä nimellä haluat tulla kutsutuksi?';
 
   @override
   String get registerUsername => 'Käyttäjänimi (valinnainen)';
 
   @override
   String get registerUsernameHint =>
-      'Jätä tyhjäksi, jos haluat satunnaisen käyttäjänimen';
+      'Jätä tyhjäksi saadaksesi satunnaisen käyttäjänimen';
 
   @override
   String get registerUsernameTagHint =>
@@ -1026,16 +1026,16 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get embedInviteUnknownTitle => 'Tuntematon kutsu';
 
   @override
-  String get embedInviteUnknownSubtitle => 'Pyydä uutta kutsua.';
+  String get embedInviteUnknownSubtitle => 'Yritä pyytää uutta kutsua.';
 
   @override
-  String get embedInviteUnavailable => 'Kutsu ei ole käytettävissä';
+  String get embedInviteUnavailable => 'Kutsu ei saatavilla';
 
   @override
   String get embedInviteJoinGroup => 'Liity ryhmään';
 
   @override
-  String get embedInviteAlreadyJoined => 'Olet jo jäsen';
+  String get embedInviteAlreadyJoined => 'Liitytty jo';
 
   @override
   String get embedInviteDisabled => 'Kutsut poissa käytöstä';
@@ -1067,7 +1067,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get inviteAcceptGoToButton => 'Siirry yhteisöön';
 
   @override
-  String get inviteAcceptInvitesPaused => 'Kutsut keskeytetty';
+  String get inviteAcceptInvitesPaused => 'Kutsuja on tauotettu';
 
   @override
   String get inviteAcceptNotFoundTitle => 'Kutsu virheellinen';
@@ -1105,13 +1105,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelAccessDeniedDescription =>
-      'Sinulla ei ole pääsyä kanavalle, jolle tämä viesti lähetettiin.';
+      'Sinulla ei ole pääsyä kanavalle, jonne tämä viesti lähetettiin.';
 
   @override
-  String get messageJumpLinkNoAccess => 'Ei käyttöoikeutta';
+  String get messageJumpLinkNoAccess => 'Ei pääsyä';
 
   @override
-  String get okay => 'Selvä';
+  String get okay => 'Ok';
 
   @override
   String get embedThemeTitle => 'Jaettu teema';
@@ -1175,20 +1175,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get embedGiftClaimHelp => 'Lunasta lahjasi napsauttamalla!';
+  String get embedGiftClaimHelp => 'Lunasta lahjasi napauttamalla!';
 
   @override
-  String get embedGiftAlreadyRedeemed => 'Jo lunastettu';
+  String get embedGiftAlreadyRedeemed => 'Lunastettu jo';
 
   @override
-  String get embedGiftClaimAccountHelp =>
-      'Viimeistele tilisi rekisteröinti, jotta voit lunastaa tämän lahjan.';
+  String get embedGiftClaimAccountHelp => 'Lunasta lahja luomalla tili.';
 
   @override
   String get embedGiftClaim => 'Lunasta lahja';
 
   @override
-  String get embedGiftClaimAccount => 'Viimeistele rekisteröinti lunastaaksesi';
+  String get embedGiftClaimAccount => 'Lunasta tili';
 
   @override
   String get embedGiftUnknownTitle => 'Tuntematon lahja';
@@ -1247,7 +1246,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get giftVisionaryCannotRedeemMessage =>
-      'Visionary-tilit eivät voi lunastaa Plutonium-lahjoja. Kopioi linkki ja jaa se ystävällesi sen sijaan.';
+      'Visionary-tilit eivät voi lunastaa Reverb-lahjoja. Kopioi linkki ja jaa se ystävällesi sen sijaan.';
 
   @override
   String get giftCopyLink => 'Kopioi lahjalinkki';
@@ -1256,14 +1255,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get privacySettings => 'Tietosuoja-asetukset';
 
   @override
-  String get privacyDirectMessages => 'Yksityisviestit';
+  String get privacyDirectMessages => 'Suorat viestit';
 
   @override
   String get privacyDirectMessagesDescription =>
       'Salli muiden yhteisön jäsenten suorat viestit tähän yhteisöön';
 
   @override
-  String get privacyBotDirectMessages => 'Bottien yksityisviestit';
+  String get privacyBotDirectMessages => 'Bottien suorat viestit';
 
   @override
   String get privacyBotDirectMessagesDescription =>
@@ -1311,42 +1310,41 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get notificationSuppressRoles => 'Vaimenna kaikki roolimerkinnät';
 
   @override
-  String get notificationMobilePush => 'Mobiili-ilmoitukset';
+  String get notificationMobilePush => 'Mobiilipush-ilmoitukset';
 
   @override
-  String get notificationOverrides => 'Ilmoitusten ohitukset';
+  String get notificationOverrides => 'Ilmoitusasetusten ohitukset';
 
   @override
-  String get notificationSelectChannel => 'Valitse kanava tai kategoria';
+  String get notificationSelectChannel => 'Valitse kanava tai luokka';
 
   @override
   String get notificationOnlyAtMentions => 'Vain @maininnat';
 
   @override
-  String get notificationMuteChannel => 'Mykistä kanava';
+  String get notificationMuteChannel => 'Vaimenna kanava';
 
   @override
-  String get notificationUnmuteChannel => 'Poista kanavan mykistys';
+  String get notificationUnmuteChannel => 'Poista kanavan vaimennus';
 
   @override
-  String get notificationUseCategoryDefault =>
-      'Käytä kategorian oletusasetusta';
+  String get notificationUseCategoryDefault => 'Käytä oletusarvoja luokasta';
 
   @override
   String get notificationUseCommunityDefault =>
       'Käytä yhteisön oletusasetuksia';
 
   @override
-  String get notificationNoCategory => 'Ei kategoriaa';
+  String get notificationNoCategory => 'Ei luokkaa';
 
   @override
   String get dmMarkAsRead => 'Merkitse luetuksi';
 
   @override
-  String get dmMuteConversation => 'Mykistä yksityisviesti';
+  String get dmMuteConversation => 'Vaimenna yksityisviesti';
 
   @override
-  String get dmUnmuteConversation => 'Poista yksityisviestin mykistys';
+  String get dmUnmuteConversation => 'Poista yksityisviestin vaimennus';
 
   @override
   String get dmPinDm => 'Kiinnitä yksityisviesti';
@@ -1386,10 +1384,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get dmChannelIdCopied => 'Kanavan tunnus kopioitu';
 
   @override
-  String get dmCopyUserId => 'Kopioi käyttäjätunnus';
+  String get dmCopyUserId => 'Kopioi käyttäjän tunnus';
 
   @override
-  String get dmUserIdCopied => 'Käyttäjätunnus kopioitu';
+  String get dmUserIdCopied => 'Käyttäjän tunnus kopioitu';
 
   @override
   String get dmViewProfile => 'Näytä profiili';
@@ -1496,10 +1494,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get dmMuteFor3Days => '3 päiväksi';
 
   @override
-  String get dmMuteForever => 'Kunnes laitan sen takaisin päälle';
+  String get dmMuteForever => 'Kunnes otan sen takaisin käyttöön';
 
   @override
-  String get dmPinGroupDm => 'Kiinnitä ryhmäkeskustelu';
+  String get dmPinGroupDm => 'Kiinnitä ryhmäyksityisviesti';
 
   @override
   String get dmUnpinGroupDm => 'Poista ryhmäkeskustelun kiinnitys';
@@ -1513,19 +1511,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get dmFavoriteDm => 'Lisää yksityisviesti suosikkeihin';
+  String get dmFavoriteDm => 'Lisää suosikkeihin';
 
   @override
-  String get dmUnfavoriteDm => 'Poista yksityisviesti suosikeista';
+  String get dmUnfavoriteDm => 'Poista suosikeista';
 
   @override
   String get dmFavoriteGroupDm => 'Lisää ryhmäkeskustelu suosikkeihin';
 
   @override
-  String get dmUnfavoriteGroupDm => 'Poista ryhmäkeskustelu suosikeista';
+  String get dmUnfavoriteGroupDm => 'Poista ryhmäkeskustelun suosikeista';
 
   @override
-  String get dmChangeFriendNickname => 'Vaihda kaverin lempinimi';
+  String get dmChangeFriendNickname => 'Muuta kaverin lempinimeä';
 
   @override
   String get dmRemoveFriend => 'Poista kaveri';
@@ -1537,7 +1535,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get dmAcceptFriendRequest => 'Hyväksy kaveripyyntö';
 
   @override
-  String get dmIgnoreFriendRequest => 'Ohita kaveripyyntö';
+  String get dmIgnoreFriendRequest => 'Hylkää kaveripyyntö';
 
   @override
   String get dmFriendRequestSent => 'Kaveripyyntö lähetetty';
@@ -1546,19 +1544,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get dmUnblock => 'Poista esto';
 
   @override
-  String get dmDebugUser => 'Käyttäjän virheenkorjaus';
+  String get dmDebugUser => 'Debuggaa käyttäjää';
 
   @override
-  String get dmDebugChannel => 'Kanavan virheenkorjaus';
+  String get dmDebugChannel => 'Debuggaa kanavaa';
 
   @override
   String get dmDebugCategory => 'Debuggaa kategoria';
 
   @override
-  String get dmPinned => 'Kiinnitetty yksityisviesti';
+  String get dmPinned => 'Kiinnitetty keskustelu';
 
   @override
-  String get dmUnpinned => 'Yksityisviestin kiinnitys poistettu';
+  String get dmUnpinned => 'Poistettu keskustelun kiinnitys';
 
   @override
   String get dmMuted => 'Mykistetty keskustelu';
@@ -1599,7 +1597,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get addFriendNoUserFound =>
-      'Käyttäjää ei löydy kyseisellä käyttäjänimellä.';
+      'Käyttäjää ei löytynyt tällä käyttäjänimellä.';
 
   @override
   String get addFriendInvalidUsername =>
@@ -1609,18 +1607,18 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get addFriendOutgoingSuccess => 'Kaveripyyntö lähetetty';
 
   @override
-  String get addFriendClaimTitle => 'Viimeistele tilisi rekisteröinti';
+  String get addFriendClaimTitle => 'Lunasta tilisi';
 
   @override
   String get addFriendClaimDescription =>
-      'Viimeistele tilisi rekisteröinti, jotta voit lähettää kaveripyyntöjä.';
+      'Lunasta tilisi lähettääksesi kaveripyyntöjä.';
 
   @override
-  String get addFriendVerifyTitle => 'Vahvista sähköpostiosoitteesi';
+  String get addFriendVerifyTitle => 'Vahvista sähköpostisi';
 
   @override
   String get addFriendVerifyDescription =>
-      'Vahvista sähköpostiosoitteesi, ennen kuin voit lähettää kaveripyyntöjä.';
+      'Sinun on vahvistettava sähköpostiosoitteesi ennen kuin voit lähettää kaveripyyntöjä.';
 
   @override
   String get addFriendVerifyEmail => 'Vahvista sähköposti';
@@ -1636,7 +1634,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get addFriendIncomingStatus => 'Saapuva kaveripyyntö';
+  String get addFriendIncomingStatus => 'Saapunut kaveripyyntö';
 
   @override
   String get addFriendOutgoingStatus => 'Kaveripyyntö lähetetty';
@@ -1648,22 +1646,22 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get addFriendAccept => 'Hyväksy';
 
   @override
-  String get addFriendIgnore => 'Ohita';
+  String get addFriendIgnore => 'Hylkää';
 
   @override
   String get addFriendAcceptTitle => 'Hyväksy kaveripyyntö';
 
   @override
-  String get addFriendIgnoreTitle => 'Ohita kaveripyyntö';
+  String get addFriendIgnoreTitle => 'Jätä ystäväpyyntö huomiotta';
 
   @override
   String addFriendAcceptConfirmDescription(String userName) {
-    return 'Hyväksytkö kaveripyynnön käyttäjältä $userName?';
+    return 'Hyväksytkö $userName:n ystäväpyynnön?';
   }
 
   @override
   String addFriendIgnoreConfirmDescription(String displayName) {
-    return 'Ohita kaveripyyntö käyttäjältä $displayName?';
+    return 'Jätätkö $displayName:n ystäväpyynnön huomiotta?';
   }
 
   @override
@@ -1671,26 +1669,27 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get addFriendCancelRequestFailed =>
-      'Kaveripyyntöä ei voitu peruuttaa. Yritä uudelleen.';
+      'Ystäväpyynnön peruuttaminen epäonnistui. Yritä uudelleen.';
 
   @override
   String get addFriendNotAcceptingRequests =>
-      'Hän ei hyväksy kaveripyyntöjä juuri nyt.';
+      'Hän ei hyväksy ystäväpyyntöjä tällä hetkellä.';
 
   @override
   String get addFriendUnblockFirst =>
-      'Poista esto ensin, jotta voit lähettää kaveripyynnön.';
+      'Poista esto ensin lähettääksesi ystäväpyynnön.';
 
   @override
   String get addFriendCannotSendToSelf =>
-      'Et voi lähettää itsellesi kaveripyyntöä.';
+      'Et voi lähettää ystäväpyyntöä itsellesi.';
 
   @override
-  String get addFriendAlreadyFriends => 'Olet jo tämän käyttäjän kaveri.';
+  String get addFriendAlreadyFriends =>
+      'Olette jo ystäviä tämän käyttäjän kanssa.';
 
   @override
   String get addFriendClaimToSend =>
-      'Viimeistele rekisteröityminen lähettääksesi kaveripyyntöjä.';
+      'Viimeistele rekisteröityminen lähettääksesi ystäväpyyntöjä.';
 
   @override
   String get addFriendVerifyToSend =>
@@ -1698,7 +1697,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get addFriendFriendsListFull =>
-      'Kaverilistasi on täynnä, tai sitten heidän listansa. Poista joku ja yritä uudelleen.';
+      'Ystävälistasi on täynnä tai sitten heidän listansa. Poista joku ja yritä uudelleen.';
 
   @override
   String get addFriendSendFailedTitle => 'Kaveripyyntöä ei voitu lähettää';
@@ -1798,7 +1797,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Tähtää GIF-tiedosto nähdäksesi sen täällä.';
 
   @override
-  String get gifPickerTrending => 'Suositut GIFit';
+  String get gifPickerTrending => 'Trendaavat GIFit';
 
   @override
   String get gifPickerNoResultsTitle => 'Ei hakutuloksia';
@@ -1811,7 +1810,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get gifPickerLoadFailedBody =>
-      'Tarkista verkkoyhteytesi ja yritä uudelleen.';
+      'Tarkista yhteytesi ja yritä uudelleen.';
 
   @override
   String get emojiCategoryPeople => 'Ihmiset';
@@ -1826,7 +1825,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get emojiCategoryActivity => 'Aktiviteetit';
 
   @override
-  String get emojiCategoryTravel => 'Matkailu ja paikat';
+  String get emojiCategoryTravel => 'Matkustus ja paikat';
 
   @override
   String get emojiCategoryObjects => 'Esineet';
@@ -1839,7 +1838,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String emojiPlutoniumUpsellText(String emojiCount, String communityCount) {
-    return 'Avaa $emojiCount $communityCount Plutoniumilla.';
+    return 'Avaa $emojiCount $communityCount Reverbilla.';
   }
 
   @override
@@ -1915,7 +1914,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String externalLinkWarningLeaving(String productName) {
-    return 'Olet aikeissa poistua palvelusta $productName';
+    return 'Olet poistumassa ${productName}ista';
   }
 
   @override
@@ -1923,7 +1922,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Ulkoiset linkit voivat olla vaarallisia. Ole varovainen.';
 
   @override
-  String get externalLinkWarningDestinationUrl => 'Kohde-URL:';
+  String get externalLinkWarningDestinationUrl => 'Kohdeosoite:';
 
   @override
   String get externalLinksSectionTitle => 'Ulkoiset linkit';
@@ -1940,45 +1939,44 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       ' — ohita tämä varoitus seuraavalla kerralla';
 
   @override
-  String get externalLinkVisitSite => 'Siirry sivustolle';
+  String get externalLinkVisitSite => 'Vieraile sivustolla';
 
   @override
   String get externalLinkTrustAllLabel => 'Luota kaikkiin ulkoisiin linkkeihin';
 
   @override
   String get externalLinkStripTrackingLabel =>
-      'Poista seurantaparametrit URL-osoitteista';
+      'Poista seuranta-parametrit URL-osoitteista';
 
   @override
   String get externalLinkStripTrackingDescription =>
-      'Poista seurantaparametrit (kuten utm_source, fbclid, gclid) automaattisesti lähettämiesi viestien URL-osoitteista. Linkki puhdistetaan ennen kuin se tavoittaa vastaanottajan.';
+      'Poista automaattisesti seuranta-parametrit (kuten utm_source, fbclid, gclid) lähettämistäsi viesteistä. Linkki puhdistuu ennen kuin se saavuttaa kenetkään muun.';
 
   @override
   String get externalLinkTrustAllConfirmTitle =>
-      'Luotetaanko kaikkiin ulkoisiin linkkeihin?';
+      'Luotatko kaikkiin ulkoisiin linkkeihin?';
 
   @override
   String get externalLinkTrustAllConfirmDescription =>
-      'Tämä merkitsee kaikki ulkoiset linkit luotetuiksi ja ohittaa varoituksen jokaisella verkkotunnuksella. Nykyiset luotetut verkkotunnuksesi korvataan. Tämä on vähemmän turvallista.';
+      'Tämä luottaa kaikkiin ulkoisiin linkkeihin ja ohittaa varoituksen jokaiselle verkkotunnukselle. Nykyiset luotetut verkkotunnuksesi korvataan. Tämä on vähemmän turvallista.';
 
   @override
   String get externalLinkTrustAllConfirmAction => 'Luota kaikkiin';
 
   @override
   String get externalLinkStopTrustingAllTitle =>
-      'Lopetetaanko kaikkiin linkkeihin luottaminen?';
+      'Lopetetaanko kaikkien linkkien luottaminen?';
 
   @override
   String get externalLinkStopTrustingAllDescription =>
       'Ulkoisten linkkien varoitukset näytetään uudelleen. Sinun on lisättävä luotetut verkkotunnukset yksitellen.';
 
   @override
-  String get externalLinkStopTrustingAllAction =>
-      'Poista Luota kaikkiin -asetus käytöstä';
+  String get externalLinkStopTrustingAllAction => 'Poista kaikkien luottaminen';
 
   @override
   String get externalLinkTrustedAllDescription =>
-      'Kaikki ulkoiset linkit ovat luotettuja. Varoituksia ei näytetä.';
+      'Kaikkiin ulkoisiin linkkeihin luotetaan. Varoituksia ei näytetä.';
 
   @override
   String externalLinkTrustedDomainsDescription(int count) {
@@ -1995,11 +1993,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get animatedAvatarsRequirePlutonium =>
-      'Animoituja avatareja varten tarvitset Plutoniumin';
+      'Animoituja avatareja varten tarvitset Reverbin';
 
   @override
   String get animatedBannersRequirePlutonium =>
-      'Animoituja bannereita varten tarvitset Plutoniumin';
+      'Animoituja bannereita varten tarvitset Reverbin';
 
   @override
   String get animatedAvifNotSupported => 'Animoitu AVIF ei tuettu';
@@ -2035,11 +2033,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Muuta kokoa vetämällä kulmista, siirrä vetämällä sisältä';
 
   @override
-  String get changeYourFluxerTag => 'Vaihda käyttäjänimesi';
+  String get changeYourFluxerTag => 'Vaihda Käyttäjänimi';
 
   @override
   String get fluxerTagDescriptionBase =>
-      'Käyttäjänimet voivat sisältää vain kirjaimia (a-z, A-Z), numeroita (0-9) ja alaviivoja. Käyttäjänimissä ei huomioida kirjainkokoa.';
+      'Käyttäjänimet voivat sisältää vain kirjaimia (a-z, A-Z), numeroita (0-9) ja alaviivoja. Käyttäjänimet eivät erota isoja ja pieniä kirjaimia.';
 
   @override
   String get fluxerTagDescriptionVisionary =>
@@ -2059,7 +2057,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Vain kirjaimet (a-z, A-Z), numerot (0-9) ja alaviivat (_)';
 
   @override
-  String get fluxerTagAlreadyTaken => 'Käyttäjänimi on jo varattu';
+  String get fluxerTagAlreadyTaken => 'Käyttäjänimi on jo käytössä';
 
   @override
   String fluxerTagAlreadyTakenBody(String username, String discriminator) {
@@ -2071,23 +2069,23 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String customTagTemporaryBodyWithDate(String date) {
-    return 'Mukautettu 4-numeroinen tunniste on käytettävissä vain Plutonium-tilauksesi ollessa aktiivinen. Kun tilauksesi päättyy $date, tunnisteesi palautuu satunnaisesti arvottuun numeroon 3 päivän armonaikaa jälkeen.';
+    return 'Mukautettu 4-numeroinen tunniste on käytettävissä vain Reverb-tilauksesi ollessa aktiivinen. Kun tilauksesi päättyy $date, tunnisteesi palautuu satunnaisesti arvottuun numeroon 3 päivän armonaikaa jälkeen.';
   }
 
   @override
   String get customTagTemporaryBody =>
-      'Mukautettu 4-numeroinen tunniste on käytettävissä vain Plutonium-tilauksesi ollessa aktiivinen. Kun tilauksesi päättyy, tunnisteesi palautuu satunnaisesti arvottuun numeroon 3 päivän armonaikaa jälkeen.';
+      'Mukautettu 4-numeroinen tunniste on käytettävissä vain Reverb-tilauksesi ollessa aktiivinen. Kun tilauksesi päättyy, tunnisteesi palautuu satunnaisesti arvottuun numeroon 3 päivän armonaikaa jälkeen.';
 
   @override
   String get iUnderstandContinue => 'Ymmärrän, jatka';
 
   @override
   String get premiumWarningPendingDiscriminator =>
-      'Jos tallennat tämän Käyttäjänimi, mukautettu 4-numeroinen tunnisteesi palautuu satunnaiseksi numeroksi Plutonium-tilauksesi päättyessä. Jos tilauksesi ei uusiudu, sinulla on 3 päivän armonaika ennen kuin tunniste muuttuu.';
+      'Jos tallennat tämän Käyttäjänimi, mukautettu 4-numeroinen tunnisteesi palautuu satunnaiseksi numeroksi Reverb-tilauksesi päättyessä. Jos tilauksesi ei uusiudu, sinulla on 3 päivän armonaika ennen kuin tunniste muuttuu.';
 
   @override
   String premiumWarningActiveDiscriminator(String discriminator) {
-    return 'Mukautettu 4-numeroinen tunnisteesi (#$discriminator) on aktiivinen Plutonium-tilauksesi ollessa aktiivinen. Jos tilauksesi päättyy tai ei uusiudu 3 päivän armonaikaa jälkeen, tunnisteesi palautuu satunnaiseksi numeroksi.';
+    return 'Mukautettu 4-numeroinen tunnisteesi (#$discriminator) on aktiivinen Reverb-tilauksesi ollessa aktiivinen. Jos tilauksesi päättyy tai ei uusiudu 3 päivän armonaikaa jälkeen, tunnisteesi palautuu satunnaiseksi numeroksi.';
   }
 
   @override
@@ -2105,25 +2103,25 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get continueAction => 'Jatka';
 
   @override
-  String get profileCustomizationTitle => 'Profiilin muokkaus';
+  String get profileCustomizationTitle => 'Profiilin mukauttaminen';
 
   @override
   String get profileCustomizationDescription =>
-      'Muokkaa profiilisi ulkoasua ja katso esikatselua reaaliajassa';
+      'Muokkaa profiilisi ulkoasua ja näe reaaliaikainen esikatselu';
 
   @override
   String get usernameLabel => 'Käyttäjänimi';
 
   @override
   String get claimAccountToChangeFluxerTag =>
-      'Viimeistele tilisi rekisteröinti, jotta voit vaihtaa käyttäjänimesi';
+      'Vahvista tilisi muuttaaksesi Käyttäjänimi';
 
   @override
-  String get changeFluxerTag => 'Vaihda käyttäjänimi';
+  String get changeFluxerTag => 'Vaihda Käyttäjänimi';
 
   @override
   String customizeTagWithPlutoniumTooltip(String discriminator) {
-    return 'Mukauta 4-numeroinen tunnuksesi (#$discriminator) Plutoniumilla';
+    return 'Mukauta 4-numeroinen tunnuksesi (#$discriminator) Reverbilla';
   }
 
   @override
@@ -2132,7 +2130,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String customTagSubscriptionWarning(String discriminator) {
-    return 'Mukautettu tunnuksesi (#$discriminator) on sidottu Plutonium-tilaukseesi ja palautuu satunnaiseksi tunnukseksi, jos se vanhenee.';
+    return 'Mukautettu tunnuksesi (#$discriminator) on sidottu Reverb-tilaukseesi ja palautuu satunnaiseksi tunnukseksi, jos se vanhenee.';
   }
 
   @override
@@ -2142,13 +2140,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get pronounsLabel => 'Pronominit';
 
   @override
-  String get avatarLabel => 'Profiilikuva';
+  String get avatarLabel => 'Avatar';
 
   @override
-  String get changeAvatar => 'Vaihda profiilikuva';
+  String get changeAvatar => 'Vaihda avataria';
 
   @override
-  String get removeAvatar => 'Poista profiilikuva';
+  String get removeAvatar => 'Poista avatar';
 
   @override
   String get avatarDescription =>
@@ -2158,7 +2156,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get bannerLabel => 'Banneri';
 
   @override
-  String get changeBanner => 'Vaihda banneri';
+  String get changeBanner => 'Vaihda banneria';
 
   @override
   String get removeBanner => 'Poista banneri';
@@ -2172,14 +2170,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accentColorDescription =>
-      'Mukauttaa profiilisi reunan ja bannerin väriä';
+      'Mukauttaa profiilisi reunuksen ja bannerin väriä';
 
   @override
-  String get aboutMeLabel => 'Tietoja minusta';
+  String get aboutMeLabel => 'Minusta';
 
   @override
   String get aboutMeHelperText =>
-      'Voit käyttää linkkejä, emojeita ja Markdownia.';
+      'Voit käyttää linkkejä, hymiöitä ja Markdownia.';
 
   @override
   String get aboutMePlaceholder =>
@@ -2230,38 +2228,37 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Näkyy vain, kun Visionary-merkkisi on näkyvissä eikä näy tavallisena tilauksena.';
 
   @override
-  String get plutoniumBadgePrivacyTitle => 'Plutonium-merkin yksityisyys';
+  String get plutoniumBadgePrivacyTitle => 'Reverb-merkin yksityisyys';
 
   @override
   String get plutoniumBadgePrivacyDescription =>
-      'Hallitse, miten Plutonium-merkkisi näytetään muille';
+      'Hallitse, miten Reverb-merkkisi näytetään muille';
 
   @override
-  String get hidePlutoniumBadgeLabel => 'Piilota Plutonium-merkki kokonaan';
+  String get hidePlutoniumBadgeLabel => 'Piilota Reverb-merkki kokonaan';
 
   @override
   String get hidePlutoniumBadgeDescription =>
-      'Piilota Plutonium-merkkisi kokonaan muilta käyttäjiltä';
+      'Piilota Reverb-merkkisi kokonaan muilta käyttäjiltä';
 
   @override
-  String get hidePlutoniumPurchaseDate => 'Piilota Plutonium-ostopäivämäärä';
+  String get hidePlutoniumPurchaseDate => 'Piilota Reverb-ostopäivämäärä';
 
   @override
   String hidePlutoniumPurchaseDateWithDate(String date) {
-    return 'Piilota Plutonium-ostopäivämäärä ($date)';
+    return 'Piilota Reverb-ostopäivämäärä ($date)';
   }
 
   @override
   String get hidePurchaseDateDescription =>
-      'Poista Plutoniumin ostopäivämäärä merkistäsi';
+      'Poista Reverbin ostopäivämäärä merkistäsi';
 
   @override
-  String get maskVisionaryAsSubscription =>
-      'Näytä Visionary tavallisena tilauksena';
+  String get maskVisionaryAsSubscription => 'Peitä Visionary tilauksena';
 
   @override
   String get maskVisionaryDescription =>
-      'Näytä Visionary sen sijaan tavallisena tilauksena';
+      'Näytä Visionary tavallisena tilauksena';
 
   @override
   String get hideVisionaryIdBadge => 'Piilota Visionary ID -merkki';
@@ -2272,7 +2269,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get hideVisionaryIdDescription => 'Poista Visionary ID -merkki';
+  String get hideVisionaryIdDescription => 'Poista Visionary ID -merkkisi';
 
   @override
   String get operatorPassName => 'Operator Pass';
@@ -2295,17 +2292,17 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get avatarDescriptionNonPremium =>
-      'JPEG, PNG, WebP. Max 10MB. Suositus: 512×512px. Animoitu avatar (GIF) vaatii Plutoniumin.';
+      'JPEG, PNG, WebP. Max 10MB. Suositus: 512×512px. Animoitu avatar (GIF) vaatii Reverbin.';
 
   @override
   String get bannerPlutoniumUpsell =>
       'Mukauta profiiliasi staattisella tai animoidulla bannerikuvalla, jotta se erottuu.';
 
   @override
-  String get getPlutonium => 'Hanki Plutonium';
+  String get getPlutonium => 'Hanki Reverb';
 
   @override
-  String get plutoniumNotAvailableTitle => 'Plutonium';
+  String get plutoniumNotAvailableTitle => 'Reverb';
 
   @override
   String get plutoniumNotSoldHere =>
@@ -2319,7 +2316,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String profilePreviewMemberSince(String productName) {
-    return '${productName}in jäsen alkaen';
+    return '$productName-jäsen vuodesta';
   }
 
   @override
@@ -2330,7 +2327,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Tiliäsi ei ole vielä lunastettu. Ilman sähköpostia ja salasanaa saatat menettää pääsyn. Lunasta tilisi nyt varmistaaksesi sen.';
 
   @override
-  String get claimAccount => 'Viimeistele tilisi rekisteröinti';
+  String get claimAccount => 'Lunasta tili';
 
   @override
   String get profileTypeLabel => 'Profiilityyppi';
@@ -2347,13 +2344,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get perGuildPremiumUpsellText =>
-      'Bannerin, korostusvärin ja esittelytekstin mukauttaminen yhteisökohtaisesti edellyttää Plutonium-tilausta. Yhteisökohtaiset lempinimet, profiilikuvat ja pronominit ovat ilmaisia kaikille. Animoidut profiilikuvat edellyttävät Plutonium-tilausta.';
+      'Bannerin, korostusvärin ja esittelytekstin mukauttaminen yhteisökohtaisesti edellyttää Reverb-tilausta. Yhteisökohtaiset lempinimet, profiilikuvat ja pronominit ovat ilmaisia kaikille. Animoidut profiilikuvat edellyttävät Reverb-tilausta.';
 
   @override
   String get avatarModeInherit => 'Käytä globaalia profiilia';
 
   @override
-  String get avatarModeCustom => 'Käytä omaa kuvaa';
+  String get avatarModeCustom => 'Käytä mukautettua kuvaa';
 
   @override
   String get avatarModeUnset => 'Älä näytä';
@@ -2429,7 +2426,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Hallitse sähköpostiasi, salasanaasi ja tilisi asetuksia';
 
   @override
-  String get securitySectionTitle => 'Turvallisuus';
+  String get securitySectionTitle => 'Suojaus';
 
   @override
   String get securitySectionDescription =>
@@ -2451,7 +2448,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get securityLoginEmailAddressLabel => 'Sähköpostiosoite';
 
   @override
-  String get securityLoginNoEmailSet => 'Sähköpostiosoitetta ei ole asetettu';
+  String get securityLoginNoEmailSet => 'Sähköpostiosoitetta ei ole määritetty';
 
   @override
   String get securityLoginChangeEmail => 'Vaihda sähköpostiosoite';
@@ -2485,13 +2482,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Viimeksi vaihdettu: Ei koskaan';
 
   @override
-  String get securityLoginNoPasswordSet => 'Salasanaa ei ole asetettu';
+  String get securityLoginNoPasswordSet => 'Salasanaa ei ole määritetty';
 
   @override
   String get securityLoginChangePassword => 'Vaihda salasana';
 
   @override
-  String get securityLoginSetPassword => 'Aseta salasana';
+  String get securityLoginSetPassword => 'Määritä salasana';
 
   @override
   String get passwordChangeTitle => 'Vaihda salasana';
@@ -2504,7 +2501,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get passwordChangeStart => 'Aloita';
 
   @override
-  String get passwordChangeVerifyTitle => 'Vahvista sähköpostiosoitteesi';
+  String get passwordChangeVerifyTitle => 'Vahvista sähköpostisi';
 
   @override
   String get passwordChangeVerifyDescription =>
@@ -2517,7 +2514,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get passwordChangeVerify => 'Vahvista';
 
   @override
-  String get passwordChangeNewPasswordTitle => 'Aseta uusi salasana';
+  String get passwordChangeNewPasswordTitle => 'Määritä uusi salasana';
 
   @override
   String get passwordChangeNewPasswordDescription =>
@@ -2542,7 +2539,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get passwordChangeInvalidCode => 'Virheellinen tai vanhentunut koodi';
 
   @override
-  String get emailChangeTitle => 'Vaihda sähköpostiosoite';
+  String get emailChangeTitle => 'Vaihda sähköposti';
 
   @override
   String get emailChangeIntroDescription =>
@@ -2559,14 +2556,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Syötä nykyiseen sähköpostiisi lähetetty vahvistuskoodi.';
 
   @override
-  String get emailChangeNewEmailTitle => 'Anna uusi sähköpostiosoite';
+  String get emailChangeNewEmailTitle => 'Syötä uusi sähköposti';
 
   @override
   String get emailChangeNewEmailDescription =>
       'Syötä uusi sähköpostiosoite, jota haluat käyttää.';
 
   @override
-  String get emailChangeNewEmailLabel => 'Uusi sähköpostiosoite';
+  String get emailChangeNewEmailLabel => 'Uusi sähköposti';
 
   @override
   String get emailChangeNewEmailSubmit => 'Lähetä vahvistuskoodi';
@@ -2579,7 +2576,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Syötä uuteen sähköpostiisi lähetetty vahvistuskoodi.';
 
   @override
-  String get emailChangeSuccess => 'Sähköpostiosoite vaihdettu';
+  String get emailChangeSuccess => 'Sähköposti vaihdettu';
 
   @override
   String get emailChangeInvalidCode => 'Virheellinen tai vanhentunut koodi';
@@ -2596,7 +2593,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get verificationCode => 'Vahvistuskoodi';
 
   @override
-  String get verify => 'Vahvista';
+  String get verify => 'Varmista';
 
   @override
   String get enable => 'Ota käyttöön';
@@ -2611,7 +2608,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get save => 'Tallenna';
 
   @override
-  String get securityTfaSectionTitle => 'Kaksivaiheinen todennus';
+  String get securityTfaSectionTitle => 'Kaksivaiheinen tunnistautuminen';
 
   @override
   String get securityTfaSectionDescription =>
@@ -2622,31 +2619,31 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get securityTfaAuthenticatorEnabled =>
-      'Kaksivaiheinen todennus on käytössä';
+      'Kaksivaiheinen tunnistautuminen on käytössä';
 
   @override
   String get securityTfaAuthenticatorDisabled =>
-      'Käytä todennussovellusta luodaksesi koodeja kaksivaiheiseen todennukseen';
+      'Käytä tunnistussovellusta koodien luomiseen kaksivaiheista tunnistautumista varten';
 
   @override
-  String get securityTfaBackupCodes => 'Varakoodit';
+  String get securityTfaBackupCodes => 'Varmuuskoodit';
 
   @override
   String get securityTfaBackupCodesDescription =>
-      'Näytä ja hallinnoi varakoodejasi tilin palauttamista varten';
+      'Näytä ja hallitse varmuuskoodejasi tilin palauttamiseksi';
 
   @override
   String get securityTfaViewCodes => 'Näytä koodit';
 
   @override
-  String get securityPasskeysSectionTitle => 'Pääsyavaimet';
+  String get securityPasskeysSectionTitle => 'Passiavain';
 
   @override
   String get securityPasskeysSectionDescription =>
       'Käytä passiavaimia salasanattomaan kirjautumiseen ja kaksivaiheiseen tunnistautumiseen';
 
   @override
-  String get securityPasskeysRegistered => 'Rekisteröidyt pääsyavaimet';
+  String get securityPasskeysRegistered => 'Rekisteröidyt passiavaimet';
 
   @override
   String get securityPasskeysNone => 'Ei rekisteröityjä passiavaimia';
@@ -2663,7 +2660,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeysAdd => 'Lisää pääsyavain';
+  String get securityPasskeysAdd => 'Lisää passavain';
 
   @override
   String securityPasskeysAdded(String date) {
@@ -2679,7 +2676,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get securityPasskeysRename => 'Nimeä uudelleen';
 
   @override
-  String get securityPasskeysDeleteTitle => 'Poista pääsyavain';
+  String get securityPasskeysDeleteTitle => 'Poista passavain';
 
   @override
   String securityPasskeysDeleteDescription(String name) {
@@ -2687,20 +2684,20 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeyNameTitle => 'Nimeä pääsyavain';
+  String get securityPasskeyNameTitle => 'Nimeä passavain';
 
   @override
-  String get securityPasskeyNameLabel => 'Pääsyavaimen nimi';
+  String get securityPasskeyNameLabel => 'Passiavaimen nimi';
 
   @override
-  String get securityPasskeyNameHint => 'esim. YubiKey, iPhone, työkone';
+  String get securityPasskeyNameHint => 'esim. YubiKey, iPhone, työtietokone';
 
   @override
-  String get securityClaimTitle => 'Turvallisuusominaisuudet';
+  String get securityClaimTitle => 'Suojausominaisuudet';
 
   @override
   String get securityClaimDescription =>
-      'Viimeistele tilisi rekisteröinti, niin saat käyttöösi suojausominaisuuksia, kuten kaksivaiheisen todennuksen ja pääsyavaimet.';
+      'Varmista tilisi, jotta voit käyttää suojausominaisuuksia, kuten kaksivaiheista tunnistautumista ja passkey-avaimia.';
 
   @override
   String get securityVerifyEmailRequired =>
@@ -2732,10 +2729,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Poista kaksivaiheinen tunnistautuminen käytöstä syöttämällä 6-numeroinen koodi todennussovelluksestasi.';
 
   @override
-  String get totpDisableSuccess => 'Kaksivaiheinen todennus poistettu käytöstä';
+  String get totpDisableSuccess =>
+      'Kaksivaiheinen tunnistautuminen poistettu käytöstä';
 
   @override
-  String get backupCodesTitle => 'Varakoodit';
+  String get backupCodesTitle => 'Varmuuskoodit';
 
   @override
   String get backupCodesWarning =>
@@ -2766,7 +2764,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get dangerZoneDisableDescription =>
-      'Poista tilisi käytöstä väliaikaisesti. Voit ottaa sen uudelleen käyttöön kirjautumalla sisään myöhemmin.';
+      'Poista tilisi väliaikaisesti käytöstä. Voit aktivoida sen uudelleen myöhemmin kirjautumalla sisään.';
 
   @override
   String get dangerZoneDeleteEntryDescription =>
@@ -2839,11 +2837,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Avaa yhteisön asetukset napauttamalla yhteisöä. ”Poista yhteisö” on alareunassa. Jos haluat antaa yhteisön pois, avaa ”Jäsenet”, napauta jäsentä, napauta hänen profiilinsa kolmea pistettä ja valitse ”Siirrä omistajuus”.';
 
   @override
-  String get claimAccountTitle => 'Viimeistele tilisi rekisteröinti';
+  String get claimAccountTitle => 'Varmista tilisi';
 
   @override
   String get claimAccountDescription =>
-      'Viimeistele tilisi rekisteröinti lisäämällä sähköpostiosoite ja salasana. Lähetämme sähköpostiisi vahvistuskoodin ennen kuin rekisteröinti on valmis.';
+      'Varmista tilisi lisäämällä sähköposti ja salasana. Lähetämme vahvistuskoodin sähköpostisi vahvistamiseksi ennen lopettamista.';
 
   @override
   String get claimAccountEmailLabel => 'Sähköposti';
@@ -2856,10 +2854,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get claimAccountVerifyDescription =>
-      'Vahvista sähköpostiosoitteesi antamalla siihen lähettämämme koodi. Salasanasi asetetaan, kun koodi on vahvistettu.';
+      'Syötä sähköpostiisi lähettämämme koodi vahvistaaksesi sen. Salasanasi asetetaan koodin vahvistamisen jälkeen.';
 
   @override
-  String get claimAccountSuccess => 'Tili lunastettu';
+  String get claimAccountSuccess => 'Tili lunastettu onnistuneesti';
 
   @override
   String get genericError => 'Tapahtui virhe';
@@ -3033,7 +3031,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get authorizedAppsPermissionsGranted => 'Myönnetyt käyttöoikeudet';
 
   @override
-  String get authorizedAppsRevoke => 'Mitätöi';
+  String get authorizedAppsRevoke => 'Peruuta';
 
   @override
   String get authorizedAppsRevokeTitle => 'Peruuta sovelluksen käyttöoikeus';
@@ -3045,21 +3043,20 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get authorizedAppsScopeIdentify =>
-      'Käyttää profiilisi perustietoja (käyttäjänimi, avatar jne.)';
+      'Käytä perustietojasi (käyttäjänimi, avatar jne.)';
 
   @override
-  String get authorizedAppsScopeEmail => 'Näytä sähköpostiosoitteesi';
+  String get authorizedAppsScopeEmail => 'Näe sähköpostiosoitteesi';
 
   @override
-  String get authorizedAppsScopeGuilds =>
-      'Näytä yhteisöt, joissa olet jäsenenä';
+  String get authorizedAppsScopeGuilds => 'Näe yhteisöt, joihin kuulut';
 
   @override
-  String get authorizedAppsScopeConnections => 'Näytä yhdistetyt tilisi';
+  String get authorizedAppsScopeConnections => 'Näe yhdistetyt tilisi';
 
   @override
   String get authorizedAppsScopeBot =>
-      'Lisätä botin yhteisöön pyydetyillä käyttöoikeuksilla';
+      'Lisää botti yhteisöön pyydetyillä käyttöoikeuksilla';
 
   @override
   String get authorizedAppsScopeAdmin => 'Käytä hallintapäätepisteitä';
@@ -3355,13 +3352,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get blockedUsersDescription =>
-      'Estetyt käyttäjät eivät voi lähettää sinulle kaveripyyntöjä eivätkä yksityisviestejä.';
+      'Estetyt käyttäjät eivät voi lähettää sinulle kaveripyyntöjä tai viestejä suoraan.';
 
   @override
   String get blockedUsersEmptyTitle => 'Ei estettyjä käyttäjiä';
 
   @override
-  String get blockedUsersEmptyDescription => 'Et ole estänyt vielä ketään.';
+  String get blockedUsersEmptyDescription => 'Et ole estänyt ketään vielä.';
 
   @override
   String get blockedUsersLoadError =>
@@ -3371,7 +3368,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get blockedUsersUnblock => 'Poista esto';
 
   @override
-  String get blockedUsersUnblockTitle => 'Poista esto';
+  String get blockedUsersUnblockTitle => 'Poista käyttäjän esto';
 
   @override
   String blockedUsersUnblockDescription(String username) {
@@ -3379,10 +3376,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get blockedUsersCopyTag => 'Kopioi käyttäjänimi';
+  String get blockedUsersCopyTag => 'Kopioi Käyttäjänimi';
 
   @override
-  String get blockedUsersCopyId => 'Kopioi käyttäjätunnus';
+  String get blockedUsersCopyId => 'Kopioi käyttäjän ID';
 
   @override
   String get userProfileLoadError => 'Profiilin lataaminen epäonnistui';
@@ -3407,7 +3404,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String userProfileStaffBadgeTooltip(String productName) {
-    return '$productName-henkilöstö';
+    return '$productName-henkilökunta';
   }
 
   @override
@@ -3422,7 +3419,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String userProfileBugHunterBadgeTooltip(String productName) {
-    return '$productName-buginmetsästäjä';
+    return '$productName Bug Hunter';
   }
 
   @override
@@ -3435,7 +3432,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String userProfileVisionaryBadgeTooltip(String productName) {
-    return '$productName-visionääri';
+    return '$productName Visionary';
   }
 
   @override
@@ -3453,7 +3450,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String userProfileMutualFriends(int count) {
-    return 'Yhteiset kaverit ($count)';
+    return 'Yhteiset ystävät ($count)';
   }
 
   @override
@@ -3462,13 +3459,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileMutualFriendsTitle => 'Yhteiset kaverit';
+  String get userProfileMutualFriendsTitle => 'Yhteiset ystävät';
 
   @override
   String get userProfileMutualCommunitiesTitle => 'Yhteiset yhteisöt';
 
   @override
-  String get userProfileNoMutualFriends => 'Yhteisiä kavereita ei löytynyt.';
+  String get userProfileNoMutualFriends => 'Yhteisiä ystäviä ei löytynyt.';
 
   @override
   String get userProfileNoMutualCommunities =>
@@ -3494,7 +3491,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userProfileOpenDm => 'Avaa yksityisviesti';
 
   @override
-  String get userProfileNoteTitle => 'Huomautus';
+  String get userProfileNoteTitle => 'Muistiinpano';
 
   @override
   String get userProfileNoteVisibility => '(näkyy vain sinulle)';
@@ -3506,10 +3503,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userProfileNoteDelete => 'Poista';
 
   @override
-  String get userProfileMemberSince => 'Jäsenenä alkaen';
+  String get userProfileMemberSince => 'Jäsen vuodesta';
 
   @override
-  String get userProfileAboutMe => 'Tietoja minusta';
+  String get userProfileAboutMe => 'Minusta';
 
   @override
   String get userProfileRoles => 'Roolit';
@@ -3528,7 +3525,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String memberRolesNoRolesYet(String rolesSettingsPath) {
-    return 'Ei vielä rooleja. Lisää rooleja täältä: $rolesSettingsPath';
+    return 'Ei rooleja vielä. Lisää rooleja täältä: $rolesSettingsPath';
   }
 
   @override
@@ -3611,7 +3608,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String userProfileTimeAheadOfYou(String duration) {
-    return '$duration sinua edellä';
+    return 'sinua $duration edellä';
   }
 
   @override
@@ -3662,22 +3659,22 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userProfileCopyUsername => 'Kopioi käyttäjänimi';
 
   @override
-  String get userProfileCopyUserId => 'Kopioi käyttäjätunnus';
+  String get userProfileCopyUserId => 'Kopioi käyttäjä-ID';
 
   @override
   String get userProfileViewMainProfile => 'Näytä pääprofiili';
 
   @override
-  String get userProfileViewCommunityProfile => 'Näytä yhteisön profiili';
+  String get userProfileViewCommunityProfile => 'Näytä yhteisöprofiili';
 
   @override
   String get userProfileBlockUser => 'Estä käyttäjä';
 
   @override
-  String get userProfileUnblockUser => 'Poista esto';
+  String get userProfileUnblockUser => 'Poista käyttäjän esto';
 
   @override
-  String get userProfileRemoveFriend => 'Poista kaveri';
+  String get userProfileRemoveFriend => 'Poista ystävä';
 
   @override
   String get userProfileBlockConfirmTitle => 'Estä käyttäjä';
@@ -3688,7 +3685,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileUnblockConfirmTitle => 'Poista esto';
+  String get userProfileUnblockConfirmTitle => 'Poista käyttäjän esto';
 
   @override
   String userProfileUnblockConfirmDescription(String username) {
@@ -3696,7 +3693,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileRemoveFriendConfirmTitle => 'Poista kaveri';
+  String get userProfileRemoveFriendConfirmTitle => 'Poista ystävä';
 
   @override
   String userProfileRemoveFriendConfirmDescription(String username) {
@@ -3711,16 +3708,16 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userProfileChangeNickname => 'Vaihda lempinimi';
 
   @override
-  String get userProfileKick => 'Poista yhteisöstä';
+  String get userProfileKick => 'Poista';
 
   @override
-  String get userProfileBan => 'Anna porttikielto';
+  String get userProfileBan => 'Estä';
 
   @override
-  String get userProfileTimeout => 'Anna jäähy';
+  String get userProfileTimeout => 'Aseta aikakatkaisu';
 
   @override
-  String get userProfileRemoveTimeout => 'Poista jäähy';
+  String get userProfileRemoveTimeout => 'Poista aikakatkaisu';
 
   @override
   String get userProfileTransferOwnership => 'Siirrä omistajuus';
@@ -3763,7 +3760,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileBanDurationLabel => 'Porttikiellon kesto';
+  String get userProfileBanDurationLabel => 'Eston kesto';
 
   @override
   String get userProfileBanCustomSecondsLabel =>
@@ -3790,10 +3787,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userProfileBanReasonLabel => 'Syy (valinnainen)';
 
   @override
-  String get userProfileBanReasonHint => 'Anna syy porttikiellolle';
+  String get userProfileBanReasonHint => 'Syötä syy estolle';
 
   @override
-  String get userProfileBanSubmit => 'Anna porttikielto jäsenelle';
+  String get userProfileBanSubmit => 'Estä jäsen';
 
   @override
   String userProfileTimeoutSheetTitle(String username) {
@@ -3801,7 +3798,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileTimeoutDurationLabel => 'Jäähyn kesto';
+  String get userProfileTimeoutDurationLabel => 'Mykistyksen kesto';
 
   @override
   String get userProfileTimeoutSubmit => 'Mykistä jäsen';
@@ -3896,7 +3893,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get typingIndicatorMultiple => 'Useita henkilöitä kirjoittaa...';
+  String get typingIndicatorMultiple => 'Useampi henkilö kirjoittaa...';
 
   @override
   String typingIndicatorPeopleCount(int count) {
@@ -3925,22 +3922,22 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String systemJoinGladYoureHere(String username) {
-    return 'Kiva, että olet täällä, $username!';
+    return 'Kiva kun olet täällä, $username!';
   }
 
   @override
   String systemJoinWelcomeMakeYourselfAtHome(String username) {
-    return 'Tervetuloa, $username! Tee olostasi mukava.';
+    return 'Tervetuloa, $username! Ole kuin kotona.';
   }
 
   @override
   String systemJoinHelloNiceToHaveYouHere(String username) {
-    return 'Hei, $username! Mukava, että olet täällä.';
+    return 'Hei, $username! Kiva kun olet täällä.';
   }
 
   @override
   String systemJoinHelloJumpInWheneverYoureReady(String username) {
-    return 'Hei, $username! Hyppää mukaan, kun olet valmis.';
+    return 'Hei, $username! Liity keskusteluun, kun olet valmis.';
   }
 
   @override
@@ -3950,7 +3947,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String systemJoinHeyThereHopeYouEnjoyYourStay(String username) {
-    return 'Hei, $username! Toivottavasti viihdyt täällä.';
+    return 'Hei $username! Toivottavasti viihdyt.';
   }
 
   @override
@@ -3960,12 +3957,12 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String systemJoinGladYouMadeIt(String username) {
-    return 'Kiva, että pääsit mukaan, $username!';
+    return 'Kiva kun pääsit perille, $username!';
   }
 
   @override
   String systemJoinWelcomeIn(String username) {
-    return 'Tervetuloa joukkoon, $username!';
+    return 'Tervetuloa, $username!';
   }
 
   @override
@@ -3975,7 +3972,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeWereGladYoureHere(String username) {
-    return 'Tervetuloa, $username! Kiva, että olet täällä.';
+    return 'Tervetuloa, $username! Olemme iloisia, että olet täällä.';
   }
 
   @override
@@ -3990,22 +3987,22 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeWereHappyToHaveYouHere(String username) {
-    return 'Tervetuloa, $username. Mukava saada sinut mukaan.';
+    return 'Tervetuloa, $username. Olemme iloisia, että olet täällä.';
   }
 
   @override
   String systemJoinGreatToSeeYouWelcomeIn(String username) {
-    return 'Mukava nähdä, $username! Tervetuloa mukaan.';
+    return 'Kiva nähdä sinut, $username! Tervetuloa.';
   }
 
   @override
   String systemJoinYoureHereGoodToHaveYouWithUs(String username) {
-    return 'Täällä ollaan, $username! Mukava saada sinut mukaan.';
+    return 'Olet täällä, $username! Hyvä saada sinut mukaan.';
   }
 
   @override
   String systemJoinYouveArrivedLetsGetStarted(String username) {
-    return 'Tervetuloa, $username! Aloitetaan.';
+    return 'Olet saapunut, $username! Aloitetaan.';
   }
 
   @override
@@ -4067,14 +4064,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get linkedDevicesTitle => 'Omat laitteet';
+  String get linkedDevicesTitle => 'Omat laitteeni';
 
   @override
   String get linkedDevicesDescription =>
       'Näet kaikki laitteet, jotka ovat tällä hetkellä kirjautuneena tilillesi. Peruuta kaikki tunnistamattomat istunnot.';
 
   @override
-  String get linkedDevicesCurrentDevice => 'Tämä laite';
+  String get linkedDevicesCurrentDevice => 'Nykyinen laite';
 
   @override
   String get linkedDevicesOtherDevices => 'Muut laitteet';
@@ -4092,11 +4089,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get linkedDevicesClearSelection => 'Tyhjennä valinta';
 
   @override
-  String get linkedDevicesRevokeTooltip => 'Poista laitteen käyttöoikeus';
+  String get linkedDevicesRevokeTooltip => 'Peruuta laite';
 
   @override
   String get linkedDevicesSignOutAll =>
-      'Kirjaudu ulos kaikilta muilta laitteilta';
+      'Kirjaa ulos kaikista muista laitteista';
 
   @override
   String linkedDevicesSignOutN(int count) {
@@ -4122,7 +4119,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get linkedDevicesSignOutAllSheetTitle =>
-      'Kirjaudu ulos kaikilta muilta laitteilta';
+      'Kirjaa ulos kaikista muista laitteista';
 
   @override
   String linkedDevicesSignOutSheetDescription(int count) {
@@ -4208,22 +4205,22 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String slowmodeStatusActive(String remaining) {
-    return 'Hidas tila käytössä ($remaining)';
+    return 'Hidas tila aktiivinen ($remaining)';
   }
 
   @override
   String slowmodeTooltipSetImmune(String durationLabel) {
-    return 'Hitaan tilan viive on $durationLabel, mutta se ei koske sinua.';
+    return 'Hidas tila on asetettu arvoon $durationLabel, mutta sinulla on vapautus.';
   }
 
   @override
   String slowmodeTooltipSetWait(String durationLabel) {
-    return 'Hitaan tilan viive on $durationLabel. Odota ennen kuin lähetät uuden viestin.';
+    return 'Hidas tila on asetettu arvoon $durationLabel. Odota ennen kuin lähetät uuden viestin.';
   }
 
   @override
   String slowmodeTooltipSetChannel(String durationLabel) {
-    return 'Tämän kanavan hitaan tilan viive on $durationLabel.';
+    return 'Hidas tila on asetettu arvoon $durationLabel tälle kanavalle.';
   }
 
   @override
@@ -4254,11 +4251,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelNoSendPermissionHint =>
-      'Et voi lähettää viestejä tällä kanavalla.';
+      'Et voi lähettää viestejä tässä kanavassa.';
 
   @override
   String systemDmComposerBarrier(String productName) {
-    return '$productName-henkilökunnan järjestelmäilmoituksia. Tähän ei voi vastata.';
+    return 'Järjestelmäilmoitukset $productName henkilökunnalta. Et voi vastata tähän.';
   }
 
   @override
@@ -4267,19 +4264,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelComposerBarrierTimedOut =>
-      'Sinulla on jäähy. Viestit, reaktiot ja puhe ovat keskeytettyinä, kunnes jäähy päättyy.';
+      'Olet aikakatkaistu. Viestintä, reaktiot ja puhe ovat keskeytettyinä, kunnes aikakatkaisu päättyy.';
 
   @override
   String get channelComposerBarrierUnclaimedAccount =>
-      'Sinun on viimeisteltävä tilisi rekisteröinti, jotta voit lähettää viestejä tässä yhteisössä.';
+      'Sinun on lunastettava tilisi lähettääksesi viestejä tässä yhteisössä.';
 
   @override
   String get channelComposerBarrierUnverifiedEmail =>
-      'Sinun on vahvistettava sähköpostiosoitteesi lähettääksesi viestejä tässä yhteisössä.';
+      'Sinun on vahvistettava sähköpostisi lähettääksesi viestejä tässä yhteisössä.';
 
   @override
   String get channelComposerBarrierAccountTooNew =>
-      'Tilisi on liian uusi viestien lähettämiseen tässä yhteisössä.';
+      'Tilisi on liian uusi lähettääksesi viestejä tässä yhteisössä.';
 
   @override
   String get channelComposerBarrierNotMemberLongEnough =>
@@ -4355,7 +4352,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get voiceMessageMicPermissionDenied =>
-      'Tallennusta ei voi aloittaa. Salli mikrofonin käyttö.';
+      'Tallennusta ei voitu aloittaa. Salli mikrofonin käyttöoikeus.';
 
   @override
   String get voiceMessageMicInUse =>
@@ -4363,11 +4360,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get voiceMessageRecordingFailed =>
-      'Nauhoitus epäonnistui. Yritä uudelleen.';
+      'Tallennus epäonnistui. Yritä uudelleen.';
 
   @override
   String get voiceMessageSendFailed =>
-      'Ääniviestin lähetys epäonnistui. Yritä uudelleen.';
+      'Ääniviestiä ei voitu lähettää. Yritä uudelleen.';
 
   @override
   String get voiceMessagePlay => 'Toista';
@@ -4499,7 +4496,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatTextualPreviewNoLanguagesFound => 'Ei tuloksia';
 
   @override
-  String get chatTextualPreviewMoreOptions => 'Lisää vaihtoehtoja';
+  String get chatTextualPreviewMoreOptions => 'Lisää valintoja';
 
   @override
   String get chatTextualPreviewWrapText => 'Rivitä teksti';
@@ -4528,16 +4525,16 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatAttachmentSourceBrowse => 'Selaa tiedostoja';
 
   @override
-  String get chatAttachmentSpoiler => 'Spoileri';
+  String get chatAttachmentSpoiler => 'Spoiler';
 
   @override
   String get chatMediaSpoilerOverlayLabel => 'SPOILERI';
 
   @override
-  String get chatMediaSpoilerRevealLabel => 'Näytä spoileri';
+  String get chatMediaSpoilerRevealLabel => 'Paljasta spoiler';
 
   @override
-  String get matureMediaRevealButton => 'Näytä';
+  String get matureMediaRevealButton => 'Paljasta';
 
   @override
   String get matureMediaRevealLabel => 'Näytä arkaluonteinen media';
@@ -4551,16 +4548,16 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Arkaluonteinen media on piilotettu tililtäsi.';
 
   @override
-  String get matureContentTitle => 'Aikuisille tarkoitettu sisältö';
+  String get matureContentTitle => 'Arkaluontoinen sisältö';
 
   @override
-  String get matureCommunityTitle => 'Aikuisille tarkoitettu yhteisö';
+  String get matureCommunityTitle => 'Kypsälle merkitty yhteisö';
 
   @override
-  String get matureCategoryTitle => 'Aikuisille tarkoitettu kategoria';
+  String get matureCategoryTitle => 'Kypsälle merkitty kategoria';
 
   @override
-  String get matureChannelTitle => 'Aikuisille tarkoitettu kanava';
+  String get matureChannelTitle => 'Kypsälle merkitty kanava';
 
   @override
   String get communityContentWarningTitle => 'Yhteisön sisältövaroitus';
@@ -4572,31 +4569,32 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelContentWarningTitle => 'Kanavan sisältövaroitus';
 
   @override
-  String get defaultContentWarningBody => 'Sisältää arkaluonteista sisältöä.';
+  String get defaultContentWarningBody =>
+      'Tämä sisältää arkaluontoista sisältöä.';
 
   @override
   String get matureCommunityBody =>
-      'Tämä yhteisö on merkitty aikuisille tarkoitetuksi sisällöksi, ja se voi sisältää materiaalia, joka voi olla sopimatonta joillekin käyttäjille.';
+      'Tämä yhteisö on merkitty kypsälle sisällölle ja saattaa sisältää materiaalia, joka ei sovi kaikille käyttäjille.';
 
   @override
   String get matureCategoryBody =>
-      'Tämä kategoria on merkitty aikuisille tarkoitetuksi sisällöksi, ja se voi sisältää materiaalia, joka voi olla sopimatonta joillekin käyttäjille.';
+      'Tämä kategoria on merkitty kypsälle sisällölle ja saattaa sisältää materiaalia, joka ei sovi kaikille käyttäjille.';
 
   @override
   String get matureChannelBody =>
-      'Tämä kanava on merkitty aikuisille tarkoitetuksi sisällöksi, ja se voi sisältää materiaalia, joka voi olla sopimatonta joillekin käyttäjille.';
+      'Tämä kanava on merkitty kypsälle sisällölle ja saattaa sisältää materiaalia, joka ei sovi kaikille käyttäjille.';
 
   @override
   String get matureVoiceChannelBody =>
-      'Tämä äänikanava on merkitty aikuisille tarkoitetuksi sisällöksi, ja se saattaa sisältää materiaalia, joka ei sovi kaikille käyttäjille.';
+      'Tämä äänikanava on merkitty kypsälle sisällölle ja saattaa sisältää materiaalia, joka ei sovi kaikille käyttäjille.';
 
   @override
   String get matureLinkChannelBody =>
-      'Tämä linkkikanava on merkitty aikuisille tarkoitetuksi sisällöksi, ja se voi avata materiaalia, joka voi olla sopimatonta joillekin käyttäjille.';
+      'Tämä linkkikanava on merkitty kypsälle sisällölle ja saattaa avata materiaalia, joka ei sovi kaikille käyttäjille.';
 
   @override
   String get matureCommunityUnavailableBody =>
-      'Tämä aikuisille tarkoitettu yhteisö ei ole käytettävissä tililläsi.';
+      'Tämä kypsälle merkitty yhteisö ei ole tilisi saatavilla.';
 
   @override
   String matureContentIosWebOptInInstanceBody(String webAddress) {
@@ -4605,38 +4603,46 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get matureCategoryUnavailableBody =>
-      'Tämä aikuisille tarkoitettu kategoria ei ole käytettävissä tililläsi.';
+      'Tämä kypsälle merkitty kategoria ei ole tilisi saatavilla.';
 
   @override
   String get matureChannelUnavailableBody =>
-      'Tämä aikuisille tarkoitettu kanava ei ole käytettävissä tililläsi.';
+      'Tämä kypsälle merkitty kanava ei ole tilisi saatavilla.';
 
   @override
   String get matureContentAppLockedBody =>
-      '18+-sisältö on pois päältä iPhonessa ja iPadissa. Jos haluat nähdä 18+-merkittyjä yhteisöjä ja kanavia täällä, avaa Fluxer verkossa tai työpöytäsovelluksessa, siirry asetuksissa kohtaan ”Tietosuoja” ja ota käyttöön ”Salli 18+-sisältö iPhonessa ja iPadissa”.';
+      '18+-sisältö on pois päältä iPhonessa ja iPadissa. Jos haluat nähdä 18+-merkittyjä yhteisöjä ja kanavia täällä, avaa echowire verkossa tai työpöytäsovelluksessa, siirry asetuksissa kohtaan ”Tietosuoja” ja ota käyttöön ”Salli 18+-sisältö iPhonessa ja iPadissa”.';
 
   @override
   String get matureMessageHiddenPreview => 'Viesti 18+-kanavalla';
 
   @override
   String get ageRangeUnderMinimumTitle =>
-      'Fluxer ei ole käytettävissä tällä tilillä';
+      'echowire ei ole käytettävissä tällä tilillä';
 
   @override
   String get ageRangeUnderMinimumBody =>
-      'Apple Accountisi jakama ikäryhmä on alle 13 vuotta. Fluxer on tarkoitettu vain 13 vuotta täyttäneille.';
+      'Apple Accountisi jakama ikäryhmä on alle 13 vuotta. echowire on tarkoitettu vain 13 vuotta täyttäneille.';
 
   @override
   String get ageRangeUnderMinimumBodyGoogle =>
-      'The age range shared by your Google Account is under 13. Fluxer is only for people aged 13 and over.';
+      'The age range shared by your Google Account is under 13. echowire is only for people aged 13 and over.';
+
+  @override
+  String get ageRangeUnlockBody =>
+      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Apple Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get ageRangeUnlockUnderAdult =>
-      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
+      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
 
   @override
   String get ageRangeUnlockUnderAdultGoogle =>
-      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
+      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
+
+  @override
+  String get ageRangeUnlockFailed =>
+      'echowire couldn\'t unlock mature content. Please try again later.';
 
   @override
   String get matureMediaBlurSkipTitle =>
@@ -4644,11 +4650,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipBody =>
-      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get matureMediaBlurSkipBodyGoogle =>
-      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get matureMediaBlurSkipHelpLink => 'Learn more about 18+ content';
@@ -4658,15 +4664,15 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipFailed =>
-      'Fluxer couldn\'t use your age range. Please try again later.';
+      'echowire couldn\'t use your age range. Please try again later.';
 
   @override
   String get matureMediaBlurSkipSourceNotVerified =>
-      'Google hasn\'t verified the age on your Google Account, so Fluxer can\'t use it to skip the blur. You can still tap each image or video to show it.';
+      'Google hasn\'t verified the age on your Google Account, so echowire can\'t use it to skip the blur. You can still tap each image or video to show it.';
 
   @override
   String get matureMediaBlurSkipInstallFromPlayHint =>
-      'Sharing the age range on your Google Account needs the copy of Fluxer from Google Play.';
+      'Sharing the age range on your Google Account needs the copy of echowire from Google Play.';
 
   @override
   String get matureMediaBlurSkipFinishInPlayHint =>
@@ -4677,7 +4683,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get ageRangeUnlockDateOfBirthRequired =>
-      'Your account needs a date of birth before Fluxer can use your age range.';
+      'Your account needs a date of birth before echowire can use your age range.';
 
   @override
   String get matureContentProceedButton => 'Jatka';
@@ -4689,10 +4695,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get matureContentOpenLinkButton => 'Avaa linkki';
 
   @override
-  String get sensitiveContentFriendDmLabel => 'Yksityisviestit kavereilta';
+  String get sensitiveContentFriendDmLabel => 'Suorat viestit ystäviltä';
 
   @override
-  String get sensitiveContentNonFriendDmLabel => 'Yksityisviestit muilta';
+  String get sensitiveContentNonFriendDmLabel => 'Suorat viestit muilta';
 
   @override
   String get sensitiveContentGuildLabel => 'Viestit yhteisökanavilla';
@@ -4707,14 +4713,18 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get sensitiveContentFilterBlock => 'Estä';
 
   @override
-  String get sensitiveContentResetButton => 'Palauta';
+  String get sensitiveContentResetButton => 'Nollaa';
 
   @override
   String get sensitiveContentSaveButton => 'Tallenna';
 
   @override
   String get sensitiveContentAppLockedHint =>
-      'Jos haluat valita täällä ”Näytä”, avaa Fluxer verkossa tai työpöytäsovelluksessa, siirry asetuksissa kohtaan ”Tietosuoja” ja ota käyttöön ”Salli 18+-sisältö iPhonessa ja iPadissa”.';
+      'Jos haluat valita täällä ”Näytä”, avaa echowire verkossa tai työpöytäsovelluksessa, siirry asetuksissa kohtaan ”Tietosuoja” ja ota käyttöön ”Salli 18+-sisältö iPhonessa ja iPadissa”.';
+
+  @override
+  String get sensitiveContentInstallFromPlayHint =>
+      'Unlocking mature content with your Google Account needs the copy of echowire from Google Play.';
 
   @override
   String chatUploadingAttachmentsSummary(int count) {
@@ -4746,7 +4756,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get connectionsEmptyTitle => 'Ei vielä yhteyksiä';
+  String get connectionsEmptyTitle => 'Ei yhteyksiä vielä';
 
   @override
   String get connectionsEmptyDescriptionBluesky =>
@@ -4775,10 +4785,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get connectionRemove => 'Poista';
 
   @override
-  String get connectionVerifiedLabel => 'Yhteys on vahvistettu.';
+  String get connectionVerifiedLabel => 'Tämä yhteys on vahvistettu.';
 
   @override
-  String get connectionUnverifiedLabel => 'Yhteyttä ei ole vahvistettu.';
+  String get connectionUnverifiedLabel => 'Tätä yhteyttä ei ole vahvistettu.';
 
   @override
   String get connectionAddTitle => 'Lisää yhteys';
@@ -4799,7 +4809,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get connectionDomainPlaceholder => 'example.com';
 
   @override
-  String get connectionAlreadyExists => 'Tämä yhteys on jo olemassa.';
+  String get connectionAlreadyExists => 'Sinulla on jo tämä yhteys.';
 
   @override
   String get connectionConnectBluesky => 'Yhdistä Blueskyllä';
@@ -4833,7 +4843,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get connectionCopied => 'Kopioitu!';
 
   @override
-  String get connectionTokenFileTitle => 'Julkaise tunnustiedosto';
+  String get connectionTokenFileTitle => 'Tarjoa tunnistetiedostosi';
 
   @override
   String get connectionTokenFileDescription =>
@@ -4871,11 +4881,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Salli kenen tahansa nähdä tämä yhteys profiilissasi';
 
   @override
-  String get connectionVisibilityFriends => 'Kaverit';
+  String get connectionVisibilityFriends => 'Ystävät';
 
   @override
   String get connectionVisibilityFriendsDesc =>
-      'Salli kavereidesi nähdä tämä yhteys';
+      'Salli ystäviesi nähdä tämä yhteys';
 
   @override
   String get connectionVisibilityCommunityMembers => 'Yhteisön jäsenet';
@@ -4966,7 +4976,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Valitse järjestelmän, tumman, hiilenmustan tai vaalean ulkoasun välillä.';
 
   @override
-  String get lookAndFeelHdrSectionTitle => 'Laaja dynaaminen alue';
+  String get lookAndFeelHdrSectionTitle => 'Korkea dynaaminen alue';
 
   @override
   String get lookAndFeelHdrSectionDescription =>
@@ -4984,7 +4994,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelHdrStandardDescription =>
-      'Sovita HDR-kuvat vakiokirkkausalueelle, mikä laskee huippukirkkautta.';
+      'Skaalaa HDR-kuvat vakioväriskaalalle, mikä vähentää kirkkauden huippua.';
 
   @override
   String get lookAndFeelHdrDisplayModeLabel => 'HDR-näyttötila';
@@ -5122,7 +5132,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Säädä fonttikokoa keskustelualueella.';
 
   @override
-  String get lookAndFeelChatFontSizeLabel => 'Keskustelun fonttikoko';
+  String get lookAndFeelChatFontSizeLabel => 'Keskustelun kirjasinkoko';
 
   @override
   String get lookAndFeelAppZoomTitle => 'Sovelluksen zoomaustaso';
@@ -5195,7 +5205,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get lookAndFeelMessageDisplayModeLabel => 'Viestien näyttötila';
 
   @override
-  String get lookAndFeelMessageDisplayComfyName => 'Väljä';
+  String get lookAndFeelMessageDisplayComfyName => 'Mukava';
 
   @override
   String get lookAndFeelMessageDisplayComfyDescription =>
@@ -5206,21 +5216,21 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelMessageDisplayDenseDescription =>
-      'Mahdollisimman monta viestiä näkyviin mahdollisimman pienellä välistyksellä.';
+      'Maksimoi näkyvien viestien määrän minimaalisella välityksellä.';
 
   @override
-  String get lookAndFeelHideUserAvatarsLabel => 'Piilota käyttäjien avatarit';
+  String get lookAndFeelHideUserAvatarsLabel => 'Piilota käyttäjäkuvat';
 
   @override
   String get lookAndFeelInterfaceTitle => 'Käyttöliittymä';
 
   @override
   String get lookAndFeelInterfaceDescription =>
-      'Mukauta käyttöliittymän osia ja toimintoja.';
+      'Mukauta käyttöliittymän elementtejä ja toimintoja.';
 
   @override
   String get lookAndFeelChannelTypingIndicatorsTitle =>
-      'Kanavaluettelon kirjoitusilmaisimet';
+      'Kanavalistan kirjoitusilmaisimet';
 
   @override
   String get lookAndFeelChannelTypingIndicatorsDescription =>
@@ -5232,7 +5242,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsDescription =>
-      'Näytä kirjoitusilmaisin ja käyttäjien profiilikuvat kanavaluettelossa';
+      'Näytä kirjoitusilmaisin käyttäjien avatarien kanssa kanavalistassa';
 
   @override
   String get lookAndFeelChannelTypingIndicatorOnlyName =>
@@ -5240,14 +5250,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorOnlyDescription =>
-      'Näytä vain kirjoitusilmaisin ilman profiilikuvia';
+      'Näytä vain kirjoitusilmaisin ilman avatareja';
 
   @override
   String get lookAndFeelChannelTypingIndicatorHiddenName => 'Piilotettu';
 
   @override
   String get lookAndFeelChannelTypingIndicatorHiddenDescription =>
-      'Älä näytä kirjoitusilmaisimia kanavaluettelossa';
+      'Älä näytä kirjoitusilmaisimia kanavalistassa';
 
   @override
   String get lookAndFeelShowSelectedChannelTypingIndicatorLabel =>
@@ -5261,7 +5271,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get lookAndFeelTypingIndicatorPreviewChannelName => 'yleinen';
 
   @override
-  String get lookAndFeelKeyboardHintsTitle => 'Näppäimistövihjeet';
+  String get lookAndFeelKeyboardHintsTitle => 'Näppäimistöohjeet';
 
   @override
   String get lookAndFeelKeyboardHintsDescription =>
@@ -5320,7 +5330,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildNavbarTemporarilyUnavailable =>
-      'väliaikaisesti ei käytettävissä';
+      'väliaikaisesti pois käytöstä';
 
   @override
   String get lookAndFeelCollapseDMsLabel => 'Kokoa yksityisviestit kansioon';
@@ -5339,22 +5349,22 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Yhteisön napauttaminen vie sinut suoraan kanavalle, jota katsoit siellä viimeksi. Pyyhkäise oikealle nähdäksesi sen kanavaluettelon.';
 
   @override
-  String get lookAndFeelChannelListSectionTitle => 'Kanavaluettelo';
+  String get lookAndFeelChannelListSectionTitle => 'Kanavalista';
 
   @override
   String get lookAndFeelChannelListSectionDescription =>
-      'Hallitse mykistettyjen kanavien lukemattomien viestien ilmaisimia kanavaluetteloissa.';
+      'Hallitse lukemattomien ilmaisimien toimintaa mykistetyissä kanavissa kanavalistoissa.';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsLabel =>
-      'Näytä lukemattomien viestien ilmaisin mykistetyillä kanavilla';
+      'Näytä lukemattomien ilmaisin mykistetyissä kanavissa';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsDescription =>
       'Kun käytössä, mykistetyt kanavat näyttävät himmeän lukemattomien ilmaisimen vasemmalla puolella. Maininnat näkyvät edelleen tämän asetuksen mukaisesti.';
 
   @override
-  String get lookAndFeelActiveNowSectionTitle => 'Aktiiviset nyt';
+  String get lookAndFeelActiveNowSectionTitle => 'Nyt aktiiviset';
 
   @override
   String get lookAndFeelActiveNowSectionDescription =>
@@ -5362,11 +5372,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelShowActiveNowLabel =>
-      'Näytä Aktiiviset nyt -paneeli aloitusnäytöllä';
+      'Näytä Nyt aktiiviset aloitusnäytössä';
 
   @override
   String get lookAndFeelShowActiveNowDescription =>
-      'Näytä Aktiiviset nyt -paneeli aloitusnäytöllä, niin löydät äänikanavilla aktiiviset kaverit. Näet esikatselun, kanavan kontekstin, ketkä ovat jo paikalla ja nopean tavan liittyä mukaan.';
+      'Näytä Nyt aktiiviset aloitusnäytössä, jotta näet äänikanavilla aktiiviset ystäväsi. Näet esikatselun, kanavan kontekstin, ketkä ovat jo paikalla ja nopean tavan liittyä.';
 
   @override
   String get lookAndFeelFavoritesSectionTitle => 'Suosikit';
@@ -5397,11 +5407,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get favoritesWelcomeDescription =>
-      'Henkilökohtainen tilasi, josta löydät nopeasti suosikkikanavasi, -yksityisviestisi ja -ryhmäsi. Lisää kanava tähän napsauttamalla sen vieressä olevaa tähteä.';
+      'Henkilökohtainen tilasi nopeaan pääsyyn kanaviin, yksityisviesteihin ja ryhmiin, joista pidät. Paina tähteä missä tahansa kanavassa lisätäksesi sen tänne.';
 
   @override
   String get favoritesWelcomeTip =>
-      'Eikö ole sinua varten? Voit poistaa sen käytöstä milloin tahansa.';
+      'Ei sinua varten? Voit poistaa sen käytöstä milloin tahansa.';
 
   @override
   String get favoritesDisableButton => 'Poista suosikit käytöstä';
@@ -5449,7 +5459,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get favoritesMoveToCategory => 'Siirrä kategoriaan';
 
   @override
-  String get favoritesUncategorized => 'Luokittelematon';
+  String get favoritesUncategorized => 'Luokittelemattomat';
 
   @override
   String get favoritesOtherCategory => 'Muu';
@@ -5461,27 +5471,28 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get favoritesAddToFavorites => 'Lisää suosikkeihin';
 
   @override
-  String get favoritesAddToSavedMedia => 'Lisää tallennettuun mediaan';
+  String get favoritesAddToSavedMedia => 'Tallenna mediaan';
 
   @override
-  String get favoritesRemoveFromSavedMedia => 'Poista tallennetusta mediasta';
+  String get favoritesRemoveFromSavedMedia =>
+      'Poista tallennetuista tiedostoista';
 
   @override
   String get favoritesAddToUrlOnlyGifFavorites =>
-      'Lisää GIF-suosikkeihin pelkkänä URL-osoitteena';
+      'Lisää URL-osoitteesta ladattuihin GIF-suosikkeihin';
 
   @override
   String get favoritesRemoveFromUrlOnlyGifFavorites =>
-      'Poista URL-osoitteena tallennetuista GIF-suosikeista';
+      'Poista URL-osoitteesta ladatuista GIF-suosikeista';
 
   @override
-  String get savedMediaAddTitle => 'Lisää tallennettuun mediaan';
+  String get savedMediaAddTitle => 'Tallenna mediaan';
 
   @override
   String get savedMediaFormNameLabel => 'Nimi';
 
   @override
-  String get savedMediaFormNameHint => 'Mahtava mediani';
+  String get savedMediaFormNameHint => 'Omat mediat';
 
   @override
   String get savedMediaFormAltTextLabel => 'Alt-teksti';
@@ -5594,7 +5605,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Tämä piilottaa kaikki suosikkeihin liittyvät käyttöliittymäelementit, mukaan lukien painikkeet ja valikkokohteet. Nykyiset suosikkisi säilytetään ja ne voidaan ottaa uudelleen käyttöön milloin tahansa kohdasta Asetukset > Lisäasetukset > Ulkoasu.';
 
   @override
-  String get favoritesDirectMessageSubtitle => 'Yksityisviesti';
+  String get favoritesDirectMessageSubtitle => 'Suora viesti';
 
   @override
   String get messagesMediaDisplayGroupTitle => 'Näyttö';
@@ -5611,7 +5622,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Mukauta median kokomieltymyksiä ja painikkeita.';
 
   @override
-  String get messagesMediaInputGroupTitle => 'Syöttö';
+  String get messagesMediaInputGroupTitle => 'Syöte';
 
   @override
   String get messagesMediaInputGroupDescription =>
@@ -5634,23 +5645,23 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableTitle =>
-      'Piilotetaanko mykistetyt kanavat oletuksena?';
+      'Piilota mykistetyt kanavat oletuksena?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableDescription =>
-      'Uusissa yhteisöissä, joihin liityt, mykistetyt kanavat piilotetaan automaattisesti. Haluatko ottaa tämän asetuksen käyttöön myös kaikissa nykyisissä yhteisöissäsi?';
+      'Uusista yhteisöistä, joihin liityt, mykistetyt kanavat piilotetaan automaattisesti. Haluatko soveltaa tätä asetusta myös kaikkiin nykyisiin yhteisöihisi?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableTitle =>
-      'Lopetetaanko mykistettyjen kanavien piilottaminen oletuksena?';
+      'Lopeta mykistettyjen kanavien piilottaminen oletuksena?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableDescription =>
-      'Uusissa yhteisöissä, joihin liityt, mykistetyt kanavat eivät enää piiloudu automaattisesti. Haluatko näyttää mykistetyt kanavat myös kaikissa nykyisissä yhteisöissäsi?';
+      'Uusista yhteisöistä, joihin liityt, mykistetyt kanavat eivät enää piiloudu automaattisesti. Haluatko myös näyttää mykistetyt kanavat kaikissa nykyisissä yhteisöissäsi?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsApplyAllAction =>
-      'Käytä kaikissa yhteisöissä';
+      'Käytä kaikkiin yhteisöihin';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsShowAllAction =>
@@ -5661,7 +5672,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Vain uudet yhteisöt';
 
   @override
-  String get messagesMediaDisplaySectionTitle => 'Median näyttäminen';
+  String get messagesMediaDisplaySectionTitle => 'Median näyttö';
 
   @override
   String get messagesMediaDisplaySectionDescription =>
@@ -5673,11 +5684,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String messagesMediaDisplayInlineAttachmentLabel(String productName) {
-    return 'Kun media ladataan suoraan palveluun $productName';
+    return 'Kun ladattu suoraan $productName';
   }
 
   @override
-  String get messagesMediaLinkPreviewsSectionTitle => 'Linkkien esikatselu';
+  String get messagesMediaLinkPreviewsSectionTitle => 'Linkkien esikatselut';
 
   @override
   String get messagesMediaLinkPreviewsSectionDescription =>
@@ -5685,7 +5696,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get messagesMediaLinkPreviewsToggleLabel =>
-      'Näytä upotukset ja verkkosivujen esikatselut';
+      'Näytä upotukset ja esikatsele verkkosivustolinkkejä';
 
   @override
   String get messagesMediaReactionsSectionTitle => 'Reaktiot';
@@ -5696,7 +5707,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get messagesMediaReactionsToggleLabel =>
-      'Näytä emojireaktiot viesteissä';
+      'Näytä hymiö-reaktiot viesteissä';
 
   @override
   String get messagesMediaSpoilersSectionTitle => 'Spoilerisisältö';
@@ -5728,7 +5739,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get messagesMediaSpoilersAlwaysDescription =>
-      'Näytä spoilereiden sisältö aina';
+      'Näytä aina spoilerisisältö';
 
   @override
   String get messagesMediaSizeSectionTitle => 'Median kokomääritykset';
@@ -5765,7 +5776,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get messagesMediaGifsAutoSendLabel =>
-      'Lähetä GIF-kuvat automaattisesti, kun ne on valittu';
+      'Lähetä GIF-tiedostot automaattisesti valittaessa';
 
   @override
   String get messagesMediaCameraUploadsSectionTitle => 'Kameran lataukset';
@@ -5788,25 +5799,25 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get messagesMediaAutocompleteDefaultEmojisLabel =>
-      'Näytä oletusemojit ilmaisujen automaattisessa täydennyksessä';
+      'Näytä oletusemojit ilmeiden automaattisessa täydennyksessä';
 
   @override
   String get messagesMediaAutocompleteCustomEmojisLabel =>
-      'Näytä mukautetut emojit ilmaisujen automaattisessa täydennyksessä';
+      'Näytä mukautetut emojit ilmeiden automaattisessa täydennyksessä';
 
   @override
   String get messagesMediaAutocompleteStickersLabel =>
-      'Näytä tarrat ilmaisujen automaattisessa täydennyksessä';
+      'Näytä tarrat ilmeiden automaattisessa täydennyksessä';
 
   @override
   String get messagesMediaAutocompleteSavedMediaLabel =>
-      'Näytä tallennettu media ilmaisujen automaattisessa täydennyksessä';
+      'Näytä tallennettu media ilmeiden automaattisessa täydennyksessä';
 
   @override
   String get accessibilitySaturationTitle => 'Kylläisyys';
 
   @override
-  String get accessibilityVisualGroupTitle => 'Visuaaliset asetukset';
+  String get accessibilityVisualGroupTitle => 'Visuaalinen';
 
   @override
   String get accessibilityAlwaysUnderlineLinksLabel => 'Alleviivaa linkit aina';
@@ -5825,33 +5836,33 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accessibilityDmMessagePreviewGroupTitle =>
-      'Yksityisviestien esikatselut';
+      'Suorien viestien esikatselut';
 
   @override
   String get accessibilityDmMessagePreviewModeLabel =>
-      'Yksityisviestien esikatselutila';
+      'Suorien viestien esikatselutila';
 
   @override
   String get accessibilityDmMessagePreviewAllName => 'Kaikki viestit';
 
   @override
   String get accessibilityDmMessagePreviewAllDescription =>
-      'Näytä viestien esikatselut kaikissa yksityisviesteissä';
+      'Näytä viestien esikatselut kaikista suorista viestikeskusteluista';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyName =>
-      'Vain lukemattomat yksityisviestit';
+      'Vain lukemattomat suorat viestit';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyDescription =>
-      'Näytä viestien esikatselut vain yksityisviesteissä, joissa on lukemattomia viestejä';
+      'Näytä viestien esikatselut vain suorista viesteistä, joissa on lukemattomia viestejä';
 
   @override
   String get accessibilityDmMessagePreviewNoneName => 'Ei mitään';
 
   @override
   String get accessibilityDmMessagePreviewNoneDescription =>
-      'Älä näytä viestien esikatseluja yksityisviestiluettelossa';
+      'Älä näytä viestien esikatseluita suorien viestien luettelossa';
 
   @override
   String get accessibilityScreenReaderGroupTitle => 'Näytönlukuohjelma';
@@ -5867,14 +5878,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accessibilityScreenReaderAnnounceNewMessagesDescription =>
-      'Anna ruudunlukijoiden ilmoittaa uusista viesteistä niiden saapuessa avoinna olevalle kanavalle. Ilmoitusääniin tämä ei vaikuta.';
+      'Anna ruudunlukijoiden ilmoittaa uusista viesteistä niiden saapuessa avoimelle kanavalle. Ilmoitusääniin tämä ei vaikuta.';
 
   @override
   String get accessibilityTtsGroupTitle => 'Tekstistä puheeksi';
 
   @override
   String get accessibilityTtsGroupDescription =>
-      'Valitse puhutun tekstin nopeus.';
+      'Valitse nopeus puhutulle tekstille.';
 
   @override
   String get accessibilityTtsSpeechPlaybackSpeedLabel => 'Puheen toistonopeus';
@@ -5890,7 +5901,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String accessibilityPreviewLinksMessage(String linkPreviewExampleUrl) {
-    return 'Näin linkit näkyvät: $linkPreviewExampleUrl';
+    return 'Tässä näkyy, miten linkit näkyvät: $linkPreviewExampleUrl';
   }
 
   @override
@@ -5905,7 +5916,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accessibilityEscapeExitsKeyboardModeLabel =>
-      'Esc-näppäin sulkee näppäimistötilan';
+      'Esc-näppäin poistuu näppäimistötilasta';
 
   @override
   String get accessibilityShowContextMenuShortcutsLabel =>
@@ -5932,12 +5943,12 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String accessibilityAutoPlayGifsDesktopLabel(String productName) {
-    return 'Toista GIF-kuvat automaattisesti, kun $productName on aktiivinen';
+    return 'Toista GIF-kuvat automaattisesti, kun $productName on käytössä';
   }
 
   @override
   String get accessibilityPlayingDespiteReducedMotion =>
-      'Toistetaan, vaikka vähennetty liike on käytössä.';
+      'Toistetaan, vaikka hidastettu liike on käytössä.';
 
   @override
   String get accessibilityPausedEmojiByReducedMotion =>
@@ -5948,11 +5959,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Keskeytetty vähennetyn liikkeen vuoksi. Ota käyttöön, jotta GIF-kuvat jatkavat toistoa.';
 
   @override
-  String get accessibilityStickerAnimationsTitle => 'Tarra-animaatiot';
+  String get accessibilityStickerAnimationsTitle => 'Tarranimoinnit';
 
   @override
   String get accessibilityStickerAnimationPreferenceLabel =>
-      'Tarra-animaatioiden asetus';
+      'Tarraselain-animaatioasetukset';
 
   @override
   String get accessibilityStickerAlwaysAnimateName => 'Animoi aina';
@@ -5963,7 +5974,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accessibilityStickerAnimateOnInteractionName =>
-      'Animoi napautettaessa';
+      'Animoi vuorovaikutuksessa';
 
   @override
   String get accessibilityStickerAnimateOnPressDescription =>
@@ -5997,11 +6008,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accessibilitySyncReducedMotionWithSystemLabel =>
-      'Synkronoi liikkeen vähennys järjestelmän kanssa';
+      'Synkronoi vähennetty liike -asetus järjestelmän kanssa';
 
   @override
   String get accessibilitySyncReducedMotionWithSystemDescription =>
-      'Käytä tämän laitteen järjestelmän vähennetyn liikkeen asetusta tai mukauta sitä alla.';
+      'Käytä tämän laitteen järjestelmän pienempää liike-asetusta tai mukauta sitä alla.';
 
   @override
   String get accessibilityReducedMotionOverrideLabel => 'Vähennä liikettä';
@@ -6042,7 +6053,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get accessibilityTtsSampleText =>
-      'Doc, tulin tulevaisuudesta. Saavuin tänne aikakoneella, jonka sinä keksit. Nyt tarvitsen apuasi päästäkseni takaisin vuoteen 1985.';
+      'Olen tullut tulevaisuudesta. Tarvitsen apuasi päästäkseni takaisin vuoteen 1985.';
 
   @override
   String get accessibilityTtsUnsupportedDescription =>
@@ -6074,7 +6085,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String ttsSubstitutionSlashCommand(String commandName) {
-    return 'kauttaviiva $commandName';
+    return 'vinokomento $commandName';
   }
 
   @override
@@ -6088,7 +6099,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
     String authorName,
     String formatted,
   ) {
-    return '$authorName vastasi käyttäjälle $replyAuthorName: $formatted';
+    return 'Vastauksena käyttäjälle $replyAuthorName, $authorName sanoi: $formatted';
   }
 
   @override
@@ -6116,16 +6127,16 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get dmListSentAnAttachment => 'Liite lähetetty';
+  String get dmListSentAnAttachment => 'Lähetetty liite';
 
   @override
   String systemPreviewPinnedMessage(String username) {
-    return '$username kiinnitti viestin tälle kanavalle.';
+    return '$username kiinnitti viestin tähän kanavaan.';
   }
 
   @override
   String systemPreviewAddedToGroup(String username, String userName) {
-    return '$username lisäsi käyttäjän $userName ryhmään.';
+    return '$username lisäsi $userName ryhmään.';
   }
 
   @override
@@ -6150,17 +6161,17 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String systemPreviewChangedChannelNameTo(String username, String newName) {
-    return '$username vaihtoi kanavan nimeksi $newName.';
+    return '$username muutti kanavan nimeksi $newName.';
   }
 
   @override
   String systemPreviewChangedChannelName(String username) {
-    return '$username vaihtoi kanavan nimen.';
+    return '$username muutti kanavan nimeä.';
   }
 
   @override
   String systemPreviewChangedChannelIcon(String username) {
-    return '$username vaihtoi kanavan kuvakkeen.';
+    return '$username muutti kanavan kuvaketta.';
   }
 
   @override
@@ -6243,7 +6254,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get voiceConnectionConfirmTitle => 'Ääniyhteyden vahvistus';
+  String get voiceConnectionConfirmTitle => 'Äänipuheluyhteyden vahvistus';
 
   @override
   String voiceConnectionConfirmDescription(int count) {
@@ -6276,7 +6287,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get voiceConnectionConfirmJustJoin =>
-      'Liity vain (säilytä muut yhteydet)';
+      'Liity vain (pidä muut yhteydet)';
 
   @override
   String get voiceConnectionConfirmDoNothing =>
@@ -6296,27 +6307,27 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get voiceCallJoin => 'Liity puheluun';
 
   @override
-  String get voiceChannelJoinConnect => 'Yhdistä äänikanavaan';
+  String get voiceChannelJoinConnect => 'Yhdistä ääneen';
 
   @override
   String get voiceChannelNoConnectPermission =>
-      'Sinulla ei ole oikeutta liittyä tälle äänikanavalle';
+      'Sinulla ei ole lupaa liittyä tähän äänikanavaan';
 
   @override
   String get voiceChannelE2eeEncrypted =>
-      'Mikrofoni-, kamera- ja näytönjakosisältö on päästä päähän -salattua.';
+      'Mikrofonin, kameran ja näytönjaon sisältö on päästä päähän salattua.';
 
   @override
   String get voiceCallE2eeEncrypted =>
-      'Mikrofoni-, kamera- ja näytönjakosisältö on päästä päähän -salattua.';
+      'Mikrofonin, kameran ja näytönjaon sisältö on päästä päähän salattua.';
 
   @override
   String get voiceChannelE2eeBroken =>
-      'Päästä päähän -salaus ei ole käytettävissä, koska tässä äänikanavassa on osallistuja, jota ei tueta.';
+      'Päästä päähän -salaus ei ole käytettävissä, koska tällä äänikanavalla on yhteensopimaton osallistuja.';
 
   @override
   String get voiceCallE2eeBroken =>
-      'Päästä päähän -salaus ei ole käytettävissä, koska puhelussa on osallistuja, jota ei tueta.';
+      'Päästä päähän -salaus ei ole käytettävissä, koska tässä puhelussa on yhteensopimaton osallistuja.';
 
   @override
   String get voiceE2eeUpdateRequired =>
@@ -6327,13 +6338,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Mikrofonin käynnistäminen epäonnistui. Olet edelleen puhelussa.';
 
   @override
-  String get voiceChannelStatusConnecting => 'Yhdistetään…';
+  String get voiceChannelStatusConnecting => 'Yhdistetään...';
 
   @override
   String get voiceParticipantTooltipMobileDevice => 'Mobiililaite';
 
   @override
-  String get voiceParticipantTooltipDesktopDevice => 'Työpöytälaite';
+  String get voiceParticipantTooltipDesktopDevice => 'Tietokonelaite';
 
   @override
   String get voiceParticipantTooltipCommunityMuted => 'Yhteisön mykistämä';
@@ -6345,7 +6356,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get voiceParticipantTooltipCommunityDeafened => 'Yhteisön kuurottama';
 
   @override
-  String get voiceParticipantTooltipDeafened => 'Äänet mykistetty';
+  String get voiceParticipantTooltipDeafened => 'Kuurottunut';
 
   @override
   String voiceParticipantTooltipConnection(String connectionId) {
@@ -6373,10 +6384,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get voiceControlUnmute => 'Poista mykistys';
 
   @override
-  String get voiceControlDeafen => 'Mykistä äänet';
+  String get voiceControlDeafen => 'Kuurota';
 
   @override
-  String get voiceControlUndeafen => 'Palauta äänet';
+  String get voiceControlUndeafen => 'Poista kuurotus';
 
   @override
   String get voiceControlVideo => 'Video';
@@ -6406,7 +6417,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get voiceControlFlipCamera => 'Vaihda kameraa';
 
   @override
-  String get voiceControlScreenShare => 'Näytön jako';
+  String get voiceControlScreenShare => 'Näytönjako';
 
   @override
   String get voiceScreenShareNotificationText => 'Näyttösi jaetaan.';
@@ -6558,20 +6569,20 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String voiceJumpToChannel(String channelSourceLabel) {
-    return 'Siirry kohtaan $channelSourceLabel';
+    return 'Siirry kanavalle $channelSourceLabel';
   }
 
   @override
   String get shellResizeSidebar => 'Muuta sivupalkin kokoa';
 
   @override
-  String get voiceConnectionTitle => 'Ääniyhteys';
+  String get voiceConnectionTitle => 'Puheluyhteys';
 
   @override
   String get voiceConnectionAdvancedStats => 'Lisäasetukset';
 
   @override
-  String get voiceShowCallAvatars => 'Näytä puhelun profiilikuvat';
+  String get voiceShowCallAvatars => 'Näytä puhelun osallistujien kuvakkeet';
 
   @override
   String get voiceShowConnectionId => 'Näytä yhteyden tunnus';
@@ -6592,10 +6603,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get voiceConnectionNetworkSection => 'Verkko';
 
   @override
-  String get voiceConnectionPingLabel => 'Ping';
+  String get voiceConnectionPingLabel => 'Pingaa';
 
   @override
-  String get voiceConnectionJitterLabel => 'Viiveen vaihtelu';
+  String get voiceConnectionJitterLabel => 'Värinä';
 
   @override
   String get voiceConnectionSendLabel => 'Lähetä';
@@ -6648,11 +6659,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get voiceParticipantMenuUnfocus => 'Poista kohdistus';
 
   @override
-  String get voiceParticipantMenuCommunityMute =>
-      'Mykistä mikrofoni yhteisössä';
+  String get voiceParticipantMenuCommunityMute => 'Mykistä yhteisössä';
 
   @override
-  String get voiceParticipantMenuCommunityDeafen => 'Mykistä äänet yhteisössä';
+  String get voiceParticipantMenuCommunityDeafen => 'Mykistä yhteisössä';
 
   @override
   String get voiceParticipantMenuUserVolume => 'Käyttäjän äänenvoimakkuus';
@@ -6673,7 +6683,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get voiceCallViewModeGrid => 'Ruudukko';
 
   @override
-  String get voiceCallViewModeFocus => 'Kohdistus';
+  String get voiceCallViewModeFocus => 'Keskity';
 
   @override
   String get voicePanelSettingsSectionTitle => 'Ääniasetukset';
@@ -6753,7 +6763,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Näytönjako ei ole käytettävissä tässä laitteessa.';
 
   @override
-  String get voiceWatchStream => 'Katso lähetystä';
+  String get voiceWatchStream => 'Katso striimiä';
 
   @override
   String get voiceStopWatching => 'Lopeta katselu';
@@ -6946,13 +6956,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get notificationsMentionIncludeGuilds =>
-      'Sisällytä kaikki yhteisömaininnat';
+      'Sisällytä kaikki yhteisön maininnat';
 
   @override
   String get notificationsNoUnreadTitle => 'Ei lukemattomia viestejä';
 
   @override
-  String get notificationsNoUnreadBody => 'Olet lukenut kaikki.';
+  String get notificationsNoUnreadBody => 'Olet ajan tasalla.';
 
   @override
   String get notificationsNoMentionsTitle => 'Ei viimeaikaisia mainintoja';
@@ -6962,7 +6972,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Kaikki sinua koskevat @maininnat näkyvät täällä 7 päivän ajan.';
 
   @override
-  String get notificationsMentionsEndTitle => 'Ei enempää näytettävää.';
+  String get notificationsMentionsEndTitle => 'Olet saavuttanut lopun';
 
   @override
   String get notificationsMentionsEndBody =>
@@ -6984,7 +6994,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get notificationsExpand => 'Laajenna';
 
   @override
-  String get notificationsCollapse => 'Tiivistä';
+  String get notificationsCollapse => 'Kutista';
 
   @override
   String get notificationsMessageUnavailable => 'Tätä viestiä ei voitu ladata.';
@@ -7063,15 +7073,15 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get chatSendFailureUnclaimedDm =>
-      'Viestiäsi ei voitu toimittaa. Sinun on viimeisteltävä tilisi rekisteröinti, jotta voit lähettää yksityisviestejä.';
+      'Viestiäsi ei voitu toimittaa. Sinun on lunastettava tilisi lähettääksesi suoria viestejä.';
 
   @override
   String get chatSendFailureUnclaimedGeneral =>
-      'Viestiäsi ei voitu toimittaa. Sinun on viimeisteltävä tilisi rekisteröinti, jotta voit lähettää viestejä.';
+      'Viestiäsi ei voitu toimittaa. Sinun on lunastettava tilisi lähettääksesi viestejä.';
 
   @override
   String get chatSendFailureContentBlocked =>
-      'Viestiäsi ei voitu toimittaa, koska turvajärjestelmämme merkitsivät sen. Jos uskot tämän olevan virhe, ota yhteyttä tukeen.';
+      'Viestiäsi ei voitu toimittaa, koska turvajärjestelmämme liputtivat sen. Jos uskot tämän olevan virhe, ota yhteyttä tukeen.';
 
   @override
   String get chatSendFailureContentBlockedSelfHosted =>
@@ -7095,7 +7105,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardFriendsAndDirectMessagesSection =>
-      'Kaverit ja yksityisviestit';
+      'Ystävät ja suorat viestit';
 
   @override
   String get privacyDashboardActivitySharingSection => 'Aktiviteetin jakaminen';
@@ -7120,7 +7130,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardProfilePrivacyAllCommunitiesDesc =>
-      'Koko profiilisi näkyy kavereillesi ja kaikille yhteisöjesi jäsenille';
+      'Koko profiilisi näkyy ystäville ja kaikille yhteisöjesi jäsenille';
 
   @override
   String get privacyDashboardProfilePrivacySmallCommunities =>
@@ -7128,14 +7138,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardProfilePrivacySmallCommunitiesDesc =>
-      'Koko profiilisi näkyy kavereillesi ja niiden yhteisöjesi jäsenille, joissa on enintään 200 jäsentä';
+      'Koko profiilisi näkyy ystäville ja yhteisöjen jäsenille, joissa on enintään 200 jäsentä';
 
   @override
   String get privacyDashboardProfilePrivacyFriendsOnly => 'Vain kaverit';
 
   @override
   String get privacyDashboardProfilePrivacyFriendsOnlyDesc =>
-      'Koko profiilisi näkyy vain kavereillesi';
+      'Koko profiilisi näkyy vain ystävillesi';
 
   @override
   String get privacyDashboardFriendRequestsTitle => 'Kaveripyynnöt';
@@ -7145,22 +7155,22 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardFriendRequestsFriendsOfFriends =>
-      'Kaverien kaverit';
+      'Ystävien ystävät';
 
   @override
   String get privacyDashboardFriendRequestsCommunityMembers =>
       'Yhteisön jäsenet';
 
   @override
-  String get privacyDashboardDirectMessagesTitle => 'Yksityisviestit';
+  String get privacyDashboardDirectMessagesTitle => 'Suorat viestit';
 
   @override
   String get privacyDashboardDirectMessagesMembers =>
-      'Salli yksityisviestit yhteisön jäseniltä';
+      'Salli suorat viestit yhteisön jäseniltä';
 
   @override
   String get privacyDashboardDirectMessagesBots =>
-      'Salli yhteisöbottien lähettämät yksityisviestit';
+      'Salli yhteisöbottien lähettämät suorat viestit';
 
   @override
   String get privacyDashboardIncomingCallsTitle => 'Saapuvat puhelut';
@@ -7188,14 +7198,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get privacyDashboardAdditionalGroups => 'Lisäryhmät';
 
   @override
-  String get privacyDashboardRingBehavior => 'Soittoasetukset';
+  String get privacyDashboardRingBehavior => 'Renkaan toiminta';
 
   @override
-  String get privacyDashboardSilentCalls => 'Äänettömät puhelut kaikilta';
+  String get privacyDashboardSilentCalls => 'Hiljaiset puhelut kaikilta';
 
   @override
   String get privacyDashboardGroupDmTitle =>
-      'Ketkä voivat lisätä sinut ryhmäkeskusteluihin';
+      'Kuka voi lisätä sinut ryhmäkeskusteluihin';
 
   @override
   String get privacyDashboardAllowedInvites => 'Sallitut kutsut';
@@ -7218,11 +7228,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityTitle =>
-      'Puheaktiivisuus Aktiiviset nyt -osiossa';
+      'Ääniaktiivisuus nyt aktiivisena -tilassa';
 
   @override
   String get privacyDashboardShareVoiceActivity =>
-      'Jaa äänitoimintasi kavereiden kanssa';
+      'Jaa äänitoimintasi ystävien kanssa';
 
   @override
   String get privacyDashboardVoiceActivityEnableTitle =>
@@ -7234,11 +7244,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityEnableDesc =>
-      'Olet aloittamassa puheaktiivisuutesi jakamisen kaikkien nykyisten ja tulevien kavereidesi kanssa. Tästä lähetetään päivitys heille kaikille, ja asetusta voi muuttaa uudelleen vasta 24 tunnin kuluttua.';
+      'Olet juuri aloittamassa puheaktiivisuutesi jakamisen kaikkien nykyisten ja tulevien ystäviesi kanssa. Tämä lähettää päivityksen heille kaikille, ja asetusta voi muuttaa uudelleen vasta 24 tunnin kuluttua.';
 
   @override
   String get privacyDashboardVoiceActivityDisableDesc =>
-      'Olet lopettamassa puheaktiivisuutesi jakamisen kaikkien nykyisten ja tulevien kavereidesi kanssa. Tästä lähetetään päivitys heille kaikille, ja asetusta voi muuttaa uudelleen vasta 24 tunnin kuluttua.';
+      'Olet aikeissa lopettaa puheaktiivisuutesi jakamisen kaikkien nykyisten ja tulevien ystäviesi kanssa. Tästä lähetetään ilmoitus heille kaikille, ja asetusta voi muuttaa uudelleen vasta 24 tunnin kuluttua.';
 
   @override
   String get privacyDashboardVoiceActivityEnableConfirm =>
@@ -7250,7 +7260,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String privacyDashboardVoiceActivityCooldown(String time) {
-    return 'Käytettävissä uudelleen, kun $time on kulunut';
+    return 'Käytettävissä uudelleen $time kuluttua';
   }
 
   @override
@@ -7259,7 +7269,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityUpdateFailed =>
-      'Puheaktiivisuuden jakamista ei voitu päivittää juuri nyt';
+      'Äänen jakamisen tilaa ei voitu päivittää juuri nyt';
 
   @override
   String get privacyDashboardDataExportDesc =>
@@ -7270,38 +7280,38 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataDeletionDesc =>
-      'Poista pysyvästi lähettämäsi viestit yksityisviesteistä, ryhmäkeskusteluista ja yhteisöistä. Toiminto suoritetaan taustalla, ja saat yksityisviestin, kun se on valmis.';
+      'Poista pysyvästi lähettämäsi viestit suorista viesteistä, ryhmäviesteistä ja yhteisöistä. Toiminto suoritetaan taustalla, ja saat suoran viestin, kun se on valmis.';
 
   @override
   String get privacyDashboardDeleteMyMessages => 'Poista viestini';
 
   @override
   String get privacyDashboardDmConfirmAllowMembersTitle =>
-      'Sallitaanko yksityisviestit yhteisön jäseniltä?';
+      'Sallitaanko suorat viestit yhteisön jäseniltä?';
 
   @override
   String get privacyDashboardDmConfirmBlockMembersTitle =>
-      'Estetäänkö yhteisön jäsenten yksityisviestit?';
+      'Estetäänkö yhteisön jäsenten suorat viestit?';
 
   @override
   String get privacyDashboardDmConfirmAllowBotsTitle =>
-      'Sallitaanko bottien lähettää sinulle yksityisviestejä?';
+      'Sallitaanko bottien lähettää sinulle suoria viestejä?';
 
   @override
   String get privacyDashboardDmConfirmBlockBotsTitle =>
-      'Estetäänkö botteja lähettämästä sinulle yksityisviestejä?';
+      'Estä botteja lähettämästä sinulle suoria viestejä?';
 
   @override
   String get privacyDashboardDmConfirmAllowMembersDesc =>
-      'Haluatko sallia yksityisviestit myös nykyisten yhteisöjesi jäseniltä?';
+      'Haluatko sallia suorat viestit myös nykyisten yhteisöjesi jäseniltä?';
 
   @override
   String get privacyDashboardDmConfirmBlockMembersDesc =>
-      'Haluatko estää myös yksityisviestit nykyisten yhteisöjesi jäseniltä?';
+      'Haluatko estää myös suorat viestit nykyisten yhteisöjesi jäseniltä?';
 
   @override
   String get privacyDashboardDmConfirmAllowBotsDesc =>
-      'Haluatko sallia yksityisviestit myös nykyisten yhteisöjesi boteilta?';
+      'Haluatko sallia myös bottien lähettävän sinulle suoria viestejä nykyisistä yhteisöistäsi?';
 
   @override
   String get privacyDashboardDmConfirmBlockBotsDesc =>
@@ -7378,7 +7388,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Valitse keskustelutyypit, jotka haluat sisällyttää.';
 
   @override
-  String get privacyDashboardDataRequestKindDms => 'Avoimet yksityisviestit';
+  String get privacyDashboardDataRequestKindDms => 'Suorat viestit';
 
   @override
   String get privacyDashboardDataRequestKindDmsClosed =>
@@ -7414,7 +7424,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get privacyDashboardDataRequestDateMode => 'Aikaväli';
 
   @override
-  String get privacyDashboardDataRequestAllTime => 'Koko ajalta';
+  String get privacyDashboardDataRequestAllTime => 'Koko aika';
 
   @override
   String get privacyDashboardDataRequestCustomRange => 'Mukautettu aikaväli';
@@ -7431,11 +7441,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestNeedInclusion =>
-      'Valitse vähintään yksi sisällytettävä keskustelutyyppi.';
+      'Valitse vähintään yksi keskustelutyyppi sisällytettäväksi.';
 
   @override
   String get privacyDashboardDataRequestDateRangeError =>
-      'Alkamispäivän on oltava ennen päättymispäivää.';
+      'Alkamispäivämäärän on oltava aikaisempi kuin päättymispäivämäärän.';
 
   @override
   String get privacyDashboardDataRequestConfirmTitle => 'Tarkista ja vahvista';
@@ -7460,10 +7470,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get privacyDashboardDataRequestRequestExport => 'Pyydä vientiä';
 
   @override
-  String get privacyDashboardDataRequestDeleteMessages => 'Poista viestit';
+  String get privacyDashboardDataRequestDeleteMessages => 'Poista viestejä';
 
   @override
-  String get privacyDashboardDataRequestSummaryScope => 'Hakualue';
+  String get privacyDashboardDataRequestSummaryScope => 'Haku';
 
   @override
   String get privacyDashboardDataRequestSummaryConversations => 'Keskustelut';
@@ -7484,7 +7494,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String privacyDashboardDataRequestSummaryUntil(String end) {
-    return '$end asti';
+    return 'Aikaan $end asti';
   }
 
   @override
@@ -7516,15 +7526,15 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestSummaryDmsOpen =>
-      'Avoimet yksityisviestit';
+      'Avoimet suorat viestit';
 
   @override
   String get privacyDashboardDataRequestSummaryDmsClosed =>
-      'Suljetut yksityisviestit';
+      'Suljetut suorat viestit';
 
   @override
   String get privacyDashboardDataRequestSummaryDmsBoth =>
-      'Yksityisviestit (avoimet ja suljetut)';
+      'Suorat viestit (avoimet ja suljetut)';
 
   @override
   String get privacyDashboardDataRequestSummaryGroupDms => 'Ryhmäkeskustelut';
@@ -7774,7 +7784,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get forwardSendSlowmodeBlocked =>
-      'Odotetaan hitaan tilan päättymistä yhdessä tai useammassa valitussa kanavassa.';
+      'Odotetaan hidastetun tilan päättymistä yhdessä tai useammassa valitussa kanavassa.';
 
   @override
   String get slowmodeRateLimitedTitle => 'Hidas tila käytössä';
@@ -7822,7 +7832,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get forwardDestinationGuildSendDisabled =>
-      'Viestien lähettäminen on poistettu käytöstä tässä yhteisössä';
+      'Viestien lähettäminen on estetty tässä yhteisössä';
 
   @override
   String get forwardDestinationTimedOut =>
@@ -7864,10 +7874,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Käännös ei ole saatavilla tässä laitteessa.';
 
   @override
-  String get chatMessageSpeak => 'Lue viesti ääneen';
+  String get chatMessageSpeak => 'Kuuntele viesti';
 
   @override
-  String get chatMessageStopSpeaking => 'Lopeta kuuntelu';
+  String get chatMessageStopSpeaking => 'Lopeta puhuminen';
 
   @override
   String get chatMessagePin => 'Kiinnitä viesti';
@@ -7876,10 +7886,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatMessageUnpin => 'Poista viestin kiinnitys';
 
   @override
-  String get chatMessageUnpinIt => 'Irrota kiinnitys';
+  String get chatMessageUnpinIt => 'Poista kiinnitys';
 
   @override
-  String get chatMessageBookmark => 'Lisää viesti kirjanmerkkeihin';
+  String get chatMessageBookmark => 'Lisää kirjanmerkki';
 
   @override
   String get chatMessageRemoveBookmark => 'Poista kirjanmerkki';
@@ -7888,7 +7898,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatMessageMarkAsUnread => 'Merkitse lukemattomaksi';
 
   @override
-  String get chatMessageCopyMessageLink => 'Kopioi viestin linkki';
+  String get chatMessageCopyMessageLink => 'Kopioi viestilinkki';
 
   @override
   String get chatMessageOpenLink => 'Avaa linkki';
@@ -7897,7 +7907,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatMessageCopyLink => 'Kopioi linkki';
 
   @override
-  String get chatMessageCopyMessageId => 'Kopioi viestin tunnus';
+  String get chatMessageCopyMessageId => 'Kopioi viestin ID';
 
   @override
   String get chatMessageViewReactions => 'Näytä reaktiot';
@@ -7937,7 +7947,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatReactionsSheetTitle => 'Reaktiot';
 
   @override
-  String get chatReactionsSheetEmpty => 'Kukaan ei ole vielä reagoinut tällä.';
+  String get chatReactionsSheetEmpty => 'Kukaan ei ole vielä reagoinut tähän.';
 
   @override
   String get chatReactionAddFailed => 'Reaktion lisääminen epäonnistui';
@@ -8080,10 +8090,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Viimeistele tilisi rekisteröinti ja vahvista sähköpostiosoitteesi, niin voit lähettää ilmoituksia.';
 
   @override
-  String get chatMessageSuppressEmbeds => 'Piilota upotukset';
+  String get chatMessageSuppressEmbeds => 'Piilota esikatselut';
 
   @override
-  String get chatMessageUnsuppressEmbeds => 'Näytä upotukset';
+  String get chatMessageUnsuppressEmbeds => 'Näytä esikatselut';
 
   @override
   String get chatMessageDelete => 'Poista viesti';
@@ -8113,14 +8123,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatEditingMessage => 'Muokataan viestiä';
 
   @override
-  String get chatReplyOriginalDeleted => 'Alkuperäinen viesti poistettiin';
+  String get chatReplyOriginalDeleted => 'Alkuperäinen viesti poistettu';
 
   @override
   String get chatReplyOriginalFailedToLoad =>
-      'Alkuperäisen viestin lataus epäonnistui';
+      'Alkuperäistä viestiä ei voitu ladata';
 
   @override
-  String get chatReplyAttachedMedia => 'Viesti sisältää liitteitä';
+  String get chatReplyAttachedMedia => 'Viesti sisältää liitteenä mediaa';
 
   @override
   String chatBlockedMessagesCollapsed(int count) {
@@ -8171,29 +8181,28 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatMessagesFailedToLoad => 'Viestien lataus epäonnistui';
 
   @override
-  String get chatReplyMentionOverrideTitle =>
-      'Ohitetaanko mainintojen asetukset?';
+  String get chatReplyMentionOverrideTitle => 'Ohitetaanko mainintamieltymys?';
 
   @override
   String chatReplyMentionPrefersMentionBody(String authorNickname) {
-    return '$authorNickname haluaa, että hänet mainitaan vastauksissa. Lähetetäänkö silti ilman mainintaa?';
+    return '$authorNickname haluaa tulla @mainituksi vastauksissa. Lähetetäänkö silti ilman mainintaa?';
   }
 
   @override
   String chatReplyMentionPrefersNoMentionBody(String authorNickname) {
-    return '$authorNickname ei halua vastauksiin @-mainintaa. Lähetetäänkö maininnalla silti?';
+    return '$authorNickname haluaa vastaukset ilman mainintaa. Lähetä maininta silti?';
   }
 
   @override
-  String get chatReplyMentionIgnorePreference => 'Ohita asetus';
+  String get chatReplyMentionIgnorePreference => 'Ohita asetukset';
 
   @override
   String get chatReplyMentionDisableTooltip =>
-      'Napsauta, niin et pingaa käyttäjää, jolle vastaat.';
+      'Napsauta poistaaksesi vastattavan käyttäjän pingaamisen.';
 
   @override
   String get chatReplyMentionEnableTooltip =>
-      'Napsauta, niin pingaat käyttäjää, jolle vastaat.';
+      'Napsauta ottaaksesi käyttöön vastattavan käyttäjän pingaamisen.';
 
   @override
   String chatReplyMentionWantsMentionTooltip(String authorNickname) {
@@ -8255,7 +8264,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatEditMessageHint => 'Muokkaa viestiä';
 
   @override
-  String get chatEditNoChanges => 'Ei tallennettavia muutoksia';
+  String get chatEditNoChanges => 'Ei muutoksia tallennettavaksi';
 
   @override
   String get chatEditFailed => 'Viestisi päivitys epäonnistui';
@@ -8287,7 +8296,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get mediaViewerImagePreview => 'Kuvan esikatselu';
 
   @override
-  String get mediaViewerClose => 'Sulje mediakatselin';
+  String get mediaViewerClose => 'Sulje medialaajennus';
 
   @override
   String get mediaViewerOpenInBrowser => 'Avaa selaimessa';
@@ -8360,7 +8369,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get chatAttachmentVideoPause => 'Keskeytä video';
 
   @override
-  String get chatAttachmentVideoProgress => 'Videon edistyminen';
+  String get chatAttachmentVideoProgress => 'Videon eteneminen';
 
   @override
   String get chatVideoPlaybackFailed => 'Videota ei voitu toistaa.';
@@ -8370,7 +8379,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get composerAutocompleteRoleMentionDescription =>
-      'Ilmoita tämän roolin käyttäjille, joilla on oikeus nähdä tämä kanava.';
+      'Ilmoita tämän roolin käyttäjille, joilla on oikeus tarkastella tätä kanavaa.';
 
   @override
   String get composerAutocompleteSuggestions => 'Ehdotukset';
@@ -8379,7 +8388,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get composerAutocompleteCommandsHeading => 'Komennot';
 
   @override
-  String get composerAutocompleteChoicesHeading => 'Vaihtoehdot';
+  String get composerAutocompleteChoicesHeading => 'Valinnat';
 
   @override
   String get composerAutocompleteOptionalArgumentsHeading =>
@@ -8428,7 +8437,8 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Vaihda lempinimesi tässä yhteisössä.';
 
   @override
-  String get composerCommandKickDescription => 'Poista jäsen tästä yhteisöstä.';
+  String get composerCommandKickDescription =>
+      'Potkaise jäsen pois tästä yhteisöstä.';
 
   @override
   String get composerCommandBanDescription =>
@@ -8436,7 +8446,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get composerCommandMsgDescription =>
-      'Lähetä yksityisviesti käyttäjälle.';
+      'Lähetä suora viesti käyttäjälle.';
 
   @override
   String get composerCommandSavedDescription =>
@@ -8455,7 +8465,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get composerCommandReasonOption => 'Syy (valinnainen).';
 
   @override
-  String get composerCommandMessageOption => 'Lähetettävä viesti.';
+  String get composerCommandMessageOption => 'Viesti lähetettäväksi.';
 
   @override
   String get composerCommandQueryOption => 'Mitä etsitään.';
@@ -8528,7 +8538,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get addGuildJoinDescription =>
-      'Liity yhteisöön antamalla kutsulinkki.';
+      'Syötä kutsulinkki liittyäksesi yhteisöön.';
 
   @override
   String get addGuildInviteLinkLabel => 'Kutsulinkki';
@@ -8545,7 +8555,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get addGuildCreateDescription =>
-      'Luo yhteisö sinulle ja kavereillesi keskustelua varten.';
+      'Luo yhteisö sinulle ja ystävillesi keskustelua varten.';
 
   @override
   String get addGuildCreateNameLabel => 'Yhteisön nimi';
@@ -8558,18 +8568,18 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Yhteisön luominen epäonnistui. Yritä uudelleen.';
 
   @override
-  String get addGuildCreateClaimTitle => 'Viimeistele tilisi rekisteröinti';
+  String get addGuildCreateClaimTitle => 'Lunasta tilisi';
 
   @override
   String get addGuildCreateClaimDescription =>
-      'Sinun on viimeisteltävä tilisi rekisteröinti, ennen kuin voit luoda yhteisön.';
+      'Sinun on vahvistettava tilisi, ennen kuin voit luoda yhteisön.';
 
   @override
   String get addGuildCreateVerifyTitle => 'Vahvista sähköpostiosoitteesi';
 
   @override
   String get addGuildCreateVerifyDescription =>
-      'Vahvista sähköpostiosoitteesi, ennen kuin voit luoda yhteisön.';
+      'Vahvista sähköpostiosoitteesi ennen kuin voit luoda yhteisön.';
 
   @override
   String get addGuildCreateAnimatedIconUnsupported =>
@@ -8589,7 +8599,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Tämä instanssi on yhden yhteisön instanssi, joten lisäyhteisöjä ei voi luoda.';
 
   @override
-  String get addGuildCreateChangeIcon => 'Vaihda kuvake';
+  String get addGuildCreateChangeIcon => 'Vaihda kuvaketta';
 
   @override
   String get addGuildCreateIconLabel => 'Yhteisön kuvake';
@@ -8603,7 +8613,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Liitä Discord-mallin URL-osoite tuodaksesi sen rakenteen uuteen yhteisöön.';
 
   @override
-  String get addGuildImportUrlLabel => 'Mallipohjan URL-osoite';
+  String get addGuildImportUrlLabel => 'Mallin URL-osoite';
 
   @override
   String get addGuildImportUrlInvalid =>
@@ -8657,7 +8667,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get chatMessageUnpinConfirmDescription =>
-      'Lähetetäänkö tämä kiinnitys takaisin menneisyyteen?';
+      'Palautetaanko tämä kiinnitys menneisyyteen?';
 
   @override
   String systemPinMessage(
@@ -8706,7 +8716,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsGroupSettingsTitle => 'Ryhmän asetukset';
 
   @override
-  String get channelDetailsDmSettingsTitle => 'Yksityisviestien asetukset';
+  String get channelDetailsDmSettingsTitle => 'DM-asetukset';
 
   @override
   String get channelDetailsInvitePeople => 'Kutsu ihmisiä';
@@ -8721,7 +8731,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelMenuCopyRedirectLink => 'Kopioi uudelleenohjauslinkki';
 
   @override
-  String get channelDetailsAddFriendsToGroup => 'Lisää kavereita ryhmään';
+  String get channelDetailsAddFriendsToGroup => 'Lisää ystäviä ryhmään';
 
   @override
   String get channelDetailsGroupInvites => 'Ryhmäkutsut';
@@ -8770,7 +8780,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelSettingsChannelName => 'Kanavan nimi';
 
   @override
-  String get channelSettingsCategoryName => 'Kategorian nimi';
+  String get channelSettingsCategoryName => 'Luokan nimi';
 
   @override
   String get channelSettingsMyCategory => 'Oma kategoria';
@@ -8791,10 +8801,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get categoryMuteCategory => 'Mykistä kategoria';
 
   @override
-  String get categoryUnmuteCategory => 'Poista kategorian mykistys';
+  String get categoryUnmuteCategory => 'Poista luokan mykistys';
 
   @override
-  String get categoryCopyCategoryId => 'Kopioi kategorian tunnus';
+  String get categoryCopyCategoryId => 'Kopioi luokan tunnus';
 
   @override
   String get categoryIdCopied => 'Kategorian tunnus kopioitu';
@@ -8871,11 +8881,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String channelSettingsVoiceQualityKbps(int kilobits) {
-    return '$kilobits kbps';
+    return '$kilobits kt/s';
   }
 
   @override
-  String get channelSettingsParticipantLimit => 'Osallistujaraja';
+  String get channelSettingsParticipantLimit => 'Osallistujarajoitus';
 
   @override
   String get channelSettingsParticipantLimitDescription =>
@@ -8935,7 +8945,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get channelSettingsMatureContentInherit => 'Peritty';
+  String get channelSettingsMatureContentInherit => 'Peri';
 
   @override
   String get channelSettingsMatureContentOn => 'Päällä';
@@ -9041,11 +9051,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelSettingsPermissionsSyncWithCategory =>
-      'Synkronoi kategorian kanssa';
+      'Synkronoi luokan kanssa';
 
   @override
   String get channelSettingsPermissionsSyncedWithParentToast =>
-      'Kanava synkronoitu yläkategorian kanssa';
+      'Kanava synkronoitu yläluokan kanssa';
 
   @override
   String get channelSettingsPermissionsAddOverride => 'Lisää ohitus';
@@ -9079,7 +9089,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelSettingsInvitesDescription =>
-      'Hallinnoi tämän kanavan kutsulinkkejä.';
+      'Hallitse tämän kanavan kutsujen linkkejä.';
 
   @override
   String get channelSettingsInvitesCreate => 'Luo kutsu';
@@ -9093,7 +9103,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelSettingsInvitesLoadFailedDescription =>
-      'Tämän kanavan kutsulinkkien lataamisessa tapahtui virhe. Yritä uudelleen.';
+      'Kutsulinkkien lataamisessa tälle kanavalle tapahtui virhe. Yritä uudelleen.';
 
   @override
   String get channelSettingsWebhooksDescription =>
@@ -9104,7 +9114,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksEmptyDescription =>
-      'Tälle kanavalle ei ole määritetty webhookeja. Luo webhook, jotta ulkoiset sovellukset voivat lähettää viestejä.';
+      'Tälle kanavalle ei ole määritetty Webhookeja. Luo Webhook, jotta ulkoiset sovellukset voivat lähettää viestejä.';
 
   @override
   String get channelSettingsWebhooksUnsupported =>
@@ -9121,7 +9131,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksLoadFailedDescription =>
-      'Tämän kanavan webhookien lataamisessa tapahtui virhe. Yritä uudelleen.';
+      'Verkkokoukkujen lataamisessa tälle kanavalle tapahtui virhe. Yritä uudelleen.';
 
   @override
   String channelSettingsWebhooksCreatedBy(String creator, String date) {
@@ -9157,7 +9167,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksDeleteFailed =>
-      'Webhookin poistaminen epäonnistui';
+      'Verkkokoukun poistaminen epäonnistui';
 
   @override
   String get channelSettingsWebhooksDeleteConfirm =>
@@ -9226,7 +9236,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsTextChannel => 'Tekstikanava';
 
   @override
-  String get channelDetailsVoiceChannel => 'Äänikanava';
+  String get channelDetailsVoiceChannel => 'Puhekanava';
 
   @override
   String get channelDetailsCategory => 'Kategoria';
@@ -9287,11 +9297,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Et voi tarkastella tämän kanavan jäseniä tässä yhteisössä';
 
   @override
-  String get memberListUnavailableTitle => 'Jäsenluettelo ei ole saatavilla';
+  String get memberListUnavailableTitle => 'Jäsenluettelo ei saatavilla';
 
   @override
   String get memberListUnavailableBody =>
-      'Jäsenluettelot ovat tilapäisesti poissa käytöstä tässä yhteisössä';
+      'Jäsenluettelot eivät ole tilapäisesti saatavilla tässä yhteisössä';
 
   @override
   String get channelDetailsPinsLoadFailedTitle => 'Pinnejä ei voitu ladata';
@@ -9305,7 +9315,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Voit kiinnittää viestejä tähän keskusteluun, jotta kaikki näkevät ne.';
 
   @override
-  String get channelDetailsPinsEndReached => 'Ei enempää näytettävää.';
+  String get channelDetailsPinsEndReached => 'Olet saavuttanut lopun';
 
   @override
   String get channelHeaderPinnedMessages => 'Kiinnitetyt viestit';
@@ -9331,7 +9341,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsSearchTitle => 'Haku';
 
   @override
-  String get channelDetailsSearchHint => 'Hae viesteistä';
+  String get channelDetailsSearchHint => 'Etsi viestejä';
 
   @override
   String get channelDetailsSearchFilterFrom => 'Lähettäjä';
@@ -9420,7 +9430,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Viestit, joissa on äänestys';
 
   @override
-  String get channelDetailsSearchContentForward => 'Välitä';
+  String get channelDetailsSearchContentForward => 'Lähetä edelleen';
 
   @override
   String get channelDetailsSearchContentForwardDescription =>
@@ -9430,7 +9440,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsSearchFilterSort => 'Lajittele';
 
   @override
-  String get channelHeaderSearchFiltersTitle => 'Hakusuodattimet';
+  String get channelHeaderSearchFiltersTitle => 'Haku suodattimet';
 
   @override
   String get channelHeaderSearchRecentTitle => 'Viimeisimmät haut';
@@ -9706,10 +9716,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsSearchFilterByContent => 'Suodata sisällön mukaan';
 
   @override
-  String get channelDetailsSearchSortBy => 'Lajittele tulokset';
+  String get channelDetailsSearchSortBy => 'Järjestä tulokset';
 
   @override
-  String get channelDetailsSearchIn => 'Hae kohteesta';
+  String get channelDetailsSearchIn => 'Hae kanavalta';
 
   @override
   String get channelDetailsSearchEmptyTitle => 'Hae tästä keskustelusta';
@@ -9789,14 +9799,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsSearchScopeCurrentCommunity => 'Nykyinen yhteisö';
 
   @override
-  String get channelDetailsSearchScopeCurrentDm => 'Nykyinen yksityisviesti';
+  String get channelDetailsSearchScopeCurrentDm => 'Nykyinen keskustelu';
 
   @override
   String get channelDetailsSearchScopeAllCommunities => 'Kaikki yhteisöt';
 
   @override
   String get channelDetailsSearchScopeAllDmsOnlyGuild =>
-      'Vain kaikki yksityisviestit';
+      'Kaikki yksityisviestit';
 
   @override
   String get channelDetailsSearchScopeAllDms => 'Kaikki yksityisviestit';
@@ -9806,7 +9816,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Vain avoimet yksityisviestit';
 
   @override
-  String get channelDetailsSearchScopeOpenDms => 'Avoimet yksityisviestit';
+  String get channelDetailsSearchScopeOpenDms => 'Suorat viestit';
 
   @override
   String get channelDetailsSearchScopeAllDmsAndCommunities =>
@@ -9814,7 +9824,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchScopeOpenDmsAndCommunities =>
-      'Avoimet yksityisviestit + yhteisöt';
+      'Avoinna olevat yksityisviestit ja yhteisöt';
 
   @override
   String get channelDetailsSearchScopeCurrentCommunityDescription =>
@@ -9822,7 +9832,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchScopeCurrentDmDescription =>
-      'Hae vain tästä yksityisviestistä';
+      'Hae vain tästä keskustelusta';
 
   @override
   String get channelDetailsSearchScopeAllCommunitiesDescription =>
@@ -9830,11 +9840,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchScopeAllDmsOnlyGuildDescription =>
-      'Vain kaikissa yksityisviesteissä, joissa olet koskaan ollut';
+      'Vain kaikista käymistäsi kahdenkeskisistä keskusteluista';
 
   @override
   String get channelDetailsSearchScopeAllDmsDescription =>
-      'Kaikissa yksityisviesteissä, joissa olet koskaan ollut';
+      'Kaikista käymistäsi kahdenkeskisistä keskusteluista';
 
   @override
   String get channelDetailsSearchScopeOpenDmsOnlyGuildDescription =>
@@ -9856,7 +9866,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsSearchSortNewest => 'Uusimmat ensin';
 
   @override
-  String get channelDetailsSearchSortOldest => 'Vanhimmat ensin';
+  String get channelDetailsSearchSortOldest => 'Vanhimmasta alkaen';
 
   @override
   String get channelDetailsSearchSortRelevance => 'Osuvimmat';
@@ -9880,7 +9890,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get channelDetailsSearchContentVideo => 'Videon lataus';
 
   @override
-  String get channelDetailsSearchContentAudio => 'Äänitiedoston lataus';
+  String get channelDetailsSearchContentAudio => 'Äänilataus';
 
   @override
   String get channelDetailsSearchContentFile => 'Tiedoston lataus';
@@ -9916,7 +9926,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchContentEmbedDescription =>
-      'Haetut linkkien esikatselut ja upotukset, ei liitteitä';
+      'Ratkaistut esikatselut ja rikkaat upotukset, ei latauksia';
 
   @override
   String get channelDetailsSearchContentStickerDescription =>
@@ -9928,11 +9938,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get personalNotesTitle => 'Omat muistiinpanot';
+  String get personalNotesTitle => 'Henkilökohtaiset muistiinpanot';
 
   @override
   String get personalNotesSubtitle =>
-      'Yksityinen tilasi ajatuksille ja muistutuksille';
+      'Oma yksityinen tilasi ajatuksille ja muistutuksille';
 
   @override
   String groupDmWelcome(String displayName) {
@@ -9943,7 +9953,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get groupDmWelcomeEditGroup => 'Muokkaa ryhmää';
 
   @override
-  String get groupDmWelcomeAddFriends => 'Lisää kavereita ryhmään';
+  String get groupDmWelcomeAddFriends => 'Lisää ystäviä ryhmään';
 
   @override
   String get dmGroupInvites => 'Kutsut';
@@ -9968,7 +9978,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get groupDmUploadIcon => 'Lataa kuvake';
 
   @override
-  String get groupDmChangeIcon => 'Vaihda kuvake';
+  String get groupDmChangeIcon => 'Vaihda kuvaketta';
 
   @override
   String get groupDmRemoveIcon => 'Poista kuvake';
@@ -9986,7 +9996,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get groupDmAnimatedIconNotSupportedTitle =>
-      'Animoituja kuvakkeita ei tueta';
+      'Animoidut kuvakkeet eivät ole tuettuja';
 
   @override
   String get groupDmIconFileTooLargeTitle => 'Kuvaketiedosto on liian suuri';
@@ -10000,7 +10010,8 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get groupDmUnsupportedIconFormat => 'Kuvakkeen muotoa ei tueta';
 
   @override
-  String get groupDmUnsupportedIconFormatBody => 'Tiedostotyyppiä ei tueta.';
+  String get groupDmUnsupportedIconFormatBody =>
+      'Tuettua tiedostotyyppiä ei tueta.';
 
   @override
   String get groupDmInvalidImage => 'Virheellinen kuva';
@@ -10026,7 +10037,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get groupDmAddFriendFailed =>
-      'Kaveria ei voitu lisätä ryhmään. Yritä uudelleen.';
+      'Ystävää ei voitu lisätä ryhmään. Yritä uudelleen.';
 
   @override
   String get groupDmGroupFull =>
@@ -10060,7 +10071,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Vain ryhmän omistaja voi hallita kutsuja.';
 
   @override
-  String get groupDmNoInvitesCreated => 'Ei luotuja kutsuja';
+  String get groupDmNoInvitesCreated => 'Kutsuja ei luotu';
 
   @override
   String get groupDmLoadingInvites => 'Ladataan kutsuja...';
@@ -10071,7 +10082,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get groupDmInvitesRevokeConfirm =>
-      'Mitätöidäänkö tämä kutsu? Toimintoa ei voi kumota.';
+      'Peruta tämä kutsu? Toimintoa ei voi kumota.';
 
   @override
   String get groupDmInviteRevoked => 'Kutsu peruttu';
@@ -10110,7 +10121,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String channelComposerHint(String channelName) {
-    return 'Viesti kanavalle #$channelName';
+    return 'Message #$channelName';
   }
 
   @override
@@ -10120,11 +10131,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String groupDmNamedComposerHint(String groupName) {
-    return 'Viesti ryhmälle $groupName';
+    return 'Message $groupName';
   }
 
   @override
-  String get groupDmComposerHint => 'Viestiryhmä';
+  String get groupDmComposerHint => 'Message group';
 
   @override
   String get composerHint => 'Viesti';
@@ -10213,7 +10224,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get messageAccessibilityEmptySummary => 'viesti';
 
   @override
-  String get personalNotesPrivateSpace => 'Yksityinen tilasi';
+  String get personalNotesPrivateSpace => 'Oma yksityinen tilasi';
 
   @override
   String get purgePersonalNotes => 'Tyhjennä henkilökohtaiset muistiinpanot';
@@ -10232,7 +10243,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get purgePersonalNotesAlreadyEmpty =>
-      'Omat muistiinpanot olivat jo tyhjiä';
+      'Henkilökohtaiset muistiinpanot olivat jo tyhjät';
 
   @override
   String get purgePersonalNotesFailed =>
@@ -10280,25 +10291,24 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userSettingsNavSecurityLogin => 'Suojaus ja kirjautuminen';
 
   @override
-  String get userSettingsNavFluxerPlutonium => 'Fluxer Plutonium';
+  String get userSettingsNavFluxerPlutonium => 'echowire Reverb';
 
   @override
   String get userSettingsNavGiftsAndCodes => 'Lahjat';
 
   @override
-  String get giftSettingsClaimAccountTitle =>
-      'Viimeistele tilisi rekisteröinti';
+  String get giftSettingsClaimAccountTitle => 'Lunasta tilisi';
 
   @override
   String get giftSettingsClaimAccountDescription =>
-      'Lunasta tilisi lunastaaksesi tai hallinoidaksesi Plutonium-lahjoituskoodeja.';
+      'Lunasta tilisi lunastaaksesi tai hallinoidaksesi Reverb-lahjoituskoodeja.';
 
   @override
   String get giftSettingsRedeemTitle => 'Lunasta lahja';
 
   @override
   String get giftSettingsRedeemDescription =>
-      'Syötä lahjakoodi lunastaaksesi Plutoniumia tilillesi.';
+      'Syötä lahjakoodi lunastaaksesi Reverbiä tilillesi.';
 
   @override
   String get giftSettingsRedeemPlaceholder => 'Anna lahjakoodi…';
@@ -10308,24 +10318,24 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get giftSettingsRedeemSuccess =>
-      'Lahja lunastettu onnistuneesti. Nauti Plutoniumistasi.';
+      'Lahja lunastettu onnistuneesti. Nauti Reverbistäsi.';
 
   @override
   String get giftSettingsPurchasedTitle => 'Ostetut lahjat';
 
   @override
   String get giftSettingsPurchasedDescription =>
-      'Hallinnoi ostamiasi Plutonium-lahjakoodeja. Jaa lahjalinkki jonkun erityisen kanssa tai lunasta se itsellesi!';
+      'Hallinnoi ostamiasi Reverb-lahjakoodeja. Jaa lahjalinkki jonkun erityisen kanssa tai lunasta se itsellesi!';
 
   @override
-  String get giftSettingsEmptyTitle => 'Ei vielä lahjoja';
+  String get giftSettingsEmptyTitle => 'Ei lahjoja vielä';
 
   @override
   String get giftSettingsEmptyDescription =>
-      'Osta Plutonium-lahja Plutonium-välilehdeltä jakaaksesi sen ystävien kanssa.';
+      'Osta Reverb-lahja Reverb-välilehdeltä jakaaksesi sen ystävien kanssa.';
 
   @override
-  String get giftSettingsGoToPlutonium => 'Siirry Plutoniumiin';
+  String get giftSettingsGoToPlutonium => 'Siirry Reverbiin';
 
   @override
   String get giftSettingsLoadFailedTitle => 'Lahjavaraston lataus epäonnistui';
@@ -10889,13 +10899,20 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumScrollPrompt =>
-      'Selaa alas nähdäksesi kaikki Plutoniumiin sisältyvät edut';
+      'Selaa alas nähdäksesi kaikki Reverbiin sisältyvät edut';
 
   @override
-  String get premiumFreeVsPlutonium => 'Ilmainen vs. Plutonium';
+  String get premiumFreeVsPlutonium => 'Ilmainen vs. Reverb';
 
   @override
   String get premiumFreeColumn => 'Ilmainen';
+
+  @override
+  String get premiumGiftSectionTitle => 'Lahjoita Reverb';
+
+  @override
+  String get premiumGiftSectionDescription =>
+      'Jaa Reverb-kokemus ystäviesi kanssa ostamalla lahjatilaus.';
 
   @override
   String get premiumGiftBannerOne => 'Sinulla on uusi lahjakoodi odottamassa!';
@@ -11013,7 +11030,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumDisclaimerRefund =>
-      'Itsepalveluhyvitykset ovat saatavilla 3 päivän kuluessa maksusta, kerran 30 päivässä. Tilauksen hyvittäminen peruuttaa sen. EU-/ETA-alueen ostajat luopuvat 14 päivän peruuttamisoikeudesta kassalla saadakseen sisällön käyttöönsä välittömästi. Käytä sovelluksen sisäistä hyvityspainiketta takaisinperinnän sijaan. Takaisinperinnät voivat rajoittaa tiliäsi pysyvästi. Stripe käsittelee maksut turvallisesti. Emme koskaan näe koko korttinumeroasi.';
+      'Itsepalveluhyvitykset ovat saatavilla 3 päivän kuluessa maksusta, kerran 30 päivässä. Tilauksen hyvittäminen peruuttaa sen. EU-/ETA-alueen ostajat luopuvat 14 päivän peruuttamisoikeudesta kassalla saadakseen sisällön käyttöönsä välittömästi. Käytä sovelluksen sisäistä hyvityspainiketta takaisinmaksun sijaan. Takaisinmaksut voivat rajoittaa tiliäsi pysyvästi. Stripe käsittelee maksut turvallisesti. Emme koskaan näe koko korttinumeroasi.';
 
   @override
   String get premiumTermsOfService => 'Käyttöehdot';
@@ -11026,7 +11043,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumCheckoutStartFailedBody =>
-      'Jokin meni pieleen kassaa avattaessa. Yritä uudelleen hetken kuluttua.';
+      'Jokin meni pieleen maksua aloitettaessa. Yritä uudelleen hetken kuluttua.';
 
   @override
   String get premiumPlanUnavailable =>
@@ -11046,7 +11063,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumCompletePaymentBody =>
-      'Siirryt nyt Stripeen maksun suorittamiseksi. Palaa Fluxeriin, kun olet suorittanut sen.';
+      'Siirryt nyt Stripeen maksun suorittamiseksi. Palaa echowireiin, kun olet suorittanut sen.';
 
   @override
   String get premiumChoosePaymentMethodTitle => 'Valitse maksutapa';
@@ -11074,10 +11091,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumCustomerPortalOpenFailedBody =>
-      'Jokin meni pieleen laskutusportaalia avattaessa. Yritä uudelleen hetken kuluttua.';
+      'Jokin meni vikaan laskutusportaalia avattaessa. Yritä uudelleen hetken kuluttua.';
 
   @override
-  String get premiumAlreadyVisionaryTitle => 'Olet jo Visionary';
+  String get premiumAlreadyVisionaryTitle => 'Olet jo Visionary-tilaaja';
 
   @override
   String get premiumAlreadyVisionaryBody =>
@@ -11088,10 +11105,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumExistingSubscriptionBody =>
-      'Löysimme tilillesi jo olemassa olevan Fluxer Plutonium -tilauksen. Hallinnoi sitä suojatussa laskutusportaalissa päivittääksesi maksutietoja tai tarkistaaksesi uusimisen tilan. Jos maksoit juuri, odota hetki ja avaa sivu uudelleen.';
+      'Löysimme tilillesi jo olemassa olevan Reverb -tilauksen. Hallinnoi sitä suojatussa laskutusportaalissa päivittääksesi maksutietoja tai tarkistaaksesi uusimisen tilan. Jos maksoit juuri, odota hetki ja avaa sivu uudelleen.';
 
   @override
-  String get premiumPurchasesDisabledTitle => 'Ostaminen ei ole käytettävissä';
+  String get premiumPurchasesDisabledTitle =>
+      'Ostokset eivät ole käytettävissä';
 
   @override
   String premiumPurchasesDisabledBody(String supportEmail) {
@@ -11104,11 +11122,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumClaimAccountToPurchase =>
-      'Lunasta tilisi ostaaksesi Fluxer Plutoniumia.';
+      'Lunasta tilisi ostaaksesi Reverbiä.';
 
   @override
   String get premiumVerifyEmailToPurchase =>
-      'Sinun täytyy vahvistaa sähköpostisi ennen kuin voit ostaa Fluxer Plutoniumia.';
+      'Sinun täytyy vahvistaa sähköpostisi ennen kuin voit ostaa Reverbiä.';
 
   @override
   String get premiumPerkCommunities => 'Yhteisöt';
@@ -11117,7 +11135,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get premiumPerkMessageCharacterLimit => 'Viestin merkkirajoitus';
 
   @override
-  String get premiumPerkBookmarkedMessages => 'Kirjanmerkityt viestit';
+  String get premiumPerkBookmarkedMessages => 'Tallennetut viestit';
 
   @override
   String get premiumPerkFileUploadSize => 'Tiedoston enimmäiskoko';
@@ -11152,6 +11170,9 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get storePlutoniumManageHeading => 'Tilauksesi';
+
+  @override
+  String get storePlutoniumCompareTitle => 'Compare Free and Reverb';
 
   @override
   String get storePlutoniumCompareProfile =>
@@ -11208,6 +11229,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get storePlutoniumLearnVisionary => 'Lue lisää Visionarysta.';
+
+  @override
+  String get storePlutoniumDonatePrompt =>
+      'Just want to support echowire\'s open source development? ';
 
   @override
   String premiumPageSummaryLead(String productName) {
@@ -11277,7 +11302,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get storePlutoniumOwnedByOtherAccount =>
-      'Tämän laitteen Apple Account maksaa jo Plutoniumista toisella Fluxer-tilillä.';
+      'Tämän laitteen Apple Account maksaa jo Plutoniumista toisella echowire-tilillä.';
 
   @override
   String get storePlutoniumClaimFailedTitle => 'Plutoniumia ei lisätty';
@@ -11376,10 +11401,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get premiumPageAboutCompany =>
-      'Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won\'t take any. Fluxer is paid for by the people who use it and choose to support it.';
+      'echowire is made by echowire, a small independent company in Sweden. We have no venture capital, and we won\'t take any. echowire is paid for by the people who use it and choose to support it.';
 
   @override
-  String get premiumPageAboutFounderRole => 'Creator of Fluxer';
+  String get premiumPageAboutFounderRole => 'Creator of echowire';
 
   @override
   String premiumPageAboutLink(String productName, String premiumProductName) {
@@ -11566,7 +11591,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userSettingsNavBlockedUsers => 'Estetyt käyttäjät';
 
   @override
-  String get userSettingsNavLinkedDevices => 'Linkitetyt laitteet';
+  String get userSettingsNavLinkedDevices => 'Yhdistetyt laitteet';
 
   @override
   String get userSettingsNavConnections => 'Yhteydet';
@@ -11575,7 +11600,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userSettingsNavLookAndFeel => 'Ulkoasu';
 
   @override
-  String get userSettingsNavAccessibility => 'Saavutettavuus';
+  String get userSettingsNavAccessibility => 'Esteettömyys';
 
   @override
   String get userSettingsNavChat => 'Keskustelu';
@@ -11584,7 +11609,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userSettingsNavAudioAndVideo => 'Ääni ja video';
 
   @override
-  String get userSettingsNavShortcuts => 'Pikanäppäimet';
+  String get userSettingsNavShortcuts => 'Pikakuvakkeet';
 
   @override
   String get audioAndVideoAudioSectionTitle => 'Ääni';
@@ -11628,10 +11653,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Kun pois päältä, ääni toistetaan kuulokkeesta tai yhdistetyistä kuulokkeista.';
 
   @override
-  String get audioAndVideoInputVolumeLabel => 'Mikrofonin äänenvoimakkuus';
+  String get audioAndVideoInputVolumeLabel => 'Syöttöäänenvoimakkuus';
 
   @override
-  String get audioAndVideoOutputVolumeLabel => 'Kaiuttimen äänenvoimakkuus';
+  String get audioAndVideoOutputVolumeLabel => 'Äänenvoimakkuus';
 
   @override
   String get audioAndVideoVoiceProcessingSectionTitle => 'Äänenkäsittely';
@@ -11726,7 +11751,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String audioAndVideoExternalProcessorWarning(String processor) {
-    return 'Looks like you\'re using $processor. Stacking Fluxer\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
+    return 'Looks like you\'re using $processor. Stacking echowire\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
   }
 
   @override
@@ -11925,11 +11950,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get notificationsPushInactiveTimeoutLabel =>
-      'Ilmoitusten passiivisuuden aikakatkaisu';
+      'Push-ilmoitusten passiivisuusaika';
 
   @override
   String notificationsPushInactiveTimeoutDescription(String productName) {
-    return '$productName ei lähetä push-ilmoituksia mobiililaitteisiisi, kun olet tietokoneellasi. Valitse, kuinka kauan sinun pitää olla toimettomana työpöydällä, ennen kuin saat push-ilmoituksia.';
+    return '$productName ei lähetä push-ilmoituksia mobiililaitteeseesi, kun olet aktiivisena tietokoneella. Valitse, kuinka kauan sinun on oltava käyttämättä työpöydällä, ennen kuin saat push-ilmoituksia.';
   }
 
   @override
@@ -11958,7 +11983,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'People choose whether to @mention you when they reply.';
 
   @override
-  String get notificationsMentionPreferMentionName => 'Mieluummin @maininnalla';
+  String get notificationsMentionPreferMentionName => 'Ensisijainen @maininta';
 
   @override
   String get notificationsMentionPreferMentionBody =>
@@ -11973,8 +11998,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Replies @mention you by default. People see a lock on the @ button and are asked to confirm before turning it off.';
 
   @override
-  String get notificationsMentionPreferNoMentionName =>
-      'Mieluummin ilman @mainintaa';
+  String get notificationsMentionPreferNoMentionName => 'Ei mainintoja';
 
   @override
   String get notificationsMentionPreferNoMentionBody =>
@@ -11995,7 +12019,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get notificationsMentionPreferenceSearchLock => 'Lock';
 
   @override
-  String get notificationsTtsSectionTitle => 'Tekstistä puheeksi -ilmoitukset';
+  String get notificationsTtsSectionTitle => 'Teksti puheeksi -ilmoitukset';
 
   @override
   String get notificationsTtsEnableCommandLabel =>
@@ -12042,7 +12066,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get notificationsTtsModeNeverDescription =>
-      'Pysyy hiljaa, ellei joku käytä /tts-komentoa manuaalisesti.';
+      'Pysy hiljaa, ellet joku käytä /tts-komentoa manuaalisesti.';
 
   @override
   String get notificationsTtsModeAriaLabel => 'Lue kaikki viestit ääneen';
@@ -12087,19 +12111,18 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Näytä vähemmän äänitehosteita';
 
   @override
-  String get notificationsPreviewSound => 'Esikuuntele ääni';
+  String get notificationsPreviewSound => 'Esikatsele ääntä';
 
   @override
-  String get notificationsPerSoundVolumeTitle =>
-      'Äänikohtainen äänenvoimakkuus';
+  String get notificationsPerSoundVolumeTitle => 'Äänenvoimakkuus äänittäin';
 
   @override
   String get notificationsPerSoundVolumeDescription =>
-      'Aseta mukautetut äänenvoimakkuudet yksittäisille äänille. Äänet, joilla ei ole omaa asetusta, noudattavat pää-äänenvoimakkuutta.';
+      'Aseta mukautetut äänenvoimakkuudet yksittäisille äänille. Äänet, joilla ei ole omaa asetusta, noudattavat päääänenvoimakkuutta.';
 
   @override
   String notificationsPerSoundVolumeOverrideDescription(int overrideCount) {
-    return 'Aktiivisia mukautettuja äänenvoimakkuusasetuksia: $overrideCount.';
+    return 'Aktiivisia mukautettuja äänivoimakkuusasetuksia: $overrideCount.';
   }
 
   @override
@@ -12113,7 +12136,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get notificationsResetAllOverrides => 'Nollaa kaikki ohitukset';
+  String get notificationsResetAllOverrides => 'Palauta kaikki ohitukset';
 
   @override
   String notificationsMuteSound(String label) {
@@ -12122,30 +12145,30 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String notificationsUnmuteSound(String label) {
-    return 'Poista kohteen $label mykistys';
+    return 'Poista mykistys kohdasta $label';
   }
 
   @override
   String get notificationsSoundMessage => 'Yhteisön viesti-ilmoitukset';
 
   @override
-  String get notificationsSoundDirectMessage => 'Yksityisviestien ilmoitukset';
+  String get notificationsSoundDirectMessage => 'Suorien viestien ilmoitukset';
 
   @override
   String get notificationsSoundSameChannelMessage =>
       'Nykyisen kanavan viesti-ilmoitukset';
 
   @override
-  String get notificationsSoundMute => 'Mikrofonin mykistys';
+  String get notificationsSoundMute => 'Äänetön';
 
   @override
-  String get notificationsSoundUnmute => 'Mikrofonin mykistyksen poisto';
+  String get notificationsSoundUnmute => 'Äänen poisto mykistyksestä';
 
   @override
-  String get notificationsSoundDeaf => 'Äänten mykistys';
+  String get notificationsSoundDeaf => 'Äänen mykistys';
 
   @override
-  String get notificationsSoundUndeaf => 'Äänten mykistyksen poisto';
+  String get notificationsSoundUndeaf => 'Kuulokkeiden mykistyksen poisto';
 
   @override
   String get notificationsSoundUserJoin => 'Käyttäjä liittyy kanavalle';
@@ -12163,7 +12186,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get notificationsSoundViewerLeave => 'Katsoja poistuu lähetyksestä';
 
   @override
-  String get notificationsSoundVoiceDisconnect => 'Ääniyhteys katkesi';
+  String get notificationsSoundVoiceDisconnect => 'Puhelu katkaistu';
 
   @override
   String get notificationsSoundIncomingRing => 'Saapuva puhelu';
@@ -12178,7 +12201,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get notificationsSoundScreenShareStart => 'Näytön jakamisen aloitus';
 
   @override
-  String get notificationsSoundScreenShareStop => 'Näytön jakamisen lopetus';
+  String get notificationsSoundScreenShareStop => 'Näytön jakaminen pysäytetty';
 
   @override
   String get notificationsAfkTimeoutSyncFailed =>
@@ -12223,11 +12246,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get notificationsPushDeliveryBackgroundAllowAccessibility =>
-      'Background delivery restricted. Allow Fluxer to run in the background so notifications arrive on time';
+      'Background delivery restricted. Allow echowire to run in the background so notifications arrive on time';
 
   @override
   String get notificationsPushDeliveryRelayLabel =>
-      'Fluxer Push -välityspalvelin';
+      'echowire Push -välityspalvelin';
 
   @override
   String get notificationsPushDeliveryRelayInUse => 'Käytössä';
@@ -12312,24 +12335,24 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get languageAndTimeTimeFormatAuto => 'Automaattinen';
 
   @override
-  String get languageAndTimeTimeFormat12Hour => '12 tunnin kello';
+  String get languageAndTimeTimeFormat12Hour => '12 tuntia';
 
   @override
-  String get languageAndTimeTimeFormat24Hour => '24 tunnin kello';
+  String get languageAndTimeTimeFormat24Hour => '24 tuntia';
 
   @override
   String languageAndTimeTimeFormatAppLanguage(String format) {
-    return 'Sovelluksen kielen aikamuoto: $format';
+    return 'Sovelluksen kieli: $format';
   }
 
   @override
   String languageAndTimeTimeFormatSystemLocale(String format) {
-    return 'Järjestelmän aikamuoto: $format';
+    return 'Järjestelmän maa-asetus: $format';
   }
 
   @override
   String get languageAndTimeUseSystemLocaleForTimeFormat =>
-      'Käytä järjestelmän ajan esitysmuotoa';
+      'Käytä järjestelmän aikamuotoa';
 
   @override
   String get languageAndTimeTimeFormatSyncFailed =>
@@ -12374,7 +12397,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get appIconAndroidChangeDescription =>
-      'Fluxer käynnistyy uudelleen ottaakseen uuden aloitusnäytön kuvakkeen käyttöön.';
+      'echowire käynnistyy uudelleen ottaakseen uuden aloitusnäytön kuvakkeen käyttöön.';
 
   @override
   String get appIconAndroidChangeConfirm => 'Vaihda kuvake';
@@ -12418,7 +12441,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingSectionDescription =>
-      'Auta Fluxeria korjaamaan tämän sovelluksen bugeja jakamalla kaatumis- ja suorituskykytietoja. Tämä on oletuksena pois päältä.';
+      'Auta echowireia korjaamaan tämän sovelluksen bugeja jakamalla kaatumis- ja suorituskykytietoja. Tämä on oletuksena pois päältä.';
 
   @override
   String get advancedPerformanceReportingLabel =>
@@ -12426,18 +12449,18 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingDescription =>
-      'Raportit menevät Fluxerin virheenseurantaan, vaikka olisit kirjautuneena toiseen instanssiin. Ne on liitetty tämän asennuksen satunnaiseen tunnukseen, eivätkä ne sisällä tilisi tunnusta, instanssien nimiä tai viestien sisältöä.';
+      'Raportit menevät echowirein virheenseurantaan, vaikka olisit kirjautuneena toiseen instanssiin. Ne eivät sisällä instanssien nimiä, tunnuksia tai viestien sisältöä.';
 
   @override
   String get observabilityReportingConsentTitle => 'Auta korjaamaan kaatumisia';
 
   @override
   String get observabilityReportingConsentSubtitle =>
-      'Fluxer sulkeutui odottamatta. Kaatumisraportin lähettäminen auttaa meitä löytämään ja korjaamaan ongelman nopeammin.';
+      'echowire sulkeutui odottamatta. Nimettömien kaatumis- ja virhetietojen jakaminen auttaa meitä korjaamaan ongelmat nopeammin.';
 
   @override
   String get observabilityReportingConsentBody =>
-      'Raportit sisältävät kaatumislokeja, virheitä, suorituskykytietoja, verkkopyyntöjen ajoituksia sekä näkymät ja napautukset, jotka johtivat ongelmaan, ja ne yhdistetään tämän asennuksen satunnaiseen tunnukseen. Ne eivät koskaan sisällä viestien sisältöä, ja ne menevät vain Fluxerin omaan virheenseurantaan. Voit poistaa tämän käytöstä milloin tahansa.';
+      'Raportit sisältävät kaatumislokeja, virheitä, suorituskykytietoja, verkkopyyntöjen ajoituksia sekä näkymät ja napautukset, jotka johtivat ongelmaan, ja ne yhdistetään tämän asennuksen satunnaiseen tunnukseen. Ne eivät koskaan sisällä viestien sisältöä, ja ne menevät vain echowirein omaan virheenseurantaan. Voit poistaa tämän käytöstä milloin tahansa.';
 
   @override
   String observabilityReportingConsentEnableLater(String reportingToggle) {
@@ -12483,15 +12506,15 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableTextSelectionDescription =>
-      'Salli tekstin valinta sovelluksessa';
+      'Salli tekstin valinta sovelluksessa.';
 
   @override
   String get advancedSettingVideoSeekThumbnailsLabel =>
-      'Ota käyttöön videon kelauksen esikatselukuvat';
+      'Ota käyttöön videon siirtymispisteiden esikatsauskuvat';
 
   @override
   String get advancedSettingVideoSeekThumbnailsDescription =>
-      'Esikatselukuva tai reaaliaikainen kuva videota kelattaessa';
+      'Pienoiskuva tai reaaliaikainen kuva videon selaamisen aikana';
 
   @override
   String get advancedSettingHapticFeedbackLabel => 'Värinäpalaute';
@@ -12501,15 +12524,15 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Värinäpalaute napautuksista ja toimista. Ei synkronoidu laitteiden välillä.';
 
   @override
-  String get advancedSettingShowNekoLabel => 'Näytä Neko';
+  String get advancedSettingShowNekoLabel => 'Näytä Pickles';
 
   @override
   String get advancedSettingShowNekoDescription =>
-      'Neko-kissa, joka jahtaa osoitintasi';
+      'Pickles-kissa, joka jahtaa osoitintasi';
 
   @override
   String get advancedSettingShowNekoDescriptionTouch =>
-      'Näytä Neko chat-syötteessäsi';
+      'Näytä Pickles chat-syötteessäsi';
 
   @override
   String get advancedSettingMobileSplashZoomAnimationLabel =>
@@ -12531,7 +12554,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingKeyboardHintsDescription =>
-      'Pikanäppäinvihjeet työkaluvihjeissä';
+      'Näppäinkomentoihin liittyvät vihjeet työkaluvihjeissä.';
 
   @override
   String get advancedSettingEnableFavoritesLabel => 'Ota suosikit käyttöön';
@@ -12546,7 +12569,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingVoiceChannelJoinBehaviorDescription =>
-      'Vahvistus tai kaksoisnapsautus yhteisön äänikanaviin liittyessä';
+      'Vahvistus tai kaksoisklikkaus liittymistä äänikanavaan.';
 
   @override
   String get advancedSettingRequireDoubleClickJoinLabel =>
@@ -12554,7 +12577,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingConfirmBeforeJoiningVoiceLabel =>
-      'Vahvista ennen äänikanaville liittymistä';
+      'Vahvista ennen puhekanaville liittymistä';
 
   @override
   String get advancedSettingAutoSendGifsLabel =>
@@ -12573,11 +12596,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Valitse, miten tähdellä merkityt GIF-suosikit tallennetaan';
 
   @override
-  String get advancedSettingMediaButtonsLabel => 'Mediapainikkeet';
+  String get advancedSettingMediaButtonsLabel => 'Mediatoiminnot';
 
   @override
   String get advancedSettingMediaButtonsDescription =>
-      'Mukauta, mitkä painikkeet ja ilmaisimet näkyvät medialiitteissä ja upotuksissa';
+      'Mukauta, mitkä painikkeet ja indikaattorit näkyvät kuvien liitteissä ja upotuksissa';
 
   @override
   String get advancedSettingPreuploadAttachmentsLabel =>
@@ -12589,7 +12612,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingStripTrackingLabel =>
-      'Poista seurantaparametrit URL-osoitteista';
+      'Poista seuranta-parametrit URL-osoitteista';
 
   @override
   String get advancedSettingStripTrackingDescription =>
@@ -12629,7 +12652,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingExpressionAutocompleteLabel =>
-      'Ilmaisujen automaattinen täydennys';
+      'Ilmaisuautomaattinen täydennys';
 
   @override
   String get advancedSettingExpressionAutocompleteDescription =>
@@ -12664,10 +12687,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingHideMutedChannelsDescription =>
-      'Piilota mykistetyt kanavat yhteisöjen sivupalkeista';
+      'Piilota mykistetyt kanavat yhteisön sivupalkeista';
 
   @override
-  String get advancedSettingShowGifIndicatorLabel => 'Näytä GIF-ilmaisin';
+  String get advancedSettingShowGifIndicatorLabel =>
+      'Näytä GIF-kuvakkeen ilmaisin';
 
   @override
   String get advancedSettingShowAttachmentExpiryLabel =>
@@ -12684,7 +12708,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowSuppressEmbedsLabel =>
-      'Näytä Piilota upotukset -painike';
+      'Näytä estä upotukset -painike';
 
   @override
   String get advancedSettingShowMessageActionBarLabel =>
@@ -12703,11 +12727,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowDefaultEmojisAutocompleteLabel =>
-      'Näytä oletusemojit ilmaisujen automaattisessa täydennyksessä';
+      'Näytä oletusemojit pikaehdotuksissa';
 
   @override
   String get advancedSettingShowCustomEmojisAutocompleteLabel =>
-      'Näytä mukautetut emojit ilmaisujen automaattisessa täydennyksessä';
+      'Näytä mukautetut emojit pikavalinnassa';
 
   @override
   String get advancedSettingShowStickersAutocompleteLabel =>
@@ -12715,7 +12739,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowSavedMediaAutocompleteLabel =>
-      'Näytä tallennettu media ilmaisujen automaattisessa täydennyksessä';
+      'Näytä tallennettu media pikavalinnassa';
 
   @override
   String get advancedSettingShowGifsButtonLabel => 'Näytä GIF-painike';
@@ -12724,10 +12748,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get advancedSettingShowMediaButtonLabel => 'Näytä mediapainike';
 
   @override
-  String get advancedSettingShowStickersButtonLabel => 'Näytä tarrapainike';
+  String get advancedSettingShowStickersButtonLabel => 'Näytä tarrat-painike';
 
   @override
-  String get advancedSettingShowEmojiButtonLabel => 'Näytä emojipainike';
+  String get advancedSettingShowEmojiButtonLabel => 'Näytä emoji-painike';
 
   @override
   String get advancedSettingShowSendButtonLabel => 'Näytä lähetyspainike';
@@ -12738,7 +12762,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingNewDeviceAlertsDescription =>
-      'Kysy, kun uusi äänilaite yhdistetään';
+      'Pyydä uusia äänilaitteita';
 
   @override
   String get advancedSettingConnectionVolumeControlsLabel =>
@@ -12750,11 +12774,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorLabel =>
-      'Näytön jakamisen esikatselun toiminta';
+      'Näytönjakamisen esikatselukäyttäytyminen';
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorDescription =>
-      'Esikatselun, ponnahdusikkunan ja lähetyksen pikkukuvien toiminta';
+      'Esikatselu-, ponnahdusikkuna- ja suoratoisto-kuvakaappakäyttäytyminen';
 
   @override
   String get advancedSettingScreenShareCodecLabel => 'Näytönjaon koodekki';
@@ -12788,7 +12812,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingHideStreamPreviewLabel =>
-      'Piilota oman striimini esikatselukuva';
+      'Piilota striimin esikatselukuva';
 
   @override
   String get advancedSettingDeveloperModeLabel => 'Ota kehittäjätila käyttöön';
@@ -12825,7 +12849,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableAtLeastOneSearchEngineLabel =>
-      'Ota alta käyttöön vähintään yksi hakukone.';
+      'Ota käyttöön vähintään yksi hakukone alta.';
 
   @override
   String get advancedSettingRemoveSearchEngineLabel => 'Poista hakukone';
@@ -12858,14 +12882,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableAtLeastOneTranslatorLabel =>
-      'Ota alta käyttöön vähintään yksi käännöspalvelu.';
+      'Ota käyttöön vähintään yksi kääntäjä alta.';
 
   @override
   String get advancedSettingRemoveTranslatorLabel => 'Poista kääntäjä';
 
   @override
   String get advancedSettingDefaultReverseImageSearchLabel =>
-      'Oletusarvoinen käänteinen kuvahaku';
+      'Oletushaku kuvalla';
 
   @override
   String get advancedSettingDefaultReverseImageSearchDescription =>
@@ -12873,7 +12897,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingBuiltInReverseImageSearchLabel =>
-      'Sisäänrakennettu käänteinen kuvahaku';
+      'Sisäänrakennettu kuvahaku';
 
   @override
   String get advancedSettingBuiltInReverseImageSearchDescription =>
@@ -12904,11 +12928,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableAtLeastOneReverseImageSearchLabel =>
-      'Ota alta käyttöön vähintään yksi käänteisen kuvahaun palvelu.';
+      'Ota käyttöön vähintään yksi käänteisen kuvahaun tarjoaja alta.';
 
   @override
-  String get advancedSettingRemoveReverseImageSearchLabel =>
-      'Poista käänteinen kuvahaku';
+  String get advancedSettingRemoveReverseImageSearchLabel => 'Poista kuvahaku';
 
   @override
   String get advancedSettingAddSearchEngineTitle => 'Lisää hakukone';
@@ -12945,7 +12968,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get advancedSettingSearchProviderNameImagePlaceholder =>
-      'Oma käänteinen kuvahaku';
+      'Oma kuvahaku';
 
   @override
   String advancedSettingSearchProviderUrlTextHint(Object query) {
@@ -12966,8 +12989,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get advancedSettingSearchProviderNameRequired => 'Nimi on pakollinen.';
 
   @override
-  String get advancedSettingSearchProviderUrlRequired =>
-      'URL-malli on pakollinen.';
+  String get advancedSettingSearchProviderUrlRequired => 'URL-malli vaaditaan.';
 
   @override
   String advancedSettingSearchProviderUrlMustContainQuery(Object query) {
@@ -13007,7 +13029,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get userSettingsNavFluxerAppPrivacyPolicy =>
-      'Fluxer-sovelluksen tietosuojakäytäntö';
+      'echowire-sovelluksen tietosuojakäytäntö';
 
   @override
   String get userSettingsTitle => 'Asetukset';
@@ -13016,7 +13038,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get userSettingsCopyAppInfo => 'Kopioi sovelluksen tiedot';
 
   @override
-  String get userSettingsNavDeveloperTools => 'Kehittäjän työkalut';
+  String get userSettingsNavDeveloperTools => 'Kehittäjätyökalut';
 
   @override
   String get userSettingsNavLimitsConfig => 'Rajoitusasetukset';
@@ -13072,21 +13094,21 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get quickSwitcherTabSearch => 'Haku';
 
   @override
-  String get quickSwitcherTabFriends => 'Kaverit';
+  String get quickSwitcherTabFriends => 'Ystävät';
 
   @override
   String get quickSwitcherSearchPlaceholder =>
-      'Hae kanavia, henkilöitä tai yhteisöjä';
+      'Etsi kanavia, henkilöitä tai yhteisöjä';
 
   @override
-  String get quickSwitcherSearchFriends => 'Hae kavereita';
+  String get quickSwitcherSearchFriends => 'Etsi ystäviä';
 
   @override
-  String get quickSwitcherNoMatchesFound => 'Ei tuloksia';
+  String get quickSwitcherNoMatchesFound => 'Ei osumia';
 
   @override
   String get quickSwitcherEmptyHint =>
-      'Kokeile toista nimeä tai käytä suodatukseen etuliitteitä @ / # / ! / *.';
+      'Kokeile toista nimeä tai käytä @ / # / ! / * etuliitteitä tulosten suodattamiseen.';
 
   @override
   String get quickSwitcherTitle => 'Quick switcher';
@@ -13131,7 +13153,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get quickSwitcherHomeLabel => 'Koti';
 
   @override
-  String get quickSwitcherDirectMessagesLabel => 'Yksityisviestit';
+  String get quickSwitcherDirectMessagesLabel => 'Suorat viestit';
 
   @override
   String get quickSwitcherFavoritesLabel => 'Suosikit';
@@ -13168,14 +13190,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get quickSwitcherMentionsLabel => 'Maininnat';
 
   @override
-  String get quickSwitcherFriendsEmptyTitle => 'Ei vielä kavereita';
+  String get quickSwitcherFriendsEmptyTitle => 'Ei ystäviä vielä';
 
   @override
-  String get quickSwitcherFriendsEmptyHint => 'Aloita lisäämällä kaveri.';
+  String get quickSwitcherFriendsEmptyHint => 'Lisää ystävä aloittaaksesi.';
 
   @override
-  String get quickSwitcherFriendsNoMatchTitle =>
-      'Hakua vastaavia kavereita ei löytynyt';
+  String get quickSwitcherFriendsNoMatchTitle => 'Ystäviä ei vastaa hakua';
 
   @override
   String get quickSwitcherFriendsNoMatchHint => 'Kokeile toista nimeä.';
@@ -13223,7 +13244,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get uiUnsavedChanges => 'Tallentamattomia muutoksia';
 
   @override
-  String get uiReset => 'Palauta';
+  String get uiReset => 'Nollaa';
 
   @override
   String get uiUnsavedChangesCareful => 'Careful — you have unsaved changes';
@@ -13238,7 +13259,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get uiSelectPlaceholder => 'Valitse';
 
   @override
-  String get uiSearchPlaceholder => 'Haku';
+  String get uiSearchPlaceholder => 'Etsi';
 
   @override
   String get uiNoOptionsFound => 'Ei vaihtoehtoja';
@@ -13247,7 +13268,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get uiDismissNotification => 'Hylkää ilmoitus';
 
   @override
-  String get uiColorPickerTitle => 'Värinvalitsin';
+  String get uiColorPickerTitle => 'Värivalitsin';
 
   @override
   String get mentionConfirmTitle => 'Mainitaanko kaikki?';
@@ -13278,14 +13299,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Syötä instanssin URL (esim. fluxer.com)';
+      'Syötä instanssin URL (esim. echowire.org)';
 
   @override
   String get instanceUrlHelper =>
-      'Käytä virallisen instanssin osoitetta fluxer.com tai itse ylläpidetyn instanssin tarkkaa URL-osoitetta.';
+      'Käytä virallisen instanssin osoitetta echowire.org tai itse ylläpidetyn instanssin tarkkaa URL-osoitetta.';
 
   @override
-  String get resetToDefaultInstance => 'Nollaa Fluxeriin';
+  String get resetToDefaultInstance => 'Nollaa echowireiin';
 
   @override
   String get instanceConnect => 'Yhdistä';
@@ -13308,17 +13329,17 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String instanceOutdatedForClient(String domain) {
-    return 'Tämä instanssi on liian vanha tälle sovellukselle. Pyydä instanssin $domain ylläpitäjää päivittämään Fluxer.';
+    return 'Tämä instanssi on liian vanha tälle sovellukselle. Pyydä instanssin $domain ylläpitäjää päivittämään echowire.';
   }
 
   @override
   String instanceRequiresNewerClient(String domain) {
-    return '$domain käyttää uudempaa Fluxer-versiota kuin tämä sovellus. Päivitä sovellus ja yritä sitten uudelleen.';
+    return '$domain käyttää uudempaa echowire-versiota kuin tämä sovellus. Päivitä sovellus ja yritä sitten uudelleen.';
   }
 
   @override
   String instanceInsecureConnection(String domain) {
-    return '$domain ei käytä suojattua yhteyttä (https). Fluxer muodostaa http-yhteyden vain lähiverkkosi instansseihin.';
+    return '$domain ei käytä suojattua yhteyttä (https). echowire muodostaa http-yhteyden vain lähiverkkosi instansseihin.';
   }
 
   @override
@@ -13355,7 +13376,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get instanceConnectionRequired => 'Yhdistä instanssiin kirjautuaksesi';
 
   @override
-  String get guildNavbarDirectMessages => 'Yksityisviestit';
+  String get guildNavbarDirectMessages => 'Suorat viestit';
 
   @override
   String get guildNavbarExploreDiscoverableCommunities => 'Tutustu yhteisöihin';
@@ -13372,7 +13393,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Haluatko yhteisösi tänne? Hae, jos täytät vaatimukset kohdassa yhteisösi asetukset > Tutustu.';
 
   @override
-  String get discoverySearchCommunities => 'Hae yhteisöjä';
+  String get discoverySearchCommunities => 'Etsi yhteisöjä';
 
   @override
   String get discoveryFilterByLanguage => 'Suodata kielen mukaan';
@@ -13472,14 +13493,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorGenericMessage =>
-      'Jokin meni pieleen. Yritä uudelleen hetken kuluttua.';
+      'Tapahtui virhe. Yritä uudelleen hetken kuluttua.';
 
   @override
-  String get discoveryJoinErrorFullTitle => 'Yhteisö on täynnä';
+  String get discoveryJoinErrorFullTitle => 'Tämä yhteisö on täynnä';
 
   @override
   String get discoveryJoinErrorFullMessage =>
-      'Tämä yhteisö on saavuttanut jäsenrajansa, joten et voi liittyä siihen juuri nyt.';
+      'Tämä yhteisö on saavuttanut jäsenmääränsä rajoituksen, joten et voi liittyä juuri nyt.';
 
   @override
   String get discoveryJoinErrorMaxGuildsTitle =>
@@ -13487,14 +13508,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorMaxGuildsMessage =>
-      'Kuulut jo suurimpaan sallittuun määrään yhteisöjä. Poistu jostakin ja yritä uudelleen.';
+      'Olet enimmäismäärässä yhteisöjä. Poistu yhdestä ja yritä uudelleen.';
 
   @override
   String get discoveryJoinErrorBannedTitle => 'Et voi liittyä tähän yhteisöön';
 
   @override
   String get discoveryJoinErrorBannedMessage =>
-      'Sinut on porttikielletty tästä yhteisöstä.';
+      'Sinut on estetty tästä yhteisöstä.';
 
   @override
   String get discoveryJoinErrorNotAvailableTitle =>
@@ -13525,7 +13546,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String guildNavbarCollapseFolder(String folderName) {
-    return 'Tiivistä $folderName';
+    return 'Pienennä kansio $folderName';
   }
 
   @override
@@ -13546,7 +13567,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get navigationItemMuted => 'mykistetty';
+  String get navigationItemMuted => 'vaimennettu';
 
   @override
   String get authShowPassword => 'Näytä salasana';
@@ -13693,8 +13714,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildFolderColorLabel => 'Kansion väri';
 
   @override
-  String get guildFolderShowIconWhenCollapsed =>
-      'Näytä kuvake, kun kansio on tiivistetty';
+  String get guildFolderShowIconWhenCollapsed => 'Näytä kuvake, kun kutistettu';
 
   @override
   String get guildFolderIconLabel => 'Kansion kuvake';
@@ -13706,7 +13726,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildFolderIconFolder => 'Kansio';
 
   @override
-  String get guildFolderIconStar => 'Tähti';
+  String get guildFolderIconStar => 'Tähdellä merkityt';
 
   @override
   String get guildFolderIconHeart => 'Sydän';
@@ -13718,10 +13738,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildFolderIconGameController => 'Peliohjain';
 
   @override
-  String get guildFolderIconShield => 'Kilpi';
+  String get guildFolderIconShield => 'Suojaus';
 
   @override
-  String get guildFolderIconMusicNote => 'Nuotti';
+  String get guildFolderIconMusicNote => 'Musiikki';
 
   @override
   String get guildFolderMarkAsRead => 'Merkitse kansio luetuksi';
@@ -13754,19 +13774,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Poista mobiili-ilmoitukset käytöstä';
 
   @override
-  String get guildBulkAllowDirectMessages => 'Salli yksityisviestit';
+  String get guildBulkAllowDirectMessages => 'Salli suorat viestit';
 
   @override
-  String get guildBulkBlockDirectMessages => 'Estä yksityisviestit';
+  String get guildBulkBlockDirectMessages => 'Estä suorat viestit';
 
   @override
-  String get guildBulkAllowBotDirectMessages => 'Salli bottien yksityisviestit';
+  String get guildBulkAllowBotDirectMessages => 'Salli botin suorat viestit';
 
   @override
-  String get guildBulkBlockBotDirectMessages => 'Estä bottien yksityisviestit';
+  String get guildBulkBlockBotDirectMessages => 'Estä botin suorat viestit';
 
   @override
-  String get guildNavbarGroupDm => 'Ryhmäkeskustelu';
+  String get guildNavbarGroupDm => 'Ryhmä-DM';
 
   @override
   String get guildNavbarCreateChannel => 'Luo kanava';
@@ -13844,10 +13864,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Invites are paused in this community by an admin. While this invite can be created, it cannot be accepted until invites are re-enabled.';
 
   @override
-  String get guildNavbarSearchFriends => 'Hae kavereita';
+  String get guildNavbarSearchFriends => 'Etsi ystäviä';
 
   @override
-  String get guildNavbarNoFriendsYet => 'Ei vielä kavereita';
+  String get guildNavbarNoFriendsYet => 'Ei vielä ystäviä';
 
   @override
   String get guildNavbarNoResults => 'Ei tuloksia';
@@ -13881,13 +13901,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildNavbarEditInviteLink => 'Muokkaa kutsulinkkiä';
 
   @override
-  String get guildNavbarInviteLinkSettings => 'Kutsulinkin asetukset';
+  String get guildNavbarInviteLinkSettings => 'Kutsulinkkiasetukset';
 
   @override
-  String get guildNavbarExpireAfter => 'Vanhenemisaika';
+  String get guildNavbarExpireAfter => 'Vanhenee ajan kuluttua';
 
   @override
-  String get guildNavbarMaxUses => 'Käyttökertojen enimmäismäärä';
+  String get guildNavbarMaxUses => 'Maksimikäyttömäärä';
 
   @override
   String get guildNavbarGrantTemporaryMembership =>
@@ -13932,7 +13952,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildNavbarCouldNotDeleteYourMessages =>
-      'Viestejäsi ei voitu poistaa';
+      'Viestien poistaminen epäonnistui';
 
   @override
   String get guildNavbarRemoveOverride => 'Poista ohitus';
@@ -13952,7 +13972,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildNavbarInvitesPaused =>
-      'Kutsut on tällä hetkellä keskeytetty tässä yhteisössä';
+      'Kutsut ovat tällä hetkellä tauolla tässä yhteisössä';
 
   @override
   String get guildNavbarInvitesPausedRaid =>
@@ -14023,7 +14043,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildMenuDebugCommunity => 'Yhteisön virheenkorjaus';
 
   @override
-  String get guildMenuCopyCommunityId => 'Kopioi yhteisön tunnus';
+  String get guildMenuCopyCommunityId => 'Kopioi yhteisön ID';
 
   @override
   String get guildMenuReportCommunity => 'Ilmoita yhteisöstä';
@@ -14049,7 +14069,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildMenuSettingsSafetyModeration => 'Turvallisuus ja moderointi';
 
   @override
-  String get guildMenuSettingsActivityLog => 'Aktiviteettiloki';
+  String get guildMenuSettingsActivityLog => 'Toimintaloki';
 
   @override
   String get guildMenuSettingsWebhooks => 'Webhookit';
@@ -14064,7 +14084,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildMenuSettingsInviteLinks => 'Kutsut';
 
   @override
-  String get guildMenuSettingsBans => 'Porttikiellot';
+  String get guildMenuSettingsBans => 'Estot';
 
   @override
   String get guildMenuSettingsChannels => 'Kanavat';
@@ -14221,7 +14241,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesClearPermissionsHelp =>
-      'Tyhjennä kaikki käyttöoikeudet nopeasti tällä painikkeella.';
+      'Tyhjennä kaikki oikeudet nopeasti tällä painikkeella.';
 
   @override
   String get guildSettingsRolesClearPermissions => 'Tyhjennä käyttöoikeudet';
@@ -14236,20 +14256,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsRolesDenseLayout => 'Tiivis asettelu';
 
   @override
-  String get guildSettingsRolesComfyLayout => 'Väljä asettelu';
+  String get guildSettingsRolesComfyLayout => 'Tiivis asettelu';
 
   @override
-  String get guildSettingsRolesSingleColumn => 'Yksi sarake';
+  String get guildSettingsRolesSingleColumn => 'Yksittäinen sarake';
 
   @override
   String get guildSettingsRolesTwoColumns => 'Kaksi saraketta';
 
   @override
-  String get guildSettingsRolesNoPermissionsFound =>
-      'Käyttöoikeuksia ei löytynyt';
+  String get guildSettingsRolesNoPermissionsFound => 'Ei käyttöoikeuksia';
 
   @override
-  String get guildSettingsRolesHoistOrder => 'Erillisten roolien järjestys';
+  String get guildSettingsRolesHoistOrder => 'Näytä erillään -järjestys';
 
   @override
   String get guildSettingsRolesResetHoistOrder => 'Palauta oletusasetukset';
@@ -14260,7 +14279,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesNoHoistedRoles =>
-      'Ei erikseen näytettäviä rooleja. Ota roolissa käyttöön \"Näytä tämä rooli erillään\", niin se näkyy täällä.';
+      'Ei erillisiä rooleja. Ota käyttöön \"Näytä tämä rooli erillään\" roolissa nähdäksesi sen täällä.';
 
   @override
   String guildSettingsRolesNeedManageRolesPermission(String permission) {
@@ -14273,7 +14292,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesCannotGrantPermission =>
-      'Et voi myöntää käyttöoikeutta, jota sinulla ei ole';
+      'Et voi myöntää lupaa, jota sinulla ei ole';
 
   @override
   String get guildSettingsRolesCannotRemoveOwnPermission =>
@@ -14290,7 +14309,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesHoistResetSuccess =>
-      'Erillisten roolien järjestys palautettu oletukseksi';
+      'Nostojärjestys palautettu oletukseksi';
 
   @override
   String get guildSettingsRolesNameRequiredTitle => 'Roolin nimi on pakollinen';
@@ -14318,7 +14337,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesResetHoistFailedTitle =>
-      'Nostojärjestystä ei voitu palauttaa';
+      'Korotuksen järjestystä ei voitu nollata';
 
   @override
   String get guildSettingsRolesTryAgainInAMoment =>
@@ -14348,18 +14367,18 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get permissionCategoryAudioVideo => 'Ääni ja video';
 
   @override
-  String get permissionAdministrator => 'Ylläpitäjä';
+  String get permissionAdministrator => 'Järjestelmänvalvoja';
 
   @override
   String get permissionAdministratorDescription =>
-      'Myöntää kaikki käyttöoikeudet ja ohittaa kanavarajoitukset. Erittäin arkaluontoinen.';
+      'Myöntää kaikki oikeudet ja ohittaa kanavarajoitukset. Erittäin arkaluontoinen.';
 
   @override
-  String get permissionViewActivityLog => 'Näytä aktiviteettiloki';
+  String get permissionViewActivityLog => 'Näytä toimintaloki';
 
   @override
   String get permissionViewActivityLogDescription =>
-      'Lue yhteisön aktiviteettiloki muutoksista ja moderointitoimista.';
+      'Lue yhteisön toimintaloki muutoksista ja moderointitoimista.';
 
   @override
   String get permissionManageCommunity => 'Hallinnoi yhteisöä';
@@ -14373,7 +14392,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get permissionManageRolesDescription =>
-      'Luo, muokkaa tai poista rooleja, jotka ovat oman korkeimman roolisi alapuolella. Sallii myös kanavan käyttöoikeuksien ohitusten muokkaamisen.';
+      'Voit luoda, muokata tai poistaa rooleja, jotka ovat oman korkeimman roolisi alapuolella. Voit myös muokata kanavakohtaisia käyttöoikeuksien ohituksia.';
 
   @override
   String get permissionManageChannels => 'Hallinnoi kanavia';
@@ -14390,7 +14409,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get permissionManagePermissionsDescription =>
-      'Muokkaa roolien ja jäsenten käyttöoikeuksien ohituksia tällä kanavalla.';
+      'Muokkaa roolien ja jäsenten ohituksia tällä kanavalla.';
 
   @override
   String get permissionManageWebhooksChannelDescription =>
@@ -14402,13 +14421,13 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get permissionCreateInviteLinksChannelDescription =>
-      'Hallinnoi tämän kanavan kutsulinkkejä.';
+      'Hallitse tämän kanavan kutsujen linkkejä.';
 
   @override
   String get permissionOverwriteDeny => 'Estä';
 
   @override
-  String get permissionOverwriteInherit => 'Neutraali (peritty)';
+  String get permissionOverwriteInherit => 'Neutraali (peri)';
 
   @override
   String get permissionOverwriteAllow => 'Salli';
@@ -14422,7 +14441,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Luo, muokkaa tai poista kanavia ja kategorioita.';
 
   @override
-  String get permissionKickMembers => 'Poista jäseniä yhteisöstä';
+  String get permissionKickMembers => 'Potkaise jäseniä';
 
   @override
   String get permissionBanMembers => 'Anna porttikielto jäsenille';
@@ -14438,7 +14457,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Päivitä oma lempinimesi.';
 
   @override
-  String get permissionManageNicknames => 'Hallinnoi lempinimiä';
+  String get permissionManageNicknames => 'Hallitse lempinimiä';
 
   @override
   String get permissionManageNicknamesDescription =>
@@ -14480,7 +14499,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get permissionManageMessagesDescription =>
-      'Poista muiden jäsenten viestejä. Kiinnittämistä hallitaan erikseen.';
+      'Poista muiden jäsenten viestejä. Kiinnitystä hallitaan erikseen.';
 
   @override
   String get permissionPinMessages => 'Kiinnitä viestejä';
@@ -14517,18 +14536,18 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Lisää uusia reaktioita viesteihin.';
 
   @override
-  String get permissionBypassSlowmode => 'Ohita hidas tila';
+  String get permissionBypassSlowmode => 'Ohita hidastustila';
 
   @override
   String get permissionBypassSlowmodeDescription =>
       'Ohita kanavakohtaiset viestien lähetysrajoitukset.';
 
   @override
-  String get permissionTimeOutMembers => 'Anna jäsenille jäähy';
+  String get permissionTimeOutMembers => 'Aseta jäsenille aikakatkaisu';
 
   @override
   String get permissionTimeOutMembersDescription =>
-      'Estä jäseniä lähettämästä viestejä, reagoimasta ja liittymästä äänikanaville määräajaksi.';
+      'Estä jäseniä lähettämästä viestejä, reagoimasta ja liittymästä puhekanaville määräajaksi.';
 
   @override
   String get permissionViewChannel => 'Näytä kanava';
@@ -14554,7 +14573,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get permissionUseVoiceActivityDescription =>
-      'Ilman tätä käyttöoikeutta on käytettävä paina ja puhu -toimintoa.';
+      'Ilman tätä lupaa puhetta voi lähettää vain painamalla lähetyspainiketta.';
 
   @override
   String get permissionPrioritySpeaker => 'Prioriteettipuhuja';
@@ -14563,7 +14582,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get permissionMuteMembers => 'Mykistä jäseniä';
 
   @override
-  String get permissionDeafenMembers => 'Mykistä jäsenten äänet';
+  String get permissionDeafenMembers => 'Mykistä jäseniä';
 
   @override
   String get permissionMoveMembers => 'Siirrä jäseniä';
@@ -14573,7 +14592,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Vedä jäseniä kanavien välillä, joihin heillä on pääsy.';
 
   @override
-  String get permissionSetVoiceRegion => 'Määritä puhealue';
+  String get permissionSetVoiceRegion => 'Määritä puhepalvelun alue';
 
   @override
   String get permissionManageThreads => 'Hallitse ketjuja';
@@ -14956,15 +14975,15 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsStickersEmpty => 'Ei mukautettuja tarroja vielä.';
 
   @override
-  String get guildSettingsModerationVerificationTitle => 'Jäsenen vahvistus';
+  String get guildSettingsModerationVerificationTitle => 'Jäsenten vahvistus';
 
   @override
   String get guildSettingsModerationVerificationDescription =>
-      'Valitse, mitä jäsenillä on oltava, ennen kuin he voivat julkaista tai lähettää yksityisviestejä yhteisön jäsenille.';
+      'Valitse, mitä jäseniltä vaaditaan ennen kuin he voivat lähettää viestejä tai lähettää yksityisviestejä yhteisön jäsenille.';
 
   @override
   String get guildSettingsModerationVerificationRolesBypass =>
-      'Jäsenet, joilla on rooli, voivat ohittaa nämä tarkistukset. Julkisissa tiloissa suosittelemme ottamaan vahvistuksen käyttöön.';
+      'Roolin jäsenet voivat ohittaa nämä tarkistukset. Julkisia tiloja varten suosittelemme vahvistuksen käyttöönottoa.';
 
   @override
   String get guildSettingsModerationVerificationDiscoveryNote =>
@@ -14972,15 +14991,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsModerationMatureTitle =>
-      'Aikuisille tarkoitettu sisältö ja sisältövaroitukset';
+      'Kyseenalainen sisältö ja sisältövaroitukset';
 
   @override
   String get guildSettingsModerationMatureSectionDescription =>
       'Määritä kyseenalaisen sisällön merkinnät ja valinnaiset sisältövaroitukset jäsenille.';
 
   @override
-  String get guildSettingsModerationMatureToggle =>
-      'Aikuisille tarkoitettu sisältö';
+  String get guildSettingsModerationMatureToggle => 'Kyseenalainen sisältö';
 
   @override
   String get guildSettingsModerationMatureToggleDescription =>
@@ -14991,14 +15009,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsVerificationNoneDescription =>
-      'Vahvistusta ei tarvita.';
+      'Vahvistusta ei vaadita.';
 
   @override
   String get guildSettingsVerificationLow => 'Matala';
 
   @override
   String get guildSettingsVerificationLowDescription =>
-      'Edellyttää vahvistettua sähköpostiosoitetta.';
+      'Vaatii vahvistetun sähköpostiosoitteen.';
 
   @override
   String get guildSettingsVerificationMedium => 'Keskitaso';
@@ -15012,24 +15030,24 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsVerificationHighDescription =>
-      'Edellyttää kaiken saman kuin keskitaso ja lisäksi vähintään 10 minuutin jäsenyyttä yhteisössä.';
+      'Vaatii kaiken keskiverron lisäksi, että on ollut yhteisön jäsen vähintään 10 minuuttia.';
 
   @override
   String get guildSettingsAuditLogDescription =>
       'Seuraa moderaattorien toimia yhteisössä.';
 
   @override
-  String get guildSettingsAuditLogEmpty => 'Ei vielä lokeja';
+  String get guildSettingsAuditLogEmpty => 'Ei lokeja vielä';
 
   @override
   String get guildSettingsAuditLogEmptyDescription =>
-      'Tässä näkyvät moderointitoimet ja yhteisön muutokset.';
+      'Moderaatiotoimet ja yhteisön muutokset näkyvät täällä.';
 
   @override
   String get guildSettingsAuditLogFilterAllUsers => 'Kaikki käyttäjät';
 
   @override
-  String get guildSettingsAuditLogFilterAllActions => 'Kaikki toiminnot';
+  String get guildSettingsAuditLogFilterAllActions => 'Kaikki toimet';
 
   @override
   String get guildSettingsAuditLogNoReason => 'Syyä ei annettu.';
@@ -15089,19 +15107,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Kanavan ylikirjoitus poistettu';
 
   @override
-  String get auditLogActionMemberKick => 'Jäsen poistettu yhteisöstä';
+  String get auditLogActionMemberKick => 'Jäsen potkittu';
 
   @override
   String get auditLogActionMemberPrune => 'Jäseniä poistettu';
 
   @override
-  String get auditLogActionMemberBanAdd => 'Jäsenelle annettu porttikielto';
+  String get auditLogActionMemberBanAdd => 'Jäsen estetty';
 
   @override
-  String get auditLogActionMemberBanRemove => 'Jäsenen porttikielto poistettu';
+  String get auditLogActionMemberBanRemove => 'Jäsen poistettu estolistalta';
 
   @override
-  String get auditLogActionMemberUpdate => 'Jäsenen tiedot päivitetty';
+  String get auditLogActionMemberUpdate => 'Jäsen päivitetty';
 
   @override
   String get auditLogActionMemberRoleUpdate => 'Jäsenen roolit päivitetty';
@@ -15170,7 +15188,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get auditLogActionMessagePin => 'Viesti kiinnitetty';
 
   @override
-  String get auditLogActionMessageUnpin => 'Viestin kiinnitys poistettu';
+  String get auditLogActionMessageUnpin => 'Viesti irrotettu';
 
   @override
   String auditLogSummaryGuildUpdate(String actor) {
@@ -15698,14 +15716,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsWebhooksLoadFailedDescription =>
-      'Webhookien lataamisessa tapahtui virhe. Yritä uudelleen.';
+      'Verkkokoukkujen latauksessa tapahtui virhe. Yritä uudelleen.';
 
   @override
   String get guildSettingsWebhooksUpdated => 'Webhookit päivitetty';
 
   @override
   String get guildSettingsWebhooksUpdateFailed =>
-      'Webhookien päivitys epäonnistui';
+      'Verkkokoukkujen päivitys epäonnistui';
 
   @override
   String get guildSettingsUnknownChannel => 'Tuntematon kanava';
@@ -15758,7 +15776,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsDiscoveryPendingInfo =>
-      'Hakemuksesi odottaa tarkistusta. Voit edelleen päivittää listauksesi tietoja tai peruuttaa hakemuksen.';
+      'Hakemuksesi odottaa tarkistusta. Voit edelleen päivittää ilmoituksesi tietoja tai peruuttaa hakemuksen.';
 
   @override
   String get guildSettingsDiscoveryCategory => 'Kategoria';
@@ -15815,7 +15833,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsDiscoveryTagErrorTitle =>
-      'Tunnisteen lisääminen epäonnistui';
+      'Tagin lisääminen epäonnistui';
 
   @override
   String guildSettingsDiscoveryTagRequirements(int maxLength) {
@@ -15824,7 +15842,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String guildSettingsDiscoveryTagLimit(int maxTags) {
-    return 'Voit lisätä enintään $maxTags tunnistetta.';
+    return 'Voit lisätä enintään $maxTags tunnisteetta.';
   }
 
   @override
@@ -15834,7 +15852,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsDiscoverySave => 'Tallenna';
 
   @override
-  String get guildSettingsDiscoveryWithdraw => 'Peru hakemus';
+  String get guildSettingsDiscoveryWithdraw => 'Peruuta';
 
   @override
   String get guildSettingsDiscoveryApplicationSent =>
@@ -15886,7 +15904,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildMembersColumnName => 'Nimi';
 
   @override
-  String get guildMembersColumnMemberSince => 'Jäsenenä alkaen';
+  String get guildMembersColumnMemberSince => 'Jäsen alkaen';
 
   @override
   String guildMembersColumnJoinedProduct(String productName) {
@@ -15900,8 +15918,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildMembersColumnRoles => 'Roolit';
 
   @override
-  String get guildMembersFilterMemberSince =>
-      'Suodata jäsenyyden alkamisajan mukaan';
+  String get guildMembersFilterMemberSince => 'Jäsenyyden alkamisaika';
 
   @override
   String get guildMembersFilterJoinedProduct =>
@@ -15985,7 +16002,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildMembersJoinSourceVanityUrl => 'Mukautettu URL-osoite';
 
   @override
-  String get guildMembersJoinSourceBotInvite => 'Bottikutsu';
+  String get guildMembersJoinSourceBotInvite => 'Botin kutsu';
 
   @override
   String get guildMembersJoinSourcePlatformAdmin => 'Alustan ylläpitäjä';
@@ -16035,7 +16052,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesDescription =>
-      'Näytä kaikki tämän yhteisön kutsut. Jos haluat luoda uuden kutsun, siirry kanavalle ja käytä kutsupainiketta.';
+      'Näytä kaikki tämän yhteisön kutsut. Jos haluat luoda uuden kutsun, siirry kanavalle ja käytä kutsu-painiketta.';
 
   @override
   String get guildSettingsInvitesEmpty => 'Ei kutsulinkkejä';
@@ -16067,7 +16084,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesPauseForCommunityTitle =>
-      'Keskeytä tämän yhteisön kutsut';
+      'Keskeytä kutsut tähän yhteisöön';
 
   @override
   String get guildSettingsInvitesEnableForCommunityTitle =>
@@ -16075,11 +16092,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesPauseConfirmDescription =>
-      'Keskeytetäänkö kutsut? Uudet käyttäjät eivät voi liittyä kutsulinkkien kautta, ennen kuin otat ne uudelleen käyttöön. Nykyisiin jäseniin tämä ei vaikuta.';
+      'Keskeytetäänkö kutsut? Uudet käyttäjät eivät voi liittyä kutsulinkkien kautta, ennen kuin otat ne uudelleen käyttöön. Olemassa oleviin jäseniin tämä ei vaikuta.';
 
   @override
   String get guildSettingsInvitesEnableConfirmDescription =>
-      'Otetaanko kutsut käyttöön? Käyttäjät voivat taas liittyä tähän yhteisöön kutsulinkkien kautta.';
+      'Ota kutsut käyttöön? Käyttäjät voivat taas liittyä tähän yhteisöön kutsulinkkien kautta.';
 
   @override
   String get guildSettingsInvitesPause => 'Keskeytä';
@@ -16103,7 +16120,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsInvitesLabelCode => 'Koodi:';
 
   @override
-  String get guildSettingsInvitesLabelUses => 'Käyttökerrat:';
+  String get guildSettingsInvitesLabelUses => 'Käyttää:';
 
   @override
   String get guildSettingsInvitesLabelCreated => 'Luotu:';
@@ -16127,7 +16144,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsInvitesCopyLink => 'Kopioi kutsulinkki';
 
   @override
-  String get guildSettingsInvitesRevoke => 'Mitätöi kutsu';
+  String get guildSettingsInvitesRevoke => 'Peruuta kutsu';
 
   @override
   String get guildSettingsInvitesRevokeFailedTitle =>
@@ -16139,35 +16156,35 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsBansDescription =>
-      'Näytä ja hallinnoi porttikiellettyjä käyttäjiä.';
+      'Näytä ja hallitse estettyjä käyttäjiä.';
 
   @override
-  String get guildSettingsBansSearchHint => 'Hae porttikieltoja';
+  String get guildSettingsBansSearchHint => 'Etsi estoja';
 
   @override
   String get guildSettingsBansEmpty => 'Ei estettyjä käyttäjiä.';
 
   @override
-  String get guildSettingsBanExpiresLabel => 'Vanhenee';
+  String get guildSettingsBanExpiresLabel => 'Päättyy';
 
   @override
   String get guildSettingsBansNoSearchResults =>
-      'Hakua vastaavia porttikieltoja ei löytynyt.';
+      'Ei estettyjä käyttäjiä löytynyt hakuehdoilla.';
 
   @override
-  String get guildSettingsBanDetailsTitle => 'Porttikiellon tiedot';
+  String get guildSettingsBanDetailsTitle => 'Eston tiedot';
 
   @override
   String get guildSettingsBanViewDetails => 'Näytä tiedot';
 
   @override
-  String get guildSettingsBannedOn => 'Porttikielto annettu';
+  String get guildSettingsBannedOn => 'Estetty';
 
   @override
-  String get guildSettingsBannedBy => 'Porttikiellon antaja';
+  String get guildSettingsBannedBy => 'Estänyt';
 
   @override
-  String get guildSettingsRevokeBanTitle => 'Kumoa porttikielto';
+  String get guildSettingsRevokeBanTitle => 'Peruuta esto';
 
   @override
   String guildSettingsRevokeBanDescription(String displayName) {
@@ -16209,7 +16226,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsCategoryPeople => 'Ihmiset';
 
   @override
-  String get guildSettingsOverviewBrandingTitle => 'Brändi';
+  String get guildSettingsOverviewBrandingTitle => 'Brändäys';
 
   @override
   String get guildSettingsOverviewBrandingDescription =>
@@ -16219,15 +16236,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsOverviewBannerUpload => 'Lataa banneri';
 
   @override
-  String get guildSettingsOverviewIdleTitle => 'Toimettomuusasetukset';
+  String get guildSettingsOverviewIdleTitle => 'Lepotila-asetukset';
 
   @override
   String get guildSettingsOverviewIdleDescription =>
       'Määritä AFK-kanava ja aikakatkaisu';
 
   @override
-  String get guildSettingsOverviewSystemTitle =>
-      'Järjestelmä- ja tervetuloviestit';
+  String get guildSettingsOverviewSystemTitle => 'Järjestelmä ja tervetuloa';
 
   @override
   String get guildSettingsOverviewSystemDescription =>
@@ -16238,7 +16254,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewNotificationsLargeGuild =>
-      'Yli 250 hengen yhteisöissä ilmoitusasetukseksi pakotetaan \"vain maininnat\". Alkuperäinen asetuksesi säilytetään ja palautetaan, jos yhteisön jäsenmäärä laskee alle 250:n.';
+      'Yli 250 jäsenen yhteisöt pakotetaan \"vain maininnat\" -asetukseen. Alkuperäinen asetuksesi säilytetään ja palautetaan, jos yhteisön jäsenmäärä laskee alle 250.';
 
   @override
   String get guildSettingsOverviewFlexibleNames =>
@@ -16249,11 +16265,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Piilota yhteisön omistajan kruunu';
 
   @override
-  String get guildSettingsOverviewDetachedBanner => 'Irrotettu banneri';
+  String get guildSettingsOverviewDetachedBanner => 'Erillinen banneri';
 
   @override
   String get guildSettingsOverviewDetachedBannerHint =>
-      'Näyttää bannerin omassa osiossaan yhteisön otsikon alapuolella.';
+      'Näyttää bannerin omassa osiossaan yhteisön otsikon alla.';
 
   @override
   String get guildSettingsOverviewUploadIcon => 'Lataa kuvake';
@@ -16262,19 +16278,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsOverviewRemoveImage => 'Poista';
 
   @override
-  String get guildSettingsOverviewSplashTitle => 'Kutsun taustakuva';
+  String get guildSettingsOverviewSplashTitle => 'Kutsun tausta';
 
   @override
-  String get guildSettingsOverviewEmbedSplashTitle => 'Chatin upotuksen tausta';
+  String get guildSettingsOverviewEmbedSplashTitle => 'Chat-upotuksen tausta';
 
   @override
-  String get guildSettingsOverviewUploadBackground => 'Lataa taustakuva';
+  String get guildSettingsOverviewUploadBackground => 'Lataa tausta';
 
   @override
-  String get guildSettingsOverviewNoCommunityBanner => 'Ei yhteisöbanneria';
+  String get guildSettingsOverviewNoCommunityBanner => 'Ei yhteisöbanneriä';
 
   @override
-  String get guildSettingsOverviewNoInviteBackground => 'Ei kutsun taustakuvaa';
+  String get guildSettingsOverviewNoInviteBackground => 'Ei kutsun taustaa';
 
   @override
   String get guildSettingsOverviewInvitePreviewTitle => 'Esikatselu';
@@ -16299,7 +16315,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsSplashCardAlignment => 'Kortin tasaus';
 
   @override
-  String get guildSettingsSplashAlignmentCenter => 'Keskitetty';
+  String get guildSettingsSplashAlignmentCenter => 'Keskitä';
 
   @override
   String get guildSettingsSplashAlignmentLeft => 'Vasen';
@@ -16309,10 +16325,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsSplashAlignmentHint =>
-      'Näkyy vain leveillä näytöillä.';
+      'Koskee vain leveitä näyttöjä.';
 
   @override
-  String get permissionReadMessageHistory => 'Lue viestihistoriaa';
+  String get permissionReadMessageHistory => 'Lue viestihistoria';
 
   @override
   String guildSettingsOverviewMessageHistoryTitle(String permission) {
@@ -16326,18 +16342,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewMessageHistoryOpen =>
-      'Avaa viestihistorian raja-asetukset';
+      'Avaa viestihistorian raja-arvo';
 
   @override
   String get guildSettingsMessageHistoryThresholdTitle =>
-      'Viestihistorian raja';
+      'Viestihistorian raja-arvo';
 
   @override
   String get guildSettingsMessageHistoryThresholdEnable =>
-      'Ota viestihistorian kynnysarvo käyttöön';
+      'Ota viestihistorian raja-arvo käyttöön';
 
   @override
-  String get guildSettingsMessageHistoryThresholdDate => 'Kynnyspäivämäärä';
+  String get guildSettingsMessageHistoryThresholdDate =>
+      'Raja-arvon päivämäärä';
 
   @override
   String get guildSettingsMessageHistoryThresholdDateHint =>
@@ -16345,11 +16362,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsMessageHistoryThresholdUpdated =>
-      'Viestihistorian raja päivitetty';
+      'Viestihistorian raja-arvo päivitetty';
 
   @override
   String get guildSettingsOverviewFlexibleNamesHint =>
-      'Salli isot kirjaimet ja välilyönnit tekstikanavien nimissä. Jos asetus on pois päältä, nimet rajoitetaan pieniin kirjaimiin ja niissä sallitaan vain väliviivat ja alaviivat.';
+      'Salli isot kirjaimet ja välilyönnit tekstikanavien nimissä. Pois päältä rajoittaa nimet pieniin kirjaimiin, väliviivoihin ja alaviivoihin.';
 
   @override
   String get guildSettingsOverviewHideOwnerCrownHint =>
@@ -16364,17 +16381,17 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Animoituja bannereita varten tarvitaan Animoitu banneri -yhteisöominaisuus.';
 
   @override
-  String get guildSettingsAfkChannel => 'Poissaolokanava';
+  String get guildSettingsAfkChannel => 'AFK / joutilaskaanava';
 
   @override
   String get guildSettingsAfkChannelHint =>
       'Siirrä jäsenet tähän kanavaan, kun he ovat AFK-tilassa.';
 
   @override
-  String get guildSettingsNoAfkChannel => 'Ei poissaolokanavaa';
+  String get guildSettingsNoAfkChannel => 'Ei AFK-kanavaa';
 
   @override
-  String get guildSettingsAfkTimeout => 'Poissaolon aikakatkaisu';
+  String get guildSettingsAfkTimeout => 'AFK-aikakatkaisu';
 
   @override
   String get guildSettingsAfkTimeout1Min => '1 minuutti';
@@ -16414,8 +16431,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Piilottaa liittyviin liittyvät viestit kohdekanavalla.';
 
   @override
-  String get guildSettingsDefaultNotifications =>
-      'Oletusarvoiset ilmoitusasetukset';
+  String get guildSettingsDefaultNotifications => 'Oletusilmoitusasetukset';
 
   @override
   String get guildSettingsNotificationsAll => 'Kaikki viestit';
@@ -16444,7 +16460,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsModerationContentFilterDescription =>
-      'Tarkista viestit automaattisesti sopimattoman sisällön varalta kanavilla, joita ei ole merkitty aikuisille tarkoitetuksi sisällöksi.';
+      'Tarkista automaattisesti viestit arkaluontoisen sisällön varalta kanavilla, joita ei ole merkitty kypsälle sisällölle.';
 
   @override
   String get guildSettingsModerationContentFilterDiscoveryNote =>
@@ -16455,11 +16471,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentFilterOffDescription =>
-      'Anna yhteisön valvoa itse itseään';
+      'Anna yhteisön itse moderoida';
 
   @override
   String get guildSettingsContentFilterNoRole =>
-      'Suodata jäsenet, joilla ei ole roolia';
+      'Suodata jäsenet ilman rooleja';
 
   @override
   String get guildSettingsContentFilterNoRoleDescription =>
@@ -16470,7 +16486,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentFilterAllDescription =>
-      'Paras suoja perheystävällisille tiloille';
+      'Maksimaalinen suojaus perheystävällisille tiloille';
 
   @override
   String get guildSettingsContentWarningToggle => 'Näytä sisältövaroitus';
@@ -16484,7 +16500,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentWarningTextPlaceholder =>
-      'Sisältää arkaluonteista sisältöä.';
+      'Tämä sisältää arkaluontoista sisältöä.';
 
   @override
   String get guildSettingsModeration2faTitle => '2FA-vaatimus';
@@ -16495,14 +16511,14 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsModeration2faSwitchLabel =>
-      'Vaadi 2FA moderointitoimiin';
+      'Vaadi 2FA moderointitoimintoihin';
 
   @override
   String get guildSettingsModeration2faEnableFirstTooltip =>
-      'Ota kaksivaiheinen todennus käyttöön tililläsi muuttaaksesi tätä asetusta';
+      'Ota käyttöön 2FA tililläsi muuttaaksesi tätä asetusta';
 
   @override
-  String get guildSettingsEmojiSearchHint => 'Hae emojeita';
+  String get guildSettingsEmojiSearchHint => 'Etsi emojeita';
 
   @override
   String get guildSettingsEmojiUploadTitle => 'Lataa emoji';
@@ -16528,7 +16544,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String guildSettingsEmojiUploadRequirements(String maxSize) {
-    return 'Emojien nimissä on oltava vähintään 2 merkkiä, ja niissä voi käyttää kirjaimia, numeroita ja alaviivoja. Emojien koon on oltava alle $maxSize. Staattiset kuvat skaalataan automaattisesti kokoon 128x128 pikseliä ja pakataan. Animoitujen emojien ja SVG-kuvien on mahduttava kokorajaan sellaisenaan.';
+    return 'Emoji-nimien tulee olla vähintään 2 merkkiä pitkiä, ja niissä voidaan käyttää kirjaimia, numeroita ja alaviivoja. Emojien koko saa olla enintään $maxSize. Staattiset kuvat muokataan automaattisesti kokoon 128x128 pikseliä ja pakataan. Animoitujen emojien ja SVG-kuvien on oltava valmiiksi määritellyn koon mukaisia.';
   }
 
   @override
@@ -16573,11 +16589,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsEmojiRenameFailedTitle =>
-      'Emojin uudelleennimeäminen epäonnistui';
+      'Hymiön nimeäminen epäonnistui';
 
   @override
   String get guildSettingsEmojiDeleteFailedTitle =>
-      'Emojin poistaminen epäonnistui';
+      'Hymiön poistaminen epäonnistui';
 
   @override
   String get guildSettingsCloneEmojiTitle => 'Salli muiden kloonata emojisi';
@@ -16618,10 +16634,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get guildSettingsStickersSearchHint => 'Hae tarroja';
+  String get guildSettingsStickersSearchHint => 'Etsi tarroja';
 
   @override
-  String get guildSettingsStickerSlotsTitle => 'Tarrapaikat';
+  String get guildSettingsStickerSlotsTitle => 'Tarratilat';
 
   @override
   String get guildSettingsStickerUploadTitle => 'Lataa tarra';
@@ -16641,7 +16657,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get guildSettingsStickersLoadFailedTitle =>
-      'Tarrojen lataus epäonnistui';
+      'Tarragallerian lataus epäonnistui';
 
   @override
   String get guildSettingsStickersLoadFailedBody =>
@@ -16657,7 +16673,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String guildSettingsStickerUploadRequirements(String maxSize) {
-    return 'Tarrat tallennetaan kokoon 320x320 pikseliä, ja niiden koon on oltava alle $maxSize. Staattiset kuvat skaalataan ja pakataan automaattisesti. Animoitujen tarrojen ja SVG-kuvien on mahduttava kokorajaan sellaisenaan.';
+    return 'Tarrat tallennetaan kokoon 320x320 pikseliä, ja niiden koko saa olla enintään $maxSize. Staattiset kuvat muokataan automaattisesti ja pakataan. Animoitujen tarrojen ja SVG-kuvien on oltava valmiiksi määritellyn koon mukaisia.';
   }
 
   @override
@@ -16670,7 +16686,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get guildSettingsStickerNameLabel => 'Nimi';
 
   @override
-  String get guildSettingsStickerNameHint => 'Mahtava tarrani';
+  String get guildSettingsStickerNameHint => 'Upea tarra';
 
   @override
   String get guildSettingsStickerDescriptionLabel => 'Kuvaus';
@@ -16729,7 +16745,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   }
 
   @override
-  String get guildSettingsBannedUsersTitle => 'Porttikielletyt käyttäjät';
+  String get guildSettingsBannedUsersTitle => 'Estetyt käyttäjät';
 
   @override
   String get guildSettingsInvitesTableInviter => 'Kutsuja';
@@ -16765,24 +16781,24 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get createDmNewMessage => 'Uusi viesti';
 
   @override
-  String get createDmSelectFriends => 'Valitse kavereita';
+  String get createDmSelectFriends => 'Valitse ystäviä';
 
   @override
   String get createDmChooseFriendsSubtitle =>
-      'Valitse kaverit, joille lähetät viestin.';
+      'Valitse ystävät, joille lähetät viestin.';
 
   @override
-  String get createDmSearchFriends => 'Hae kavereita';
+  String get createDmSearchFriends => 'Hae ystäviä';
 
   @override
-  String get createDmNoFriendsFound => 'Yhtään kaveria ei löytynyt';
+  String get createDmNoFriendsFound => 'Yhtään ystävää ei löytynyt';
 
   @override
   String get createDmNoFriendsYet => 'Sinulla ei ole vielä yhtään kaveria';
 
   @override
   String get createDmClaimToStartDms =>
-      'Viimeistele tilisi rekisteröinti, jotta voit aloittaa yksityisviestit.';
+      'Lunasta tilisi aloittaaksesi yksityisviestit.';
 
   @override
   String get createDmVerifyToStartDms =>
@@ -16844,17 +16860,17 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Et voi lähettää viestiä tälle käyttäjälle';
 
   @override
-  String get createDmUnaddableNotFriends => 'Ei kaveriluettelossasi';
+  String get createDmUnaddableNotFriends => 'Ei kaverilistallasi';
 
   @override
   String get createDmUnaddableGroupDisabled =>
-      'Ei salli lisäämistä ryhmäkeskusteluihin';
+      'Ei voi lisätä ryhmäkeskusteluihin';
 
   @override
   String get dmListMessagesTitle => 'Viestit';
 
   @override
-  String get dmListDirectMessagesTitle => 'Yksityisviestit';
+  String get dmListDirectMessagesTitle => 'Suorat viestit';
 
   @override
   String get dmListFriendsButton => 'Kaverit';
@@ -16878,7 +16894,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get keybindSectionChat => 'Keskustelu';
 
   @override
-  String get keybindSectionVoiceAndVideo => 'Ääni ja video';
+  String get keybindSectionVoiceAndVideo => 'Puhelut';
 
   @override
   String get keybindSectionMisc => 'Muut';
@@ -16896,7 +16912,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get keybindActionFocusTextarea => 'Kohdista tekstikenttä';
 
   @override
-  String get keybindActionSwitchCommunities => 'Vaihda yhteisöjen välillä';
+  String get keybindActionSwitchCommunities => 'Vaihda yhteisöä';
 
   @override
   String get keybindActionSwitchChannels => 'Vaihda kanavien välillä';
@@ -16961,20 +16977,20 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Siirry kahdeksanteen yhteisöön';
 
   @override
-  String get keybindActionToggleQuickSwitcher => 'Avaa tai sulje pikahaku';
+  String get keybindActionToggleQuickSwitcher => 'Vaihda pikahaku päälle/pois';
 
   @override
   String get keybindActionCreateOrJoinCommunity =>
       'Luo yhteisö tai liity sellaiseen';
 
   @override
-  String get keybindActionStartDragAndDrop => 'Aloita vedä ja pudota -toiminto';
+  String get keybindActionStartDragAndDrop => 'Aloita raahaus ja pudotus';
 
   @override
   String get keybindActionMove => 'Siirrä';
 
   @override
-  String get keybindActionDropItem => 'Pudota kohde';
+  String get keybindActionDropItem => 'Pudota esine';
 
   @override
   String get keybindActionCancel => 'Peruuta';
@@ -16989,11 +17005,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get keybindActionStartGroupDm => 'Aloita ryhmäkeskustelu';
 
   @override
-  String get keybindActionTogglePinnedMessages =>
-      'Näytä tai piilota kiinnitetyt viestit';
+  String get keybindActionTogglePinnedMessages => 'Vaihda kiinnitetyt viestit';
 
   @override
-  String get keybindActionToggleInbox => 'Avaa tai sulje Saapuneet';
+  String get keybindActionToggleInbox => 'Vaihda Saapuneet-näkymää';
 
   @override
   String get keybindActionMarkTopInboxRead =>
@@ -17005,19 +17020,19 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get keybindActionToggleMemberList =>
-      'Näytä tai piilota jäsenluettelo tai äänichat';
+      'Vaihda jäsenluettelon tai äänichatin näyttöä';
 
   @override
   String get keybindActionToggleEmojiPicker => 'Avaa tai sulje emojivalitsin';
 
   @override
-  String get keybindActionToggleGifPicker => 'Avaa tai sulje GIF-valitsin';
+  String get keybindActionToggleGifPicker => 'Avaa/sulje GIF-valitsin';
 
   @override
-  String get keybindActionToggleStickerPicker => 'Avaa tai sulje tarravalitsin';
+  String get keybindActionToggleStickerPicker => 'Avaa/sulje tarratyökalu';
 
   @override
-  String get keybindActionScrollChatUp => 'Vieritä keskustelua ylös';
+  String get keybindActionScrollChatUp => 'Vieritä keskustelua ylöspäin';
 
   @override
   String get keybindActionScrollChatDown => 'Vieritä keskustelua alas';
@@ -17036,8 +17051,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get keybindActionCopyChannelLink => 'Kopioi kanavalinkki';
 
   @override
-  String get keybindActionToggleSavedMedia =>
-      'Näytä tai piilota tallennettu media';
+  String get keybindActionToggleSavedMedia => 'Vaihda tallennettu media';
 
   @override
   String get keybindActionSendVoiceMessage => 'Lähetä ääniviesti';
@@ -17050,10 +17064,10 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get keybindActionStartDmCall =>
-      'Aloita puhelu yksityisviestissä tai ryhmäkeskustelussa';
+      'Aloita puhelu yksityis- tai ryhmäkeskustelussa';
 
   @override
-  String get keybindActionToggleSoundboard => 'Avaa tai sulje äänitaulu';
+  String get keybindActionToggleSoundboard => 'Vaihda äänipöydän tilaa';
 
   @override
   String get keybindActionToggleCompactCallView =>
@@ -18520,7 +18534,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get appLockSettingDescription =>
-      'Fluxer asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
+      'echowire asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
 
   @override
   String get appLockTimeoutLabel => 'Lock after';
@@ -18551,7 +18565,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get appLockTurnOffConfirmBody =>
-      'Fluxer will open without asking for your PIN.';
+      'echowire will open without asking for your PIN.';
 
   @override
   String get appLockEnterCurrentPinTitle => 'Enter your PIN';
@@ -18580,7 +18594,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Too many attempts. Wait before trying again.';
 
   @override
-  String get appLockUnlockTitle => 'Unlock Fluxer';
+  String get appLockUnlockTitle => 'Unlock echowire';
 
   @override
   String appLockUnlockSubtitlePin(int digits) {
@@ -18606,7 +18620,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
       'Every account on this device will be signed out and app lock will be turned off.';
 
   @override
-  String get appLockBiometricReason => 'Unlock Fluxer';
+  String get appLockBiometricReason => 'Unlock echowire';
 
   @override
   String get appLockPinFieldLabel => 'PIN';
@@ -18651,7 +18665,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   String get appLockChangePinButton => 'Change PIN';
 
   @override
-  String get appLockRowDescription => 'Require a PIN to open Fluxer';
+  String get appLockRowDescription => 'Require a PIN to open echowire';
 
   @override
   String appLockRowDescriptionEnabled(String duration) {
@@ -18660,11 +18674,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get appLockRowDescriptionEnabledImmediately =>
-      'On. Locks as soon as you leave Fluxer.';
+      'On. Locks as soon as you leave echowire.';
 
   @override
   String appLockRowDescriptionWithBiometric(String method) {
-    return 'Require a PIN or $method to open Fluxer';
+    return 'Require a PIN or $method to open echowire';
   }
 
   @override
@@ -19368,7 +19382,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get operatorPassWallReleaseListDescription =>
-      'Each yearly list goes into the notes of a Fluxer release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
+      'Each yearly list goes into the notes of an echowire release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
 
   @override
   String get operatorPassLabsTitle => 'Fluxer Labs';
@@ -19394,6 +19408,49 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
   @override
   String get operatorPassUpdateFailed =>
       'Couldn\'t update your Operator Pass settings.';
+
+  @override
+  String get advancedPerformanceReportingSectionDescription =>
+      'Help improve echowire by sharing anonymous crash and performance data.';
+
+  @override
+  String get advancedPerformanceReportingDescription =>
+      'All reported data is anonymous and is sent only to echowire\'s own monitoring service — no third-party providers are used.';
+
+  @override
+  String get captchaTitle => 'Varmista, että olet ihminen';
+
+  @override
+  String get captchaDescription =>
+      'Meidän on varmistettava, ettet ole botti. Suorita vahvistus alla.';
+
+  @override
+  String get captchaSwitchToHcaptcha => 'Ongelmia? Kokeile hCaptchaa';
+
+  @override
+  String get captchaSwitchToTurnstile => 'Kokeile Turnstilea';
+
+  @override
+  String get phoneCaptchaRequired =>
+      'Selaimen tarkistus vaaditaan ennen puhelinnumeron vahvistamista. Yritä uudelleen kirjautumissivulta tai ota yhteyttä tukeen.';
+
+  @override
+  String get advancedSettingShowNekoKeywordCat => 'Kissa';
+
+  @override
+  String get advancedSettingShowNekoKeywordNeko => 'Neko';
+
+  @override
+  String get threadsAddMember => 'Add member';
+
+  @override
+  String get threadsAddMemberSearchLabel => 'Search members';
+
+  @override
+  String get threadsAddMemberNoResults => 'No members match that search.';
+
+  @override
+  String get threadsMemberAddedToast => 'Member added';
 
   @override
   String get macPermissionMicrophone => 'Microphone';
@@ -20652,7 +20709,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get stageJoinClientUnsupported =>
-      'This stage can\'t be joined from this connection yet. Restart Fluxer and try again.';
+      'This stage can\'t be joined from this connection yet. Restart echowire and try again.';
 
   @override
   String get channelTypeStage => 'Stage';
@@ -23471,11 +23528,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesMissingFolder =>
-      'Fluxer can\'t find the folder. Reconnect the drive or choose another folder.';
+      'echowire can\'t find the folder. Reconnect the drive or choose another folder.';
 
   @override
   String get favoriteItemsCopiesNoPermission =>
-      'Fluxer isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
+      'echowire isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
 
   @override
   String get favoriteItemsCopiesOtherAccount =>
@@ -23512,7 +23569,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesTextPhone =>
-      'Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+      'echowire saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
 
   @override
   String get favoriteItemsCopiesTurnedOffPhone =>
@@ -23528,7 +23585,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesSaveFailedPhone =>
-      'Fluxer couldn\'t save copies on this phone. Try again.';
+      'echowire couldn\'t save copies on this phone. Try again.';
 
   @override
   String favoriteItemsRestoreMismatchPhone(String name) {
@@ -23556,7 +23613,7 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesText =>
-      'Fluxer saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+      'echowire saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
 
   @override
   String get favoriteItemsCopiesTurnedOff =>
@@ -23809,11 +23866,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsImportUnreadable =>
-      'That file can\'t be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt).';
+      'That file can\'t be read. Choose a echowire favorites archive (.zip) or a list of links (.txt).';
 
   @override
   String get favoriteItemsImportNewer =>
-      'This archive was made by a newer version of Fluxer. Update the app and try again.';
+      'This archive was made by a newer version of echowire. Update the app and try again.';
 
   @override
   String get favoriteItemsExportCancelled => 'Export cancelled';
@@ -23844,4 +23901,16 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeywordRestore => 'Restore';
+
+  @override
+  String get ageRangeUnlockBodyGoogle =>
+      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Google Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+
+  @override
+  String get storePlutoniumTagFootnote =>
+      'You can only pick a tag that nobody else with the same username already has. Usernames aren\'t case sensitive, so Mina#4821 and mina#4821 count as the same. The #0000 tag is reserved for echowire Visionary members.';
+
+  @override
+  String get storePlutoniumHighlightsLead =>
+      'Subscribing funds echowire and unlocks';
 }

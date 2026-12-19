@@ -2473,7 +2473,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "התאמה אישית של הבאנר, צבע ההדגשה והביוגרפיה לכל קהילה בנפרד דורשת Plutonium. כינוי, תמונת פרופיל וכינויי גוף בקהילה זמינים בחינם לכולם. תמונות פרופיל מונפשות דורשות Plutonium.",
+    "perGuildPremiumUpsellText": "התאמה אישית של הבאנר, צבע ההדגשה והביוגרפיה לכל קהילה בנפרד דורשת Reverb. כינוי, תמונת פרופיל וכינויי גוף בקהילה זמינים בחינם לכולם. תמונות פרופיל מונפשות דורשות Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

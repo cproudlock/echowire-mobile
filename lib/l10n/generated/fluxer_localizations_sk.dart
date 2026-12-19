@@ -88,14 +88,14 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get instanceUnavailableBody =>
-      'Fluxer keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
+      'echowire keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
 
   @override
   String get instanceMaintenanceTitle => 'Down for maintenance';
 
   @override
   String instanceMaintenanceBody(String domain) {
-    return '$domain is undergoing maintenance. Fluxer reconnects on its own once it\'s back.';
+    return '$domain is undergoing maintenance. echowire reconnects on its own once it\'s back.';
   }
 
   @override
@@ -117,7 +117,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get gatewayOfflineToast =>
-      'You\'re offline. Fluxer reconnects when you\'re back online.';
+      'You\'re offline. echowire reconnects when you\'re back online.';
 
   @override
   String get sessionExpiredToast =>
@@ -1245,7 +1245,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get giftVisionaryCannotRedeemMessage =>
-      'Visionary accounts can\'t redeem Plutonium gifts. Copy the link to share it with a friend instead.';
+      'Visionary accounts can\'t redeem Reverb gifts. Copy the link to share it with a friend instead.';
 
   @override
   String get giftCopyLink => 'Copy gift link';
@@ -1832,7 +1832,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String emojiPlutoniumUpsellText(String emojiCount, String communityCount) {
-    return 'Unlock $emojiCount from $communityCount with Plutonium.';
+    return 'Unlock $emojiCount from $communityCount with Reverb.';
   }
 
   @override
@@ -1907,7 +1907,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String externalLinkWarningLeaving(String productName) {
-    return 'You are about to leave $productName';
+    return 'You are about to leave echowire';
   }
 
   @override
@@ -1983,11 +1983,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get animatedAvatarsRequirePlutonium =>
-      'Animated avatars require Plutonium';
+      'Animated avatars require Reverb';
 
   @override
   String get animatedBannersRequirePlutonium =>
-      'Animated banners require Plutonium';
+      'Animated banners require Reverb';
 
   @override
   String get animatedAvifNotSupported => 'Animated AVIF not supported';
@@ -2058,23 +2058,23 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String customTagTemporaryBodyWithDate(String date) {
-    return 'Your custom 4-digit tag is only available while your Plutonium subscription is active. When your subscription expires on $date, your tag will revert to a randomly assigned number after a 3-day grace period.';
+    return 'Your custom 4-digit tag is only available while your Reverb subscription is active. When your subscription expires on $date, your tag will revert to a randomly assigned number after a 3-day grace period.';
   }
 
   @override
   String get customTagTemporaryBody =>
-      'Your custom 4-digit tag is only available while your Plutonium subscription is active. When your subscription expires, your tag will revert to a randomly assigned number after a 3-day grace period.';
+      'Your custom 4-digit tag is only available while your Reverb subscription is active. When your subscription expires, your tag will revert to a randomly assigned number after a 3-day grace period.';
 
   @override
   String get iUnderstandContinue => 'I understand, continue';
 
   @override
   String get premiumWarningPendingDiscriminator =>
-      'If you save this username, your custom 4-digit tag will revert to a random number when your Plutonium subscription ends. If your subscription fails to renew, you\'ll have a 3-day grace period before the tag changes.';
+      'If you save this username, your custom 4-digit tag will revert to a random number when your Reverb subscription ends. If your subscription fails to renew, you\'ll have a 3-day grace period before the tag changes.';
 
   @override
   String premiumWarningActiveDiscriminator(String discriminator) {
-    return 'Your custom 4-digit tag (#$discriminator) is active while your Plutonium subscription is active. If your subscription ends or fails to renew after a 3-day grace period, your tag will revert to a random number.';
+    return 'Your custom 4-digit tag (#$discriminator) is active while your Reverb subscription is active. If your subscription ends or fails to renew after a 3-day grace period, your tag will revert to a random number.';
   }
 
   @override
@@ -2110,7 +2110,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String customizeTagWithPlutoniumTooltip(String discriminator) {
-    return 'Customize your 4-digit tag (#$discriminator) to your liking with Plutonium';
+    return 'Customize your 4-digit tag (#$discriminator) to your liking with Reverb';
   }
 
   @override
@@ -2118,7 +2118,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String customTagSubscriptionWarning(String discriminator) {
-    return 'Your custom tag (#$discriminator) is tied to your Plutonium subscription and will revert to a random tag if it expires.';
+    return 'Your custom tag (#$discriminator) is tied to your Reverb subscription and will revert to a random tag if it expires.';
   }
 
   @override
@@ -2216,30 +2216,30 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
       'Shown only when your Visionary badge is visible and not masked.';
 
   @override
-  String get plutoniumBadgePrivacyTitle => 'Plutonium badge privacy';
+  String get plutoniumBadgePrivacyTitle => 'Reverb Badge Privacy';
 
   @override
   String get plutoniumBadgePrivacyDescription =>
-      'Control how your Plutonium badge is displayed to others';
+      'Control how your Reverb badge is displayed to others';
 
   @override
-  String get hidePlutoniumBadgeLabel => 'Hide Plutonium badge entirely';
+  String get hidePlutoniumBadgeLabel => 'Hide Reverb badge entirely';
 
   @override
   String get hidePlutoniumBadgeDescription =>
-      'Completely hide your Plutonium badge from other users';
+      'Completely hide your Reverb badge from other users';
 
   @override
-  String get hidePlutoniumPurchaseDate => 'Hide Plutonium purchase date';
+  String get hidePlutoniumPurchaseDate => 'Hide Reverb purchase date';
 
   @override
   String hidePlutoniumPurchaseDateWithDate(String date) {
-    return 'Hide Plutonium purchase date ($date)';
+    return 'Hide Reverb purchase date ($date)';
   }
 
   @override
   String get hidePurchaseDateDescription =>
-      'Remove when you first bought Plutonium from your badge';
+      'Remove when you first bought Reverb from your badge';
 
   @override
   String get maskVisionaryAsSubscription => 'Mask Visionary as subscription';
@@ -2280,17 +2280,17 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get avatarDescriptionNonPremium =>
-      'JPEG, PNG, WebP. Max 10MB. Recommended: 512×512px. Animated avatars (GIF) require Plutonium.';
+      'JPEG, PNG, WebP. Max 10MB. Recommended: 512×512px. Animated avatars (GIF) require Reverb.';
 
   @override
   String get bannerPlutoniumUpsell =>
       'Customize your profile with a static or animated banner image to make it stand out.';
 
   @override
-  String get getPlutonium => 'Get Plutonium';
+  String get getPlutonium => 'Get Reverb';
 
   @override
-  String get plutoniumNotAvailableTitle => 'Plutonium';
+  String get plutoniumNotAvailableTitle => 'Reverb';
 
   @override
   String get plutoniumNotSoldHere =>
@@ -2304,7 +2304,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String profilePreviewMemberSince(String productName) {
-    return '$productName member since';
+    return 'echowire Member Since';
   }
 
   @override
@@ -2332,7 +2332,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get perGuildPremiumUpsellText =>
-      'Customizing your banner, accent color, and bio for individual communities requires Plutonium. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Plutonium.';
+      'Customizing your banner, accent color, and bio for individual communities requires Reverb. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Reverb.';
 
   @override
   String get avatarModeInherit => 'Use global profile';
@@ -2427,7 +2427,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String securityLoginEmailSectionDescription(String productName) {
-    return 'Manage the email address you use to sign in to $productName';
+    return 'Manage the email address you use to sign in to echowire';
   }
 
   @override
@@ -2991,7 +2991,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String authorizedAppsDescription(String productName) {
-    return 'These applications have been granted access to your $productName account.';
+    return 'These applications have been granted access to your echowire account.';
   }
 
   @override
@@ -3385,22 +3385,22 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String userProfileStaffBadgeTooltip(String productName) {
-    return '$productName Staff';
+    return 'echowire Staff';
   }
 
   @override
   String userProfileCtpBadgeTooltip(String productName) {
-    return '$productName Community Team';
+    return 'echowire Community Team';
   }
 
   @override
   String userProfilePartnerBadgeTooltip(String productName) {
-    return '$productName Partner';
+    return 'echowire Partner';
   }
 
   @override
   String userProfileBugHunterBadgeTooltip(String productName) {
-    return '$productName Bug Hunter';
+    return 'echowire Bug Hunter';
   }
 
   @override
@@ -3413,7 +3413,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String userProfileVisionaryBadgeTooltip(String productName) {
-    return '$productName Visionary';
+    return 'echowire Visionary';
   }
 
   @override
@@ -3421,7 +3421,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
     String productName,
     String date,
   ) {
-    return '$productName Visionary since $date';
+    return 'echowire Visionary since $date';
   }
 
   @override
@@ -4583,30 +4583,38 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get matureContentAppLockedBody =>
-      '18+ content is off on iPhone and iPad. To view communities and channels marked 18+ here, open Fluxer on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".';
+      '18+ content is off on iPhone and iPad. To view communities and channels marked 18+ here, open echowire on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".';
 
   @override
   String get matureMessageHiddenPreview => 'Message in an 18+ channel';
 
   @override
   String get ageRangeUnderMinimumTitle =>
-      'Fluxer isn\'t available on this account';
+      'echowire isn\'t available on this account';
 
   @override
   String get ageRangeUnderMinimumBody =>
-      'The age range shared by your Apple Account is under 13. Fluxer is only for people aged 13 and over.';
+      'The age range shared by your Apple Account is under 13. echowire is only for people aged 13 and over.';
 
   @override
   String get ageRangeUnderMinimumBodyGoogle =>
-      'The age range shared by your Google Account is under 13. Fluxer is only for people aged 13 and over.';
+      'The age range shared by your Google Account is under 13. echowire is only for people aged 13 and over.';
+
+  @override
+  String get ageRangeUnlockBody =>
+      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Apple Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get ageRangeUnlockUnderAdult =>
-      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
+      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
 
   @override
   String get ageRangeUnlockUnderAdultGoogle =>
-      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
+      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
+
+  @override
+  String get ageRangeUnlockFailed =>
+      'echowire couldn\'t unlock mature content. Please try again later.';
 
   @override
   String get matureMediaBlurSkipTitle =>
@@ -4614,11 +4622,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipBody =>
-      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get matureMediaBlurSkipBodyGoogle =>
-      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get matureMediaBlurSkipHelpLink => 'Learn more about 18+ content';
@@ -4628,15 +4636,15 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipFailed =>
-      'Fluxer couldn\'t use your age range. Please try again later.';
+      'echowire couldn\'t use your age range. Please try again later.';
 
   @override
   String get matureMediaBlurSkipSourceNotVerified =>
-      'Google hasn\'t verified the age on your Google Account, so Fluxer can\'t use it to skip the blur. You can still tap each image or video to show it.';
+      'Google hasn\'t verified the age on your Google Account, so echowire can\'t use it to skip the blur. You can still tap each image or video to show it.';
 
   @override
   String get matureMediaBlurSkipInstallFromPlayHint =>
-      'Sharing the age range on your Google Account needs the copy of Fluxer from Google Play.';
+      'Sharing the age range on your Google Account needs the copy of echowire from Google Play.';
 
   @override
   String get matureMediaBlurSkipFinishInPlayHint =>
@@ -4647,7 +4655,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get ageRangeUnlockDateOfBirthRequired =>
-      'Your account needs a date of birth before Fluxer can use your age range.';
+      'Your account needs a date of birth before echowire can use your age range.';
 
   @override
   String get matureContentProceedButton => 'Proceed';
@@ -4684,7 +4692,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get sensitiveContentAppLockedHint =>
-      'To choose \"Show\" here, open Fluxer on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".';
+      'To choose \"Show\" here, open echowire on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".';
+
+  @override
+  String get sensitiveContentInstallFromPlayHint =>
+      'Unlocking mature content with your Google Account needs the copy of echowire from Google Play.';
 
   @override
   String chatUploadingAttachmentsSummary(int count) {
@@ -4712,7 +4724,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String connectionsDescription(String productName) {
-    return 'Link external accounts and domains to your $productName profile. Verified connections will be displayed on your profile for others to see.';
+    return 'Link external accounts and domains to your echowire profile. Verified connections will be displayed on your profile for others to see.';
   }
 
   @override
@@ -5296,7 +5308,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String lookAndFeelCollapseDMsDescription(String productName) {
-    return 'When enabled, unread DMs in the community list are collapsed into a folder on the $productName button. Click the $productName button while on the DMs page to expand or collapse the folder.';
+    return 'When enabled, unread DMs in the community list are collapsed into a folder on the echowire button. Click the echowire button while on the DMs page to expand or collapse the folder.';
   }
 
   @override
@@ -5638,7 +5650,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String messagesMediaDisplayInlineAttachmentLabel(String productName) {
-    return 'When uploaded directly to $productName';
+    return 'When uploaded directly to echowire';
   }
 
   @override
@@ -10212,7 +10224,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
   String get userSettingsNavSecurityLogin => 'Security & login';
 
   @override
-  String get userSettingsNavFluxerPlutonium => 'Fluxer Plutonium';
+  String get userSettingsNavFluxerPlutonium => 'echowire Reverb';
 
   @override
   String get userSettingsNavGiftsAndCodes => 'Gifts';
@@ -10222,14 +10234,14 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get giftSettingsClaimAccountDescription =>
-      'Claim your account to redeem or manage Plutonium gift codes.';
+      'Claim your account to redeem or manage Reverb gift codes.';
 
   @override
   String get giftSettingsRedeemTitle => 'Redeem a gift';
 
   @override
   String get giftSettingsRedeemDescription =>
-      'Enter a gift code to redeem Plutonium for your account.';
+      'Enter a gift code to redeem Reverb for your account.';
 
   @override
   String get giftSettingsRedeemPlaceholder => 'Enter gift code…';
@@ -10239,24 +10251,24 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get giftSettingsRedeemSuccess =>
-      'Gift redeemed successfully. Enjoy your Plutonium.';
+      'Gift redeemed successfully. Enjoy your Reverb.';
 
   @override
   String get giftSettingsPurchasedTitle => 'Purchased gifts';
 
   @override
   String get giftSettingsPurchasedDescription =>
-      'Manage your purchased Plutonium gift codes. Share the gift URL with someone special or redeem it for yourself!';
+      'Manage your purchased Reverb gift codes. Share the gift URL with someone special or redeem it for yourself!';
 
   @override
   String get giftSettingsEmptyTitle => 'No gifts yet';
 
   @override
   String get giftSettingsEmptyDescription =>
-      'Buy a Plutonium gift from the Plutonium tab to share with friends.';
+      'Buy a Reverb gift from the Reverb tab to share with friends.';
 
   @override
-  String get giftSettingsGoToPlutonium => 'Go to Plutonium';
+  String get giftSettingsGoToPlutonium => 'Go to Reverb';
 
   @override
   String get giftSettingsLoadFailedTitle => 'Failed to load gift inventory';
@@ -10820,13 +10832,20 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get premiumScrollPrompt =>
-      'Scroll down to view all the perks included with Plutonium';
+      'Scroll down to view all the perks included with Reverb';
 
   @override
-  String get premiumFreeVsPlutonium => 'Free vs Plutonium';
+  String get premiumFreeVsPlutonium => 'Free vs Reverb';
 
   @override
   String get premiumFreeColumn => 'Free';
+
+  @override
+  String get premiumGiftSectionTitle => 'Gift Reverb';
+
+  @override
+  String get premiumGiftSectionDescription =>
+      'Share the Reverb experience with your friends by purchasing a gift subscription.';
 
   @override
   String get premiumGiftBannerOne =>
@@ -10982,7 +11001,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get premiumCompletePaymentBody =>
-      'You are now navigating to Stripe to complete the payment. Return to Fluxer once you\'ve completed it.';
+      'You are now navigating to Stripe to complete the payment. Return to echowire once you\'ve completed it.';
 
   @override
   String get premiumChoosePaymentMethodTitle => 'Choose payment method';
@@ -11024,7 +11043,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get premiumExistingSubscriptionBody =>
-      'We found an existing Fluxer Plutonium subscription for this account. Manage it in the secure billing portal to update payment details or check renewal status. If you just paid, wait a minute and reopen this page.';
+      'We found an existing Reverb subscription for this account. Manage it in the secure billing portal to update payment details or check renewal status. If you just paid, wait a minute and reopen this page.';
 
   @override
   String get premiumPurchasesDisabledTitle => 'Purchases unavailable';
@@ -11040,11 +11059,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get premiumClaimAccountToPurchase =>
-      'Claim your account to purchase Fluxer Plutonium.';
+      'Claim your account to purchase Reverb.';
 
   @override
   String get premiumVerifyEmailToPurchase =>
-      'You need to verify your email before you can purchase Fluxer Plutonium.';
+      'You need to verify your email before you can purchase Reverb.';
 
   @override
   String get premiumPerkCommunities => 'Communities';
@@ -11087,6 +11106,9 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get storePlutoniumManageHeading => 'Your subscription';
+
+  @override
+  String get storePlutoniumCompareTitle => 'Compare Free and Reverb';
 
   @override
   String get storePlutoniumCompareProfile =>
@@ -11142,6 +11164,10 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get storePlutoniumLearnVisionary => 'Learn more about Visionary.';
+
+  @override
+  String get storePlutoniumDonatePrompt =>
+      'Just want to support echowire\'s open source development? ';
 
   @override
   String premiumPageSummaryLead(String productName) {
@@ -11207,11 +11233,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get storePlutoniumAlreadySubscribed =>
-      'You already have a Fluxer Plutonium subscription.';
+      'You already have an echowire Reverb subscription.';
 
   @override
   String get storePlutoniumOwnedByOtherAccount =>
-      'The Apple Account on this device already pays for Plutonium on a different Fluxer account.';
+      'The Apple Account on this device already pays for Plutonium on a different echowire account.';
 
   @override
   String get storePlutoniumClaimFailedTitle => 'Plutonium wasn\'t added';
@@ -11222,7 +11248,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get storePlutoniumWaiting =>
-      'Purchase received. Plutonium will show here once it activates.';
+      'Purchase received. Reverb will show here once it activates.';
 
   @override
   String get storePlutoniumApprovalPending =>
@@ -11310,10 +11336,10 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get premiumPageAboutCompany =>
-      'Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won\'t take any. Fluxer is paid for by the people who use it and choose to support it.';
+      'echowire is made by echowire, a small independent company in Sweden. We have no venture capital, and we won\'t take any. echowire is paid for by the people who use it and choose to support it.';
 
   @override
-  String get premiumPageAboutFounderRole => 'Creator of Fluxer';
+  String get premiumPageAboutFounderRole => 'Creator of echowire';
 
   @override
   String premiumPageAboutLink(String productName, String premiumProductName) {
@@ -11658,7 +11684,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String audioAndVideoExternalProcessorWarning(String processor) {
-    return 'Looks like you\'re using $processor. Stacking Fluxer\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
+    return 'Looks like you\'re using $processor. Stacking echowire\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
   }
 
   @override
@@ -12150,10 +12176,10 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get notificationsPushDeliveryBackgroundAllowAccessibility =>
-      'Background delivery restricted. Allow Fluxer to run in the background so notifications arrive on time';
+      'Background delivery restricted. Allow echowire to run in the background so notifications arrive on time';
 
   @override
-  String get notificationsPushDeliveryRelayLabel => 'Fluxer Push relay';
+  String get notificationsPushDeliveryRelayLabel => 'echowire push relay';
 
   @override
   String get notificationsPushDeliveryRelayInUse => 'In use';
@@ -12169,11 +12195,12 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String notificationsPushRelaySectionDescription(String pushProvider) {
-    return '$pushProvider only delivers push notifications through their own service, so pushes for this device pass through the Fluxer relay.';
+    return '$pushProvider only delivers push notifications through their own service, so pushes for this device pass through the echowire relay.';
   }
 
   @override
-  String get notificationsPushRelayConsentLabel => 'Use the Fluxer push relay';
+  String get notificationsPushRelayConsentLabel =>
+      'Use the echowire push relay';
 
   @override
   String get notificationsPushRelayConsentDescription =>
@@ -12184,7 +12211,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String pushRelayConsentDescription(String pushProvider) {
-    return '$pushProvider only delivers push notifications through their own service, so pushes for this device pass through the Fluxer relay.';
+    return '$pushProvider only delivers push notifications through their own service, so pushes for this device pass through the echowire relay.';
   }
 
   @override
@@ -12297,7 +12324,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get appIconAndroidChangeDescription =>
-      'Fluxer will restart to apply the new home screen icon.';
+      'echowire will restart to apply the new home screen icon.';
 
   @override
   String get appIconAndroidChangeConfirm => 'Change icon';
@@ -12341,7 +12368,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingSectionDescription =>
-      'Help Fluxer fix bugs in this app by sharing crash and performance data. This is off by default.';
+      'Help echowire fix bugs in this app by sharing crash and performance data. This is off by default.';
 
   @override
   String get advancedPerformanceReportingLabel =>
@@ -12349,18 +12376,18 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingDescription =>
-      'Reports go to Fluxer\'s error tracker, even when you\'re signed in to another instance. They\'re linked to a random ID for this install and don\'t include your account ID, instance names or message content.';
+      'Reports go to echowire\'s error tracker, whichever instance you\'re signed in to. They don\'t include instance names, IDs or message content.';
 
   @override
   String get observabilityReportingConsentTitle => 'Help fix crashes';
 
   @override
   String get observabilityReportingConsentSubtitle =>
-      'Fluxer closed unexpectedly. Sending a crash report helps us find and fix the problem faster.';
+      'echowire closed unexpectedly. Sharing anonymous crash and error data helps us fix issues faster.';
 
   @override
   String get observabilityReportingConsentBody =>
-      'Reports include crash logs, errors, performance data, network request timings and the screens and taps that led up to a problem, linked to a random ID for this install. They never include message content, and they go only to Fluxer\'s own error tracker. You can turn this off at any time.';
+      'Reports include crash logs, errors, performance data, network request timings and the screens and taps that led up to a problem, linked to a random ID for this install. They never include message content, and they go only to echowire\'s own error tracker. You can turn this off at any time.';
 
   @override
   String observabilityReportingConsentEnableLater(String reportingToggle) {
@@ -12423,15 +12450,15 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
       'Vibration feedback for taps and actions. Won\'t sync across devices.';
 
   @override
-  String get advancedSettingShowNekoLabel => 'Show Neko';
+  String get advancedSettingShowNekoLabel => 'Show Pickles';
 
   @override
   String get advancedSettingShowNekoDescription =>
-      'Neko cat that chases your cursor';
+      'Pickles, the cat that chases your cursor';
 
   @override
   String get advancedSettingShowNekoDescriptionTouch =>
-      'Show Neko on your chat input';
+      'Show Pickles on your chat input';
 
   @override
   String get advancedSettingMobileSplashZoomAnimationLabel =>
@@ -12924,7 +12951,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get userSettingsNavFluxerAppPrivacyPolicy =>
-      'Fluxer app privacy policy';
+      'echowire app privacy policy';
 
   @override
   String get userSettingsTitle => 'Settings';
@@ -13192,14 +13219,14 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
   String get instanceUrlLabel => 'Instance URL';
 
   @override
-  String get instanceUrlPlaceholder => 'fluxer.com';
+  String get instanceUrlPlaceholder => 'echowire.org';
 
   @override
   String get instanceUrlHelper =>
-      'Use fluxer.com for the official instance, or the exact URL of a self-hosted instance.';
+      'Use echowire.org for the official instance, or the exact URL of a self-hosted instance.';
 
   @override
-  String get resetToDefaultInstance => 'Reset to Fluxer';
+  String get resetToDefaultInstance => 'Reset to echowire';
 
   @override
   String get instanceConnect => 'Connect';
@@ -13221,17 +13248,17 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String instanceOutdatedForClient(String domain) {
-    return 'This instance is out of date for this app. Ask whoever runs $domain to update Fluxer.';
+    return 'This instance is out of date for this app. Ask whoever runs $domain to update echowire.';
   }
 
   @override
   String instanceRequiresNewerClient(String domain) {
-    return '$domain runs a newer version of Fluxer than this app. Update the app, then try again.';
+    return '$domain runs a newer version of echowire than this app. Update the app, then try again.';
   }
 
   @override
   String instanceInsecureConnection(String domain) {
-    return '$domain doesn\'t use a secure connection (https). Fluxer connects over http only to instances on your local network.';
+    return '$domain doesn\'t use a secure connection (https). echowire connects over http only to instances on your local network.';
   }
 
   @override
@@ -13853,7 +13880,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String guildNavbarStaffOnlyAccessible(String productName) {
-    return 'Only accessible to $productName staff';
+    return 'Only accessible to echowire staff';
   }
 
   @override
@@ -16961,20 +16988,20 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
   String get homeQuickActionDms => 'DMs';
 
   @override
-  String get assistantNeedsLogin => 'Open Fluxer and sign in first.';
+  String get assistantNeedsLogin => 'Open echowire and sign in first.';
 
   @override
   String get assistantNotInVoice => 'You\'re not in a call.';
 
   @override
-  String get assistantNotFound => 'Fluxer could not find that.';
+  String get assistantNotFound => 'echowire could not find that.';
 
   @override
   String get assistantDmsDisabled =>
       'Direct messages are disabled on this instance.';
 
   @override
-  String get assistantFailed => 'Fluxer could not complete that.';
+  String get assistantFailed => 'echowire could not complete that.';
 
   @override
   String get assistantOkMuted => 'Muted.';
@@ -16997,7 +17024,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
   }
 
   @override
-  String get assistantOkOpened => 'Opening Fluxer.';
+  String get assistantOkOpened => 'Opening echowire.';
 
   @override
   String get assistantOkMessageSent => 'Message sent.';
@@ -18362,7 +18389,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get appLockSettingDescription =>
-      'Fluxer asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
+      'echowire asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
 
   @override
   String get appLockTimeoutLabel => 'Lock after';
@@ -18393,7 +18420,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get appLockTurnOffConfirmBody =>
-      'Fluxer will open without asking for your PIN.';
+      'echowire will open without asking for your PIN.';
 
   @override
   String get appLockEnterCurrentPinTitle => 'Enter your PIN';
@@ -18422,7 +18449,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
       'Too many attempts. Wait before trying again.';
 
   @override
-  String get appLockUnlockTitle => 'Unlock Fluxer';
+  String get appLockUnlockTitle => 'Unlock echowire';
 
   @override
   String appLockUnlockSubtitlePin(int digits) {
@@ -18448,7 +18475,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
       'Every account on this device will be signed out and app lock will be turned off.';
 
   @override
-  String get appLockBiometricReason => 'Unlock Fluxer';
+  String get appLockBiometricReason => 'Unlock echowire';
 
   @override
   String get appLockPinFieldLabel => 'PIN';
@@ -18493,7 +18520,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
   String get appLockChangePinButton => 'Change PIN';
 
   @override
-  String get appLockRowDescription => 'Require a PIN to open Fluxer';
+  String get appLockRowDescription => 'Require a PIN to open echowire';
 
   @override
   String appLockRowDescriptionEnabled(String duration) {
@@ -18502,11 +18529,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get appLockRowDescriptionEnabledImmediately =>
-      'On. Locks as soon as you leave Fluxer.';
+      'On. Locks as soon as you leave echowire.';
 
   @override
   String appLockRowDescriptionWithBiometric(String method) {
-    return 'Require a PIN or $method to open Fluxer';
+    return 'Require a PIN or $method to open echowire';
   }
 
   @override
@@ -19210,7 +19237,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get operatorPassWallReleaseListDescription =>
-      'Each yearly list goes into the notes of a Fluxer release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
+      'Each yearly list goes into the notes of an echowire release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
 
   @override
   String get operatorPassLabsTitle => 'Fluxer Labs';
@@ -19236,6 +19263,49 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
   @override
   String get operatorPassUpdateFailed =>
       'Couldn\'t update your Operator Pass settings.';
+
+  @override
+  String get advancedPerformanceReportingSectionDescription =>
+      'Help improve echowire by sharing anonymous crash and performance data.';
+
+  @override
+  String get advancedPerformanceReportingDescription =>
+      'All reported data is anonymous and is sent only to echowire\'s own monitoring service — no third-party providers are used.';
+
+  @override
+  String get captchaTitle => 'Verify you\'re human';
+
+  @override
+  String get captchaDescription =>
+      'We need to make sure you\'re not a bot. Please complete the verification below.';
+
+  @override
+  String get captchaSwitchToHcaptcha => 'Having issues? Try hCaptcha instead';
+
+  @override
+  String get captchaSwitchToTurnstile => 'Try Turnstile instead';
+
+  @override
+  String get phoneCaptchaRequired =>
+      'A browser check is required before phone verification. Try again from the sign-in page or contact support.';
+
+  @override
+  String get advancedSettingShowNekoKeywordCat => 'cat';
+
+  @override
+  String get advancedSettingShowNekoKeywordNeko => 'Neko';
+
+  @override
+  String get threadsAddMember => 'Add member';
+
+  @override
+  String get threadsAddMemberSearchLabel => 'Search members';
+
+  @override
+  String get threadsAddMemberNoResults => 'No members match that search.';
+
+  @override
+  String get threadsMemberAddedToast => 'Member added';
 
   @override
   String get macPermissionMicrophone => 'Microphone';
@@ -20494,7 +20564,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get stageJoinClientUnsupported =>
-      'This stage can\'t be joined from this connection yet. Restart Fluxer and try again.';
+      'This stage can\'t be joined from this connection yet. Restart echowire and try again.';
 
   @override
   String get channelTypeStage => 'Stage';
@@ -23313,11 +23383,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesMissingFolder =>
-      'Fluxer can\'t find the folder. Reconnect the drive or choose another folder.';
+      'echowire can\'t find the folder. Reconnect the drive or choose another folder.';
 
   @override
   String get favoriteItemsCopiesNoPermission =>
-      'Fluxer isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
+      'echowire isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
 
   @override
   String get favoriteItemsCopiesOtherAccount =>
@@ -23354,7 +23424,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesTextPhone =>
-      'Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+      'echowire saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
 
   @override
   String get favoriteItemsCopiesTurnedOffPhone =>
@@ -23370,7 +23440,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesSaveFailedPhone =>
-      'Fluxer couldn\'t save copies on this phone. Try again.';
+      'echowire couldn\'t save copies on this phone. Try again.';
 
   @override
   String favoriteItemsRestoreMismatchPhone(String name) {
@@ -23398,7 +23468,7 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesText =>
-      'Fluxer saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+      'echowire saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
 
   @override
   String get favoriteItemsCopiesTurnedOff =>
@@ -23651,11 +23721,11 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get favoriteItemsImportUnreadable =>
-      'That file can\'t be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt).';
+      'That file can\'t be read. Choose a echowire favorites archive (.zip) or a list of links (.txt).';
 
   @override
   String get favoriteItemsImportNewer =>
-      'This archive was made by a newer version of Fluxer. Update the app and try again.';
+      'This archive was made by a newer version of echowire. Update the app and try again.';
 
   @override
   String get favoriteItemsExportCancelled => 'Export cancelled';
@@ -23686,4 +23756,16 @@ class FluxerLocalizationsSk extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeywordRestore => 'Restore';
+
+  @override
+  String get ageRangeUnlockBodyGoogle =>
+      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Google Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+
+  @override
+  String get storePlutoniumTagFootnote =>
+      'You can only pick a tag that nobody else with the same username already has. Usernames aren\'t case sensitive, so Mina#4821 and mina#4821 count as the same. The #0000 tag is reserved for echowire Visionary members.';
+
+  @override
+  String get storePlutoniumHighlightsLead =>
+      'Subscribing funds echowire and unlocks';
 }

@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Bannerin, korostusvärin ja esittelytekstin mukauttaminen yhteisökohtaisesti edellyttää Plutonium-tilausta. Yhteisökohtaiset lempinimet, profiilikuvat ja pronominit ovat ilmaisia kaikille. Animoidut profiilikuvat edellyttävät Plutonium-tilausta.",
+    "perGuildPremiumUpsellText": "Bannerin, korostusvärin ja esittelytekstin mukauttaminen yhteisökohtaisesti edellyttää Reverb-tilausta. Yhteisökohtaiset lempinimet, profiilikuvat ja pronominit ovat ilmaisia kaikille. Animoidut profiilikuvat edellyttävät Reverb-tilausta.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

@@ -1533,7 +1533,7 @@
     "@giftVisionaryCannotRedeemTitle": {
         "description": "Error modal title when a Visionary user cannot redeem Reverb."
     },
-    "giftVisionaryCannotRedeemMessage": "Уліковыя запісы Visionary не могуць актываваць падарункі Plutonium. Замест гэтага скапіюйце спасылку і падзяліцеся ёю з сябрам.",
+    "giftVisionaryCannotRedeemMessage": "Уліковыя запісы Visionary не могуць актываваць падарункі Reverb. Замест гэтага скапіюйце спасылку і падзяліцеся ёю з сябрам.",
     "@giftVisionaryCannotRedeemMessage": {
         "description": "Error modal body when a Visionary user cannot redeem Reverb."
     },
@@ -2629,7 +2629,7 @@
     "@changeFluxerTag": {
         "description": "Button label to open the username change flow."
     },
-    "customizeTagWithPlutoniumTooltip": "Дапасоўвайце свой 4-значны тэг (#{discriminator}) на свой густ з Plutonium",
+    "customizeTagWithPlutoniumTooltip": "Дапасоўвайце свой 4-значны тэг (#{discriminator}) на свой густ з Reverb",
     "@customizeTagWithPlutoniumTooltip": {
         "description": "Tooltip on the Plutonium upsell button next to the username button.",
         "placeholders": {
@@ -2915,7 +2915,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Каб дапасоўваць банер, акцэнтны колер і звесткі пра сябе для асобных суполак, патрабуецца падпіска Plutonium. Псеўданімы, аватары і займеннікі ў суполках бясплатныя для ўсіх. Для аніміраваных аватараў патрабуецца Plutonium.",
+    "perGuildPremiumUpsellText": "Каб дапасоўваць банер, акцэнтны колер і звесткі пра сябе для асобных суполак, патрабуецца падпіска Reverb. Псеўданімы, аватары і займеннікі ў суполках бясплатныя для ўсіх. Для аніміраваных аватараў патрабуецца Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

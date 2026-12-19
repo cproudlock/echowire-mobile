@@ -25,14 +25,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
-  altcha_lib:
-    dependency: "direct main"
-    description:
-      name: altcha_lib
-      sha256: "065916e1547719d6a4ffdb29f24bfdd80beb714223d21fd019223a3b5f27f7fd"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.0"
   analysis_server_plugin:
     dependency: transitive
     description:
@@ -1122,6 +1114,13 @@ packages:
       relative: true
     source: path
     version: "1.0.0"
+  fluxer_captcha:
+    dependency: "direct main"
+    description:
+      path: "packages/fluxer_captcha"
+      relative: true
+    source: path
+    version: "1.0.0"
   fluxer_clipboard:
     dependency: "direct main"
     description:
@@ -1974,7 +1973,7 @@ packages:
     source: hosted
     version: "2.2.2"
   path_provider_platform_interface:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: path_provider_platform_interface
       sha256: "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda"
@@ -2071,7 +2070,7 @@ packages:
     source: hosted
     version: "3.2.0"
   plugin_platform_interface:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: plugin_platform_interface
       sha256: "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02"
@@ -2422,6 +2421,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.2"
+  sentry:
+    dependency: transitive
+    description:
+      name: sentry
+      sha256: "2e81b9ec260e4ef7174feb0a599f69e74f3f38d713058df9576a86856afa84bf"
+      url: "https://pub.dev"
+    source: hosted
+    version: "10.6.0"
+  sentry_flutter:
+    dependency: "direct main"
+    description:
+      name: sentry_flutter
+      sha256: "6bc012fec2357471cb4a8370e32cf4ffb4d63684c6df66c2df09cee314cf4ce4"
+      url: "https://pub.dev"
+    source: hosted
+    version: "10.6.0"
   share_plus:
     dependency: transitive
     description:

@@ -87,14 +87,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get instanceUnavailableBody =>
-      'Fluxer keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
+      'echowire keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
 
   @override
   String get instanceMaintenanceTitle => 'Down for maintenance';
 
   @override
   String instanceMaintenanceBody(String domain) {
-    return '$domain is undergoing maintenance. Fluxer reconnects on its own once it\'s back.';
+    return '$domain is undergoing maintenance. echowire reconnects on its own once it\'s back.';
   }
 
   @override
@@ -116,7 +116,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get gatewayOfflineToast =>
-      'Bạn đang ngoại tuyến. Fluxer sẽ tự kết nối lại khi bạn có mạng trở lại.';
+      'Bạn đang ngoại tuyến. echowire sẽ tự kết nối lại khi bạn có mạng trở lại.';
 
   @override
   String get sessionExpiredToast =>
@@ -158,7 +158,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get splashViewOnStatusPage => 'Xem trên trang trạng thái';
 
   @override
-  String get splashConnectionIssuesPrompt => 'Gặp vấn đề kết nối?';
+  String get splashConnectionIssuesPrompt => 'Có vấn đề kết nối?';
 
   @override
   String get splashStatusPageLink => 'Trang trạng thái';
@@ -376,7 +376,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get needAccountPrompt => 'Chưa có tài khoản? ';
+  String get needAccountPrompt => 'Cần tài khoản? ';
 
   @override
   String get register => 'Đăng ký';
@@ -443,7 +443,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get create => 'Tạo';
 
   @override
-  String get mfaTitle => 'Xác thực hai yếu tố';
+  String get mfaTitle => 'Xác thực 2 yếu tố';
 
   @override
   String get mfaChooseMethod => 'Chọn phương thức xác minh';
@@ -452,7 +452,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get mfaMethodTotp => 'Ứng dụng xác thực';
 
   @override
-  String get mfaMethodWebauthn => 'Khóa bảo mật / khóa truy cập';
+  String get mfaMethodWebauthn => 'Khóa bảo mật / Mật mã';
 
   @override
   String get mfaTotpDescription =>
@@ -473,7 +473,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'This app can\'t use passkeys on Linux, and your account has no other verification method. Add an authenticator app to your account on another device, then sign in here with its code.';
 
   @override
-  String get mfaUseSecurityKey => 'Thử dùng khóa bảo mật / khóa truy cập';
+  String get mfaUseSecurityKey => 'Thử dùng khóa bảo mật / mật mã';
 
   @override
   String get mfaUseBackupCode => 'Dùng mã dự phòng';
@@ -493,7 +493,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get accountRemoveDescription =>
-      'Thao tác này sẽ xóa phiên đã lưu cho tài khoản này.';
+      'Thao tác này sẽ xoá phiên đã lưu cho tài khoản này.';
 
   @override
   String accountSignOutTitle(String identifier) {
@@ -525,10 +525,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get statusChangeSheetTitle => 'Đặt trạng thái';
 
   @override
-  String get statusOnlineStatusSection => 'Trạng thái trực tuyến';
+  String get statusOnlineStatusSection => 'Trạng thái online';
 
   @override
-  String get statusOnline => 'Trực tuyến';
+  String get statusOnline => 'Đang hoạt động';
 
   @override
   String get statusIdle => 'Không hoạt động';
@@ -685,7 +685,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Nhập địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn một liên kết để đặt lại mật khẩu.';
 
   @override
-  String get forgotPasswordSubmit => 'Gửi liên kết đặt lại mật khẩu';
+  String get forgotPasswordSubmit => 'Gửi liên kết đặt lại';
 
   @override
   String get forgotPasswordSentTitle => 'Kiểm tra email của bạn';
@@ -883,17 +883,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get registerTitle => 'Tạo tài khoản';
 
   @override
-  String get registerDisplayName => 'Tên hiển thị (không bắt buộc)';
+  String get registerDisplayName => 'Tên hiển thị (Tùy chọn)';
 
   @override
   String get registerDisplayNameHint => 'Mọi người nên gọi bạn là gì?';
 
   @override
-  String get registerUsername => 'Tên người dùng (tùy chọn)';
+  String get registerUsername => 'Tên người dùng (Tùy chọn)';
 
   @override
-  String get registerUsernameHint =>
-      'Để trống nếu muốn tên người dùng ngẫu nhiên';
+  String get registerUsernameHint => 'Để trống nếu muốn dùng tên ngẫu nhiên';
 
   @override
   String get registerUsernameTagHint =>
@@ -1004,7 +1003,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get embedInviteJoin => 'Tham gia cộng đồng';
 
   @override
-  String get embedInviteGoTo => 'Đi đến cộng đồng';
+  String get embedInviteGoTo => 'Đi tới Cộng đồng';
 
   @override
   String embedInviteOnline(String count) {
@@ -1017,7 +1016,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get embedInviteUnknownTitle => 'Lời mời không xác định';
+  String get embedInviteUnknownTitle => 'Lời mời không hợp lệ';
 
   @override
   String get embedInviteUnknownSubtitle => 'Thử yêu cầu một lời mời mới.';
@@ -1058,10 +1057,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get inviteAcceptJoinButton => 'Tham gia cộng đồng';
 
   @override
-  String get inviteAcceptGoToButton => 'Đi đến cộng đồng';
+  String get inviteAcceptGoToButton => 'Đi tới Cộng đồng';
 
   @override
-  String get inviteAcceptInvitesPaused => 'Đã tạm dừng lời mời';
+  String get inviteAcceptInvitesPaused => 'Tạm dừng lời mời';
 
   @override
   String get inviteAcceptNotFoundTitle => 'Lời mời không hợp lệ';
@@ -1095,11 +1094,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get mentionUnknownChannel => 'kênh-không-xác-định';
 
   @override
-  String get channelAccessDeniedTitle => 'Không thể truy cập kênh';
+  String get channelAccessDeniedTitle => 'Truy cập kênh bị từ chối';
 
   @override
   String get channelAccessDeniedDescription =>
-      'Bạn không có quyền truy cập vào kênh chứa tin nhắn này.';
+      'Bạn không có quyền truy cập vào kênh đã gửi tin nhắn này.';
 
   @override
   String get messageJumpLinkNoAccess => 'Không có quyền truy cập';
@@ -1181,7 +1180,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get embedGiftClaim => 'Nhận quà';
 
   @override
-  String get embedGiftClaimAccount => 'Xác nhận tài khoản để đổi quà';
+  String get embedGiftClaimAccount => 'Đăng ký tài khoản để đổi quà';
 
   @override
   String get embedGiftUnknownTitle => 'Quà không xác định';
@@ -1239,7 +1238,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get giftVisionaryCannotRedeemMessage =>
-      'Tài khoản Visionary không thể đổi quà Plutonium. Hãy sao chép liên kết để chia sẻ với bạn bè.';
+      'Tài khoản Visionary không thể đổi quà Reverb. Hãy sao chép liên kết để chia sẻ với bạn bè.';
 
   @override
   String get giftCopyLink => 'Sao chép liên kết quà tặng';
@@ -1255,7 +1254,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Cho phép tin nhắn trực tiếp từ các thành viên khác trong cộng đồng này';
 
   @override
-  String get privacyBotDirectMessages => 'Tin nhắn trực tiếp từ bot';
+  String get privacyBotDirectMessages => 'Tin nhắn trực tiếp của bot';
 
   @override
   String get privacyBotDirectMessagesDescription =>
@@ -1276,7 +1275,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String notificationMuteGuild(String guildName) {
-    return 'Tắt thông báo $guildName';
+    return 'Tắt tiếng $guildName';
   }
 
   @override
@@ -1290,7 +1289,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get notificationAllMessages => 'Tất cả tin nhắn';
 
   @override
-  String get notificationOnlyMentions => 'Chỉ nhắc đến';
+  String get notificationOnlyMentions => 'Chỉ đề cập';
 
   @override
   String get notificationNothing => 'Không có gì';
@@ -1314,14 +1313,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get notificationOnlyAtMentions => 'Chỉ @lượt nhắc';
 
   @override
-  String get notificationMuteChannel => 'Tắt thông báo kênh';
+  String get notificationMuteChannel => 'Tắt tiếng kênh';
 
   @override
-  String get notificationUnmuteChannel => 'Bật thông báo kênh';
+  String get notificationUnmuteChannel => 'Bỏ tắt tiếng kênh';
 
   @override
-  String get notificationUseCategoryDefault =>
-      'Dùng cài đặt mặc định của danh mục';
+  String get notificationUseCategoryDefault => 'Sử dụng mặc định của danh mục';
 
   @override
   String get notificationUseCommunityDefault =>
@@ -1331,19 +1329,19 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get notificationNoCategory => 'Không có danh mục';
 
   @override
-  String get dmMarkAsRead => 'Đánh dấu đã đọc';
+  String get dmMarkAsRead => 'Đánh dấu là đã đọc';
 
   @override
-  String get dmMuteConversation => 'Tắt thông báo tin nhắn trực tiếp';
+  String get dmMuteConversation => 'Tắt thông báo';
 
   @override
-  String get dmUnmuteConversation => 'Bật thông báo tin nhắn trực tiếp';
+  String get dmUnmuteConversation => 'Bật tiếng tin nhắn';
 
   @override
   String get dmPinDm => 'Ghim tin nhắn trực tiếp';
 
   @override
-  String get dmUnpinDm => 'Bỏ ghim tin nhắn trực tiếp';
+  String get dmUnpinDm => 'Bỏ ghim tin nhắn';
 
   @override
   String get dmAlwaysShowInSidebar => 'Luôn hiển thị trên thanh bên';
@@ -1352,10 +1350,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get dmRemoveFromAlwaysShown => 'Bỏ khỏi Luôn hiển thị';
 
   @override
-  String get dmCloseDm => 'Đóng tin nhắn trực tiếp';
+  String get dmCloseDm => 'Đóng tin nhắn';
 
   @override
-  String get dmCloseDmConfirmTitle => 'Đóng tin nhắn trực tiếp';
+  String get dmCloseDmConfirmTitle => 'Đóng tin nhắn';
 
   @override
   String dmCloseDmConfirmDescription(String username) {
@@ -1432,7 +1430,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get dmAddNote => 'Thêm ghi chú';
 
   @override
-  String get dmEditGroup => 'Chỉnh sửa nhóm';
+  String get dmEditGroup => 'Sửa nhóm';
 
   @override
   String get dmInviteToCommunity => 'Mời vào cộng đồng';
@@ -1484,10 +1482,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get dmMuteForever => 'Cho đến khi tôi bật lại';
 
   @override
-  String get dmPinGroupDm => 'Ghim tin nhắn nhóm';
+  String get dmPinGroupDm => 'Ghim nhóm DM';
 
   @override
-  String get dmUnpinGroupDm => 'Bỏ ghim tin nhắn nhóm';
+  String get dmUnpinGroupDm => 'Bỏ ghim nhóm DM';
 
   @override
   String get dmUnnamedGroup => 'Nhóm chưa đặt tên';
@@ -1498,25 +1496,25 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get dmFavoriteDm => 'Thêm tin nhắn trực tiếp vào mục yêu thích';
+  String get dmFavoriteDm => 'DM yêu thích';
 
   @override
-  String get dmUnfavoriteDm => 'Bỏ yêu thích tin nhắn trực tiếp';
+  String get dmUnfavoriteDm => 'Bỏ yêu thích tin nhắn';
 
   @override
-  String get dmFavoriteGroupDm => 'Thêm tin nhắn nhóm vào mục yêu thích';
+  String get dmFavoriteGroupDm => 'Ưu tiên DM nhóm';
 
   @override
-  String get dmUnfavoriteGroupDm => 'Bỏ yêu thích tin nhắn nhóm';
+  String get dmUnfavoriteGroupDm => 'Bỏ ghim nhóm DM';
 
   @override
   String get dmChangeFriendNickname => 'Đổi biệt danh bạn bè';
 
   @override
-  String get dmRemoveFriend => 'Hủy kết bạn';
+  String get dmRemoveFriend => 'Xóa bạn';
 
   @override
-  String get dmAddFriend => 'Thêm bạn bè';
+  String get dmAddFriend => 'Thêm bạn';
 
   @override
   String get dmAcceptFriendRequest => 'Chấp nhận lời mời kết bạn';
@@ -1540,10 +1538,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get dmDebugCategory => 'Gỡ lỗi danh mục';
 
   @override
-  String get dmPinned => 'Đã ghim tin nhắn trực tiếp';
+  String get dmPinned => 'Tin nhắn đã ghim';
 
   @override
-  String get dmUnpinned => 'Đã bỏ ghim tin nhắn trực tiếp';
+  String get dmUnpinned => 'DM đã bỏ ghim';
 
   @override
   String get dmMuted => 'Tin nhắn đã tắt tiếng';
@@ -1552,7 +1550,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get dmUnmuted => 'Đã bỏ chặn tin nhắn riêng';
 
   @override
-  String get dmRemoveFriendConfirmTitle => 'Hủy kết bạn';
+  String get dmRemoveFriendConfirmTitle => 'Xóa bạn';
 
   @override
   String dmRemoveFriendConfirmDescription(String username) {
@@ -1583,7 +1581,8 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get addFriendSendRequest => 'Gửi lời mời';
 
   @override
-  String get addFriendNoUserFound => 'Không tìm thấy ai có tên người dùng đó.';
+  String get addFriendNoUserFound =>
+      'Không tìm thấy người dùng nào có tên đăng nhập này.';
 
   @override
   String get addFriendInvalidUsername =>
@@ -1651,7 +1650,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get addFriendCancelRequest => 'Hủy lời mời';
+  String get addFriendCancelRequest => 'Hủy yêu cầu';
 
   @override
   String get addFriendCancelRequestFailed =>
@@ -1701,7 +1700,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userTagOp => 'OP';
 
   @override
-  String get emojiSearchPlaceholder => 'Tìm biểu tượng cảm xúc bạn thích';
+  String get emojiSearchPlaceholder => 'Tìm emoji bạn thích';
 
   @override
   String get emojiSearchEmpty =>
@@ -1749,7 +1748,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get emojiInfoRemoveFromFavorites => 'Xóa khỏi mục yêu thích';
 
   @override
-  String get emojiFrequentlyUsed => 'Thường dùng';
+  String get emojiFrequentlyUsed => 'Emoji đã dùng thường xuyên';
 
   @override
   String get emojiTabGifs => 'Ảnh GIF';
@@ -1773,7 +1772,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get gifPickerSearchTenor => 'Tìm kiếm trên Tenor';
 
   @override
-  String get gifPickerFavorites => 'Mục yêu thích';
+  String get gifPickerFavorites => 'Mục ưa thích';
 
   @override
   String get gifPickerFavoritesEmptyTitle => 'Chưa có GIF yêu thích nào';
@@ -1804,16 +1803,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get emojiCategoryNature => 'Thiên nhiên';
 
   @override
-  String get emojiCategoryFood => 'Đồ ăn & thức uống';
+  String get emojiCategoryFood => 'Ẩm thực & Đồ uống';
 
   @override
   String get emojiCategoryActivity => 'Hoạt động';
 
   @override
-  String get emojiCategoryTravel => 'Du lịch & địa điểm';
+  String get emojiCategoryTravel => 'Du lịch & Địa điểm';
 
   @override
-  String get emojiCategoryObjects => 'Đồ vật';
+  String get emojiCategoryObjects => 'Vật thể';
 
   @override
   String get emojiCategorySymbols => 'Ký hiệu';
@@ -1823,7 +1822,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String emojiPlutoniumUpsellText(String emojiCount, String communityCount) {
-    return 'Mở khóa $emojiCount từ $communityCount với Plutonium.';
+    return 'Mở khóa $emojiCount từ $communityCount với Reverb.';
   }
 
   @override
@@ -1925,14 +1924,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get externalLinkVisitSite => 'Truy cập trang web';
 
   @override
-  String get externalLinkTrustAllLabel => 'Tin cậy tất cả liên kết bên ngoài';
+  String get externalLinkTrustAllLabel => 'Luôn tin cậy các liên kết bên ngoài';
 
   @override
   String get externalLinkStripTrackingLabel => 'Xóa tham số theo dõi khỏi URL';
 
   @override
   String get externalLinkStripTrackingDescription =>
-      'Tự động xóa các tham số theo dõi (như utm_source, fbclid, gclid) khỏi URL trong tin nhắn bạn gửi. Liên kết sẽ được làm sạch trước khi đến tay người nhận.';
+      'Tự động xoá các tham số theo dõi (như utm_source, fbclid, gclid) khỏi URL trong tin nhắn bạn gửi. Liên kết sẽ được làm sạch trước khi đến tay người nhận.';
 
   @override
   String get externalLinkTrustAllConfirmTitle =>
@@ -1947,7 +1946,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get externalLinkStopTrustingAllTitle =>
-      'Ngừng tin cậy tất cả liên kết?';
+      'Dừng tin cậy tất cả các liên kết?';
 
   @override
   String get externalLinkStopTrustingAllDescription =>
@@ -1974,10 +1973,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Tệp ảnh quá lớn. Vui lòng chọn tệp có dung lượng nhỏ hơn 10 MB.';
 
   @override
-  String get animatedAvatarsRequirePlutonium => 'Ảnh động cần có Plutonium';
+  String get animatedAvatarsRequirePlutonium => 'Ảnh động cần có Reverb';
 
   @override
-  String get animatedBannersRequirePlutonium => 'Ảnh động yêu cầu Plutonium';
+  String get animatedBannersRequirePlutonium => 'Ảnh động yêu cầu Reverb';
 
   @override
   String get animatedAvifNotSupported => 'AVIF động không được hỗ trợ';
@@ -1997,7 +1996,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get cropAvatar => 'Cắt ảnh đại diện';
 
   @override
-  String get cropBanner => 'Cắt ảnh bìa';
+  String get cropBanner => 'Cắt ảnh biểu ngữ';
 
   @override
   String get skip => 'Bỏ qua';
@@ -2049,23 +2048,23 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String customTagTemporaryBodyWithDate(String date) {
-    return 'Thẻ gồm 4 chữ số tùy chỉnh của bạn chỉ khả dụng khi gói đăng ký Plutonium của bạn còn hoạt động. Khi gói đăng ký của bạn hết hạn vào ngày $date, thẻ của bạn sẽ trở về số được chỉ định ngẫu nhiên sau thời gian ân hạn 3 ngày.';
+    return 'Thẻ gồm 4 chữ số tùy chỉnh của bạn chỉ khả dụng khi gói đăng ký Reverb của bạn còn hoạt động. Khi gói đăng ký của bạn hết hạn vào ngày $date, thẻ của bạn sẽ trở về số được chỉ định ngẫu nhiên sau thời gian ân hạn 3 ngày.';
   }
 
   @override
   String get customTagTemporaryBody =>
-      'Thẻ gồm 4 chữ số tùy chỉnh của bạn chỉ khả dụng khi gói đăng ký Plutonium của bạn còn hoạt động. Khi gói đăng ký của bạn hết hạn, thẻ của bạn sẽ trở về số ngẫu nhiên sau thời gian ân hạn 3 ngày.';
+      'Thẻ gồm 4 chữ số tùy chỉnh của bạn chỉ khả dụng khi gói đăng ký Reverb của bạn còn hoạt động. Khi gói đăng ký của bạn hết hạn, thẻ của bạn sẽ trở về số ngẫu nhiên sau thời gian ân hạn 3 ngày.';
 
   @override
   String get iUnderstandContinue => 'Tôi hiểu, Tiếp tục';
 
   @override
   String get premiumWarningPendingDiscriminator =>
-      'Nếu bạn lưu tên người dùng này, thẻ gồm 4 chữ số tùy chỉnh của bạn sẽ trở về số ngẫu nhiên khi gói đăng ký Plutonium của bạn kết thúc. Nếu gói đăng ký của bạn không được gia hạn, bạn sẽ có 3 ngày gia hạn trước khi thẻ thay đổi.';
+      'Nếu bạn lưu tên người dùng này, thẻ gồm 4 chữ số tùy chỉnh của bạn sẽ trở về số ngẫu nhiên khi gói đăng ký Reverb của bạn kết thúc. Nếu gói đăng ký của bạn không được gia hạn, bạn sẽ có 3 ngày gia hạn trước khi thẻ thay đổi.';
 
   @override
   String premiumWarningActiveDiscriminator(String discriminator) {
-    return 'Thẻ gồm 4 chữ số tùy chỉnh của bạn (#$discriminator) sẽ hoạt động khi gói đăng ký Plutonium của bạn còn hiệu lực. Nếu gói đăng ký của bạn kết thúc hoặc không gia hạn sau thời gian ân hạn 3 ngày, thẻ của bạn sẽ trở về số ngẫu nhiên.';
+    return 'Thẻ gồm 4 chữ số tùy chỉnh của bạn (#$discriminator) sẽ hoạt động khi gói đăng ký Reverb của bạn còn hiệu lực. Nếu gói đăng ký của bạn kết thúc hoặc không gia hạn sau thời gian ân hạn 3 ngày, thẻ của bạn sẽ trở về số ngẫu nhiên.';
   }
 
   @override
@@ -2101,7 +2100,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String customizeTagWithPlutoniumTooltip(String discriminator) {
-    return 'Tùy chỉnh thẻ gồm 4 chữ số của bạn (#$discriminator) theo ý muốn với Plutonium';
+    return 'Tùy chỉnh thẻ gồm 4 chữ số của bạn (#$discriminator) theo ý muốn với Reverb';
   }
 
   @override
@@ -2110,7 +2109,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String customTagSubscriptionWarning(String discriminator) {
-    return 'Thẻ tùy chỉnh của bạn (#$discriminator) được liên kết với gói đăng ký Plutonium của bạn và sẽ trở về thẻ ngẫu nhiên nếu hết hạn.';
+    return 'Thẻ tùy chỉnh của bạn (#$discriminator) được liên kết với gói đăng ký Reverb của bạn và sẽ trở về thẻ ngẫu nhiên nếu hết hạn.';
   }
 
   @override
@@ -2136,10 +2135,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get bannerLabel => 'Ảnh bìa';
 
   @override
-  String get changeBanner => 'Đổi ảnh bìa';
+  String get changeBanner => 'Thay đổi ảnh bìa';
 
   @override
-  String get removeBanner => 'Xóa ảnh bìa';
+  String get removeBanner => 'Xóa biểu ngữ';
 
   @override
   String get bannerDescription =>
@@ -2150,14 +2149,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get accentColorDescription =>
-      'Tùy chỉnh màu viền và màu ảnh bìa trên hồ sơ của bạn';
+      'Tùy chỉnh màu viền và biểu ngữ trên hồ sơ của bạn';
 
   @override
-  String get aboutMeLabel => 'Giới thiệu';
+  String get aboutMeLabel => 'Giới thiệu về tôi';
 
   @override
   String get aboutMeHelperText =>
-      'Bạn có thể dùng liên kết, biểu tượng cảm xúc và Markdown.';
+      'Bạn có thể dùng đường dẫn, biểu tượng cảm xúc và Markdown.';
 
   @override
   String get aboutMePlaceholder =>
@@ -2209,34 +2208,34 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Chỉ hiển thị khi huy hiệu Visionary của bạn đang hiện và không hiển thị dưới dạng gói đăng ký.';
 
   @override
-  String get plutoniumBadgePrivacyTitle => 'Quyền riêng tư Huy hiệu Plutonium';
+  String get plutoniumBadgePrivacyTitle => 'Quyền riêng tư Huy hiệu Reverb';
 
   @override
   String get plutoniumBadgePrivacyDescription =>
-      'Kiểm soát cách huy hiệu Plutonium của bạn hiển thị với người khác';
+      'Kiểm soát cách huy hiệu Reverb của bạn hiển thị với người khác';
 
   @override
-  String get hidePlutoniumBadgeLabel => 'Ẩn hoàn toàn huy hiệu Plutonium';
+  String get hidePlutoniumBadgeLabel => 'Ẩn hoàn toàn huy hiệu Reverb';
 
   @override
   String get hidePlutoniumBadgeDescription =>
-      'Ẩn hoàn toàn huy hiệu Plutonium của bạn khỏi người dùng khác';
+      'Ẩn hoàn toàn huy hiệu Reverb của bạn khỏi người dùng khác';
 
   @override
-  String get hidePlutoniumPurchaseDate => 'Ẩn ngày mua Plutonium';
+  String get hidePlutoniumPurchaseDate => 'Ẩn ngày mua Reverb';
 
   @override
   String hidePlutoniumPurchaseDateWithDate(String date) {
-    return 'Ẩn ngày mua Plutonium ($date)';
+    return 'Ẩn ngày mua Reverb ($date)';
   }
 
   @override
   String get hidePurchaseDateDescription =>
-      'Xóa khi bạn lần đầu mua Plutonium khỏi huy hiệu của bạn';
+      'Xóa khi bạn lần đầu mua Reverb khỏi huy hiệu của bạn';
 
   @override
   String get maskVisionaryAsSubscription =>
-      'Hiển thị Visionary dưới dạng gói đăng ký';
+      'Ẩn danh hiệu Visionary (gói đăng ký)';
 
   @override
   String get maskVisionaryDescription =>
@@ -2251,7 +2250,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get hideVisionaryIdDescription => 'Gỡ huy hiệu Visionary ID của bạn';
+  String get hideVisionaryIdDescription => 'Gỡ huy hiệu ID Visionary của bạn';
 
   @override
   String get operatorPassName => 'Operator Pass';
@@ -2275,17 +2274,17 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get avatarDescriptionNonPremium =>
-      'JPEG, PNG, WebP. Tối đa 10MB. Khuyến nghị: 512×512px. Ảnh đại diện động (GIF) yêu cầu Plutonium.';
+      'JPEG, PNG, WebP. Tối đa 10MB. Khuyến nghị: 512×512px. Ảnh đại diện động (GIF) yêu cầu Reverb.';
 
   @override
   String get bannerPlutoniumUpsell =>
       'Tùy chỉnh hồ sơ của bạn với ảnh biểu ngữ tĩnh hoặc động để làm nổi bật nó.';
 
   @override
-  String get getPlutonium => 'Nhận Plutonium';
+  String get getPlutonium => 'Nhận Reverb';
 
   @override
-  String get plutoniumNotAvailableTitle => 'Plutonium';
+  String get plutoniumNotAvailableTitle => 'Reverb';
 
   @override
   String get plutoniumNotSoldHere =>
@@ -2299,18 +2298,18 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String profilePreviewMemberSince(String productName) {
-    return 'Thành viên $productName từ';
+    return 'Thành viên từ $productName';
   }
 
   @override
-  String get unclaimedAccountTitle => 'Tài khoản chưa xác nhận';
+  String get unclaimedAccountTitle => 'Tài khoản chưa được xác nhận';
 
   @override
   String get unclaimedAccountDescription =>
       'Tài khoản của bạn chưa được xác nhận. Nếu không có email và mật khẩu, bạn có thể mất quyền truy cập. Hãy xác nhận tài khoản của bạn ngay bây giờ để bảo mật.';
 
   @override
-  String get claimAccount => 'Xác nhận tài khoản';
+  String get claimAccount => 'Nhận Tài khoản';
 
   @override
   String get profileTypeLabel => 'Loại hồ sơ';
@@ -2327,13 +2326,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get perGuildPremiumUpsellText =>
-      'Cần Plutonium để tùy chỉnh ảnh bìa, màu nhấn và tiểu sử cho từng cộng đồng. Biệt danh, ảnh đại diện và đại từ nhân xưng trong cộng đồng miễn phí cho mọi người. Ảnh đại diện động cần Plutonium.';
+      'Cần Reverb để tùy chỉnh ảnh bìa, màu nhấn và tiểu sử cho từng cộng đồng. Biệt danh, ảnh đại diện và đại từ nhân xưng trong cộng đồng miễn phí cho mọi người. Ảnh đại diện động cần Reverb.';
 
   @override
-  String get avatarModeInherit => 'Dùng hồ sơ chung';
+  String get avatarModeInherit => 'Sử dụng hồ sơ chung';
 
   @override
-  String get avatarModeCustom => 'Dùng ảnh tùy chỉnh';
+  String get avatarModeCustom => 'Sử dụng ảnh tùy chỉnh';
 
   @override
   String get avatarModeUnset => 'Không hiển thị';
@@ -2354,7 +2353,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get sudoMethodPassword => 'Mật khẩu';
 
   @override
-  String get sudoMethodTotp => 'Trình xác thực';
+  String get sudoMethodTotp => 'Xác thực';
 
   @override
   String get sudoVerificationFailed => 'Xác minh thất bại. Vui lòng thử lại.';
@@ -2431,7 +2430,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get securityLoginNoEmailSet => 'Chưa đặt địa chỉ email';
 
   @override
-  String get securityLoginChangeEmail => 'Đổi email';
+  String get securityLoginChangeEmail => 'Đổi địa chỉ email';
 
   @override
   String get securityLoginAddEmail => 'Thêm email';
@@ -2481,7 +2480,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get passwordChangeStart => 'Bắt đầu';
 
   @override
-  String get passwordChangeVerifyTitle => 'Xác minh email của bạn';
+  String get passwordChangeVerifyTitle => 'Xác minh Email của bạn';
 
   @override
   String get passwordChangeVerifyDescription =>
@@ -2519,7 +2518,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get passwordChangeInvalidCode => 'Mã không hợp lệ hoặc đã hết hạn';
 
   @override
-  String get emailChangeTitle => 'Đổi email';
+  String get emailChangeTitle => 'Thay đổi email';
 
   @override
   String get emailChangeIntroDescription =>
@@ -2598,11 +2597,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get securityTfaAuthenticatorApp => 'Ứng dụng xác thực';
 
   @override
-  String get securityTfaAuthenticatorEnabled => 'Đã bật xác thực hai yếu tố';
+  String get securityTfaAuthenticatorEnabled => 'Đã bật xác thực 2 yếu tố';
 
   @override
   String get securityTfaAuthenticatorDisabled =>
-      'Dùng ứng dụng xác thực để tạo mã cho xác thực hai yếu tố';
+      'Dùng ứng dụng xác thực để tạo mã cho xác minh 2 bước';
 
   @override
   String get securityTfaBackupCodes => 'Mã dự phòng';
@@ -2615,14 +2614,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get securityTfaViewCodes => 'Xem mã';
 
   @override
-  String get securityPasskeysSectionTitle => 'Khóa truy cập';
+  String get securityPasskeysSectionTitle => 'Mã khóa';
 
   @override
   String get securityPasskeysSectionDescription =>
       'Dùng mã khóa để đăng nhập không cần mật khẩu và xác thực 2 yếu tố';
 
   @override
-  String get securityPasskeysRegistered => 'Khóa truy cập đã đăng ký';
+  String get securityPasskeysRegistered => 'Chìa khóa truy cập đã đăng ký';
 
   @override
   String get securityPasskeysNone => 'Chưa đăng ký khóa truy cập nào';
@@ -2663,21 +2662,21 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeyNameTitle => 'Đặt tên khóa truy cập';
+  String get securityPasskeyNameTitle => 'Đặt tên cho khóa truy cập';
 
   @override
   String get securityPasskeyNameLabel => 'Tên khóa truy cập';
 
   @override
   String get securityPasskeyNameHint =>
-      'Ví dụ: YubiKey, iPhone, máy tính làm việc';
+      'ví dụ: YubiKey, iPhone, Máy tính cơ quan';
 
   @override
   String get securityClaimTitle => 'Tính năng bảo mật';
 
   @override
   String get securityClaimDescription =>
-      'Xác nhận tài khoản để truy cập các tính năng bảo mật như xác thực hai yếu tố và khóa truy cập.';
+      'Xác nhận tài khoản để truy cập các tính năng bảo mật như xác thực 2 yếu tố và mã khóa.';
 
   @override
   String get securityVerifyEmailRequired =>
@@ -2701,14 +2700,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get totpEnableSuccess => 'Xác thực hai yếu tố đã được bật';
 
   @override
-  String get totpDisableTitle => 'Gỡ ứng dụng xác thực';
+  String get totpDisableTitle => 'Xóa ứng dụng xác thực';
 
   @override
   String get totpDisableDescription =>
       'Nhập mã gồm 6 chữ số từ ứng dụng xác thực của bạn để tắt xác thực hai yếu tố.';
 
   @override
-  String get totpDisableSuccess => 'Đã tắt xác thực hai yếu tố';
+  String get totpDisableSuccess => 'Đã tắt xác thực 2 yếu tố';
 
   @override
   String get backupCodesTitle => 'Mã dự phòng';
@@ -2738,7 +2737,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Các hành động không thể hoàn tác và có thể gây hậu quả nghiêm trọng';
 
   @override
-  String get dangerZoneDisableTitle => 'Vô hiệu hóa tài khoản';
+  String get dangerZoneDisableTitle => 'Tắt tài khoản';
 
   @override
   String get dangerZoneDisableDescription =>
@@ -2815,11 +2814,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Nhấn vào một cộng đồng để mở phần cài đặt của cộng đồng đó. \"Xóa cộng đồng\" nằm ở cuối trang. Để chuyển cộng đồng cho người khác, hãy mở \"Thành viên\", nhấn vào một thành viên, nhấn vào dấu ba chấm trên hồ sơ của họ và chọn \"Chuyển quyền sở hữu\".';
 
   @override
-  String get claimAccountTitle => 'Xác nhận tài khoản';
+  String get claimAccountTitle => 'Nhận tài khoản của bạn';
 
   @override
   String get claimAccountDescription =>
-      'Xác nhận tài khoản của bạn bằng cách thêm email và mật khẩu. Chúng tôi sẽ gửi mã để xác minh email của bạn trước khi hoàn tất.';
+      'Xác nhận tài khoản của bạn bằng cách thêm email và mật khẩu. Chúng tôi sẽ gửi mã xác minh đến email của bạn để hoàn tất.';
 
   @override
   String get claimAccountEmailLabel => 'Email';
@@ -2982,7 +2981,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get relativeTimeJustNow => 'vừa xong';
 
   @override
-  String get authorizedAppsTitle => 'Ứng dụng được cấp quyền';
+  String get authorizedAppsTitle => 'Ứng dụng đã ủy quyền';
 
   @override
   String authorizedAppsDescription(String productName) {
@@ -2990,14 +2989,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get authorizedAppsEmptyTitle => 'Không có ứng dụng được ủy quyền';
+  String get authorizedAppsEmptyTitle => 'Không có ứng dụng nào được ủy quyền';
 
   @override
   String get authorizedAppsEmptyDescription =>
       'Bạn chưa cấp quyền cho ứng dụng nào truy cập tài khoản của mình.';
 
   @override
-  String get authorizedAppsLoadError => 'Không tải được ứng dụng được ủy quyền';
+  String get authorizedAppsLoadError => 'Không tải được ứng dụng đã ủy quyền';
 
   @override
   String authorizedAppsAuthorizedOn(String date) {
@@ -3026,8 +3025,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get authorizedAppsScopeEmail => 'Xem địa chỉ email của bạn';
 
   @override
-  String get authorizedAppsScopeGuilds =>
-      'Xem các cộng đồng mà bạn là thành viên';
+  String get authorizedAppsScopeGuilds => 'Xem các cộng đồng bạn là thành viên';
 
   @override
   String get authorizedAppsScopeConnections => 'Xem các tài khoản đã kết nối';
@@ -3331,7 +3329,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Người dùng bị chặn không thể gửi lời mời kết bạn hoặc nhắn tin trực tiếp cho bạn.';
 
   @override
-  String get blockedUsersEmptyTitle => 'Không có người dùng bị chặn';
+  String get blockedUsersEmptyTitle => 'Chưa có người dùng bị chặn';
 
   @override
   String get blockedUsersEmptyDescription => 'Bạn chưa chặn ai.';
@@ -3369,7 +3367,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userProfileMessage => 'Nhắn tin';
 
   @override
-  String get userProfileVoiceCall => 'Cuộc gọi thoại';
+  String get userProfileVoiceCall => 'Gọi thoại';
 
   @override
   String get userProfileVideoCall => 'Gọi video';
@@ -3394,7 +3392,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String userProfileBugHunterBadgeTooltip(String productName) {
-    return 'Người săn lỗi $productName';
+    return 'Người tìm lỗi $productName';
   }
 
   @override
@@ -3425,7 +3423,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String userProfileMutualFriends(int count) {
-    return 'Bạn chung ($count)';
+    return 'Bạn bè chung ($count)';
   }
 
   @override
@@ -3434,7 +3432,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileMutualFriendsTitle => 'Bạn chung';
+  String get userProfileMutualFriendsTitle => 'Bạn bè chung';
 
   @override
   String get userProfileMutualCommunitiesTitle => 'Cộng đồng chung';
@@ -3452,7 +3450,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileOpenBlockedDmTitle => 'Mở tin nhắn trực tiếp';
+  String get userProfileOpenBlockedDmTitle => 'Mở tin nhắn riêng';
 
   @override
   String userProfileOpenBlockedDmDescription(String username) {
@@ -3463,7 +3461,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get blockedUserComposerBarrierAction => 'Bỏ chặn';
 
   @override
-  String get userProfileOpenDm => 'Mở tin nhắn trực tiếp';
+  String get userProfileOpenDm => 'Mở tin nhắn riêng';
 
   @override
   String get userProfileNoteTitle => 'Ghi chú';
@@ -3491,7 +3489,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String memberRoleRemove(String roleName) {
-    return 'Gỡ vai trò $roleName';
+    return 'Xóa vai trò $roleName';
   }
 
   @override
@@ -3583,7 +3581,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String userProfileTimeAheadOfYou(String duration) {
-    return 'Sớm hơn bạn $duration';
+    return 'Trước bạn $duration';
   }
 
   @override
@@ -3649,7 +3647,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userProfileUnblockUser => 'Bỏ chặn người dùng';
 
   @override
-  String get userProfileRemoveFriend => 'Hủy kết bạn';
+  String get userProfileRemoveFriend => 'Xóa bạn';
 
   @override
   String get userProfileBlockConfirmTitle => 'Chặn người dùng';
@@ -3668,7 +3666,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileRemoveFriendConfirmTitle => 'Hủy kết bạn';
+  String get userProfileRemoveFriendConfirmTitle => 'Xóa bạn';
 
   @override
   String userProfileRemoveFriendConfirmDescription(String username) {
@@ -3691,7 +3689,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userProfileTimeout => 'Tạm dừng';
 
   @override
-  String get userProfileRemoveTimeout => 'Gỡ tạm dừng';
+  String get userProfileRemoveTimeout => 'Bỏ giới hạn';
 
   @override
   String get userProfileTransferOwnership => 'Chuyển quyền sở hữu';
@@ -3748,13 +3746,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userProfileBanDeleteHistoryLabel => 'Xóa lịch sử tin nhắn';
 
   @override
-  String get userProfileBanDeleteNone => 'Không xóa gì cả';
+  String get userProfileBanDeleteNone => 'Không xóa bất kỳ';
 
   @override
-  String get userProfileBanDelete24h => '24 giờ qua';
+  String get userProfileBanDelete24h => '24 giờ trước';
 
   @override
-  String get userProfileBanDelete7d => '7 ngày qua';
+  String get userProfileBanDelete7d => '7 ngày trước';
 
   @override
   String get userProfileBanReasonLabel => 'Lý do (không bắt buộc)';
@@ -3895,7 +3893,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String systemJoinGladYoureHere(String username) {
-    return 'Vui vì có bạn ở đây, $username!';
+    return 'Chào mừng bạn đến với ứng dụng, $username!';
   }
 
   @override
@@ -3905,7 +3903,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String systemJoinHelloNiceToHaveYouHere(String username) {
-    return 'Chào $username! Rất vui khi có bạn ở đây.';
+    return 'Chào $username! Rất vui được gặp bạn.';
   }
 
   @override
@@ -3925,7 +3923,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String systemJoinHeyWelcomeAboard(String username) {
-    return 'Chào mừng $username đến với cộng đồng!';
+    return 'Chào mừng $username đến với nhóm!';
   }
 
   @override
@@ -3935,7 +3933,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeIn(String username) {
-    return 'Mời vào, $username!';
+    return 'Chào mừng bạn, $username!';
   }
 
   @override
@@ -3965,12 +3963,12 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String systemJoinGreatToSeeYouWelcomeIn(String username) {
-    return 'Rất vui được gặp bạn, $username! Chào mừng bạn đến với cộng đồng.';
+    return 'Rất vui được gặp bạn, $username! Chào mừng bạn đến với nhóm.';
   }
 
   @override
   String systemJoinYoureHereGoodToHaveYouWithUs(String username) {
-    return 'Bạn đến rồi, $username! Rất vui khi có bạn tham gia cùng chúng tôi.';
+    return 'Bạn đã ở đây, $username! Rất vui khi có bạn tham gia cùng chúng tôi.';
   }
 
   @override
@@ -3979,7 +3977,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get relativeTimeShortNow => 'vừa xong';
+  String get relativeTimeShortNow => 'bây giờ';
 
   @override
   String relativeTimeShortMinutes(int count) {
@@ -4233,11 +4231,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get channelComposerBarrierGuildSendDisabled =>
-      'Tính năng nhắn tin đang tạm dừng trong cộng đồng này.';
+      'Tính năng nhắn tin tạm thời bị tạm dừng trong cộng đồng này.';
 
   @override
   String get channelComposerBarrierTimedOut =>
-      'Bạn đang bị tạm dừng. Bạn không thể nhắn tin, bày tỏ cảm xúc hay dùng thoại cho đến khi hết thời gian tạm dừng.';
+      'Bạn đã bị tạm dừng. Tính năng nhắn tin, bày tỏ cảm xúc và thoại sẽ tạm dừng cho đến khi hết thời gian chờ.';
 
   @override
   String get channelComposerBarrierUnclaimedAccount =>
@@ -4520,16 +4518,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Phương tiện nhạy cảm bị ẩn đối với tài khoản của bạn.';
 
   @override
-  String get matureContentTitle => 'Nội dung người lớn';
+  String get matureContentTitle => 'Nội dung nhạy cảm';
 
   @override
-  String get matureCommunityTitle => 'Cộng đồng nội dung người lớn';
+  String get matureCommunityTitle => 'Cộng đồng có nội dung nhạy cảm';
 
   @override
   String get matureCategoryTitle => 'Danh mục nội dung người lớn';
 
   @override
-  String get matureChannelTitle => 'Kênh nội dung người lớn';
+  String get matureChannelTitle => 'Kênh dành cho người trưởng thành';
 
   @override
   String get communityContentWarningTitle => 'Cảnh báo nội dung cộng đồng';
@@ -4541,31 +4539,32 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelContentWarningTitle => 'Cảnh báo nội dung kênh';
 
   @override
-  String get defaultContentWarningBody => 'Phần này có chứa nội dung nhạy cảm.';
+  String get defaultContentWarningBody =>
+      'Nội dung này có chứa thông tin nhạy cảm.';
 
   @override
   String get matureCommunityBody =>
-      'Cộng đồng này được đánh dấu là có nội dung người lớn và có thể chứa nội dung không phù hợp với một số người dùng.';
+      'Cộng đồng này được đánh dấu là có nội dung dành cho người trưởng thành và có thể chứa tài liệu không phù hợp với một số người dùng.';
 
   @override
   String get matureCategoryBody =>
-      'Danh mục này được đánh dấu là có nội dung người lớn và có thể chứa nội dung không phù hợp với một số người dùng.';
+      'Danh mục này được đánh dấu là nội dung nhạy cảm và có thể chứa tài liệu không phù hợp với một số người dùng.';
 
   @override
   String get matureChannelBody =>
-      'Kênh này được đánh dấu là có nội dung người lớn và có thể chứa nội dung không phù hợp với một số người dùng.';
+      'Kênh này được đánh dấu là có nội dung nhạy cảm và có thể chứa tài liệu không phù hợp với một số người dùng.';
 
   @override
   String get matureVoiceChannelBody =>
-      'Kênh thoại này được đánh dấu là nội dung người lớn và có thể chứa nội dung không phù hợp với một số người dùng.';
+      'Kênh thoại này được đánh dấu là nội dung nhạy cảm và có thể chứa tài liệu không phù hợp với một số người dùng.';
 
   @override
   String get matureLinkChannelBody =>
-      'Kênh liên kết này được đánh dấu là có nội dung người lớn và có thể mở ra nội dung không phù hợp với một số người dùng.';
+      'Kênh liên kết này được đánh dấu là nội dung người lớn và có thể chứa tài liệu không phù hợp với một số người dùng.';
 
   @override
   String get matureCommunityUnavailableBody =>
-      'Cộng đồng có nội dung người lớn này không khả dụng với tài khoản của bạn.';
+      'Cộng đồng dành cho người trưởng thành này không khả dụng với tài khoản của bạn.';
 
   @override
   String matureContentIosWebOptInInstanceBody(String webAddress) {
@@ -4574,38 +4573,46 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get matureCategoryUnavailableBody =>
-      'Danh mục có nội dung người lớn này không khả dụng với tài khoản của bạn.';
+      'Danh mục dành cho người trưởng thành này không khả dụng với tài khoản của bạn.';
 
   @override
   String get matureChannelUnavailableBody =>
-      'Kênh có nội dung người lớn này không khả dụng với tài khoản của bạn.';
+      'Kênh dành cho người trưởng thành này không khả dụng với tài khoản của bạn.';
 
   @override
   String get matureContentAppLockedBody =>
-      'Nội dung 18+ đang tắt trên iPhone và iPad. Để xem các cộng đồng và kênh được đánh dấu 18+ tại đây, hãy mở Fluxer trên web hoặc trên máy tính, vào \"Quyền riêng tư\" trong phần cài đặt và bật \"Cho phép nội dung 18+ trên iPhone và iPad\".';
+      'Nội dung 18+ đang tắt trên iPhone và iPad. Để xem các cộng đồng và kênh được đánh dấu 18+ tại đây, hãy mở echowire trên web hoặc trên máy tính, vào \"Quyền riêng tư\" trong phần cài đặt và bật \"Cho phép nội dung 18+ trên iPhone và iPad\".';
 
   @override
   String get matureMessageHiddenPreview => 'Tin nhắn trong kênh 18+';
 
   @override
   String get ageRangeUnderMinimumTitle =>
-      'Fluxer không khả dụng cho tài khoản này';
+      'echowire không khả dụng cho tài khoản này';
 
   @override
   String get ageRangeUnderMinimumBody =>
-      'Khoảng độ tuổi mà Apple Account của bạn chia sẻ là dưới 13 tuổi. Fluxer chỉ dành cho người từ 13 tuổi trở lên.';
+      'Khoảng độ tuổi mà Apple Account của bạn chia sẻ là dưới 13 tuổi. echowire chỉ dành cho người từ 13 tuổi trở lên.';
 
   @override
   String get ageRangeUnderMinimumBodyGoogle =>
-      'The age range shared by your Google Account is under 13. Fluxer is only for people aged 13 and over.';
+      'The age range shared by your Google Account is under 13. echowire is only for people aged 13 and over.';
+
+  @override
+  String get ageRangeUnlockBody =>
+      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Apple Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get ageRangeUnlockUnderAdult =>
-      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
+      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
 
   @override
   String get ageRangeUnlockUnderAdultGoogle =>
-      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
+      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
+
+  @override
+  String get ageRangeUnlockFailed =>
+      'echowire couldn\'t unlock mature content. Please try again later.';
 
   @override
   String get matureMediaBlurSkipTitle =>
@@ -4613,11 +4620,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipBody =>
-      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get matureMediaBlurSkipBodyGoogle =>
-      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
 
   @override
   String get matureMediaBlurSkipHelpLink => 'Learn more about 18+ content';
@@ -4627,15 +4634,15 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipFailed =>
-      'Fluxer couldn\'t use your age range. Please try again later.';
+      'echowire couldn\'t use your age range. Please try again later.';
 
   @override
   String get matureMediaBlurSkipSourceNotVerified =>
-      'Google hasn\'t verified the age on your Google Account, so Fluxer can\'t use it to skip the blur. You can still tap each image or video to show it.';
+      'Google hasn\'t verified the age on your Google Account, so echowire can\'t use it to skip the blur. You can still tap each image or video to show it.';
 
   @override
   String get matureMediaBlurSkipInstallFromPlayHint =>
-      'Sharing the age range on your Google Account needs the copy of Fluxer from Google Play.';
+      'Sharing the age range on your Google Account needs the copy of echowire from Google Play.';
 
   @override
   String get matureMediaBlurSkipFinishInPlayHint =>
@@ -4646,7 +4653,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get ageRangeUnlockDateOfBirthRequired =>
-      'Your account needs a date of birth before Fluxer can use your age range.';
+      'Your account needs a date of birth before echowire can use your age range.';
 
   @override
   String get matureContentProceedButton => 'Tiếp tục';
@@ -4684,7 +4691,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get sensitiveContentAppLockedHint =>
-      'Để chọn \"Hiển thị\" tại đây, hãy mở Fluxer trên web hoặc trên máy tính, vào \"Quyền riêng tư\" trong phần cài đặt và bật \"Cho phép nội dung 18+ trên iPhone và iPad\".';
+      'Để chọn \"Hiển thị\" tại đây, hãy mở echowire trên web hoặc trên máy tính, vào \"Quyền riêng tư\" trong phần cài đặt và bật \"Cho phép nội dung 18+ trên iPhone và iPad\".';
+
+  @override
+  String get sensitiveContentInstallFromPlayHint =>
+      'Unlocking mature content with your Google Account needs the copy of echowire from Google Play.';
 
   @override
   String chatUploadingAttachmentsSummary(int count) {
@@ -4730,13 +4741,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get connectionsAddBluesky => 'Bluesky';
 
   @override
-  String get connectionsAddDomain => 'Tên miền';
+  String get connectionsAddDomain => 'Miền';
 
   @override
   String get connectionsAddBlueskyAriaLabel => 'Thêm kết nối Bluesky';
 
   @override
-  String get connectionsAddDomainAriaLabel => 'Thêm kết nối tên miền';
+  String get connectionsAddDomainAriaLabel => 'Thêm kết nối miền';
 
   @override
   String get connectionEdit => 'Chỉnh sửa';
@@ -4760,7 +4771,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get connectionHandleLabel => 'Tên người dùng';
 
   @override
-  String get connectionDomainLabel => 'Tên miền';
+  String get connectionDomainLabel => 'Miền';
 
   @override
   String get connectionHandlePlaceholder => 'username.bsky.social';
@@ -4788,13 +4799,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get connectionDnsRecordTitle => 'Bản ghi DNS TXT';
 
   @override
-  String get connectionDnsHostLabel => 'Host';
+  String get connectionDnsHostLabel => 'Chủ phòng';
 
   @override
   String get connectionDnsValueLabel => 'Giá trị';
 
   @override
-  String get connectionCopyHost => 'Sao chép host';
+  String get connectionCopyHost => 'Sao chép máy chủ';
 
   @override
   String get connectionCopyValue => 'Sao chép giá trị';
@@ -4948,7 +4959,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Hiển thị ảnh HDR với độ sáng và dải màu đầy đủ.';
 
   @override
-  String get lookAndFeelHdrStandardName => 'Dải tiêu chuẩn';
+  String get lookAndFeelHdrStandardName => 'Phạm vi tiêu chuẩn';
 
   @override
   String get lookAndFeelHdrStandardDescription =>
@@ -4956,22 +4967,22 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelHdrDisplayModeLabel =>
-      'Chế độ hiển thị dải tương phản động cao';
+      'Chế độ hiển thị dải tương phản động rộng';
 
   @override
-  String get lookAndFeelThemeDark => 'Giao diện tối';
+  String get lookAndFeelThemeDark => 'Chủ đề tối';
 
   @override
   String get lookAndFeelThemeDarkLegacy => 'Giao diện tối (cũ)';
 
   @override
-  String get lookAndFeelThemeCoal => 'Giao diện Than';
+  String get lookAndFeelThemeCoal => 'Chủ đề Than';
 
   @override
-  String get lookAndFeelThemeLight => 'Giao diện sáng';
+  String get lookAndFeelThemeLight => 'Chủ đề sáng';
 
   @override
-  String get lookAndFeelThemeSystem => 'Giao diện hệ thống';
+  String get lookAndFeelThemeSystem => 'Chủ đề hệ thống';
 
   @override
   String get lookAndFeelSyncThemeAcrossDevicesLabel =>
@@ -5145,7 +5156,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelMessagesSectionDescription =>
-      'Chọn cách tin nhắn hiển thị trong các kênh trò chuyện.';
+      'Chọn cách tin nhắn hiển thị trong các kênh chat.';
 
   @override
   String get lookAndFeelMessageGroupSpacingLabel =>
@@ -5176,7 +5187,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelMessageDisplayDenseDescription =>
-      'Hiển thị tối đa số tin nhắn với khoảng cách tối thiểu.';
+      'Tối đa tin nhắn hiển thị với khoảng cách tối thiểu.';
 
   @override
   String get lookAndFeelHideUserAvatarsLabel => 'Ẩn ảnh đại diện người dùng';
@@ -5198,7 +5209,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsName =>
-      'Chỉ báo đang nhập + ảnh đại diện';
+      'Chỉ báo đang gõ + Ảnh đại diện';
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsDescription =>
@@ -5206,7 +5217,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorOnlyName =>
-      'Chỉ hiện chỉ báo đang nhập';
+      'Chỉ hiển thị chỉ báo đang gõ';
 
   @override
   String get lookAndFeelChannelTypingIndicatorOnlyDescription =>
@@ -5310,11 +5321,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelListSectionDescription =>
-      'Kiểm soát cách hiển thị chỉ báo chưa đọc cho kênh đã tắt tiếng trong danh sách kênh.';
+      'Kiểm soát trạng thái chưa đọc của kênh đã tắt tiếng trong danh sách kênh.';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsLabel =>
-      'Hiển thị chỉ báo chưa đọc trên các kênh đã tắt tiếng';
+      'Hiển thị dấu hiệu chưa đọc trên các kênh đã tắt tiếng';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsDescription =>
@@ -5329,14 +5340,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get lookAndFeelShowActiveNowLabel =>
-      'Hiển thị trạng thái hoạt động trên màn hình chính';
+      'Hiển thị \"Đang hoạt động\" trên màn hình chính';
 
   @override
   String get lookAndFeelShowActiveNowDescription =>
-      'Hiển thị trạng thái hoạt động trên màn hình chính để xem bạn bè đang trong cuộc gọi thoại. Bạn sẽ thấy bản xem trước, ngữ cảnh kênh, những người đã có mặt và cách nhanh chóng để tham gia.';
+      'Hiển thị \"Đang hoạt động\" trên màn hình chính để xem bạn bè đang hoạt động trong giọng nói. Bạn sẽ thấy bản xem trước, ngữ cảnh kênh, những người đã có mặt và cách nhanh chóng để tham gia.';
 
   @override
-  String get lookAndFeelFavoritesSectionTitle => 'Mục yêu thích';
+  String get lookAndFeelFavoritesSectionTitle => 'Mục ưa thích';
 
   @override
   String get lookAndFeelFavoritesSectionDescription =>
@@ -5350,7 +5361,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Khi bật, bạn có thể đánh dấu kênh yêu thích và chúng sẽ xuất hiện trong mục Yêu thích. Khi tắt, tất cả các yếu tố giao diện người dùng liên quan đến yêu thích (nút, mục menu) sẽ bị ẩn. Các mục yêu thích hiện có của bạn sẽ được giữ nguyên.';
 
   @override
-  String get favoritesTitle => 'Mục yêu thích';
+  String get favoritesTitle => 'Mục ưa thích';
 
   @override
   String get favoritesEmptyTitle => 'Chưa có mục yêu thích';
@@ -5383,10 +5394,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get favoritesHiddenToast => 'Đã ẩn mục yêu thích';
 
   @override
-  String get favoritesMute => 'Tắt thông báo mục yêu thích';
+  String get favoritesMute => 'Tắt tiếng mục yêu thích';
 
   @override
-  String get favoritesUnmute => 'Bật thông báo mục yêu thích';
+  String get favoritesUnmute => 'Bỏ tắt tiếng mục yêu thích';
 
   @override
   String get favoritesHeaderMenu => 'Menu Yêu thích';
@@ -5398,7 +5409,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get favoritesCategoryNameLabel => 'Tên danh mục';
 
   @override
-  String get favoritesHideMutedChannels => 'Ẩn các kênh đã tắt tiếng';
+  String get favoritesHideMutedChannels => 'Ẩn kênh đã tắt thông báo';
 
   @override
   String get favoritesShowMutedChannels => 'Hiện các kênh đã tắt tiếng';
@@ -5422,39 +5433,40 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get favoritesOtherCategory => 'Khác';
 
   @override
-  String get favoritesRemoveFromFavorites => 'Xóa khỏi mục yêu thích';
+  String get favoritesRemoveFromFavorites => 'Bỏ khỏi mục yêu thích';
 
   @override
   String get favoritesAddToFavorites => 'Thêm vào mục yêu thích';
 
   @override
-  String get favoritesAddToSavedMedia => 'Thêm vào media đã lưu';
+  String get favoritesAddToSavedMedia => 'Thêm vào mục đã lưu';
 
   @override
-  String get favoritesRemoveFromSavedMedia => 'Xóa khỏi media đã lưu';
+  String get favoritesRemoveFromSavedMedia =>
+      'Xóa khỏi danh sách phương tiện đã lưu';
 
   @override
   String get favoritesAddToUrlOnlyGifFavorites =>
-      'Thêm vào GIF yêu thích lưu theo URL';
+      'Thêm vào danh sách GIF yêu thích chỉ bằng URL';
 
   @override
   String get favoritesRemoveFromUrlOnlyGifFavorites =>
-      'Xóa khỏi GIF yêu thích lưu theo URL';
+      'Xóa GIF yêu thích được lưu theo URL';
 
   @override
-  String get savedMediaAddTitle => 'Thêm vào media đã lưu';
+  String get savedMediaAddTitle => 'Thêm vào mục đã lưu';
 
   @override
   String get savedMediaFormNameLabel => 'Tên';
 
   @override
-  String get savedMediaFormNameHint => 'Ảnh/video tuyệt vời của tôi';
+  String get savedMediaFormNameHint => 'Ảnh/video của tôi';
 
   @override
   String get savedMediaFormAltTextLabel => 'Văn bản thay thế';
 
   @override
-  String get savedMediaFormAltTextHint => 'Mô tả media';
+  String get savedMediaFormAltTextHint => 'Mô tả nội dung';
 
   @override
   String get savedMediaFormTagsLabel => 'Thẻ';
@@ -5606,11 +5618,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableTitle =>
-      'Ngừng ẩn các kênh đã tắt tiếng theo mặc định?';
+      'Dừng ẩn các kênh đã tắt tiếng theo mặc định?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableDescription =>
-      'Các cộng đồng mới bạn tham gia sẽ không còn tự động ẩn kênh đã tắt thông báo. Bạn có muốn hiển thị các kênh đã tắt thông báo trong tất cả các cộng đồng hiện có của mình không?';
+      'Các cộng đồng mới bạn tham gia sẽ không còn tự động ẩn kênh đã tắt tiếng. Bạn có muốn hiển thị các kênh đã tắt tiếng trong tất cả các cộng đồng hiện có của mình không?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsApplyAllAction =>
@@ -5652,7 +5664,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Hiển thị nội dung nhúng và xem trước liên kết web';
 
   @override
-  String get messagesMediaReactionsSectionTitle => 'Cảm xúc';
+  String get messagesMediaReactionsSectionTitle => 'Biểu cảm';
 
   @override
   String get messagesMediaReactionsSectionDescription =>
@@ -5660,7 +5672,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get messagesMediaReactionsToggleLabel =>
-      'Hiển thị cảm xúc trên tin nhắn';
+      'Hiển thị cảm xúc biểu tượng trên tin nhắn';
 
   @override
   String get messagesMediaSpoilersSectionTitle => 'Nội dung ẩn';
@@ -5681,7 +5693,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get messagesMediaSpoilersIfModeratorName =>
-      'Trong các kênh tôi kiểm duyệt';
+      'Trong các kênh tôi điều hành';
 
   @override
   String get messagesMediaSpoilersIfModeratorDescription =>
@@ -5692,7 +5704,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get messagesMediaSpoilersAlwaysDescription =>
-      'Luôn hiển thị nội dung spoiler';
+      'Luôn hiển thị nội dung spoil';
 
   @override
   String get messagesMediaSizeSectionTitle => 'Tùy chọn kích thước phương tiện';
@@ -5756,7 +5768,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get messagesMediaAutocompleteCustomEmojisLabel =>
-      'Hiển thị biểu tượng cảm xúc tùy chỉnh trong tự động hoàn tất biểu cảm';
+      'Hiển thị biểu tượng cảm xúc tùy chỉnh trong tự động hoàn thành biểu cảm';
 
   @override
   String get messagesMediaAutocompleteStickersLabel =>
@@ -5764,7 +5776,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get messagesMediaAutocompleteSavedMediaLabel =>
-      'Hiển thị media đã lưu trong tự động hoàn tất biểu cảm';
+      'Hiển thị ảnh/video đã lưu trong gợi ý biểu cảm';
 
   @override
   String get accessibilitySaturationTitle => 'Độ bão hòa';
@@ -5800,11 +5812,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get accessibilityDmMessagePreviewAllDescription =>
-      'Hiển thị bản xem trước cho tất cả tin nhắn trực tiếp';
+      'Hiển thị xem trước tin nhắn cho tất cả cuộc trò chuyện DM';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyName =>
-      'Chỉ tin nhắn trực tiếp chưa đọc';
+      'Chỉ tin nhắn chưa đọc';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyDescription =>
@@ -5815,7 +5827,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get accessibilityDmMessagePreviewNoneDescription =>
-      'Không hiển thị bản xem trước tin nhắn trong danh sách tin nhắn trực tiếp';
+      'Không hiển thị bản xem trước tin nhắn trong danh sách tin nhắn riêng tư';
 
   @override
   String get accessibilityScreenReaderGroupTitle => 'Trình đọc màn hình';
@@ -5848,7 +5860,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get accessibilityTtsPlaySampleLabel => 'Phát thử';
 
   @override
-  String get accessibilityTtsSilenceSampleLabel => 'Dừng phát thử';
+  String get accessibilityTtsSilenceSampleLabel => 'Tắt tiếng mẫu';
 
   @override
   String get accessibilityPreviewButtonLabel => 'Nút xem trước';
@@ -5896,7 +5908,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String accessibilityAutoPlayGifsDesktopLabel(String productName) {
-    return 'Tự động phát ảnh GIF khi cửa sổ $productName đang hoạt động';
+    return 'Tự động phát ảnh GIF khi $productName đang được tập trung';
   }
 
   @override
@@ -5916,38 +5928,38 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get accessibilityStickerAnimationPreferenceLabel =>
-      'Tùy chọn ảnh động nhãn dán';
+      'Tùy chọn ảnh động sticker';
 
   @override
   String get accessibilityStickerAlwaysAnimateName => 'Luôn phát ảnh động';
 
   @override
   String get accessibilityStickerAlwaysAnimateDescription =>
-      'Nhãn dán sẽ luôn chuyển động';
+      'Sticker sẽ luôn chuyển động';
 
   @override
   String get accessibilityStickerAnimateOnInteractionName =>
-      'Phát ảnh động khi tương tác';
+      'Tạo hiệu ứng khi tương tác';
 
   @override
   String get accessibilityStickerAnimateOnPressDescription =>
-      'Nhãn dán sẽ phát ảnh động khi bạn nhấn vào';
+      'Sticker sẽ động khi bạn nhấn vào';
 
   @override
   String get accessibilityStickerAnimateOnHoverDescription =>
-      'Nhãn dán sẽ phát ảnh động khi bạn di chuột hoặc tương tác với chúng';
+      'Sticker sẽ tự động phát ảnh động khi bạn di chuột hoặc tương tác với chúng';
 
   @override
   String get accessibilityStickerNeverAnimateName =>
-      'Không bao giờ phát ảnh động';
+      'Không bao giờ tạo hiệu ứng động';
 
   @override
   String get accessibilityStickerNeverAnimateDescription =>
-      'Nhãn dán sẽ không bao giờ phát ảnh động';
+      'Sticker sẽ không bao giờ tự động phát';
 
   @override
   String get accessibilityStickersAlwaysDespiteReducedMotion =>
-      'Luôn phát ảnh động dù đã bật giảm chuyển động.';
+      'Luôn tạo hiệu ứng động dù đã giảm chuyển động.';
 
   @override
   String get accessibilityStickersReducedMotionHint =>
@@ -5981,7 +5993,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get accessibilityReducedMotionOverrideSyncedDescription =>
-      'Tắt hiệu ứng động và chuyển tiếp. Hiện do cài đặt hệ thống của bạn kiểm soát.';
+      'Tắt hiệu ứng động và chuyển cảnh. Hiện đang được điều khiển bởi cài đặt hệ thống của bạn.';
 
   @override
   String get accessibilityReducedMotionOverrideManualDescription =>
@@ -6015,7 +6027,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get accessibilityTtsPlaybackFailedDescription =>
-      'Phát giọng nói không thành công. Hãy thử lại hoặc kiểm tra xem đầu ra âm thanh có hoạt động không.';
+      'Phát âm thanh không thành công. Thử lại hoặc kiểm tra đầu ra âm thanh.';
 
   @override
   String get ttsSubstitutionUnknownUser => 'người dùng không xác định';
@@ -6030,7 +6042,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get ttsSubstitutionCodeBlock => 'khối mã';
 
   @override
-  String get ttsSubstitutionSpoiler => 'nội dung ẩn';
+  String get ttsSubstitutionSpoiler => 'tin nhắn ẩn';
 
   @override
   String ttsSubstitutionEmoji(String emojiName) {
@@ -6241,7 +6253,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get voiceConnectionConfirmJustJoin =>
-      'Chỉ tham gia (giữ các kết nối khác)';
+      'Tham gia ngay (Giữ các kết nối khác)';
 
   @override
   String get voiceConnectionConfirmDoNothing =>
@@ -6261,7 +6273,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get voiceCallJoin => 'Tham gia cuộc gọi';
 
   @override
-  String get voiceChannelJoinConnect => 'Kết nối với kênh thoại';
+  String get voiceChannelJoinConnect => 'Kết nối thoại';
 
   @override
   String get voiceChannelNoConnectPermission =>
@@ -6269,11 +6281,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get voiceChannelE2eeEncrypted =>
-      'Micrô, camera và nội dung chia sẻ màn hình được mã hóa đầu cuối.';
+      'Microphone, camera và nội dung chia sẻ màn hình được mã hóa đầu cuối.';
 
   @override
   String get voiceCallE2eeEncrypted =>
-      'Micrô, camera và nội dung chia sẻ màn hình được mã hóa đầu cuối.';
+      'Microphone, camera và nội dung chia sẻ màn hình được mã hóa đầu cuối.';
 
   @override
   String get voiceChannelE2eeBroken =>
@@ -6312,7 +6324,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Cộng đồng đã tắt tiếng';
 
   @override
-  String get voiceParticipantTooltipDeafened => 'Đã tắt tiếng nghe';
+  String get voiceParticipantTooltipDeafened => 'Đã tắt tiếng';
 
   @override
   String voiceParticipantTooltipConnection(String connectionId) {
@@ -6343,7 +6355,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get voiceControlDeafen => 'Tắt tiếng nghe';
 
   @override
-  String get voiceControlUndeafen => 'Bật tiếng nghe';
+  String get voiceControlUndeafen => 'Bật tiếng';
 
   @override
   String get voiceControlVideo => 'Video';
@@ -6386,7 +6398,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get voiceInChat => 'Trong trò chuyện thoại';
 
   @override
-  String get voiceConnectionFailed => 'Kết nối thất bại';
+  String get voiceConnectionFailed => 'Không thể kết nối';
 
   @override
   String get voiceConnectionRetry => 'Thử lại';
@@ -6545,7 +6557,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get voiceShowConnectionId => 'Hiện ID kết nối';
 
   @override
-  String get voiceAudioProcessing => 'Xử lý âm thanh';
+  String get voiceAudioProcessing => 'Đang xử lý âm thanh';
 
   @override
   String get voiceConnectionSessionSection => 'Phiên';
@@ -6595,7 +6607,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get userAreaMuteMicrophone => 'Tắt micrô';
+  String get userAreaMuteMicrophone => 'Tắt tiếng micrô';
 
   @override
   String get userAreaUnmuteMicrophone => 'Bật tiếng micrô';
@@ -6619,8 +6631,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get voiceParticipantMenuCommunityMute => 'Tắt tiếng trong cộng đồng';
 
   @override
-  String get voiceParticipantMenuCommunityDeafen =>
-      'Tắt tiếng nghe trong cộng đồng';
+  String get voiceParticipantMenuCommunityDeafen => 'Tắt tiếng cộng đồng';
 
   @override
   String get voiceParticipantMenuUserVolume => 'Âm lượng người dùng';
@@ -6641,10 +6652,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get voiceCallViewModeGrid => 'Lưới';
 
   @override
-  String get voiceCallViewModeFocus => 'Tiêu điểm';
+  String get voiceCallViewModeFocus => 'Tập trung';
 
   @override
-  String get voicePanelSettingsSectionTitle => 'Cài đặt thoại';
+  String get voicePanelSettingsSectionTitle => 'Cài đặt giọng nói';
 
   @override
   String get voicePanelUseEarpieceLabel => 'Dùng tai nghe';
@@ -6724,7 +6735,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get voiceWatchStream => 'Xem luồng';
 
   @override
-  String get voiceStopWatching => 'Dừng xem';
+  String get voiceStopWatching => 'Ngừng xem';
 
   @override
   String get voiceStopWatchingCurrentStreamTooltip =>
@@ -6863,7 +6874,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get dmVoiceStripStatusConnecting => 'Đang kết nối…';
 
   @override
-  String get dmVoiceStripStatusInCall => 'Đang trong cuộc gọi';
+  String get dmVoiceStripStatusInCall => 'Đang gọi';
 
   @override
   String get dmVoiceEmbeddedFallbackTitle => 'Cuộc gọi thoại';
@@ -6899,7 +6910,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get notificationsBookmarksTooltip => 'Tin nhắn đã lưu';
 
   @override
-  String get notificationsMentionFilterTooltip => 'Lọc lượt nhắc đến';
+  String get notificationsMentionFilterTooltip => 'Lọc nhắc đến';
 
   @override
   String get notificationsMentionFiltersTitle => 'Bộ lọc đề cập';
@@ -6923,7 +6934,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get notificationsNoUnreadBody => 'Bạn đã xem hết tin nhắn mới.';
 
   @override
-  String get notificationsNoMentionsTitle => 'Không có lượt nhắc gần đây';
+  String get notificationsNoMentionsTitle => 'Không có lượt nhắc nào gần đây';
 
   @override
   String get notificationsNoMentionsBody =>
@@ -6940,7 +6951,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get notificationsJump => 'Chuyển đến';
 
   @override
-  String get notificationsRemoveMentionTooltip => 'Xóa lượt nhắc đến';
+  String get notificationsRemoveMentionTooltip => 'Xóa nhắc đến';
 
   @override
   String get notificationsViewAllUnread => 'Xem tất cả tin chưa đọc';
@@ -7032,11 +7043,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get chatSendFailureUnclaimedDm =>
-      'Không gửi được tin nhắn. Bạn cần xác nhận tài khoản để gửi tin nhắn trực tiếp.';
+      'Không gửi được tin nhắn. Bạn cần xác minh tài khoản để gửi tin nhắn trực tiếp.';
 
   @override
   String get chatSendFailureUnclaimedGeneral =>
-      'Không gửi được tin nhắn. Bạn cần xác nhận tài khoản để gửi tin nhắn.';
+      'Không gửi được tin nhắn. Bạn cần xác thực tài khoản để gửi tin nhắn.';
 
   @override
   String get chatSendFailureContentBlocked =>
@@ -7114,7 +7125,8 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get privacyDashboardFriendRequestsEveryone => 'Mọi người';
 
   @override
-  String get privacyDashboardFriendRequestsFriendsOfFriends => 'Bạn của bạn bè';
+  String get privacyDashboardFriendRequestsFriendsOfFriends =>
+      'Bạn bè của bạn bè';
 
   @override
   String get privacyDashboardFriendRequestsCommunityMembers =>
@@ -7157,7 +7169,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get privacyDashboardAdditionalGroups => 'Nhóm bổ sung';
 
   @override
-  String get privacyDashboardRingBehavior => 'Hành vi đổ chuông';
+  String get privacyDashboardRingBehavior => 'Hành vi vòng';
 
   @override
   String get privacyDashboardSilentCalls => 'Tắt tiếng cuộc gọi từ mọi người';
@@ -7187,7 +7199,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityTitle =>
-      'Hoạt động thoại trong mục Đang hoạt động';
+      'Hoạt động thoại trên mục đang hoạt động';
 
   @override
   String get privacyDashboardShareVoiceActivity =>
@@ -7231,7 +7243,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataExportDesc =>
-      'Tạo bản lưu trữ dữ liệu tài khoản của bạn để tải xuống, bao gồm tin nhắn và URL tệp đính kèm. Hầu hết mọi người đều muốn tải tất cả, nhưng bạn có thể thu hẹp phạm vi bên dưới.';
+      'Tạo bản lưu trữ có thể tải xuống của dữ liệu tài khoản, bao gồm tin nhắn và URL tệp đính kèm. Hầu hết mọi người đều muốn tất cả, nhưng bạn có thể thu hẹp phạm vi bên dưới.';
 
   @override
   String get privacyDashboardExportMyData => 'Xuất dữ liệu của tôi';
@@ -7283,7 +7295,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get privacyDashboardDmConfirmAllowAll => 'Cho phép tất cả cộng đồng';
 
   @override
-  String get privacyDashboardDmConfirmBlockAll => 'Chặn ở tất cả cộng đồng';
+  String get privacyDashboardDmConfirmBlockAll => 'Chặn khỏi tất cả cộng đồng';
 
   @override
   String get privacyDashboardDmConfirmSkip => 'Bỏ qua bước này';
@@ -7299,7 +7311,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestExportSuccess =>
-      'Chúng tôi sẽ xử lý yêu cầu này sớm nhất có thể. Bạn sẽ nhận được email khi bản lưu trữ của bạn đã sẵn sàng.';
+      'Chúng tôi sẽ xử lý yêu cầu này sớm nhất có thể. Bạn sẽ nhận được email khi kho lưu trữ của bạn đã sẵn sàng.';
 
   @override
   String get privacyDashboardDataRequestDeleteSuccess =>
@@ -7336,7 +7348,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestDeleteInaccessibleDesc =>
-      'Chỉ xóa tin nhắn trong các cộng đồng và tin nhắn nhóm mà bạn đã rời khỏi hoặc bị xóa khỏi.';
+      'Chỉ xóa tin nhắn khỏi các cộng đồng và tin nhắn nhóm bạn đã rời đi hoặc bị xóa khỏi.';
 
   @override
   String get privacyDashboardDataRequestKindsTitle =>
@@ -7347,7 +7359,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Bật/tắt các loại cuộc trò chuyện bạn muốn đưa vào.';
 
   @override
-  String get privacyDashboardDataRequestKindDms => 'Tin nhắn trực tiếp đang mở';
+  String get privacyDashboardDataRequestKindDms => 'Tin nhắn trực tiếp';
 
   @override
   String get privacyDashboardDataRequestKindDmsClosed =>
@@ -7384,11 +7396,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get privacyDashboardDataRequestDateMode => 'Khoảng thời gian';
 
   @override
-  String get privacyDashboardDataRequestAllTime => 'Toàn bộ thời gian';
+  String get privacyDashboardDataRequestAllTime => 'Mọi lúc';
 
   @override
-  String get privacyDashboardDataRequestCustomRange =>
-      'Khoảng thời gian tùy chỉnh';
+  String get privacyDashboardDataRequestCustomRange => 'Phạm vi tùy chỉnh';
 
   @override
   String get privacyDashboardDataRequestStartDate => 'Ngày bắt đầu';
@@ -7398,7 +7409,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestDateHelper =>
-      'Để trống trường nào thì mốc thời gian đó sẽ không bị giới hạn.';
+      'Để trống một trong hai trường để không giới hạn khoảng thời gian đó.';
 
   @override
   String get privacyDashboardDataRequestNeedInclusion =>
@@ -7574,7 +7585,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get chatMessageDeleteFailed => 'Xóa tin nhắn lỗi';
 
   @override
-  String get chatMessageAddReaction => 'Thêm cảm xúc';
+  String get chatMessageAddReaction => 'Thêm biểu tượng cảm xúc';
 
   @override
   String get chatMessageOtherReaction => 'Other reaction…';
@@ -7840,7 +7851,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get chatMessageSpeak => 'Đọc tin nhắn';
 
   @override
-  String get chatMessageStopSpeaking => 'Dừng đọc';
+  String get chatMessageStopSpeaking => 'Dừng nói';
 
   @override
   String get chatMessagePin => 'Ghim tin nhắn';
@@ -7855,7 +7866,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get chatMessageBookmark => 'Lưu tin nhắn';
 
   @override
-  String get chatMessageRemoveBookmark => 'Bỏ lưu tin nhắn';
+  String get chatMessageRemoveBookmark => 'Bỏ đánh dấu';
 
   @override
   String get chatMessageMarkAsUnread => 'Đánh dấu là chưa đọc';
@@ -7879,7 +7890,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get chatMessageRemoveAllReactions => 'Xóa tất cả cảm xúc';
 
   @override
-  String get chatMessageDebug => 'Gỡ lỗi tin nhắn';
+  String get chatMessageDebug => 'Tin nhắn gỡ lỗi';
 
   @override
   String get messageAlertNote => 'Ghi chú';
@@ -7897,7 +7908,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get messageAlertCaution => 'Thận trọng';
 
   @override
-  String get chatMessageDebugSheetTitle => 'Gỡ lỗi tin nhắn';
+  String get chatMessageDebugSheetTitle => 'Tin nhắn gỡ lỗi';
 
   @override
   String get chatMessageDebugCopyJson => 'Sao chép JSON';
@@ -7907,7 +7918,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Đã sao chép JSON tin nhắn vào khay nhớ tạm';
 
   @override
-  String get chatReactionsSheetTitle => 'Cảm xúc';
+  String get chatReactionsSheetTitle => 'Biểu cảm';
 
   @override
   String get chatReactionsSheetEmpty =>
@@ -8053,10 +8064,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Xác nhận tài khoản và xác minh email của bạn để gửi báo cáo.';
 
   @override
-  String get chatMessageSuppressEmbeds => 'Ẩn nội dung nhúng';
+  String get chatMessageSuppressEmbeds => 'Tắt xem trước đường dẫn';
 
   @override
-  String get chatMessageUnsuppressEmbeds => 'Bật lại nhúng';
+  String get chatMessageUnsuppressEmbeds => 'Bỏ ẩn nội dung nhúng';
 
   @override
   String get chatMessageDelete => 'Xóa tin nhắn';
@@ -8085,7 +8096,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get chatEditingMessage => 'Đang chỉnh sửa tin nhắn';
 
   @override
-  String get chatReplyOriginalDeleted => 'Tin nhắn gốc đã bị xóa';
+  String get chatReplyOriginalDeleted => 'Tin nhắn gốc đã bị xoá';
 
   @override
   String get chatReplyOriginalFailedToLoad => 'Không tải được tin nhắn gốc';
@@ -8117,17 +8128,17 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get chatReplyHiddenBlockedAuthor =>
-      'Không hiển thị tin nhắn trả lời vì người gửi ban đầu đã bị chặn.';
+      'Không hiển thị tin nhắn trả lời vì người gửi đã bị chặn.';
 
   @override
   String get chatReplyHiddenSpammerAuthor =>
-      'Không hiển thị tin nhắn trả lời vì người gửi ban đầu bị đánh dấu là người gửi spam.';
+      'Không hiển thị tin nhắn trả lời vì người gửi ban đầu bị đánh dấu là spam.';
 
   @override
   String get devMarkAsSpamLocally => 'Đánh dấu là spam (trên máy này)';
 
   @override
-  String get devIgnoreSpamFlag => 'Bỏ qua đánh dấu spam';
+  String get devIgnoreSpamFlag => 'Bỏ qua báo cáo spam';
 
   @override
   String get chatMessagesLoadError => 'Không thể tải tin nhắn.';
@@ -8151,7 +8162,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String chatReplyMentionPrefersNoMentionBody(String authorNickname) {
-    return '$authorNickname không muốn được nhắc đến trong các tin nhắn trả lời. Bạn vẫn muốn gửi kèm nhắc đến họ chứ?';
+    return '$authorNickname không thích trả lời có nhắc đến tên. Bạn vẫn muốn gửi kèm nhắc đến tên chứ?';
   }
 
   @override
@@ -8261,7 +8272,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get mediaViewerClose => 'Đóng trình xem phương tiện';
 
   @override
-  String get mediaViewerOpenInBrowser => 'Mở trong trình duyệt';
+  String get mediaViewerOpenInBrowser => 'Mở bằng trình duyệt';
 
   @override
   String get mediaViewerOptions => 'Tùy chọn phương tiện';
@@ -8341,7 +8352,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get composerAutocompleteRoleMentionDescription =>
-      'Thông báo cho những người dùng có vai trò này và có quyền xem kênh này.';
+      'Thông báo cho những người dùng có vai trò này và có quyền xem kênh.';
 
   @override
   String get composerAutocompleteSuggestions => 'Gợi ý';
@@ -8412,7 +8423,8 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Gửi tin nhắn trực tiếp cho người dùng.';
 
   @override
-  String get composerCommandSavedDescription => 'Gửi một mục media đã lưu.';
+  String get composerCommandSavedDescription =>
+      'Gửi một mục phương tiện đã lưu.';
 
   @override
   String get composerCommandStickerDescription => 'Gửi nhãn dán.';
@@ -8427,21 +8439,22 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get composerCommandReasonOption => 'Lý do (tùy chọn).';
 
   @override
-  String get composerCommandMessageOption => 'Tin nhắn cần gửi.';
+  String get composerCommandMessageOption => 'Tin nhắn để gửi.';
 
   @override
-  String get composerCommandQueryOption => 'Nội dung cần tìm kiếm.';
+  String get composerCommandQueryOption => 'Tìm kiếm cái gì.';
 
   @override
   String get composerCommandNicknameOption =>
-      'Biệt danh mới của bạn, hoặc để trống để đặt lại.';
+      'Tên mới của bạn, hoặc để trống để đặt lại.';
 
   @override
   String get composerCommandDeleteMessagesOption =>
-      'Lượng lịch sử tin nhắn gần đây của thành viên sẽ bị xóa.';
+      'Số lượng lịch sử tin nhắn gần đây của thành viên sẽ bị xóa.';
 
   @override
-  String get composerCommandDeleteMessagesNone => 'Không xóa gì cả';
+  String get composerCommandDeleteMessagesNone =>
+      'Không xóa bất kỳ tin nhắn nào';
 
   @override
   String composerCommandDeleteMessagesDays(int count) {
@@ -8449,7 +8462,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get composerCommandDeleteMessagesOneDay => '24 giờ qua';
+  String get composerCommandDeleteMessagesOneDay => '24 giờ trước';
 
   @override
   String get composerCommandOptionRequired =>
@@ -8534,7 +8547,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get addGuildCreateClaimDescription =>
-      'Bạn cần xác nhận tài khoản trước khi tạo cộng đồng.';
+      'Bạn cần xác minh tài khoản trước khi tạo cộng đồng.';
 
   @override
   String get addGuildCreateVerifyTitle => 'Xác minh email của bạn';
@@ -8609,7 +8622,8 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Dữ liệu mẫu cộng đồng không hợp lệ hoặc bị lỗi định dạng.';
 
   @override
-  String get chatMessageRemoveAllReactionsConfirmTitle => 'Xóa tất cả cảm xúc';
+  String get chatMessageRemoveAllReactionsConfirmTitle =>
+      'Xóa tất cả biểu tượng cảm xúc';
 
   @override
   String get chatMessageRemoveAllReactionsConfirmDescription =>
@@ -8675,7 +8689,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelDetailsGroupSettingsTitle => 'Cài đặt nhóm';
 
   @override
-  String get channelDetailsDmSettingsTitle => 'Cài đặt tin nhắn trực tiếp';
+  String get channelDetailsDmSettingsTitle => 'Cài đặt DM';
 
   @override
   String get channelDetailsInvitePeople => 'Mời mọi người';
@@ -8690,19 +8704,19 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelMenuCopyRedirectLink => 'Sao chép liên kết chuyển hướng';
 
   @override
-  String get channelDetailsAddFriendsToGroup => 'Thêm bạn bè vào nhóm';
+  String get channelDetailsAddFriendsToGroup => 'Thêm bạn vào nhóm';
 
   @override
   String get channelDetailsGroupInvites => 'Lời mời nhóm';
 
   @override
-  String get channelDetailsEditChannel => 'Chỉnh sửa kênh';
+  String get channelDetailsEditChannel => 'Sửa kênh';
 
   @override
   String get channelDetailsDeleteChannel => 'Xóa kênh';
 
   @override
-  String get channelSettingsEditCategory => 'Chỉnh sửa danh mục';
+  String get channelSettingsEditCategory => 'Sửa danh mục';
 
   @override
   String get channelSettingsTabOverview => 'Tổng quan';
@@ -8760,7 +8774,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get categoryMuteCategory => 'Tắt thông báo danh mục';
 
   @override
-  String get categoryUnmuteCategory => 'Bật thông báo danh mục';
+  String get categoryUnmuteCategory => 'Bật tiếng danh mục';
 
   @override
   String get categoryCopyCategoryId => 'Sao chép ID danh mục';
@@ -8831,7 +8845,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get channelSettingsVoiceQuality => 'Chất lượng thoại';
+  String get channelSettingsVoiceQuality => 'Chất lượng giọng nói';
 
   @override
   String get channelSettingsVoiceQualityDescription =>
@@ -8843,7 +8857,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get channelSettingsParticipantLimit => 'Giới hạn người tham gia';
+  String get channelSettingsParticipantLimit => 'Giới hạn thành viên';
 
   @override
   String get channelSettingsParticipantLimitDescription =>
@@ -8891,7 +8905,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get channelSettingsVoiceRegionsLoadFailed =>
-      'Không thể tải vùng thoại';
+      'Không thể tải khu vực thoại';
 
   @override
   String get channelSettingsVoiceRegionsLoadFailedDescription =>
@@ -8948,7 +8962,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get channelSettingsContentWarningDefault =>
-      'Phần này có chứa nội dung nhạy cảm.';
+      'Nội dung này có chứa thông tin nhạy cảm.';
 
   @override
   String get channelSettingsUnknownRole => 'Vai trò không xác định';
@@ -9034,7 +9048,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelSettingsCopyInviteCode => 'Sao chép mã mời';
 
   @override
-  String get channelSettingsCopyInviteUrl => 'Sao chép URL mời';
+  String get channelSettingsCopyInviteUrl => 'Sao chép URL lời mời';
 
   @override
   String get channelSettingsWebhookCreated => 'Đã tạo webhook';
@@ -9073,7 +9087,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksEmptyDescription =>
-      'Kênh này chưa được thiết lập webhook nào. Hãy tạo một webhook để cho phép các ứng dụng bên ngoài đăng tin nhắn.';
+      'Chưa có webhook nào được định cấu hình cho kênh này. Tạo một webhook để cho phép các ứng dụng bên ngoài đăng tin nhắn.';
 
   @override
   String get channelSettingsWebhooksUnsupported =>
@@ -9115,7 +9129,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelSettingsWebhooksChannel => 'Kênh';
 
   @override
-  String get channelSettingsWebhooksUrl => 'URL webhook';
+  String get channelSettingsWebhooksUrl => 'URL Webhook';
 
   @override
   String get channelSettingsWebhooksCopyUrl => 'Sao chép URL webhook';
@@ -9137,7 +9151,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelMenuOpenChat => 'Mở trò chuyện';
 
   @override
-  String get channelMenuDuplicateChannel => 'Tạo bản sao kênh';
+  String get channelMenuDuplicateChannel => 'Nhân bản kênh';
 
   @override
   String channelDuplicateHelper(String channelName) {
@@ -9297,7 +9311,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelDetailsSearchTitle => 'Tìm kiếm';
 
   @override
-  String get channelDetailsSearchHint => 'Tìm tin nhắn';
+  String get channelDetailsSearchHint => 'Tìm kiếm tin nhắn';
 
   @override
   String get channelDetailsSearchFilterFrom => 'Từ';
@@ -9703,7 +9717,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Thử các cụm từ hoặc bộ lọc tìm kiếm khác.';
 
   @override
-  String get channelDetailsMembersOnline => 'Trực tuyến';
+  String get channelDetailsMembersOnline => 'Đang hoạt động';
 
   @override
   String get channelDetailsMembersOffline => 'Ngoại tuyến';
@@ -9740,7 +9754,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelDetailsSearchResultTitle => 'Kết quả tìm kiếm';
 
   @override
-  String get channelDetailsJumpToMessage => 'Chuyển đến tin nhắn';
+  String get channelDetailsJumpToMessage => 'Đi tới Tin nhắn';
 
   @override
   String get channelDetailsUnpinMessage => 'Bỏ ghim tin nhắn';
@@ -9758,41 +9772,38 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelDetailsSearchScopeCurrentCommunity => 'Cộng đồng hiện tại';
 
   @override
-  String get channelDetailsSearchScopeCurrentDm =>
-      'Tin nhắn trực tiếp hiện tại';
+  String get channelDetailsSearchScopeCurrentDm => 'Tin nhắn hiện tại';
 
   @override
   String get channelDetailsSearchScopeAllCommunities => 'Tất cả cộng đồng';
 
   @override
-  String get channelDetailsSearchScopeAllDmsOnlyGuild =>
-      'Chỉ tin nhắn trực tiếp';
+  String get channelDetailsSearchScopeAllDmsOnlyGuild => 'Chỉ DM của bạn';
 
   @override
-  String get channelDetailsSearchScopeAllDms => 'Tất cả tin nhắn trực tiếp';
+  String get channelDetailsSearchScopeAllDms => 'Tất cả tin nhắn';
 
   @override
-  String get channelDetailsSearchScopeOpenDmsOnlyGuild =>
-      'Chỉ tin nhắn trực tiếp đang mở';
+  String get channelDetailsSearchScopeOpenDmsOnlyGuild => 'Chỉ DM mở';
 
   @override
-  String get channelDetailsSearchScopeOpenDms => 'Tin nhắn trực tiếp đang mở';
+  String get channelDetailsSearchScopeOpenDms => 'Tin nhắn trực tiếp';
 
   @override
   String get channelDetailsSearchScopeAllDmsAndCommunities =>
-      'Tất cả tin nhắn trực tiếp + cộng đồng';
+      'Tất cả DM + Cộng đồng';
 
   @override
   String get channelDetailsSearchScopeOpenDmsAndCommunities =>
-      'Tin nhắn trực tiếp đang mở + cộng đồng';
+      'Tin nhắn riêng và Cộng đồng';
 
   @override
   String get channelDetailsSearchScopeCurrentCommunityDescription =>
-      'Chỉ tìm trong cộng đồng hiện tại';
+      'Tìm kiếm chỉ trong Cộng đồng hiện tại';
 
   @override
   String get channelDetailsSearchScopeCurrentDmDescription =>
-      'Chỉ tìm trong tin nhắn trực tiếp hiện tại';
+      'Chỉ tìm trong tin nhắn này';
 
   @override
   String get channelDetailsSearchScopeAllCommunitiesDescription =>
@@ -9804,7 +9815,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchScopeAllDmsDescription =>
-      'Trong tất cả các tin nhắn trực tiếp bạn từng tham gia';
+      'Trong tất cả các cuộc trò chuyện bạn từng tham gia';
 
   @override
   String get channelDetailsSearchScopeOpenDmsOnlyGuildDescription =>
@@ -9829,7 +9840,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get channelDetailsSearchSortOldest => 'Cũ nhất trước';
 
   @override
-  String get channelDetailsSearchSortRelevance => 'Phù hợp nhất';
+  String get channelDetailsSearchSortRelevance => 'Liên quan nhất';
 
   @override
   String get channelDetailsSearchSortNewestDescription =>
@@ -9844,23 +9855,23 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Hiển thị tin nhắn liên quan nhất trước';
 
   @override
-  String get channelDetailsSearchContentImage => 'Tải ảnh lên';
+  String get channelDetailsSearchContentImage => 'Tải lên ảnh';
 
   @override
-  String get channelDetailsSearchContentVideo => 'Tải video lên';
+  String get channelDetailsSearchContentVideo => 'Video tải lên';
 
   @override
-  String get channelDetailsSearchContentAudio => 'Tải âm thanh lên';
+  String get channelDetailsSearchContentAudio => 'Tệp âm thanh đã tải lên';
 
   @override
-  String get channelDetailsSearchContentFile => 'Tải tệp lên';
+  String get channelDetailsSearchContentFile => 'Tệp tải lên';
 
   @override
   String get channelDetailsSearchContentLink => 'Liên kết';
 
   @override
   String get channelDetailsSearchContentEmbed =>
-      'Xem trước hoặc nhúng liên kết';
+      'Xem trước hoặc nhúng đường dẫn';
 
   @override
   String get channelDetailsSearchContentSticker => 'Nhãn dán';
@@ -9883,15 +9894,15 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchContentLinkDescription =>
-      'URL được nhập trong nội dung tin nhắn';
+      'Đã nhập URL trong nội dung tin nhắn';
 
   @override
   String get channelDetailsSearchContentEmbedDescription =>
-      'Bản xem trước liên kết và nội dung nhúng, không phải tệp tải lên';
+      'Đã giải quyết các bản xem trước và nội dung nhúng đa dạng, không phải nội dung tải lên';
 
   @override
   String get channelDetailsSearchContentStickerDescription =>
-      'Nhãn dán đính kèm tin nhắn';
+      'Sticker đính kèm tin nhắn';
 
   @override
   String channelDetailsSearchContentTypesCount(int count) {
@@ -9911,16 +9922,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get groupDmWelcomeEditGroup => 'Chỉnh sửa nhóm';
+  String get groupDmWelcomeEditGroup => 'Sửa nhóm';
 
   @override
-  String get groupDmWelcomeAddFriends => 'Thêm bạn bè vào nhóm';
+  String get groupDmWelcomeAddFriends => 'Thêm bạn vào nhóm';
 
   @override
   String get dmGroupInvites => 'Lời mời';
 
   @override
-  String get groupDmEditTitle => 'Chỉnh sửa nhóm';
+  String get groupDmEditTitle => 'Sửa nhóm';
 
   @override
   String get groupDmGroupName => 'Tên nhóm';
@@ -9936,7 +9947,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get groupDmGroupIcon => 'Ảnh nhóm';
 
   @override
-  String get groupDmUploadIcon => 'Tải biểu tượng lên';
+  String get groupDmUploadIcon => 'Tải ảnh đại diện';
 
   @override
   String get groupDmChangeIcon => 'Đổi biểu tượng';
@@ -9978,7 +9989,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get groupDmInvalidImageBody =>
-      'Hình ảnh không hợp lệ. Hãy thử ảnh khác.';
+      'Hình ảnh không hợp lệ. Vui lòng thử ảnh khác.';
 
   @override
   String get groupDmAddFriends => 'Thêm';
@@ -10002,7 +10013,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get groupDmGroupFull =>
-      'Nhóm này đã đầy. Hãy xóa bớt một người trước khi thêm người khác.';
+      'Nhóm này đã đầy. Vui lòng xóa bớt thành viên trước khi thêm người khác.';
 
   @override
   String get groupDmRateLimited =>
@@ -10082,7 +10093,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String channelComposerHint(String channelName) {
-    return 'Nhắn tin trong #$channelName';
+    return 'Tin nhắn #$channelName';
   }
 
   @override
@@ -10092,7 +10103,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String groupDmNamedComposerHint(String groupName) {
-    return 'Nhắn tin cho $groupName';
+    return 'Tin nhắn $groupName';
   }
 
   @override
@@ -10196,7 +10207,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Thao tác này sẽ xóa vĩnh viễn mọi tin nhắn và tệp đính kèm trong ghi chú cá nhân của bạn. Thao tác này không thể hoàn tác.';
 
   @override
-  String get purgePersonalNotesConfirmButton => 'Xóa sạch';
+  String get purgePersonalNotesConfirmButton => 'Xóa tin nhắn';
 
   @override
   String purgePersonalNotesSuccess(int count) {
@@ -10204,7 +10215,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get purgePersonalNotesAlreadyEmpty => 'Ghi chú cá nhân vốn đã trống';
+  String get purgePersonalNotesAlreadyEmpty => 'Ghi chú cá nhân đã trống';
 
   @override
   String get purgePersonalNotesFailed => 'Không thể xóa ghi chú cá nhân';
@@ -10251,7 +10262,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userSettingsNavSecurityLogin => 'Bảo mật & Đăng nhập';
 
   @override
-  String get userSettingsNavFluxerPlutonium => 'Fluxer Plutonium';
+  String get userSettingsNavFluxerPlutonium => 'echowire Reverb';
 
   @override
   String get userSettingsNavGiftsAndCodes => 'Quà tặng';
@@ -10261,14 +10272,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get giftSettingsClaimAccountDescription =>
-      'Nhận tài khoản của bạn để đổi hoặc quản lý mã quà tặng Plutonium.';
+      'Nhận tài khoản của bạn để đổi hoặc quản lý mã quà tặng Reverb.';
 
   @override
   String get giftSettingsRedeemTitle => 'Đổi quà';
 
   @override
   String get giftSettingsRedeemDescription =>
-      'Nhập mã quà tặng để đổi Plutonium cho tài khoản của bạn.';
+      'Nhập mã quà tặng để đổi Reverb cho tài khoản của bạn.';
 
   @override
   String get giftSettingsRedeemPlaceholder => 'Nhập mã quà tặng…';
@@ -10278,24 +10289,24 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get giftSettingsRedeemSuccess =>
-      'Đã đổi quà thành công. Tận hưởng Plutonium của bạn.';
+      'Đã đổi quà thành công. Tận hưởng Reverb của bạn.';
 
   @override
   String get giftSettingsPurchasedTitle => 'Quà đã mua';
 
   @override
   String get giftSettingsPurchasedDescription =>
-      'Quản lý mã quà tặng Plutonium đã mua của bạn. Chia sẻ URL quà tặng với người đặc biệt hoặc tự mình đổi quà!';
+      'Quản lý mã quà tặng Reverb đã mua của bạn. Chia sẻ URL quà tặng với người đặc biệt hoặc tự mình đổi quà!';
 
   @override
   String get giftSettingsEmptyTitle => 'Chưa có quà nào';
 
   @override
   String get giftSettingsEmptyDescription =>
-      'Mua quà Plutonium từ tab Plutonium để chia sẻ với bạn bè.';
+      'Mua quà Reverb từ tab Reverb để chia sẻ với bạn bè.';
 
   @override
-  String get giftSettingsGoToPlutonium => 'Đi tới Plutonium';
+  String get giftSettingsGoToPlutonium => 'Đi tới Reverb';
 
   @override
   String get giftSettingsLoadFailedTitle => 'Không tải được kho quà';
@@ -10855,17 +10866,24 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get premiumYearly => 'Hàng năm';
 
   @override
-  String get premiumBuyGift => 'Mua quà tặng';
+  String get premiumBuyGift => 'Mua gói quà';
 
   @override
   String get premiumScrollPrompt =>
-      'Cuộn xuống để xem tất cả các đặc quyền đi kèm với Plutonium';
+      'Cuộn xuống để xem tất cả các đặc quyền đi kèm với Reverb';
 
   @override
-  String get premiumFreeVsPlutonium => 'Miễn phí và Plutonium';
+  String get premiumFreeVsPlutonium => 'Miễn phí và Reverb';
 
   @override
   String get premiumFreeColumn => 'Miễn phí';
+
+  @override
+  String get premiumGiftSectionTitle => 'Tặng Reverb';
+
+  @override
+  String get premiumGiftSectionDescription =>
+      'Chia sẻ trải nghiệm Reverb với bạn bè bằng cách mua một gói đăng ký quà tặng.';
 
   @override
   String get premiumGiftBannerOne => 'Bạn có một mã quà tặng mới đang chờ bạn!';
@@ -10894,11 +10912,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get premiumGiftBadge => 'Quà tặng';
 
   @override
-  String get premiumCancelSubscriptionTitle => 'Hủy gói đăng ký?';
+  String get premiumCancelSubscriptionTitle => 'Hủy đăng ký?';
 
   @override
   String get premiumCancelSubscriptionBody =>
-      'Bạn giữ các đặc quyền của mình cho đến ngày gia hạn tiếp theo, sau đó có thời gian ân hạn 3 ngày để đăng ký lại và giữ lịch sử đăng ký của mình.';
+      'Bạn giữ các đặc quyền của mình cho đến ngày gia hạn tiếp theo, sau đó có thời gian gia hạn 3 ngày để đăng ký lại và giữ lịch sử người đăng ký của mình.';
 
   @override
   String get premiumCancelSubscriptionConfirm => 'Hủy gói đăng ký';
@@ -10985,7 +11003,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get premiumDisclaimerRefund =>
-      'Bạn có thể tự hoàn tiền trong vòng 3 ngày kể từ khi thanh toán, mỗi 30 ngày một lần. Hoàn tiền gói đăng ký sẽ hủy gói đó. Người mua ở EU/EEA từ bỏ quyền hủy hợp đồng trong 14 ngày khi thanh toán để truy cập nội dung ngay lập tức. Hãy dùng nút hoàn tiền trong ứng dụng thay vì yêu cầu bồi hoàn. Yêu cầu bồi hoàn có thể hạn chế vĩnh viễn tài khoản của bạn. Stripe xử lý thanh toán an toàn. Chúng tôi không bao giờ thấy toàn bộ số thẻ của bạn.';
+      'Bạn có thể tự hoàn tiền trong vòng 3 ngày kể từ khi thanh toán, mỗi 30 ngày một lần. Hoàn tiền gói đăng ký sẽ hủy gói đó. Người mua ở EU/EEA từ bỏ quyền rút tiền trong 14 ngày khi thanh toán để truy cập nội dung ngay lập tức. Hãy dùng nút hoàn tiền trong ứng dụng thay vì yêu cầu bồi hoàn. Yêu cầu bồi hoàn có thể hạn chế vĩnh viễn tài khoản của bạn. Stripe xử lý thanh toán an toàn. Chúng tôi không bao giờ thấy số thẻ đầy đủ của bạn.';
 
   @override
   String get premiumTermsOfService => 'Điều khoản dịch vụ';
@@ -10998,11 +11016,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get premiumCheckoutStartFailedBody =>
-      'Đã xảy ra lỗi khi bắt đầu thanh toán. Vui lòng thử lại sau giây lát.';
+      'Đã xảy ra lỗi khi bắt đầu thanh toán. Vui lòng thử lại sau.';
 
   @override
   String get premiumPlanUnavailable =>
-      'Gói này không khả dụng. Hãy liên hệ bộ phận hỗ trợ.';
+      'Gói này không khả dụng. Vui lòng liên hệ bộ phận hỗ trợ.';
 
   @override
   String get premiumPlanUnavailableSelfHosted =>
@@ -11018,7 +11036,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get premiumCompletePaymentBody =>
-      'Bạn sẽ được chuyển hướng đến Stripe để hoàn tất thanh toán. Quay lại Fluxer sau khi hoàn tất.';
+      'Bạn sẽ được chuyển hướng đến Stripe để hoàn tất thanh toán. Quay lại echowire sau khi hoàn tất.';
 
   @override
   String get premiumChoosePaymentMethodTitle => 'Chọn phương thức thanh toán';
@@ -11060,7 +11078,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get premiumExistingSubscriptionBody =>
-      'Chúng tôi tìm thấy một gói đăng ký Fluxer Plutonium hiện có cho tài khoản này. Quản lý gói đăng ký đó trong cổng thanh toán bảo mật để cập nhật chi tiết thanh toán hoặc kiểm tra trạng thái gia hạn. Nếu bạn vừa thanh toán, hãy đợi một phút và mở lại trang này.';
+      'Chúng tôi tìm thấy một gói đăng ký Reverb hiện có cho tài khoản này. Quản lý gói đăng ký đó trong cổng thanh toán bảo mật để cập nhật chi tiết thanh toán hoặc kiểm tra trạng thái gia hạn. Nếu bạn vừa thanh toán, hãy đợi một phút và mở lại trang này.';
 
   @override
   String get premiumPurchasesDisabledTitle =>
@@ -11077,11 +11095,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get premiumClaimAccountToPurchase =>
-      'Xác nhận tài khoản của bạn để mua Fluxer Plutonium.';
+      'Xác nhận tài khoản của bạn để mua Reverb.';
 
   @override
   String get premiumVerifyEmailToPurchase =>
-      'Bạn cần xác minh email trước khi có thể mua Fluxer Plutonium.';
+      'Bạn cần xác minh email trước khi có thể mua Reverb.';
 
   @override
   String get premiumPerkCommunities => 'Cộng đồng';
@@ -11090,7 +11108,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get premiumPerkMessageCharacterLimit => 'Giới hạn ký tự tin nhắn';
 
   @override
-  String get premiumPerkBookmarkedMessages => 'Tin nhắn đã lưu';
+  String get premiumPerkBookmarkedMessages => 'Tin nhắn đã đánh dấu';
 
   @override
   String get premiumPerkFileUploadSize => 'Kích thước tệp tải lên';
@@ -11102,7 +11120,8 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get premiumPerkVideoQuality => 'Chất lượng video';
 
   @override
-  String get premiumPerkAnimatedAvatarsBanners => 'Ảnh đại diện & ảnh bìa động';
+  String get premiumPerkAnimatedAvatarsBanners =>
+      'Ảnh đại diện & biểu ngữ động';
 
   @override
   String get premiumPerkEarlyAccess => 'Truy cập sớm các tính năng mới';
@@ -11123,6 +11142,9 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get storePlutoniumManageHeading => 'Gói đăng ký của bạn';
+
+  @override
+  String get storePlutoniumCompareTitle => 'Compare Free and Reverb';
 
   @override
   String get storePlutoniumCompareProfile =>
@@ -11178,6 +11200,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get storePlutoniumLearnVisionary => 'Tìm hiểu thêm về Visionary.';
+
+  @override
+  String get storePlutoniumDonatePrompt =>
+      'Just want to support echowire\'s open source development? ';
 
   @override
   String premiumPageSummaryLead(String productName) {
@@ -11248,7 +11274,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get storePlutoniumOwnedByOtherAccount =>
-      'Apple Account trên thiết bị này đã thanh toán Plutonium cho một tài khoản Fluxer khác.';
+      'Apple Account trên thiết bị này đã thanh toán Plutonium cho một tài khoản echowire khác.';
 
   @override
   String get storePlutoniumClaimFailedTitle => 'Chưa thêm được Plutonium';
@@ -11347,10 +11373,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get premiumPageAboutCompany =>
-      'Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won\'t take any. Fluxer is paid for by the people who use it and choose to support it.';
+      'echowire is made by echowire, a small independent company in Sweden. We have no venture capital, and we won\'t take any. echowire is paid for by the people who use it and choose to support it.';
 
   @override
-  String get premiumPageAboutFounderRole => 'Creator of Fluxer';
+  String get premiumPageAboutFounderRole => 'Creator of echowire';
 
   @override
   String premiumPageAboutLink(String productName, String premiumProductName) {
@@ -11553,7 +11579,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userSettingsNavChat => 'Trò chuyện';
 
   @override
-  String get userSettingsNavAudioAndVideo => 'Âm thanh & video';
+  String get userSettingsNavAudioAndVideo => 'Âm thanh & Video';
 
   @override
   String get userSettingsNavShortcuts => 'Phím tắt';
@@ -11608,11 +11634,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get audioAndVideoVoiceProcessingSectionTitle => 'Xử lý giọng nói';
 
   @override
-  String get audioAndVideoFocusedVoiceLabel => 'Tập trung giọng nói';
+  String get audioAndVideoFocusedVoiceLabel => 'Giọng nói tập trung';
 
   @override
   String get audioAndVideoFocusedVoiceDescription =>
-      'Được đề xuất. Xử lý âm thanh micrô để giọng nói rõ ràng hơn.';
+      'Được đề xuất. Làm sạch micrô của bạn để có giọng nói rõ ràng.';
 
   @override
   String get audioAndVideoDirectInputLabel => 'Đầu vào trực tiếp';
@@ -11697,7 +11723,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String audioAndVideoExternalProcessorWarning(String processor) {
-    return 'Looks like you\'re using $processor. Stacking Fluxer\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
+    return 'Looks like you\'re using $processor. Stacking echowire\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
   }
 
   @override
@@ -11707,10 +11733,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get audioAndVideoMicTestSectionTitle => 'Kiểm tra mic';
 
   @override
-  String get audioAndVideoMicTestStartLabel => 'Bắt đầu kiểm tra micrô';
+  String get audioAndVideoMicTestStartLabel => 'Bắt đầu kiểm tra mic';
 
   @override
-  String get audioAndVideoMicTestStopLabel => 'Dừng kiểm tra micrô';
+  String get audioAndVideoMicTestStopLabel => 'Dừng kiểm tra mic';
 
   @override
   String get audioAndVideoCameraLabel => 'Máy ảnh';
@@ -11896,7 +11922,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get notificationsPushInactiveTimeoutLabel =>
-      'Thời gian không hoạt động trước khi nhận thông báo đẩy';
+      'Thời gian chờ thông báo đẩy không hoạt động';
 
   @override
   String notificationsPushInactiveTimeoutDescription(String productName) {
@@ -11918,17 +11944,17 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get notificationsReplyMentionPreferenceAriaLabel =>
-      'Tùy chọn nhắc đến khi trả lời';
+      'Tùy chọn nhắc đến trong trả lời';
 
   @override
-  String get notificationsMentionNoPreferenceName => 'Không có ưu tiên';
+  String get notificationsMentionNoPreferenceName => 'Không có tùy chọn nào';
 
   @override
   String get notificationsMentionNoPreferenceBody =>
       'People choose whether to @mention you when they reply.';
 
   @override
-  String get notificationsMentionPreferMentionName => 'Ưu tiên @nhắc đến';
+  String get notificationsMentionPreferMentionName => 'Ưu tiên nhắc đến';
 
   @override
   String get notificationsMentionPreferMentionBody =>
@@ -11944,7 +11970,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get notificationsMentionPreferNoMentionName =>
-      'Ưu tiên không @nhắc đến';
+      'Không ưu tiên nhắc đến';
 
   @override
   String get notificationsMentionPreferNoMentionBody =>
@@ -11970,11 +11996,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get notificationsTtsEnableCommandLabel =>
-      'Bật phát giọng nói cho /tts';
+      'Bật tính năng đọc văn bản thành tiếng';
 
   @override
   String get notificationsTtsEnableCommandDescription =>
-      'Cho phép /tts đọc to tin nhắn của bạn. Tắt cài đặt này sẽ giữ các lệnh đó dưới dạng văn bản thông thường.';
+      'Cho phép /tts đọc tin nhắn của bạn. Tắt cài đặt này sẽ giữ các lệnh đó dưới dạng văn bản thông thường.';
 
   @override
   String get notificationsTtsAccessibilityLinkPrefix =>
@@ -12006,7 +12032,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get notificationsTtsModeCurrentChannelDescription =>
-      'Chỉ đọc kênh bạn đang xem. Tính năng đọc sẽ chuyển theo bạn khi bạn đổi kênh.';
+      'Chỉ đọc kênh bạn đang xem. Tính năng đọc sẽ theo bạn giữa các kênh.';
 
   @override
   String get notificationsTtsModeNeverName => 'Không bao giờ tự động';
@@ -12029,8 +12055,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Đặt mức âm lượng cho mọi hiệu ứng âm thanh. Các tùy chỉnh riêng cho từng âm thanh sẽ bỏ qua cài đặt này.';
 
   @override
-  String get notificationsResetToDefaultVolume =>
-      'Đặt lại về âm lượng mặc định';
+  String get notificationsResetToDefaultVolume => 'Đặt lại âm lượng mặc định';
 
   @override
   String get notificationsDisableAllSoundsLabel =>
@@ -12070,7 +12095,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String notificationsPerSoundVolumeOverrideDescription(int overrideCount) {
-    return 'Số lượng ghi đè âm lượng tùy chỉnh đang áp dụng: $overrideCount.';
+    return 'Số lượng tùy chỉnh âm thanh đang được ghi đè: $overrideCount.';
   }
 
   @override
@@ -12084,7 +12109,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get notificationsResetAllOverrides => 'Đặt lại tất cả ghi đè';
+  String get notificationsResetAllOverrides => 'Đặt lại tất cả tùy chỉnh';
 
   @override
   String notificationsMuteSound(String label) {
@@ -12107,16 +12132,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Thông báo tin nhắn kênh hiện tại';
 
   @override
-  String get notificationsSoundMute => 'Tắt micrô';
+  String get notificationsSoundMute => 'Tắt tiếng cuộc gọi';
 
   @override
-  String get notificationsSoundUnmute => 'Bật micrô';
+  String get notificationsSoundUnmute => 'Bật tiếng cuộc gọi';
 
   @override
   String get notificationsSoundDeaf => 'Tắt tiếng nghe';
 
   @override
-  String get notificationsSoundUndeaf => 'Bật tiếng nghe';
+  String get notificationsSoundUndeaf => 'Bật tiếng trò chuyện thoại';
 
   @override
   String get notificationsSoundUserJoin => 'Người dùng tham gia kênh';
@@ -12197,11 +12222,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get notificationsPushDeliveryBackgroundAllowAccessibility =>
-      'Background delivery restricted. Allow Fluxer to run in the background so notifications arrive on time';
+      'Background delivery restricted. Allow echowire to run in the background so notifications arrive on time';
 
   @override
   String get notificationsPushDeliveryRelayLabel =>
-      'Máy chuyển tiếp Fluxer Push';
+      'Máy chuyển tiếp echowire Push';
 
   @override
   String get notificationsPushDeliveryRelayInUse => 'Đang dùng';
@@ -12294,17 +12319,17 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String languageAndTimeTimeFormatAppLanguage(String format) {
-    return 'Định dạng giờ theo ngôn ngữ ứng dụng: $format';
+    return 'Ngôn ngữ ứng dụng: $format';
   }
 
   @override
   String languageAndTimeTimeFormatSystemLocale(String format) {
-    return 'Định dạng giờ của hệ thống: $format';
+    return 'Ngôn ngữ hệ thống: $format';
   }
 
   @override
   String get languageAndTimeUseSystemLocaleForTimeFormat =>
-      'Dùng ngôn ngữ hệ thống cho định dạng thời gian';
+      'Sử dụng ngôn ngữ hệ thống cho định dạng thời gian';
 
   @override
   String get languageAndTimeTimeFormatSyncFailed =>
@@ -12349,7 +12374,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get appIconAndroidChangeDescription =>
-      'Fluxer sẽ khởi động lại để áp dụng biểu tượng mới trên màn hình chính.';
+      'echowire sẽ khởi động lại để áp dụng biểu tượng mới trên màn hình chính.';
 
   @override
   String get appIconAndroidChangeConfirm => 'Đổi biểu tượng';
@@ -12393,7 +12418,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingSectionDescription =>
-      'Giúp Fluxer sửa lỗi trong ứng dụng này bằng cách chia sẻ dữ liệu sự cố và hiệu năng. Tính năng này mặc định đang tắt.';
+      'Giúp echowire sửa lỗi trong ứng dụng này bằng cách chia sẻ dữ liệu sự cố và hiệu năng. Tính năng này mặc định đang tắt.';
 
   @override
   String get advancedPerformanceReportingLabel =>
@@ -12401,18 +12426,18 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingDescription =>
-      'Báo cáo được gửi tới hệ thống theo dõi lỗi của Fluxer, kể cả khi bạn đăng nhập vào máy chủ khác. Báo cáo được liên kết với một ID ngẫu nhiên của lượt cài đặt này và không bao gồm ID tài khoản của bạn, tên máy chủ hay nội dung tin nhắn.';
+      'Báo cáo được gửi tới hệ thống theo dõi lỗi của echowire, kể cả khi bạn đăng nhập vào máy chủ khác. Báo cáo không bao gồm tên máy chủ, ID hay nội dung tin nhắn.';
 
   @override
   String get observabilityReportingConsentTitle => 'Giúp sửa lỗi sự cố';
 
   @override
   String get observabilityReportingConsentSubtitle =>
-      'Fluxer đã đóng đột ngột. Gửi báo cáo sự cố giúp chúng tôi tìm và sửa vấn đề nhanh hơn.';
+      'echowire đã đóng đột ngột. Chia sẻ dữ liệu sự cố và lỗi ẩn danh giúp chúng tôi khắc phục sự cố nhanh hơn.';
 
   @override
   String get observabilityReportingConsentBody =>
-      'Báo cáo bao gồm nhật ký sự cố, lỗi, dữ liệu hiệu suất, thời gian của các yêu cầu mạng, cùng các màn hình và thao tác chạm dẫn đến sự cố, được liên kết với một ID ngẫu nhiên cho bản cài đặt này. Báo cáo không bao giờ chứa nội dung tin nhắn và chỉ được gửi đến hệ thống theo dõi lỗi riêng của Fluxer. Bạn có thể tắt tính năng này bất cứ lúc nào.';
+      'Báo cáo bao gồm nhật ký sự cố, lỗi, dữ liệu hiệu suất, thời gian của các yêu cầu mạng, cùng các màn hình và thao tác chạm dẫn đến sự cố, được liên kết với một ID ngẫu nhiên cho bản cài đặt này. Báo cáo không bao giờ chứa nội dung tin nhắn và chỉ được gửi đến hệ thống theo dõi lỗi riêng của echowire. Bạn có thể tắt tính năng này bất cứ lúc nào.';
 
   @override
   String observabilityReportingConsentEnableLater(String reportingToggle) {
@@ -12461,7 +12486,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingVideoSeekThumbnailsLabel =>
-      'Bật hình thu nhỏ khi tua video';
+      'Bật hình thu nhỏ khi tìm kiếm video';
 
   @override
   String get advancedSettingVideoSeekThumbnailsDescription =>
@@ -12475,15 +12500,15 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Phản hồi rung khi chạm và thực hiện hành động. Sẽ không đồng bộ hóa trên các thiết bị.';
 
   @override
-  String get advancedSettingShowNekoLabel => 'Hiện Neko';
+  String get advancedSettingShowNekoLabel => 'Hiện Pickles';
 
   @override
   String get advancedSettingShowNekoDescription =>
-      'Mèo Neko đuổi theo con trỏ chuột của bạn';
+      'Mèo Pickles đuổi theo con trỏ chuột của bạn';
 
   @override
   String get advancedSettingShowNekoDescriptionTouch =>
-      'Hiển thị Neko trên ô nhập tin nhắn của bạn';
+      'Hiển thị Pickles trên ô nhập tin nhắn của bạn';
 
   @override
   String get advancedSettingMobileSplashZoomAnimationLabel =>
@@ -12506,7 +12531,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingKeyboardHintsDescription =>
-      'Gợi ý phím tắt trong chú giải công cụ';
+      'Gợi ý phím tắt trên thanh công cụ.';
 
   @override
   String get advancedSettingEnableFavoritesLabel => 'Bật mục yêu thích';
@@ -12521,7 +12546,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingVoiceChannelJoinBehaviorDescription =>
-      'Xác nhận hoặc nhấp đúp để tham gia kênh thoại cộng đồng';
+      'Xác nhận hoặc nhấp đúp để tham gia kênh thoại cộng đồng.';
 
   @override
   String get advancedSettingRequireDoubleClickJoinLabel =>
@@ -12541,7 +12566,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingSaveGifFavoritesLabel =>
-      'Lưu GIF yêu thích vào media đã lưu';
+      'Lưu GIF yêu thích vào mục đã lưu';
 
   @override
   String get advancedSettingSaveGifFavoritesDescription =>
@@ -12552,7 +12577,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingMediaButtonsDescription =>
-      'Tùy chỉnh các nút và chỉ báo hiển thị trên tệp media đính kèm và nội dung nhúng';
+      'Tùy chỉnh các nút và chỉ báo hiển thị trên hình ảnh đính kèm và nội dung nhúng';
 
   @override
   String get advancedSettingPreuploadAttachmentsLabel =>
@@ -12572,7 +12597,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingTrustAllLinksLabel =>
-      'Tin cậy tất cả liên kết bên ngoài';
+      'Luôn tin cậy các liên kết bên ngoài';
 
   @override
   String get advancedSettingSearchEnginesLabel => 'Công cụ tìm kiếm';
@@ -12582,11 +12607,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Cấu hình các công cụ tìm kiếm được sử dụng khi chọn văn bản';
 
   @override
-  String get advancedSettingTranslatorsLabel => 'Công cụ dịch';
+  String get advancedSettingTranslatorsLabel => 'Người dịch';
 
   @override
   String get advancedSettingTranslatorsDescription =>
-      'Cấu hình các nhà cung cấp dịch thuật được sử dụng khi chọn văn bản';
+      'Định cấu hình các nhà cung cấp dịch thuật được sử dụng từ văn bản đã chọn';
 
   @override
   String get advancedSettingReverseImageSearchLabel =>
@@ -12594,7 +12619,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingReverseImageSearchDescription =>
-      'Nhà cung cấp tìm kiếm hình ảnh ngược';
+      'Nhà cung cấp tìm kiếm hình ảnh đảo ngược';
 
   @override
   String get advancedSettingMessageActionBarLabel => 'Thanh tác vụ tin nhắn';
@@ -12605,11 +12630,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingExpressionAutocompleteLabel =>
-      'Tự động hoàn tất biểu cảm';
+      'Tự động hoàn thành biểu cảm';
 
   @override
   String get advancedSettingExpressionAutocompleteDescription =>
-      'Chọn nội dung hiển thị khi bạn nhập dấu hai chấm trong ô nhập tin nhắn';
+      'Chọn nội dung hiển thị khi bạn nhập dấu hai chấm trong ô soạn tin nhắn';
 
   @override
   String get advancedSettingInputButtonsLabel => 'Nút nhập tin nhắn';
@@ -12624,7 +12649,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingScrollToBottomOnSendDescription =>
-      'Chọn cách khung trò chuyện di chuyển sau khi bạn gửi tin nhắn';
+      'Chọn cách di chuyển trong cuộc trò chuyện sau khi bạn gửi tin nhắn';
 
   @override
   String get advancedSettingSkipMarkAllAsReadLabel =>
@@ -12659,7 +12684,8 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get advancedSettingShowMediaFavoriteLabel => 'Hiện nút yêu thích';
 
   @override
-  String get advancedSettingShowSuppressEmbedsLabel => 'Hiển thị nút tắt nhúng';
+  String get advancedSettingShowSuppressEmbedsLabel =>
+      'Hiển thị nút chặn nhúng';
 
   @override
   String get advancedSettingShowMessageActionBarLabel =>
@@ -12669,7 +12695,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get advancedSettingShowOnlyMoreButtonLabel => 'Chỉ hiển thị nút thêm';
 
   @override
-  String get advancedSettingShowQuickReactionsLabel => 'Hiện cảm xúc nhanh';
+  String get advancedSettingShowQuickReactionsLabel => 'Hiện thả cảm xúc nhanh';
 
   @override
   String get advancedSettingEnableShiftToExpandLabel => 'Bật Shift để mở rộng';
@@ -12680,7 +12706,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowCustomEmojisAutocompleteLabel =>
-      'Hiển thị biểu tượng cảm xúc tùy chỉnh trong tự động hoàn tất biểu cảm';
+      'Hiển thị biểu tượng cảm xúc tùy chỉnh trong tự động hoàn thành biểu cảm';
 
   @override
   String get advancedSettingShowStickersAutocompleteLabel =>
@@ -12688,7 +12714,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowSavedMediaAutocompleteLabel =>
-      'Hiển thị media đã lưu trong tự động hoàn tất biểu cảm';
+      'Hiển thị ảnh/video đã lưu trong gợi ý biểu cảm';
 
   @override
   String get advancedSettingShowGifsButtonLabel => 'Hiện nút GIF';
@@ -12712,7 +12738,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingNewDeviceAlertsDescription =>
-      'Hỏi khi phát hiện thiết bị âm thanh mới';
+      'Yêu cầu thiết bị âm thanh mới';
 
   @override
   String get advancedSettingConnectionVolumeControlsLabel =>
@@ -12724,11 +12750,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorLabel =>
-      'Hành vi xem trước chia sẻ màn hình';
+      'Hành vi xem trước khi chia sẻ màn hình';
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorDescription =>
-      'Hành vi của xem trước, cửa sổ riêng và hình thu nhỏ luồng phát';
+      'Xem trước, mở rộng và hành vi của hình thu nhỏ luồng phát';
 
   @override
   String get advancedSettingScreenShareCodecLabel => 'Codec chia sẻ màn hình';
@@ -12758,7 +12784,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingPauseScreenSharePreviewLabel =>
-      'Tạm dừng xem trước chia sẻ màn hình của tôi khi chạy nền';
+      'Tạm dừng xem trước chia sẻ màn hình của tôi trong nền';
 
   @override
   String get advancedSettingHideStreamPreviewLabel =>
@@ -12829,7 +12855,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get advancedSettingAddTranslatorLabel => 'Thêm trình dịch';
+  String get advancedSettingAddTranslatorLabel => 'Thêm người dịch';
 
   @override
   String get advancedSettingEnableAtLeastOneTranslatorLabel =>
@@ -12865,7 +12891,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingAddReverseImageSearchLabel =>
-      'Thêm tìm kiếm hình ảnh ngược';
+      'Thêm tìm kiếm bằng hình ảnh ngược';
 
   @override
   String searchProviderSearchWith(String engine) {
@@ -12879,11 +12905,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableAtLeastOneReverseImageSearchLabel =>
-      'Bật ít nhất một nhà cung cấp tìm kiếm hình ảnh ngược bên dưới.';
+      'Vui lòng bật ít nhất một nhà cung cấp tìm kiếm hình ảnh ngược bên dưới.';
 
   @override
   String get advancedSettingRemoveReverseImageSearchLabel =>
-      'Xóa tìm kiếm hình ảnh ngược';
+      'Xóa tìm kiếm bằng hình ảnh';
 
   @override
   String get advancedSettingAddSearchEngineTitle => 'Thêm công cụ tìm kiếm';
@@ -12924,7 +12950,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get advancedSettingSearchProviderNameImagePlaceholder =>
-      'Tìm kiếm hình ảnh ngược của tôi';
+      'Tìm kiếm hình ảnh của tôi';
 
   @override
   String advancedSettingSearchProviderUrlTextHint(Object query) {
@@ -12985,7 +13011,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get userSettingsNavFluxerAppPrivacyPolicy =>
-      'Chính sách quyền riêng tư của ứng dụng Fluxer';
+      'Chính sách quyền riêng tư của ứng dụng echowire';
 
   @override
   String get userSettingsTitle => 'Cài đặt';
@@ -12994,7 +13020,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get userSettingsCopyAppInfo => 'Sao chép thông tin ứng dụng';
 
   @override
-  String get userSettingsNavDeveloperTools => 'Công cụ nhà phát triển';
+  String get userSettingsNavDeveloperTools => 'Công cụ dành cho nhà phát triển';
 
   @override
   String get userSettingsNavLimitsConfig => 'Cấu hình giới hạn';
@@ -13111,7 +13137,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get quickSwitcherDirectMessagesLabel => 'Tin nhắn trực tiếp';
 
   @override
-  String get quickSwitcherFavoritesLabel => 'Mục yêu thích';
+  String get quickSwitcherFavoritesLabel => 'Mục ưa thích';
 
   @override
   String get quickSwitcherUserSettingsLabel => 'Cài đặt người dùng';
@@ -13126,13 +13152,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get savedMessagesEmptyTitle => 'Không có tin nhắn đã lưu';
 
   @override
-  String get savedMessagesEmptyBody => 'Lưu tin nhắn để xem lại sau.';
+  String get savedMessagesEmptyBody => 'Đánh dấu tin nhắn để lưu lại xem sau.';
 
   @override
   String get savedMessagesEndBody => 'Không còn gì khác để xem ở đây.';
 
   @override
-  String get savedMessagesRemoveTooltip => 'Bỏ lưu tin nhắn';
+  String get savedMessagesRemoveTooltip => 'Xóa dấu trang';
 
   @override
   String get savedMessagesAddedToast => 'Đã thêm vào tin nhắn đã lưu';
@@ -13193,7 +13219,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get uiDownload => 'Tải xuống';
 
   @override
-  String get uiMoreActions => 'Thao tác khác';
+  String get uiMoreActions => 'Thêm tuỳ chọn';
 
   @override
   String get uiUnsavedChanges => 'Thay đổi chưa lưu';
@@ -13244,7 +13270,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get mentionConfirmButton => 'Nhắc đến';
+  String get mentionConfirmButton => 'Đề cập';
 
   @override
   String get composerEmojiUnavailable =>
@@ -13255,14 +13281,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Nhập URL của máy chủ (ví dụ: fluxer.com)';
+      'Nhập URL của phiên bản (ví dụ: echowire.org)';
 
   @override
   String get instanceUrlHelper =>
-      'Sử dụng fluxer.com cho máy chủ chính thức hoặc URL chính xác của máy chủ tự lưu trữ.';
+      'Sử dụng echowire.org cho máy chủ chính thức hoặc URL chính xác của máy chủ tự lưu trữ.';
 
   @override
-  String get resetToDefaultInstance => 'Đặt lại về Fluxer';
+  String get resetToDefaultInstance => 'Đặt lại về echowire';
 
   @override
   String get instanceConnect => 'Kết nối';
@@ -13284,17 +13310,17 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String instanceOutdatedForClient(String domain) {
-    return 'Máy chủ này đã lỗi thời so với ứng dụng. Hãy nhờ người quản lý $domain cập nhật Fluxer.';
+    return 'Máy chủ này đã lỗi thời so với ứng dụng. Hãy nhờ người quản lý $domain cập nhật echowire.';
   }
 
   @override
   String instanceRequiresNewerClient(String domain) {
-    return '$domain đang chạy phiên bản Fluxer mới hơn ứng dụng này. Hãy cập nhật ứng dụng rồi thử lại.';
+    return '$domain đang chạy phiên bản echowire mới hơn ứng dụng này. Hãy cập nhật ứng dụng rồi thử lại.';
   }
 
   @override
   String instanceInsecureConnection(String domain) {
-    return '$domain không dùng kết nối bảo mật (https). Fluxer chỉ kết nối qua http đến các máy chủ trong mạng cục bộ của bạn.';
+    return '$domain không dùng kết nối bảo mật (https). echowire chỉ kết nối qua http đến các máy chủ trong mạng cục bộ của bạn.';
   }
 
   @override
@@ -13382,10 +13408,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get discoveryCategoryEducation => 'Giáo dục';
 
   @override
-  String get discoveryCategoryScienceAndTechnology => 'Khoa học & công nghệ';
+  String get discoveryCategoryScienceAndTechnology => 'Khoa học & Công nghệ';
 
   @override
-  String get discoveryCategoryContentCreator => 'Nhà sáng tạo nội dung';
+  String get discoveryCategoryContentCreator => 'Người sáng tạo nội dung';
 
   @override
   String get discoveryCategoryAnimeAndManga => 'Anime và manga';
@@ -13479,7 +13505,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorNotAvailableMessage =>
-      'Có thể cộng đồng này đã rời khỏi Khám phá hoặc đã ngừng nhận thành viên mới. Hãy làm mới trang và bạn sẽ không thấy cộng đồng này nữa.';
+      'Có thể cộng đồng này đã rời khỏi mục khám phá hoặc tắt tính năng tham gia mới. Hãy làm mới trang và bạn sẽ không thấy cộng đồng này nữa.';
 
   @override
   String get discoveryJoinErrorRateLimitTitle => 'Bạn đang thao tác quá nhanh';
@@ -13506,7 +13532,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get guildNavbarGuildSelected => 'đã chọn';
+  String get guildNavbarGuildSelected => 'Đã chọn';
 
   @override
   String get guildNavbarGuildUnread => 'chưa đọc';
@@ -13683,13 +13709,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildFolderIconFolder => 'Thư mục';
 
   @override
-  String get guildFolderIconStar => 'Ngôi sao';
+  String get guildFolderIconStar => 'Gắn dấu sao';
 
   @override
-  String get guildFolderIconHeart => 'Trái tim';
+  String get guildFolderIconHeart => 'Thả tim';
 
   @override
-  String get guildFolderIconBookmark => 'Dấu trang';
+  String get guildFolderIconBookmark => 'Đánh dấu';
 
   @override
   String get guildFolderIconGameController => 'Tay cầm chơi game';
@@ -13698,16 +13724,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildFolderIconShield => 'Khiên';
 
   @override
-  String get guildFolderIconMusicNote => 'Nốt nhạc';
+  String get guildFolderIconMusicNote => 'Ký hiệu nhạc';
 
   @override
   String get guildFolderMarkAsRead => 'Đánh dấu thư mục đã đọc';
 
   @override
-  String get guildBulkMuteCommunities => 'Tắt thông báo tất cả cộng đồng';
+  String get guildBulkMuteCommunities => 'Tắt thông báo cộng đồng';
 
   @override
-  String get guildBulkUnmuteCommunities => 'Bật thông báo tất cả cộng đồng';
+  String get guildBulkUnmuteCommunities => 'Bỏ tắt tiếng cộng đồng';
 
   @override
   String get guildBulkCommunityNotificationSettings =>
@@ -13867,7 +13893,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildNavbarExpireAfter => 'Hết hạn sau';
 
   @override
-  String get guildNavbarMaxUses => 'Số lượt dùng tối đa';
+  String get guildNavbarMaxUses => 'Số lần sử dụng tối đa';
 
   @override
   String get guildNavbarGrantTemporaryMembership =>
@@ -13979,7 +14005,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   }
 
   @override
-  String get guildMenuMarkAsRead => 'Đánh dấu đã đọc';
+  String get guildMenuMarkAsRead => 'Đánh dấu là đã đọc';
 
   @override
   String get guildMenuInviteMembers => 'Mời thành viên';
@@ -13991,13 +14017,13 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildMenuEditCommunityProfile => 'Chỉnh sửa hồ sơ cộng đồng';
 
   @override
-  String get guildMenuUnmuteCommunity => 'Bật thông báo cộng đồng';
+  String get guildMenuUnmuteCommunity => 'Bỏ tắt tiếng cộng đồng';
 
   @override
-  String get guildMenuMuteCommunity => 'Tắt thông báo cộng đồng';
+  String get guildMenuMuteCommunity => 'Tắt tiếng cộng đồng';
 
   @override
-  String get guildMenuHideMutedChannels => 'Ẩn các kênh đã tắt tiếng';
+  String get guildMenuHideMutedChannels => 'Ẩn kênh đã tắt tiếng';
 
   @override
   String get guildMenuDebugCommunity => 'Gỡ lỗi cộng đồng';
@@ -14044,7 +14070,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildMenuSettingsInviteLinks => 'Lời mời';
 
   @override
-  String get guildMenuSettingsBans => 'Danh sách cấm';
+  String get guildMenuSettingsBans => 'Đã cấm';
 
   @override
   String get guildMenuSettingsChannels => 'Kênh';
@@ -14103,7 +14129,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesRoleColorHelper =>
-      'Nhập màu (hex, rgb(), hsl() hoặc tên) hoặc dùng công cụ chọn màu.';
+      'Nhập màu (hệ thập lục phân, rgb(), hsl() hoặc tên) hoặc dùng công cụ chọn màu.';
 
   @override
   String get guildSettingsRolesShowSeparately =>
@@ -14111,7 +14137,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesShowSeparatelyHelper =>
-      'Liệt kê các thành viên có vai trò này ở một mục riêng trong danh sách thành viên.';
+      'Liệt kê các thành viên có vai trò này trong mục riêng của họ trong danh sách thành viên.';
 
   @override
   String get guildSettingsRolesAllowMentions => 'Cho phép nhắc đến vai trò này';
@@ -14213,7 +14239,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsRolesSearchPermissions => 'Tìm quyền';
 
   @override
-  String get guildSettingsRolesDenseLayout => 'Bố cục dày đặc';
+  String get guildSettingsRolesDenseLayout => 'Bố cục gọn gàng';
 
   @override
   String get guildSettingsRolesComfyLayout => 'Bố cục thoải mái';
@@ -14231,7 +14257,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsRolesHoistOrder => 'Thứ tự hiển thị';
 
   @override
-  String get guildSettingsRolesResetHoistOrder => 'Đặt lại về mặc định';
+  String get guildSettingsRolesResetHoistOrder => 'Đặt lại mặc định';
 
   @override
   String get guildSettingsRolesHoistOrderHelp =>
@@ -14266,7 +14292,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsRolesCreatedSuccess => 'Đã tạo vai trò thành công';
 
   @override
-  String get guildSettingsRolesDeletedSuccess => 'Đã xóa vai trò thành công';
+  String get guildSettingsRolesDeletedSuccess => 'Đã xoá vai trò thành công';
 
   @override
   String get guildSettingsRolesHoistResetSuccess =>
@@ -14296,7 +14322,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesResetHoistFailedTitle =>
-      'Không thể đặt lại thứ tự hiển thị';
+      'Không thể đặt lại thứ tự ưu tiên';
 
   @override
   String get guildSettingsRolesTryAgainInAMoment => 'Thử lại sau giây lát.';
@@ -14367,11 +14393,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get permissionManagePermissionsDescription =>
-      'Chỉnh sửa quyền ghi đè cho vai trò và thành viên trong kênh này.';
+      'Chỉnh sửa quyền của vai trò và thành viên trong kênh này.';
 
   @override
   String get permissionManageWebhooksChannelDescription =>
-      'Tạo, chỉnh sửa hoặc xóa webhook cho kênh này.';
+      'Tạo, chỉnh sửa hoặc xoá webhook cho kênh này.';
 
   @override
   String get permissionViewChannelMembersChannelDescription =>
@@ -14396,7 +14422,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get permissionManageChannelsDescription =>
-      'Tạo, chỉnh sửa hoặc xóa kênh và danh mục.';
+      'Tạo, chỉnh sửa hoặc xoá kênh và danh mục.';
 
   @override
   String get permissionKickMembers => 'Đuổi thành viên';
@@ -14408,7 +14434,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get permissionCreateInviteLinks => 'Tạo liên kết mời';
 
   @override
-  String get permissionChangeOwnNickname => 'Đổi biệt danh của mình';
+  String get permissionChangeOwnNickname => 'Thay đổi biệt danh của chính mình';
 
   @override
   String get permissionChangeOwnNicknameDescription =>
@@ -14442,7 +14468,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get permissionManageWebhooksDescription =>
-      'Tạo, chỉnh sửa hoặc xóa webhook.';
+      'Tạo, chỉnh sửa hoặc xoá webhook.';
 
   @override
   String get permissionSendMessages => 'Gửi tin nhắn';
@@ -14475,7 +14501,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get permissionMentionEveryoneDescription =>
-      'Nhắc đến tất cả mọi người hoặc bất kỳ vai trò nào (ngay cả khi vai trò đó không được đặt là có thể nhắc đến).';
+      'Đề cập tất cả mọi người hoặc bất kỳ vai trò nào (ngay cả khi vai trò đó không được đặt là có thể đề cập).';
 
   @override
   String get permissionUseExternalEmoji =>
@@ -14483,10 +14509,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get permissionUseExternalEmojiDescription =>
-      'Sử dụng biểu tượng cảm xúc từ các cộng đồng khác.';
+      'Dùng biểu tượng cảm xúc từ các cộng đồng khác.';
 
   @override
-  String get permissionUseExternalStickers => 'Sử dụng nhãn dán bên ngoài';
+  String get permissionUseExternalStickers => 'Dùng nhãn dán bên ngoài';
 
   @override
   String get permissionAddReactions => 'Thêm cảm xúc';
@@ -14507,7 +14533,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get permissionTimeOutMembersDescription =>
-      'Ngăn thành viên gửi tin nhắn, bày tỏ cảm xúc và tham gia kênh thoại trong một khoảng thời gian.';
+      'Ngăn thành viên gửi tin nhắn, bày tỏ cảm xúc và tham gia cuộc gọi thoại trong một khoảng thời gian.';
 
   @override
   String get permissionViewChannel => 'Xem kênh';
@@ -14543,7 +14569,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get permissionMuteMembers => 'Tắt tiếng thành viên';
 
   @override
-  String get permissionDeafenMembers => 'Tắt tiếng nghe thành viên';
+  String get permissionDeafenMembers => 'Tắt tiếng thành viên';
 
   @override
   String get permissionMoveMembers => 'Di chuyển thành viên';
@@ -14945,14 +14971,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsModerationMatureTitle =>
-      'Nội dung người lớn & cảnh báo nội dung';
+      'Nội dung nhạy cảm & cảnh báo nội dung';
 
   @override
   String get guildSettingsModerationMatureSectionDescription =>
       'Cấu hình nhãn nội dung nhạy cảm và cảnh báo nội dung tùy chọn cho thành viên.';
 
   @override
-  String get guildSettingsModerationMatureToggle => 'Nội dung người lớn';
+  String get guildSettingsModerationMatureToggle => 'Nội dung nhạy cảm';
 
   @override
   String get guildSettingsModerationMatureToggleDescription =>
@@ -14984,7 +15010,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsVerificationHighDescription =>
-      'Yêu cầu mọi điều kiện của mức trung bình và phải là thành viên của cộng đồng ít nhất 10 phút.';
+      'Yêu cầu tất cả các mục trong mức trung bình, cộng với việc là thành viên của cộng đồng trong ít nhất 10 phút.';
 
   @override
   String get guildSettingsAuditLogDescription =>
@@ -15029,7 +15055,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsAuditLogUnknownTarget => 'Mục tiêu không xác định';
 
   @override
-  String get auditLogActionGuildUpdate => 'Đã cập nhật cộng đồng';
+  String get auditLogActionGuildUpdate => 'Cộng đồng đã cập nhật';
 
   @override
   String get auditLogActionChannelCreate => 'Đã tạo kênh';
@@ -15038,7 +15064,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get auditLogActionChannelUpdate => 'Đã cập nhật kênh';
 
   @override
-  String get auditLogActionChannelDelete => 'Đã xóa kênh';
+  String get auditLogActionChannelDelete => 'Đã xoá kênh';
 
   @override
   String get auditLogActionThreadCreate => 'Đã tạo luồng';
@@ -15060,7 +15086,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get auditLogActionChannelOverwriteDelete => 'Đã xóa quyền ghi đè kênh';
 
   @override
-  String get auditLogActionMemberKick => 'Đã đuổi thành viên';
+  String get auditLogActionMemberKick => 'Đã kick thành viên';
 
   @override
   String get auditLogActionMemberPrune => 'Đã xoá thành viên không hoạt động';
@@ -15069,7 +15095,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get auditLogActionMemberBanAdd => 'Đã cấm thành viên';
 
   @override
-  String get auditLogActionMemberBanRemove => 'Đã bỏ cấm thành viên';
+  String get auditLogActionMemberBanRemove => 'Đã bỏ chặn thành viên';
 
   @override
   String get auditLogActionMemberUpdate => 'Đã cập nhật thành viên';
@@ -15078,10 +15104,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get auditLogActionMemberRoleUpdate => 'Đã cập nhật vai trò thành viên';
 
   @override
-  String get auditLogActionMemberMove => 'Đã chuyển thành viên';
+  String get auditLogActionMemberMove => 'Thành viên đã được chuyển';
 
   @override
-  String get auditLogActionMemberDisconnect => 'Đã ngắt kết nối thành viên';
+  String get auditLogActionMemberDisconnect => 'Thành viên đã ngắt kết nối';
 
   @override
   String get auditLogActionBotAdd => 'Đã thêm bot';
@@ -15108,16 +15134,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get auditLogActionWebhookCreate => 'Đã tạo webhook';
 
   @override
-  String get auditLogActionWebhookUpdate => 'Đã cập nhật webhook';
+  String get auditLogActionWebhookUpdate => 'Webhook đã cập nhật';
 
   @override
-  String get auditLogActionWebhookDelete => 'Đã xóa webhook';
+  String get auditLogActionWebhookDelete => 'Webhook đã bị xóa';
 
   @override
-  String get auditLogActionEmojiCreate => 'Đã tạo biểu tượng cảm xúc';
+  String get auditLogActionEmojiCreate => 'Biểu tượng cảm xúc đã tạo';
 
   @override
-  String get auditLogActionEmojiUpdate => 'Đã cập nhật biểu tượng cảm xúc';
+  String get auditLogActionEmojiUpdate => 'Biểu tượng cảm xúc đã cập nhật';
 
   @override
   String get auditLogActionEmojiDelete => 'Đã xóa biểu tượng cảm xúc';
@@ -15135,10 +15161,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get auditLogActionMessageDelete => 'Đã xóa tin nhắn';
 
   @override
-  String get auditLogActionMessageBulkDelete => 'Đã xóa nhiều tin nhắn';
+  String get auditLogActionMessageBulkDelete => 'Tin nhắn đã xóa';
 
   @override
-  String get auditLogActionMessagePin => 'Đã ghim tin nhắn';
+  String get auditLogActionMessagePin => 'Tin nhắn đã ghim';
 
   @override
   String get auditLogActionMessageUnpin => 'Đã bỏ ghim tin nhắn';
@@ -15648,7 +15674,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsWebhooksDescription =>
-      'Xem và quản lý mọi webhook được cấu hình trong cộng đồng của bạn.';
+      'Xem và quản lý tất cả webhook đã định cấu hình trong cộng đồng của bạn.';
 
   @override
   String get guildSettingsWebhooksEmpty => 'Không có webhook nào';
@@ -15681,11 +15707,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsUnknownChannel => 'Kênh không xác định';
 
   @override
-  String get guildSettingsCopiedUrl => 'Đã sao chép URL vào bảng nhớ tạm';
+  String get guildSettingsCopiedUrl => 'Đã sao chép URL vào bộ nhớ tạm';
 
   @override
   String get guildSettingsDiscoveryDescription =>
-      'Đưa cộng đồng của bạn vào Khám phá để người khác có thể tìm thấy và tham gia.';
+      'Liệt kê cộng đồng của bạn trong Khám phá để người khác có thể tìm và tham gia.';
 
   @override
   String get guildSettingsDiscoveryNotEnoughMembersTitle =>
@@ -15714,7 +15740,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsDiscoveryStatusRejected => 'Đã từ chối';
 
   @override
-  String get guildSettingsDiscoveryStatusRemoved => 'Đã gỡ';
+  String get guildSettingsDiscoveryStatusRemoved => 'Đã xoá';
 
   @override
   String guildSettingsDiscoveryReason(String reason) {
@@ -15787,7 +15813,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String guildSettingsDiscoveryTagRequirements(int maxLength) {
-    return 'Thẻ phải có từ 2 đến $maxLength ký tự và chỉ chứa chữ cái và số.';
+    return 'Thẻ phải có từ 2 đến $maxLength ký tự và chỉ chứa chữ cái, số.';
   }
 
   @override
@@ -15802,19 +15828,19 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsDiscoverySave => 'Lưu';
 
   @override
-  String get guildSettingsDiscoveryWithdraw => 'Rút đơn';
+  String get guildSettingsDiscoveryWithdraw => 'Rút tiền';
 
   @override
   String get guildSettingsDiscoveryApplicationSent =>
-      'Đã gửi đơn đăng ký Khám phá';
+      'Đã gửi đơn đăng ký khám phá';
 
   @override
   String get guildSettingsDiscoveryListingUpdated =>
-      'Đã cập nhật thông tin trên Khám phá';
+      'Đã cập nhật danh sách khám phá';
 
   @override
   String get guildSettingsDiscoveryApplicationWithdrawn =>
-      'Đã rút đơn đăng ký Khám phá';
+      'Đã rút đơn đăng ký khám phá';
 
   @override
   String get guildSettingsDiscoveryWithdrawErrorTitle =>
@@ -15883,7 +15909,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildMembersFilterAll => 'Tất cả';
 
   @override
-  String get guildMembersFilterPast1Hour => '1 giờ qua';
+  String get guildMembersFilterPast1Hour => '1 giờ trước';
 
   @override
   String get guildMembersFilterPast24Hours => '24 giờ qua';
@@ -15895,7 +15921,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildMembersFilterPast2Weeks => '2 tuần qua';
 
   @override
-  String get guildMembersFilterPast3Weeks => '3 tuần qua';
+  String get guildMembersFilterPast3Weeks => '3 tuần trước';
 
   @override
   String get guildMembersFilterPast4Weeks => '4 tuần qua';
@@ -15904,7 +15930,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildMembersFilterPast3Months => '3 tháng qua';
 
   @override
-  String get guildMembersFilterCustomRange => 'Khoảng thời gian tùy chỉnh...';
+  String get guildMembersFilterCustomRange => 'Khoảng tùy chỉnh...';
 
   @override
   String get guildMembersDateRangeTitle => 'Khoảng thời gian tùy chỉnh';
@@ -15951,7 +15977,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildMembersJoinSourceVanityUrl => 'URL tùy chỉnh';
 
   @override
-  String get guildMembersJoinSourceBotInvite => 'Lời mời bot';
+  String get guildMembersJoinSourceBotInvite => 'Mời bot';
 
   @override
   String get guildMembersJoinSourcePlatformAdmin => 'Quản trị viên nền tảng';
@@ -16044,7 +16070,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesEnableConfirmDescription =>
-      'Bật lời mời? Người dùng sẽ lại có thể tham gia cộng đồng này qua liên kết mời.';
+      'Bật lời mời? Người dùng sẽ có thể tham gia cộng đồng này qua liên kết mời.';
 
   @override
   String get guildSettingsInvitesPause => 'Tạm dừng';
@@ -16068,7 +16094,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsInvitesLabelCode => 'Mã:';
 
   @override
-  String get guildSettingsInvitesLabelUses => 'Lượt dùng:';
+  String get guildSettingsInvitesLabelUses => 'Sử dụng:';
 
   @override
   String get guildSettingsInvitesLabelCreated => 'Đã tạo:';
@@ -16184,7 +16210,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsOverviewBannerUpload => 'Tải ảnh bìa lên';
 
   @override
-  String get guildSettingsOverviewIdleTitle => 'Cài đặt AFK';
+  String get guildSettingsOverviewIdleTitle => 'Cài đặt trạng thái rảnh rỗi';
 
   @override
   String get guildSettingsOverviewIdleDescription =>
@@ -16213,14 +16239,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Ẩn vương miện chủ sở hữu cộng đồng';
 
   @override
-  String get guildSettingsOverviewDetachedBanner => 'Ảnh bìa tách riêng';
+  String get guildSettingsOverviewDetachedBanner => 'Đã gỡ biểu ngữ';
 
   @override
   String get guildSettingsOverviewDetachedBannerHint =>
-      'Hiển thị ảnh bìa trong phần riêng bên dưới tiêu đề cộng đồng.';
+      'Hiển thị biểu ngữ trong phần riêng bên dưới tiêu đề cộng đồng.';
 
   @override
-  String get guildSettingsOverviewUploadIcon => 'Tải biểu tượng lên';
+  String get guildSettingsOverviewUploadIcon => 'Tải ảnh đại diện';
 
   @override
   String get guildSettingsOverviewRemoveImage => 'Xóa';
@@ -16292,7 +16318,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewMessageHistoryOpen =>
-      'Mở ngưỡng lịch sử tin nhắn';
+      'Ngưỡng lịch sử tin nhắn công khai';
 
   @override
   String get guildSettingsMessageHistoryThresholdTitle =>
@@ -16330,7 +16356,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Ảnh động nền cộng đồng yêu cầu tính năng Ảnh động nền của cộng đồng.';
 
   @override
-  String get guildSettingsAfkChannel => 'Kênh AFK / không hoạt động';
+  String get guildSettingsAfkChannel => 'Kênh AFK / rảnh';
 
   @override
   String get guildSettingsAfkChannelHint =>
@@ -16449,7 +16475,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentWarningTextPlaceholder =>
-      'Phần này có chứa nội dung nhạy cảm.';
+      'Nội dung này có chứa thông tin nhạy cảm.';
 
   @override
   String get guildSettingsModeration2faTitle => 'Yêu cầu 2FA';
@@ -16460,7 +16486,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsModeration2faSwitchLabel =>
-      'Yêu cầu 2FA cho hành động kiểm duyệt';
+      'Yêu cầu xác thực 2 yếu tố cho hành động kiểm duyệt';
 
   @override
   String get guildSettingsModeration2faEnableFirstTooltip =>
@@ -16493,7 +16519,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String guildSettingsEmojiUploadRequirements(String maxSize) {
-    return 'Tên biểu tượng cảm xúc cần có ít nhất 2 ký tự và có thể dùng chữ cái, số và dấu gạch dưới. Biểu tượng cảm xúc phải nhỏ hơn $maxSize. Ảnh tĩnh sẽ tự động được đổi kích thước thành 128x128 pixel và nén lại. Biểu tượng cảm xúc động và SVG phải nằm sẵn trong giới hạn này.';
+    return 'Tên biểu tượng cần có ít nhất 2 ký tự và có thể sử dụng chữ cái, số và dấu gạch dưới. Kích thước biểu tượng không được vượt quá $maxSize. Ảnh tĩnh sẽ được tự động thay đổi kích thước thành 128x128 pixel và nén. Biểu tượng động và SVG phải đã phù hợp với giới hạn này.';
   }
 
   @override
@@ -16531,7 +16557,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsEmojiNameTooLong =>
-      'Tên biểu tượng cảm xúc không được dài quá 32 ký tự';
+      'Tên biểu tượng cảm xúc tối đa 32 ký tự';
 
   @override
   String get guildSettingsEmojiInvalidNameTitle =>
@@ -16568,7 +16594,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get guildSettingsCloneEmojiUpdateFailed =>
-      'Không thể cập nhật cài đặt nhân bản biểu tượng cảm xúc';
+      'Không thể cập nhật cài đặt sao chép biểu tượng cảm xúc';
 
   @override
   String get guildSettingsCloneStickerUpdateFailed =>
@@ -16591,7 +16617,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsStickerSlotsTitle => 'Ô nhãn dán';
 
   @override
-  String get guildSettingsStickerUploadTitle => 'Tải nhãn dán lên';
+  String get guildSettingsStickerUploadTitle => 'Tải sticker lên';
 
   @override
   String get guildSettingsStickerDropZone =>
@@ -16601,7 +16627,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsStickerDensity => 'Mật độ nhãn dán';
 
   @override
-  String get guildSettingsStickerDensityCozy => 'Thoải mái';
+  String get guildSettingsStickerDensityCozy => 'Ấm cúng';
 
   @override
   String get guildSettingsStickerDensityCompact => 'Thu gọn';
@@ -16630,19 +16656,19 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsStickerAddTitle => 'Thêm nhãn dán';
 
   @override
-  String get guildSettingsStickerEditTitle => 'Chỉnh sửa nhãn dán';
+  String get guildSettingsStickerEditTitle => 'Sửa nhãn dán';
 
   @override
   String get guildSettingsStickerNameLabel => 'Tên';
 
   @override
-  String get guildSettingsStickerNameHint => 'Nhãn dán tuyệt vời của tôi';
+  String get guildSettingsStickerNameHint => 'Sticker của tôi';
 
   @override
   String get guildSettingsStickerDescriptionLabel => 'Mô tả';
 
   @override
-  String get guildSettingsStickerDescriptionHint => 'Mô tả nhãn dán';
+  String get guildSettingsStickerDescriptionHint => 'Mô tả sticker';
 
   @override
   String guildSettingsStickerTagsLabel(int count, int limit) {
@@ -16706,7 +16732,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsInvitesTableCode => 'Mã';
 
   @override
-  String get guildSettingsInvitesTableUses => 'Lượt dùng';
+  String get guildSettingsInvitesTableUses => 'Đã dùng';
 
   @override
   String get guildSettingsInvitesTableCreated => 'Đã tạo';
@@ -16721,10 +16747,10 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get guildSettingsAuditLogFilterAction => 'Lọc theo hành động';
 
   @override
-  String get createDm => 'Tạo tin nhắn trực tiếp';
+  String get createDm => 'Tạo tin nhắn riêng tư';
 
   @override
-  String get createGroupDm => 'Tạo tin nhắn nhóm';
+  String get createGroupDm => 'Tạo nhóm chat';
 
   @override
   String get createDmNewMessage => 'Tin nhắn mới';
@@ -16746,7 +16772,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get createDmClaimToStartDms =>
-      'Xác nhận tài khoản để bắt đầu tin nhắn trực tiếp.';
+      'Xác nhận tài khoản để bắt đầu trò chuyện riêng tư.';
 
   @override
   String get createDmVerifyToStartDms =>
@@ -16789,7 +16815,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get createDmUnaddableIntro =>
-      'Không thể thêm những người sau vào tin nhắn nhóm này:';
+      'Không thể thêm những người sau vào cuộc trò chuyện nhóm này:';
 
   @override
   String createDmUnaddableProceed(int count) {
@@ -16813,7 +16839,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get createDmUnaddableGroupDisabled =>
-      'Không cho phép được thêm vào tin nhắn nhóm';
+      'Không cho phép thêm vào tin nhắn nhóm';
 
   @override
   String get dmListMessagesTitle => 'Tin nhắn';
@@ -16858,21 +16884,19 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get keybindActionMarkUnread => 'Đánh dấu là chưa đọc';
 
   @override
-  String get keybindActionFocusTextarea =>
-      'Chuyển tiêu điểm vào vùng nhập văn bản';
+  String get keybindActionFocusTextarea => 'Tập trung vào vùng nhập văn bản';
 
   @override
   String get keybindActionSwitchCommunities => 'Chuyển đổi giữa các cộng đồng';
 
   @override
-  String get keybindActionSwitchChannels => 'Chuyển đổi giữa các kênh';
+  String get keybindActionSwitchChannels => 'Chuyển đổi kênh';
 
   @override
   String get keybindActionHistoryBack => 'Quay lại lịch sử kênh đã xem';
 
   @override
-  String get keybindActionHistoryForward =>
-      'Đi tới kênh kế tiếp trong lịch sử đã xem';
+  String get keybindActionHistoryForward => 'Đi tới kênh đã xem trước đó';
 
   @override
   String get keybindActionJumpUnreadChannels =>
@@ -16887,7 +16911,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get keybindActionToggleLastGuildDms =>
-      'Chuyển qua lại giữa cộng đồng gần nhất và tin nhắn trực tiếp';
+      'Chuyển đổi giữa cộng đồng và tin nhắn riêng tư gần nhất';
 
   @override
   String get keybindActionPreviousCommunityOrDms =>
@@ -16898,7 +16922,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Chuyển sang cộng đồng hoặc tin nhắn trực tiếp tiếp theo';
 
   @override
-  String get keybindActionGoToDms => 'Đi đến tin nhắn trực tiếp';
+  String get keybindActionGoToDms => 'Đi tới Tin nhắn trực tiếp';
 
   @override
   String get keybindActionGoToFirstCommunity => 'Đi đến cộng đồng đầu tiên';
@@ -16938,7 +16962,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get keybindActionMove => 'Di chuyển';
 
   @override
-  String get keybindActionDropItem => 'Thả mục';
+  String get keybindActionDropItem => 'Bỏ vật phẩm';
 
   @override
   String get keybindActionCancel => 'Hủy';
@@ -16975,24 +16999,23 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Mở/đóng bảng chọn biểu tượng cảm xúc';
 
   @override
-  String get keybindActionToggleGifPicker => 'Mở/đóng bảng chọn GIF';
+  String get keybindActionToggleGifPicker => 'Mở/tắt trình chọn GIF';
 
   @override
   String get keybindActionToggleStickerPicker => 'Mở/đóng bảng chọn nhãn dán';
 
   @override
-  String get keybindActionScrollChatUp => 'Cuộn trò chuyện lên';
+  String get keybindActionScrollChatUp => 'Cuộn đoạn chat lên';
 
   @override
-  String get keybindActionScrollChatDown => 'Cuộn trò chuyện xuống';
+  String get keybindActionScrollChatDown => 'Cuộn xuống';
 
   @override
   String get keybindActionJumpOldestUnread =>
-      'Chuyển đến tin nhắn chưa đọc cũ nhất';
+      'Chuyển đến tin nhắn cũ nhất chưa đọc';
 
   @override
-  String get keybindActionFocusComposer =>
-      'Chuyển tiêu điểm vào vùng nhập văn bản';
+  String get keybindActionFocusComposer => 'Tập trung vào vùng nhập văn bản';
 
   @override
   String get keybindActionUploadFile => 'Tải tệp lên';
@@ -17001,7 +17024,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get keybindActionCopyChannelLink => 'Sao chép liên kết kênh';
 
   @override
-  String get keybindActionToggleSavedMedia => 'Bật/tắt media đã lưu';
+  String get keybindActionToggleSavedMedia => 'Bật/tắt phương tiện đã lưu';
 
   @override
   String get keybindActionSendVoiceMessage => 'Gửi tin nhắn thoại';
@@ -17014,14 +17037,14 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get keybindActionStartDmCall =>
-      'Bắt đầu cuộc gọi trong tin nhắn trực tiếp hoặc nhóm';
+      'Bắt đầu cuộc gọi trong tin nhắn hoặc nhóm';
 
   @override
   String get keybindActionToggleSoundboard => 'Bật/tắt bảng âm thanh';
 
   @override
   String get keybindActionToggleCompactCallView =>
-      'Mở rộng hoặc thu gọn chế độ xem cuộc gọi nhỏ gọn';
+      'Mở rộng hoặc thu gọn chế độ xem cuộc gọi thu gọn';
 
   @override
   String get keybindActionPushToTalkPriority => 'Nhấn để nói (ưu tiên)';
@@ -18466,7 +18489,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get appLockSettingDescription =>
-      'Fluxer asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
+      'echowire asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
 
   @override
   String get appLockTimeoutLabel => 'Lock after';
@@ -18497,7 +18520,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get appLockTurnOffConfirmBody =>
-      'Fluxer will open without asking for your PIN.';
+      'echowire will open without asking for your PIN.';
 
   @override
   String get appLockEnterCurrentPinTitle => 'Enter your PIN';
@@ -18526,7 +18549,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Too many attempts. Wait before trying again.';
 
   @override
-  String get appLockUnlockTitle => 'Unlock Fluxer';
+  String get appLockUnlockTitle => 'Unlock echowire';
 
   @override
   String appLockUnlockSubtitlePin(int digits) {
@@ -18552,7 +18575,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
       'Every account on this device will be signed out and app lock will be turned off.';
 
   @override
-  String get appLockBiometricReason => 'Unlock Fluxer';
+  String get appLockBiometricReason => 'Unlock echowire';
 
   @override
   String get appLockPinFieldLabel => 'PIN';
@@ -18597,7 +18620,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   String get appLockChangePinButton => 'Change PIN';
 
   @override
-  String get appLockRowDescription => 'Require a PIN to open Fluxer';
+  String get appLockRowDescription => 'Require a PIN to open echowire';
 
   @override
   String appLockRowDescriptionEnabled(String duration) {
@@ -18606,11 +18629,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get appLockRowDescriptionEnabledImmediately =>
-      'On. Locks as soon as you leave Fluxer.';
+      'On. Locks as soon as you leave echowire.';
 
   @override
   String appLockRowDescriptionWithBiometric(String method) {
-    return 'Require a PIN or $method to open Fluxer';
+    return 'Require a PIN or $method to open echowire';
   }
 
   @override
@@ -19314,7 +19337,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get operatorPassWallReleaseListDescription =>
-      'Each yearly list goes into the notes of a Fluxer release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
+      'Each yearly list goes into the notes of an echowire release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
 
   @override
   String get operatorPassLabsTitle => 'Fluxer Labs';
@@ -19340,6 +19363,49 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
   @override
   String get operatorPassUpdateFailed =>
       'Couldn\'t update your Operator Pass settings.';
+
+  @override
+  String get advancedPerformanceReportingSectionDescription =>
+      'Help improve echowire by sharing anonymous crash and performance data.';
+
+  @override
+  String get advancedPerformanceReportingDescription =>
+      'All reported data is anonymous and is sent only to echowire\'s own monitoring service — no third-party providers are used.';
+
+  @override
+  String get captchaTitle => 'Xác minh bạn không phải robot';
+
+  @override
+  String get captchaDescription =>
+      'Chúng tôi cần đảm bảo bạn không phải là bot. Vui lòng hoàn tất xác minh bên dưới.';
+
+  @override
+  String get captchaSwitchToHcaptcha => 'Gặp sự cố? Thử dùng hCaptcha';
+
+  @override
+  String get captchaSwitchToTurnstile => 'Thử dùng Turnstile';
+
+  @override
+  String get phoneCaptchaRequired =>
+      'Cần xác minh trình duyệt trước khi xác minh số điện thoại. Vui lòng thử lại từ trang đăng nhập hoặc liên hệ bộ phận hỗ trợ.';
+
+  @override
+  String get advancedSettingShowNekoKeywordCat => 'Mèo';
+
+  @override
+  String get advancedSettingShowNekoKeywordNeko => 'Neko';
+
+  @override
+  String get threadsAddMember => 'Add member';
+
+  @override
+  String get threadsAddMemberSearchLabel => 'Search members';
+
+  @override
+  String get threadsAddMemberNoResults => 'No members match that search.';
+
+  @override
+  String get threadsMemberAddedToast => 'Member added';
 
   @override
   String get macPermissionMicrophone => 'Microphone';
@@ -20598,7 +20664,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get stageJoinClientUnsupported =>
-      'This stage can\'t be joined from this connection yet. Restart Fluxer and try again.';
+      'This stage can\'t be joined from this connection yet. Restart echowire and try again.';
 
   @override
   String get channelTypeStage => 'Stage';
@@ -23417,11 +23483,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesMissingFolder =>
-      'Fluxer can\'t find the folder. Reconnect the drive or choose another folder.';
+      'echowire can\'t find the folder. Reconnect the drive or choose another folder.';
 
   @override
   String get favoriteItemsCopiesNoPermission =>
-      'Fluxer isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
+      'echowire isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
 
   @override
   String get favoriteItemsCopiesOtherAccount =>
@@ -23458,7 +23524,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesTextPhone =>
-      'Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+      'echowire saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
 
   @override
   String get favoriteItemsCopiesTurnedOffPhone =>
@@ -23474,7 +23540,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesSaveFailedPhone =>
-      'Fluxer couldn\'t save copies on this phone. Try again.';
+      'echowire couldn\'t save copies on this phone. Try again.';
 
   @override
   String favoriteItemsRestoreMismatchPhone(String name) {
@@ -23502,7 +23568,7 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesText =>
-      'Fluxer saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+      'echowire saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
 
   @override
   String get favoriteItemsCopiesTurnedOff =>
@@ -23755,11 +23821,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsImportUnreadable =>
-      'That file can\'t be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt).';
+      'That file can\'t be read. Choose a echowire favorites archive (.zip) or a list of links (.txt).';
 
   @override
   String get favoriteItemsImportNewer =>
-      'This archive was made by a newer version of Fluxer. Update the app and try again.';
+      'This archive was made by a newer version of echowire. Update the app and try again.';
 
   @override
   String get favoriteItemsExportCancelled => 'Export cancelled';
@@ -23790,4 +23856,16 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeywordRestore => 'Restore';
+
+  @override
+  String get ageRangeUnlockBodyGoogle =>
+      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Google Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+
+  @override
+  String get storePlutoniumTagFootnote =>
+      'You can only pick a tag that nobody else with the same username already has. Usernames aren\'t case sensitive, so Mina#4821 and mina#4821 count as the same. The #0000 tag is reserved for echowire Visionary members.';
+
+  @override
+  String get storePlutoniumHighlightsLead =>
+      'Subscribing funds echowire and unlocks';
 }

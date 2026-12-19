@@ -3034,7 +3034,7 @@
   "@communityNicknameLabel": {
     "description": "Label for the community nickname field"
   },
-  "perGuildPremiumUpsellText": "Customizing your banner, accent color, and bio for individual communities requires Plutonium. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Plutonium.",
+  "perGuildPremiumUpsellText": "Customizing your banner, accent color, and bio for individual communities requires Reverb. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Reverb.",
   "@perGuildPremiumUpsellText": {
     "description": "Upsell text for per-guild premium features"
   },
@@ -5943,11 +5943,11 @@
   "@matureMediaBlurSkipTitle": {
     "description": "Title of the optional setting in the sensitive content settings that stops images and videos in 18+ channels from starting blurred."
   },
-  "matureMediaBlurSkipBody": "In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. Fluxer only gets the age range if it's 18 or over. An age range under 18 stays on this device.",
+  "matureMediaBlurSkipBody": "In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. echowire only gets the age range if it's 18 or over. An age range under 18 stays on this device.",
   "@matureMediaBlurSkipBody": {
     "description": "Helper text under \"Show images and videos in 18+ channels without the blur\" in the sensitive content settings on iPhone and iPad."
   },
-  "matureMediaBlurSkipBodyGoogle": "In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. Fluxer only gets the age range if it's 18 or over. An age range under 18 stays on this device.",
+  "matureMediaBlurSkipBodyGoogle": "In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. echowire only gets the age range if it's 18 or over. An age range under 18 stays on this device.",
   "@matureMediaBlurSkipBodyGoogle": {
     "description": "Helper text under \"Show images and videos in 18+ channels without the blur\" in the sensitive content settings on Android."
   },
@@ -5959,15 +5959,15 @@
   "@matureMediaBlurSkipButton": {
     "description": "Button under \"Show images and videos in 18+ channels without the blur\" that asks Apple or Google for the age range on the account."
   },
-  "matureMediaBlurSkipFailed": "Fluxer couldn't use your age range. Please try again later.",
+  "matureMediaBlurSkipFailed": "echowire couldn't use your age range. Please try again later.",
   "@matureMediaBlurSkipFailed": {
     "description": "Hint under the \"Share age range\" button when sending the age range failed."
   },
-  "matureMediaBlurSkipSourceNotVerified": "Google hasn't verified the age on your Google Account, so Fluxer can't use it to skip the blur. You can still tap each image or video to show it.",
+  "matureMediaBlurSkipSourceNotVerified": "Google hasn't verified the age on your Google Account, so echowire can't use it to skip the blur. You can still tap each image or video to show it.",
   "@matureMediaBlurSkipSourceNotVerified": {
     "description": "Hint under the \"Share age range\" button on Android when the age on the Google Account was only typed in by the user."
   },
-  "matureMediaBlurSkipInstallFromPlayHint": "Sharing the age range on your Google Account needs the copy of Fluxer from Google Play.",
+  "matureMediaBlurSkipInstallFromPlayHint": "Sharing the age range on your Google Account needs the copy of echowire from Google Play.",
   "@matureMediaBlurSkipInstallFromPlayHint": {
     "description": "Hint under the \"Share age range\" button on Android when the app was not installed from Google Play."
   },
@@ -14188,11 +14188,11 @@
       }
     }
   },
-  "premiumPageAboutCompany": "Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won't take any. Fluxer is paid for by the people who use it and choose to support it.",
+  "premiumPageAboutCompany": "echowire is made by echowire, a small independent company in Sweden. We have no venture capital, and we won't take any. echowire is paid for by the people who use it and choose to support it.",
   "@premiumPageAboutCompany": {
     "description": "Quote from the founder of Fluxer on the premium page, shown above his photo and name. Keep Fluxer Platform AB unchanged."
   },
-  "premiumPageAboutFounderRole": "Creator of Fluxer",
+  "premiumPageAboutFounderRole": "Creator of echowire",
   "@premiumPageAboutFounderRole": {
     "description": "Role shown under the name of the founder of Fluxer, below his quote on the premium page."
   },
@@ -28740,11 +28740,11 @@
   "@favoriteItemsCopiesDiskFull": {
     "description": "Error when copies of favorites cannot be written because the disk is full."
   },
-  "favoriteItemsCopiesMissingFolder": "Fluxer can't find the folder. Reconnect the drive or choose another folder.",
+  "favoriteItemsCopiesMissingFolder": "echowire can't find the folder. Reconnect the drive or choose another folder.",
   "@favoriteItemsCopiesMissingFolder": {
     "description": "Error when the folder for copies of favorites is gone, for example an unplugged drive."
   },
-  "favoriteItemsCopiesNoPermission": "Fluxer isn't allowed to write to this folder. Choose another folder or change its permissions.",
+  "favoriteItemsCopiesNoPermission": "echowire isn't allowed to write to this folder. Choose another folder or change its permissions.",
   "@favoriteItemsCopiesNoPermission": {
     "description": "Error when the folder for copies of favorites cannot be written to."
   },
@@ -28788,7 +28788,7 @@
   "@favoriteItemsKeepCopiesPhone": {
     "description": "Switch in Favorites settings in the phone app."
   },
-  "favoriteItemsKeepCopiesTextPhone": "Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.",
+  "favoriteItemsKeepCopiesTextPhone": "echowire saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.",
   "@favoriteItemsKeepCopiesTextPhone": {
     "description": "Description of the switch that keeps copies of favorites on this phone."
   },
@@ -28804,7 +28804,7 @@
   "@favoriteItemsCopiesDiskFullPhone": {
     "description": "Error when copies of favorites can't be saved because the phone is full."
   },
-  "favoriteItemsCopiesSaveFailedPhone": "Fluxer couldn't save copies on this phone. Try again.",
+  "favoriteItemsCopiesSaveFailedPhone": "echowire couldn't save copies on this phone. Try again.",
   "@favoriteItemsCopiesSaveFailedPhone": {
     "description": "Error when copies of favorites can't be saved on a phone for another reason."
   },
@@ -28834,7 +28834,7 @@
   "@favoriteItemsKeepCopies": {
     "description": "Switch in Favorites settings in the desktop app."
   },
-  "favoriteItemsKeepCopiesText": "Fluxer saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.",
+  "favoriteItemsKeepCopiesText": "echowire saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.",
   "@favoriteItemsKeepCopiesText": {
     "description": "Description of the switch that keeps copies of favorites on this computer."
   },
@@ -29106,11 +29106,11 @@
       }
     }
   },
-  "favoriteItemsImportUnreadable": "That file can't be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt).",
+  "favoriteItemsImportUnreadable": "That file can't be read. Choose a echowire favorites archive (.zip) or a list of links (.txt).",
   "@favoriteItemsImportUnreadable": {
     "description": "Toast when the chosen import file is not a favorites archive."
   },
-  "favoriteItemsImportNewer": "This archive was made by a newer version of Fluxer. Update the app and try again.",
+  "favoriteItemsImportNewer": "This archive was made by a newer version of echowire. Update the app and try again.",
   "@favoriteItemsImportNewer": {
     "description": "Toast when the favorites archive has a newer format version."
   },

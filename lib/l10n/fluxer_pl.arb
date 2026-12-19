@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Dostosowywanie banera, koloru akcentu i biogramu dla poszczególnych społeczności wymaga Plutonium. Pseudonimy, awatary i zaimki w społecznościach są bezpłatne dla wszystkich. Animowane awatary wymagają Plutonium.",
+    "perGuildPremiumUpsellText": "Dostosowywanie banera, koloru akcentu i biogramu dla poszczególnych społeczności wymaga Reverb. Pseudonimy, awatary i zaimki w społecznościach są bezpłatne dla wszystkich. Animowane awatary wymagają Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

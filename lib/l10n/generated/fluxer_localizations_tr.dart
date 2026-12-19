@@ -86,14 +86,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get instanceUnavailableBody =>
-      'Fluxer yeniden bağlanmayı denemeye devam ediyor. Bu sırada başka bir sunucudaki hesaba geçebilirsin.';
+      'echowire yeniden bağlanmayı denemeye devam ediyor. Bu sırada başka bir sunucudaki hesaba geçebilirsin.';
 
   @override
   String get instanceMaintenanceTitle => 'Bakım nedeniyle hizmet dışı';
 
   @override
   String instanceMaintenanceBody(String domain) {
-    return '$domain şu anda bakımda. Tekrar erişilebilir olduğunda Fluxer kendiliğinden yeniden bağlanır.';
+    return '$domain şu anda bakımda. Tekrar erişilebilir olduğunda echowire kendiliğinden yeniden bağlanır.';
   }
 
   @override
@@ -115,7 +115,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get gatewayOfflineToast =>
-      'Çevrimdışısın. Fluxer, tekrar çevrimiçi olduğunda yeniden bağlanır.';
+      'Çevrimdışısın. echowire, tekrar çevrimiçi olduğunda yeniden bağlanır.';
 
   @override
   String get sessionExpiredToast =>
@@ -378,7 +378,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get needAccountPrompt => 'Hesabın yok mu? ';
 
   @override
-  String get register => 'Kaydol';
+  String get register => 'Kayıt Ol';
 
   @override
   String loginHeading(String productName) {
@@ -422,10 +422,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu yetkilendirme bağlantısının süresi doldu. Lütfen tekrar giriş yap.';
 
   @override
-  String get ipAuthResendEmail => 'E-postayı tekrar gönder';
+  String get ipAuthResendEmail => 'E-postayı yeniden gönder';
 
   @override
-  String get ipAuthResent => 'Tekrar gönderildi';
+  String get ipAuthResent => 'Yeniden gönderildi';
 
   @override
   String ipAuthResendCountdown(int seconds) {
@@ -451,7 +451,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get mfaMethodTotp => 'Kimlik doğrulama uygulaması';
 
   @override
-  String get mfaMethodWebauthn => 'Güvenlik anahtarı/geçiş anahtarı';
+  String get mfaMethodWebauthn => 'Güvenlik Anahtarı / Parolana';
 
   @override
   String get mfaTotpDescription =>
@@ -473,7 +473,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get mfaUseSecurityKey =>
-      'Bunun yerine güvenlik anahtarını/geçiş anahtarını dene';
+      'Bunun yerine güvenlik anahtarı / geçiş anahtarı deneyin';
 
   @override
   String get mfaUseBackupCode => 'Yedek kod kullan';
@@ -494,7 +494,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get accountRemoveDescription =>
-      'Bu işlem, bu hesap için kayıtlı oturumu kaldıracaktır.';
+      'Bu, bu hesap için kaydedilen oturumu kaldıracaktır.';
 
   @override
   String accountSignOutTitle(String identifier) {
@@ -522,7 +522,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get profileTabMenuFriends => 'Arkadaşlar';
 
   @override
-  String get statusChangeSheetTitle => 'Durum ayarla';
+  String get statusChangeSheetTitle => 'Durumu ayarla';
 
   @override
   String get statusOnlineStatusSection => 'Çevrimiçi durumu';
@@ -543,10 +543,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get statusOffline => 'Çevrimdışı';
 
   @override
-  String get statusUntilIChangeIt => 'Ben değiştirene kadar';
+  String get statusUntilIChangeIt => 'Değiştirene kadar';
 
   @override
-  String get statusDontClear => 'Hiç temizleme';
+  String get statusDontClear => 'Temizleme';
 
   @override
   String get statusFor10Seconds => '10 saniye boyunca';
@@ -600,7 +600,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get customStatusChooseEmoji => 'Bir emoji seç';
 
   @override
-  String get customStatusClearAfter => 'Şu süreden sonra temizle';
+  String get customStatusClearAfter => 'Sonra temizle';
 
   @override
   String get customStatusSave => 'Kaydet';
@@ -609,7 +609,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get accountActive => 'Aktif hesap';
 
   @override
-  String get signOut => 'Çıkış yap';
+  String get signOut => 'Oturumu kapat';
 
   @override
   String get suspendedTemporaryTitle => 'Hesap askıya alındı';
@@ -723,7 +723,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get recoverAccountNoKit =>
-      'Kurtarma kitin yok mu? Şifre sıfırlama bağlantısı için bu Fluxer sunucusunun bir yöneticisine başvur.';
+      'Kurtarma kitin yok mu? Şifre sıfırlama bağlantısı için bu echowire sunucusunun bir yöneticisine başvur.';
 
   @override
   String get recoveryKitTitle => 'Kurtarma kitin';
@@ -883,13 +883,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get registerTitle => 'Hesap oluştur';
 
   @override
-  String get registerDisplayName => 'Görünen ad (isteğe bağlı)';
+  String get registerDisplayName => 'Görünen Ad (İsteğe Bağlı)';
 
   @override
   String get registerDisplayNameHint => 'Sana nasıl hitap edelim?';
 
   @override
-  String get registerUsername => 'Kullanıcı adı (isteğe bağlı)';
+  String get registerUsername => 'Kullanıcı Adı (İsteğe Bağlı)';
 
   @override
   String get registerUsernameHint =>
@@ -930,7 +930,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get registerConsentBuiltInRules =>
-      'Bu Fluxer sunucusunun uygunsuz içeriğe ve kötü niyetli kullanıcılara hiç tolerans göstermediğini ve yöneticilerinin bu kuralları ihlal eden içerikleri ve hesapları kaldırabileceğini kabul ediyorum.';
+      'Bu echowire sunucusunun uygunsuz içeriğe ve kötü niyetli kullanıcılara hiç tolerans göstermediğini ve yöneticilerinin bu kuralları ihlal eden içerikleri ve hesapları kaldırabileceğini kabul ediyorum.';
 
   @override
   String get registerConfirmPassword => 'Şifreyi onayla';
@@ -1001,10 +1001,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Şifre sıfırlanamadı. Lütfen tekrar dene.';
 
   @override
-  String get embedInviteJoin => 'Topluluğa katıl';
+  String get embedInviteJoin => 'Topluluğa Katıl';
 
   @override
-  String get embedInviteGoTo => 'Topluluğa git';
+  String get embedInviteGoTo => 'Topluluğa Git';
 
   @override
   String embedInviteOnline(String count) {
@@ -1023,13 +1023,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get embedInviteUnknownTitle => 'Bilinmeyen davet';
+  String get embedInviteUnknownTitle => 'Bilinmeyen Davetiye';
 
   @override
   String get embedInviteUnknownSubtitle => 'Yeni bir davet istemeyi dene.';
 
   @override
-  String get embedInviteUnavailable => 'Davet kullanılamıyor';
+  String get embedInviteUnavailable => 'Davetiye Kullanılamıyor';
 
   @override
   String get embedInviteJoinGroup => 'Gruba katıl';
@@ -1045,7 +1045,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String embedInvitePausedRaid(String productName) {
-    return '$productName olası bir baskın tespit ettiğinden, yeni kullanıcılar şu anda katılamaz.';
+    return '$productName olası bir saldırı tespit ettiğinden, yeni kullanıcılar şu anda katılamaz.';
   }
 
   @override
@@ -1061,13 +1061,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get inviteAcceptTitle => 'Katılmaya davet edildin';
 
   @override
-  String get inviteAcceptJoinButton => 'Topluluğa katıl';
+  String get inviteAcceptJoinButton => 'Topluluğa Katıl';
 
   @override
-  String get inviteAcceptGoToButton => 'Topluluğa git';
+  String get inviteAcceptGoToButton => 'Topluluğa Git';
 
   @override
-  String get inviteAcceptInvitesPaused => 'Davetler duraklatıldı';
+  String get inviteAcceptInvitesPaused => 'Davetiyeler Duraklatıldı';
 
   @override
   String get inviteAcceptNotFoundTitle => 'Davet bulunamadı';
@@ -1101,7 +1101,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get mentionUnknownChannel => 'bilinmeyen-kanal';
 
   @override
-  String get channelAccessDeniedTitle => 'Kanala erişim reddedildi';
+  String get channelAccessDeniedTitle => 'Kanal Erişimi Reddedildi';
 
   @override
   String get channelAccessDeniedDescription =>
@@ -1188,14 +1188,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get embedGiftClaim => 'Hediyeyi al';
 
   @override
-  String get embedGiftClaimAccount => 'Kullanmak için hesabı sahiplen';
+  String get embedGiftClaimAccount => 'Kullanmak için hesabı talep et';
 
   @override
   String get embedGiftUnknownTitle => 'Bilinmeyen hediye';
 
   @override
   String get embedGiftUnknownSubtitle =>
-      'Bu hediye kodu geçersiz veya zaten alınmış.';
+      'Bu hediye kodu geçersiz veya zaten kullanılmış.';
 
   @override
   String giftAcceptClaimSubscription(String productName) {
@@ -1245,13 +1245,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get giftVisionaryCannotRedeemMessage =>
-      'Visionary hesapları Plutonium hediyelerini kullanamaz. Bunun yerine bağlantıyı kopyalayıp bir arkadaşınla paylaş.';
+      'Visionary hesapları Reverb hediyelerini kullanamaz. Bunun yerine bağlantıyı kopyalayıp bir arkadaşınla paylaş.';
 
   @override
   String get giftCopyLink => 'Hediye bağlantısını kopyala';
 
   @override
-  String get privacySettings => 'Gizlilik ayarları';
+  String get privacySettings => 'Gizlilik Ayarları';
 
   @override
   String get privacyDirectMessages => 'Direkt mesajlar';
@@ -1272,17 +1272,17 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Topluluk yöneticileri, yalnızca bu topluluğun ortak üyesi olan kişilerden direkt mesaj alınmasını devre dışı bıraktı.';
 
   @override
-  String get communityDebug => 'Topluluk hata ayıklaması';
+  String get communityDebug => 'Topluluk Hata Ayıklama';
 
   @override
   String get copiedToClipboard => 'Panoya kopyalandı';
 
   @override
-  String get notificationSettings => 'Bildirim ayarları';
+  String get notificationSettings => 'Bildirim Ayarları';
 
   @override
   String notificationMuteGuild(String guildName) {
-    return '$guildName topluluğunu sessize al';
+    return '$guildName Sustur';
   }
 
   @override
@@ -1290,16 +1290,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bir topluluğu sessize almak, okunmamış rozetini gizler ve bildirimlerin görünmesini engeller';
 
   @override
-  String get notificationCommunitySettings => 'Topluluk bildirim ayarları';
+  String get notificationCommunitySettings => 'Topluluk Bildirim Ayarları';
 
   @override
-  String get notificationAllMessages => 'Tüm mesajlar';
+  String get notificationAllMessages => 'Tüm Mesajlar';
 
   @override
-  String get notificationOnlyMentions => 'Yalnızca bahsetmeler';
+  String get notificationOnlyMentions => 'Yalnızca Bahsedilenler';
 
   @override
-  String get notificationNothing => 'Hiçbiri';
+  String get notificationNothing => 'Hiçbir şey';
 
   @override
   String get notificationSuppressEveryone =>
@@ -1309,10 +1309,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get notificationSuppressRoles => 'Tüm rol @bahsetmelerini bastır';
 
   @override
-  String get notificationMobilePush => 'Mobil anlık bildirimler';
+  String get notificationMobilePush => 'Mobil Anlık Bildirimler';
 
   @override
-  String get notificationOverrides => 'Bildirim geçersiz kılmaları';
+  String get notificationOverrides => 'Bildirim Geçersiz Kılmaları';
 
   @override
   String get notificationSelectChannel => 'Bir kanal veya kategori seç';
@@ -1321,22 +1321,22 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get notificationOnlyAtMentions => 'Yalnızca @bahsetmeler';
 
   @override
-  String get notificationMuteChannel => 'Kanalı sessize al';
+  String get notificationMuteChannel => 'Kanalı Sessize Al';
 
   @override
-  String get notificationUnmuteChannel => 'Kanalı sessizden çıkar';
+  String get notificationUnmuteChannel => 'Kanalın Sessizliğini Kaldır';
 
   @override
-  String get notificationUseCategoryDefault => 'Kategori varsayılanını kullan';
+  String get notificationUseCategoryDefault => 'Kategori Varsayılanını Kullan';
 
   @override
   String get notificationUseCommunityDefault => 'Topluluk varsayılanını kullan';
 
   @override
-  String get notificationNoCategory => 'Kategori yok';
+  String get notificationNoCategory => 'Kategori Yok';
 
   @override
-  String get dmMarkAsRead => 'Okundu olarak işaretle';
+  String get dmMarkAsRead => 'Okundu Olarak İşaretle';
 
   @override
   String get dmMuteConversation => 'DM\'yi sessize al';
@@ -1375,22 +1375,22 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu işlem, bu sohbette gönderdiğin tüm mesajları kalıcı olarak siler. Bu işlem geri alınamaz.';
 
   @override
-  String get dmCopyChannelId => 'Kanal kimliğini kopyala';
+  String get dmCopyChannelId => 'Kanal Kimliğini Kopyala';
 
   @override
   String get dmChannelIdCopied => 'Kanal kimliği kopyalandı';
 
   @override
-  String get dmCopyUserId => 'Kullanıcı kimliğini kopyala';
+  String get dmCopyUserId => 'Kullanıcı Kimliğini Kopyala';
 
   @override
   String get dmUserIdCopied => 'Kullanıcı kimliği kopyalandı';
 
   @override
-  String get dmViewProfile => 'Profili görüntüle';
+  String get dmViewProfile => 'Profili Görüntüle';
 
   @override
-  String get dmVoiceCall => 'Sesli arama başlat';
+  String get dmVoiceCall => 'Sesli Arama Başlat';
 
   @override
   String get incomingVoiceCallTitle => 'Gelen sesli arama';
@@ -1414,7 +1414,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get missedVoiceCallNotificationChannel => 'Cevapsız aramalar';
 
   @override
-  String get incomingVoiceCallIgnore => 'Yok say';
+  String get incomingVoiceCallIgnore => 'Yoksay';
 
   @override
   String get directVoiceCallNotEligible =>
@@ -1433,19 +1433,19 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu arama sunucuda güncellenemedi. Bağlantını kontrol et ve tekrar dene.';
 
   @override
-  String get dmAddNote => 'Not ekle';
+  String get dmAddNote => 'Not Ekle';
 
   @override
   String get dmEditGroup => 'Grubu düzenle';
 
   @override
-  String get dmInviteToCommunity => 'Topluluğa davet et';
+  String get dmInviteToCommunity => 'Topluluğa Davet Et';
 
   @override
   String get dmBlock => 'Engelle';
 
   @override
-  String get dmLeaveGroup => 'Gruptan ayrıl';
+  String get dmLeaveGroup => 'Gruptan Ayrıl';
 
   @override
   String dmInviteSentFor(String communityName) {
@@ -1491,7 +1491,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get dmMuteFor3Days => '3 gün boyunca';
 
   @override
-  String get dmMuteForever => 'Ben tekrar açana kadar';
+  String get dmMuteForever => 'Tekrar açana kadar';
 
   @override
   String get dmPinGroupDm => 'Grup DM\'sini sabitle';
@@ -1500,7 +1500,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get dmUnpinGroupDm => 'Grup DM\'sinin sabitlemesini kaldır';
 
   @override
-  String get dmUnnamedGroup => 'Adsız grup';
+  String get dmUnnamedGroup => 'İsimsiz grup';
 
   @override
   String dmOwnersGroup(String resolvedName) {
@@ -1520,37 +1520,37 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get dmUnfavoriteGroupDm => 'Grup DM\'sini favorilerden kaldır';
 
   @override
-  String get dmChangeFriendNickname => 'Arkadaş takma adını değiştir';
+  String get dmChangeFriendNickname => 'Arkadaş Takma Adını Değiştir';
 
   @override
-  String get dmRemoveFriend => 'Arkadaşlıktan çıkar';
+  String get dmRemoveFriend => 'Arkadaşı Kaldır';
 
   @override
-  String get dmAddFriend => 'Arkadaş ekle';
+  String get dmAddFriend => 'Arkadaş Ekle';
 
   @override
-  String get dmAcceptFriendRequest => 'Arkadaşlık isteğini kabul et';
+  String get dmAcceptFriendRequest => 'Arkadaşlık İsteğini Kabul Et';
 
   @override
-  String get dmIgnoreFriendRequest => 'Arkadaşlık isteğini yok say';
+  String get dmIgnoreFriendRequest => 'Arkadaşlık İsteğini Yoksay';
 
   @override
-  String get dmFriendRequestSent => 'Arkadaşlık isteği gönderildi';
+  String get dmFriendRequestSent => 'Arkadaşlık İsteği Gönderildi';
 
   @override
-  String get dmUnblock => 'Engeli kaldır';
+  String get dmUnblock => 'Engellemeyi Kaldır';
 
   @override
-  String get dmDebugUser => 'Kullanıcıda hata ayıkla';
+  String get dmDebugUser => 'Kullanıcıyı Hata Ayıkla';
 
   @override
-  String get dmDebugChannel => 'Kanalda hata ayıkla';
+  String get dmDebugChannel => 'Kanalı Hata Ayıkla';
 
   @override
   String get dmDebugCategory => 'Kategoride hata ayıkla';
 
   @override
-  String get dmPinned => 'DM sabitlendi';
+  String get dmPinned => 'Sabitlenmiş DM';
 
   @override
   String get dmUnpinned => 'DM\'nin sabitlemesi kaldırıldı';
@@ -1562,7 +1562,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get dmUnmuted => 'DM sessizden çıkarıldı';
 
   @override
-  String get dmRemoveFriendConfirmTitle => 'Arkadaşlıktan çıkar';
+  String get dmRemoveFriendConfirmTitle => 'Arkadaşı Kaldır';
 
   @override
   String dmRemoveFriendConfirmDescription(String username) {
@@ -1570,7 +1570,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get dmBlockConfirmTitle => 'Kullanıcıyı engelle';
+  String get dmBlockConfirmTitle => 'Kullanıcıyı Engelle';
 
   @override
   String dmBlockConfirmDescription(String username) {
@@ -1581,20 +1581,20 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get dmFriendRequestSentToast => 'Arkadaşlık isteği gönderildi';
 
   @override
-  String get dmAddFriends => 'Arkadaş ekle';
+  String get dmAddFriends => 'Arkadaş Ekle';
 
   @override
-  String get addFriendSheetTitle => 'Arkadaş ekle';
+  String get addFriendSheetTitle => 'Arkadaş Ekle';
 
   @override
   String get addFriendUsernameLabel => 'Arkadaşının kullanıcı adı';
 
   @override
-  String get addFriendSendRequest => 'İstek gönder';
+  String get addFriendSendRequest => 'İstek Gönder';
 
   @override
   String get addFriendNoUserFound =>
-      'Bu kullanıcı adıyla bir kullanıcı bulunamadı.';
+      'Bu kullanıcı adıyla kullanıcı bulunamadı.';
 
   @override
   String get addFriendInvalidUsername =>
@@ -1637,28 +1637,28 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get addFriendOutgoingStatus => 'Arkadaşlık isteği gönderildi';
 
   @override
-  String get addFriendViewProfile => 'Profili görüntüle';
+  String get addFriendViewProfile => 'Profili Görüntüle';
 
   @override
   String get addFriendAccept => 'Kabul et';
 
   @override
-  String get addFriendIgnore => 'Yok say';
+  String get addFriendIgnore => 'Yoksay';
 
   @override
   String get addFriendAcceptTitle => 'Arkadaşlık isteğini kabul et';
 
   @override
-  String get addFriendIgnoreTitle => 'Arkadaşlık isteğini yok say';
+  String get addFriendIgnoreTitle => 'Arkadaşlık isteğini reddet';
 
   @override
   String addFriendAcceptConfirmDescription(String userName) {
-    return '$userName adlı kişiden gelen arkadaşlık isteği kabul edilsin mi?';
+    return '$userName kişisinin arkadaşlık isteğini kabul et?';
   }
 
   @override
   String addFriendIgnoreConfirmDescription(String displayName) {
-    return '$displayName adlı kişiden gelen arkadaşlık isteği yok sayılsın mı?';
+    return '$displayName kişisinin arkadaşlık isteğini reddet?';
   }
 
   @override
@@ -1712,7 +1712,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userTagOp => 'Yazar';
 
   @override
-  String get emojiSearchPlaceholder => 'Hayallerindeki emojiyi bul';
+  String get emojiSearchPlaceholder => 'Hayalinizdeki emojiyi bulun';
 
   @override
   String get emojiSearchEmpty => 'Aramanla eşleşen emoji yok';
@@ -1756,10 +1756,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get emojiInfoAddToFavorites => 'Favorilere ekle';
 
   @override
-  String get emojiInfoRemoveFromFavorites => 'Favorilerden kaldır';
+  String get emojiInfoRemoveFromFavorites => 'Favorilerden Kaldır';
 
   @override
-  String get emojiFrequentlyUsed => 'Sık kullanılanlar';
+  String get emojiFrequentlyUsed => 'Sık Kullanılanlar';
 
   @override
   String get emojiTabGifs => 'GIF\'ler';
@@ -1796,7 +1796,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get gifPickerTrending => 'Popüler GIF\'ler';
 
   @override
-  String get gifPickerNoResultsTitle => 'Arama sonucu bulunamadı';
+  String get gifPickerNoResultsTitle => 'Arama Sonucu Yok';
 
   @override
   String get gifPickerNoResultsDescription => 'Başka bir arama terimi dene';
@@ -1808,19 +1808,19 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get gifPickerLoadFailedBody => 'Bağlantını kontrol et ve tekrar dene.';
 
   @override
-  String get emojiCategoryPeople => 'Kişiler';
+  String get emojiCategoryPeople => 'İnsanlar';
 
   @override
   String get emojiCategoryNature => 'Doğa';
 
   @override
-  String get emojiCategoryFood => 'Yiyecek ve içecek';
+  String get emojiCategoryFood => 'Yiyecek & İçecek';
 
   @override
-  String get emojiCategoryActivity => 'Etkinlikler';
+  String get emojiCategoryActivity => 'Aktiviteler';
 
   @override
-  String get emojiCategoryTravel => 'Seyahat ve yerler';
+  String get emojiCategoryTravel => 'Seyahat & Yerler';
 
   @override
   String get emojiCategoryObjects => 'Nesneler';
@@ -1833,11 +1833,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String emojiPlutoniumUpsellText(String emojiCount, String communityCount) {
-    return 'Plutonium ile $communityCount içinden $emojiCount kullanabilirsin.';
+    return 'Reverb ile $communityCount içinden $emojiCount kullanabilirsin.';
   }
 
   @override
-  String get emojiPlutoniumUpsellDismiss => 'Bunu bir daha gösterme';
+  String get emojiPlutoniumUpsellDismiss => 'Bunu tekrar gösterme';
 
   @override
   String emojiPlutoniumUpsellCustomEmoji(int count) {
@@ -1890,7 +1890,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
     String stickerCount,
     String communityCount,
   ) {
-    return 'Plutonium ile $communityCount içinden $stickerCount kullanabilirsin.';
+    return 'Reverb ile $communityCount içinden $stickerCount kullanabilirsin.';
   }
 
   @override
@@ -1905,7 +1905,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get externalLinkWarningTitle => 'Harici bağlantı uyarısı';
+  String get externalLinkWarningTitle => 'Harici Bağlantı Uyarısı';
 
   @override
   String externalLinkWarningLeaving(String productName) {
@@ -1934,7 +1934,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       ' — bu uyarıyı bir dahaki sefere atla';
 
   @override
-  String get externalLinkVisitSite => 'Siteyi ziyaret et';
+  String get externalLinkVisitSite => 'Siteyi Ziyaret Et';
 
   @override
   String get externalLinkTrustAllLabel => 'Tüm harici bağlantılara güven';
@@ -1956,22 +1956,23 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu işlem tüm harici bağlantılara güvenir ve hiçbir alan adı için uyarı göstermez. Mevcut güvenilir alan adların değiştirilecek. Bu daha az güvenlidir.';
 
   @override
-  String get externalLinkTrustAllConfirmAction => 'Tümüne güven';
+  String get externalLinkTrustAllConfirmAction => 'Hepsine Güven';
 
   @override
   String get externalLinkStopTrustingAllTitle =>
-      'Tüm bağlantılara artık güvenilmesin mi?';
+      'Tüm bağlantılara güvenilmesin mi?';
 
   @override
   String get externalLinkStopTrustingAllDescription =>
       'Harici bağlantı uyarıları tekrar gösterilecek. Güvenilen alan adlarını tek tek eklemen gerekecek.';
 
   @override
-  String get externalLinkStopTrustingAllAction => 'Tümüne güvenmeyi kapat';
+  String get externalLinkStopTrustingAllAction =>
+      'Tüm Güvenliği Devre Dışı Bırak';
 
   @override
   String get externalLinkTrustedAllDescription =>
-      'Tüm harici bağlantılar güvenilir kabul edilir. Uyarı gösterilmez.';
+      'Tüm harici bağlantılara güveniliyor. Uyarılar gösterilmeyecektir.';
 
   @override
   String externalLinkTrustedDomainsDescription(int count) {
@@ -1988,11 +1989,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get animatedAvatarsRequirePlutonium =>
-      'Hareketli avatarlar Plutonium gerektirir';
+      'Hareketli avatarlar Reverb gerektirir';
 
   @override
   String get animatedBannersRequirePlutonium =>
-      'Hareketli afişler Plutonium gerektirir';
+      'Hareketli afişler Reverb gerektirir';
 
   @override
   String get animatedAvifNotSupported => 'Hareketli AVIF desteklenmiyor';
@@ -2009,7 +2010,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Hareketli görselleri kırpma henüz desteklenmiyor. Orijinal yükleme kullanılacak.';
 
   @override
-  String get cropAvatar => 'Avatarı kırp';
+  String get cropAvatar => 'Avatarı Kırp';
 
   @override
   String get cropBanner => 'Afişi kırp';
@@ -2033,7 +2034,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get fluxerTagDescriptionBase =>
-      'Kullanıcı adları yalnızca harf (a-z, A-Z), rakam (0-9) ve alt çizgi içerebilir. Kullanıcı adlarında büyük/küçük harf duyarlılığı yoktur.';
+      'Kullanıcı adları yalnızca harfleri (a-z, A-Z), sayıları (0-9) ve alt çizgileri içerebilir. Kullanıcı adları büyük/küçük harfe duyarlı değildir.';
 
   @override
   String get fluxerTagDescriptionVisionary =>
@@ -2050,10 +2051,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get validationAllowedChars =>
-      'Yalnızca harfler (a-z, A-Z), rakamlar (0-9) ve alt çizgi (_)';
+      'Yalnızca harfler (a-z, A-Z), sayılar (0-9) ve alt çizgiler (_)';
 
   @override
-  String get fluxerTagAlreadyTaken => 'Kullanıcı adı zaten alınmış';
+  String get fluxerTagAlreadyTaken => 'Kullanıcı Adı Zaten Alınmış';
 
   @override
   String fluxerTagAlreadyTakenBody(String username, String discriminator) {
@@ -2065,23 +2066,23 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String customTagTemporaryBodyWithDate(String date) {
-    return 'Özel 4 haneli etiketin yalnızca Plutonium aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi $date tarihinde dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.';
+    return 'Özel 4 haneli etiketin yalnızca Reverb aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi $date tarihinde dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.';
   }
 
   @override
   String get customTagTemporaryBody =>
-      'Özel 4 haneli etiketin yalnızca Plutonium aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.';
+      'Özel 4 haneli etiketin yalnızca Reverb aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.';
 
   @override
   String get iUnderstandContinue => 'Anladım, devam et';
 
   @override
   String get premiumWarningPendingDiscriminator =>
-      'Bu kullanıcı adını kaydedersen Plutonium aboneliğin sona erdiğinde özel 4 haneli etiketin rastgele bir sayıya geri döner. Aboneliğin yenilenmezse etiket değişmeden önce 3 günlük ödemesiz dönemin olur.';
+      'Bu kullanıcı adını kaydedersen Reverb aboneliğin sona erdiğinde özel 4 haneli etiketin rastgele bir sayıya geri döner. Aboneliğin yenilenmezse etiket değişmeden önce 3 günlük ödemesiz dönemin olur.';
 
   @override
   String premiumWarningActiveDiscriminator(String discriminator) {
-    return 'Özel 4 haneli etiketin (#$discriminator) Plutonium aboneliğin aktif olduğu sürece geçerlidir. Aboneliğin sona ererse ya da yenilenmezse 3 günlük ödemesiz dönemin ardından etiketin rastgele bir sayıya geri döner.';
+    return 'Özel 4 haneli etiketin (#$discriminator) Reverb aboneliğin aktif olduğu sürece geçerlidir. Aboneliğin sona ererse ya da yenilenmezse 3 günlük ödemesiz dönemin ardından etiketin rastgele bir sayıya geri döner.';
   }
 
   @override
@@ -2089,35 +2090,35 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       '4 haneli etiketini özelleştir veya kullanıcı adını değiştirirken onu koru';
 
   @override
-  String get fluxerTagUpdated => 'Kullanıcı adı güncellendi';
+  String get fluxerTagUpdated => 'Kullanıcı Adı güncellendi';
 
   @override
   String get fluxerTagUpdateFailed =>
       'Kullanıcı adı güncellenemedi. Lütfen tekrar dene.';
 
   @override
-  String get continueAction => 'Devam et';
+  String get continueAction => 'Devam Et';
 
   @override
-  String get profileCustomizationTitle => 'Profil özelleştirme';
+  String get profileCustomizationTitle => 'Profil Özelleştirme';
 
   @override
   String get profileCustomizationDescription =>
       'Profil görünümünü düzenle ve canlı önizlemesini gör';
 
   @override
-  String get usernameLabel => 'Kullanıcı adı';
+  String get usernameLabel => 'Kullanıcı Adı';
 
   @override
   String get claimAccountToChangeFluxerTag =>
       'Kullanıcı adını değiştirmek için hesabını sahiplen';
 
   @override
-  String get changeFluxerTag => 'Kullanıcı adını değiştir';
+  String get changeFluxerTag => 'Kullanıcı Adı\'i Değiştir';
 
   @override
   String customizeTagWithPlutoniumTooltip(String discriminator) {
-    return '4 haneli etiketini (#$discriminator) Plutonium ile istediğin gibi özelleştir';
+    return '4 haneli etiketini (#$discriminator) Reverb ile istediğin gibi özelleştir';
   }
 
   @override
@@ -2126,11 +2127,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String customTagSubscriptionWarning(String discriminator) {
-    return 'Özel etiketin (#$discriminator) Plutonium aboneliğine bağlıdır ve abonelik sona ererse rastgele bir etikete geri döner.';
+    return 'Özel etiketin (#$discriminator) Reverb aboneliğine bağlıdır ve abonelik sona ererse rastgele bir etikete geri döner.';
   }
 
   @override
-  String get displayNameLabel => 'Görünen ad';
+  String get displayNameLabel => 'Görünen Ad';
 
   @override
   String get pronounsLabel => 'Zamirler';
@@ -2139,7 +2140,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get avatarLabel => 'Avatar';
 
   @override
-  String get changeAvatar => 'Avatarı değiştir';
+  String get changeAvatar => 'Avatarı Değiştir';
 
   @override
   String get removeAvatar => 'Avatarı kaldır';
@@ -2162,7 +2163,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'PNG, JPEG, WebP, GIF. Maksimum 10MB. Minimum: 960×540px (16:9)';
 
   @override
-  String get accentColorLabel => 'Vurgu rengi';
+  String get accentColorLabel => 'Vurgu Rengi';
 
   @override
   String get accentColorDescription =>
@@ -2223,41 +2224,41 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Yalnızca Visionary rozetin görünür olduğunda ve abonelik olarak maskelenmediğinde gösterilir.';
 
   @override
-  String get plutoniumBadgePrivacyTitle => 'Plutonium rozeti gizliliği';
+  String get plutoniumBadgePrivacyTitle => 'Reverb rozeti gizliliği';
 
   @override
   String get plutoniumBadgePrivacyDescription =>
-      'Plutonium rozetinin başkalarına nasıl gösterileceğini kontrol et';
+      'Reverb rozetinin başkalarına nasıl gösterileceğini kontrol et';
 
   @override
-  String get hidePlutoniumBadgeLabel => 'Plutonium rozetini tamamen gizle';
+  String get hidePlutoniumBadgeLabel => 'Reverb rozetini tamamen gizle';
 
   @override
   String get hidePlutoniumBadgeDescription =>
-      'Plutonium rozetini diğer kullanıcılardan tamamen gizle';
+      'Reverb rozetini diğer kullanıcılardan tamamen gizle';
 
   @override
-  String get hidePlutoniumPurchaseDate => 'Plutonium satın alma tarihini gizle';
+  String get hidePlutoniumPurchaseDate => 'Reverb satın alma tarihini gizle';
 
   @override
   String hidePlutoniumPurchaseDateWithDate(String date) {
-    return 'Plutonium satın alma tarihini gizle ($date)';
+    return 'Reverb satın alma tarihini gizle ($date)';
   }
 
   @override
   String get hidePurchaseDateDescription =>
-      'Plutonium\'u ilk satın aldığın tarihi rozetinden kaldır';
+      'Reverb\'u ilk satın aldığın tarihi rozetinden kaldır';
 
   @override
   String get maskVisionaryAsSubscription =>
-      'Visionary\'yi abonelik olarak maskele';
+      'Visionary\'yi abonelik olarak gizle';
 
   @override
   String get maskVisionaryDescription =>
       'Bunun yerine Visionary üyeliğini normal abonelik olarak göster';
 
   @override
-  String get hideVisionaryIdBadge => 'Visionary kimlik rozetini gizle';
+  String get hideVisionaryIdBadge => 'Visionary Kimlik Rozetini Gizle';
 
   @override
   String hideVisionaryIdBadgeWithSequence(int sequence) {
@@ -2288,17 +2289,17 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get avatarDescriptionNonPremium =>
-      'JPEG, PNG, WebP. Maksimum 10MB. Önerilen: 512×512px. Hareketli avatarlar (GIF) Plutonium gerektirir.';
+      'JPEG, PNG, WebP. Maksimum 10MB. Önerilen: 512×512px. Hareketli avatarlar (GIF) Reverb gerektirir.';
 
   @override
   String get bannerPlutoniumUpsell =>
       'Profilini öne çıkarmak için statik veya hareketli bir afiş görseliyle özelleştir.';
 
   @override
-  String get getPlutonium => 'Plutonium al';
+  String get getPlutonium => 'Reverb al';
 
   @override
-  String get plutoniumNotAvailableTitle => 'Plutonium';
+  String get plutoniumNotAvailableTitle => 'Reverb';
 
   @override
   String get plutoniumNotSoldHere =>
@@ -2316,37 +2317,37 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get unclaimedAccountTitle => 'Sahiplenilmemiş hesap';
+  String get unclaimedAccountTitle => 'Talep Edilmemiş Hesap';
 
   @override
   String get unclaimedAccountDescription =>
       'Hesabın henüz sahiplenilmemiş. E-posta ve şifre olmadan hesabına erişimi kaybedebilirsin. Güvenceye almak için hesabını şimdi sahiplen.';
 
   @override
-  String get claimAccount => 'Hesabı sahiplen';
+  String get claimAccount => 'Hesabı Talep Et';
 
   @override
-  String get profileTypeLabel => 'Profil türü';
+  String get profileTypeLabel => 'Profil Türü';
 
   @override
-  String get profileTypeGlobal => 'Genel profil';
+  String get profileTypeGlobal => 'Genel Profil';
 
   @override
   String get profileTypeGuildDescription =>
       'Topluluğa özel profilini düzenliyorsun. Bu profil yalnızca bu toplulukta görünür ve genel profilinin yerine geçer.';
 
   @override
-  String get communityNicknameLabel => 'Topluluk takma adı';
+  String get communityNicknameLabel => 'Topluluk Takma Adı';
 
   @override
   String get perGuildPremiumUpsellText =>
-      'Afişini, vurgu rengini ve biyografini topluluk bazında özelleştirmek için Plutonium gerekir. Topluluk takma adları, avatarlar ve zamirler herkes için ücretsizdir. Hareketli avatarlar için Plutonium gerekir.';
+      'Afişini, vurgu rengini ve biyografini topluluk bazında özelleştirmek için Reverb gerekir. Topluluk takma adları, avatarlar ve zamirler herkes için ücretsizdir. Hareketli avatarlar için Reverb gerekir.';
 
   @override
-  String get avatarModeInherit => 'Genel profili kullan';
+  String get avatarModeInherit => 'Genel Profilden Kullan';
 
   @override
-  String get avatarModeCustom => 'Özel görsel kullan';
+  String get avatarModeCustom => 'Özel Görsel Kullan';
 
   @override
   String get avatarModeUnset => 'Gösterme';
@@ -2362,13 +2363,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu işlem devam etmek için doğrulama gerektirir.';
 
   @override
-  String get sudoAuthenticatorCode => 'Kimlik doğrulayıcı kodu';
+  String get sudoAuthenticatorCode => 'Kimlik Doğrulama Kodu';
 
   @override
   String get sudoMethodPassword => 'Şifre';
 
   @override
-  String get sudoMethodTotp => 'Kimlik doğrulayıcı';
+  String get sudoMethodTotp => 'Kimlik Doğrulayıcı';
 
   @override
   String get sudoVerificationFailed =>
@@ -2441,16 +2442,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get securityLoginEmailAddressLabel => 'E-posta adresi';
+  String get securityLoginEmailAddressLabel => 'E-posta Adresi';
 
   @override
-  String get securityLoginNoEmailSet => 'E-posta adresi ayarlanmadı';
+  String get securityLoginNoEmailSet => 'E-posta adresi ayarlanmamış';
 
   @override
-  String get securityLoginChangeEmail => 'E-postayı değiştir';
+  String get securityLoginChangeEmail => 'E-postayı Değiştir';
 
   @override
-  String get securityLoginAddEmail => 'E-posta ekle';
+  String get securityLoginAddEmail => 'E-posta Ekle';
 
   @override
   String get securityLoginReveal => 'Göster';
@@ -2494,7 +2495,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Şifreni değiştirmeden önce kimliğini doğrulamak için e-posta adresine bir doğrulama kodu göndereceğiz.';
 
   @override
-  String get passwordChangeStart => 'Başla';
+  String get passwordChangeStart => 'Başlat';
 
   @override
   String get passwordChangeVerifyTitle => 'E-postanı doğrula';
@@ -2504,7 +2505,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'E-posta adresine gönderilen doğrulama kodunu gir.';
 
   @override
-  String get passwordChangeVerificationCode => 'Doğrulama kodu';
+  String get passwordChangeVerificationCode => 'Doğrulama Kodu';
 
   @override
   String get passwordChangeVerify => 'Doğrula';
@@ -2535,14 +2536,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get passwordChangeInvalidCode => 'Geçersiz veya süresi dolmuş kod';
 
   @override
-  String get emailChangeTitle => 'E-postayı değiştir';
+  String get emailChangeTitle => 'E-posta Değiştir';
 
   @override
   String get emailChangeIntroDescription =>
       'E-posta adresini değiştirmeden önce kimliğini doğrulamak için doğrulama kodları göndereceğiz.';
 
   @override
-  String get emailChangeStart => 'Başla';
+  String get emailChangeStart => 'Başlat';
 
   @override
   String get emailChangeVerifyOriginalTitle => 'Mevcut e-postayı doğrula';
@@ -2559,10 +2560,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Kullanmak istediğin yeni e-posta adresini gir.';
 
   @override
-  String get emailChangeNewEmailLabel => 'Yeni e-posta';
+  String get emailChangeNewEmailLabel => 'Yeni E-posta';
 
   @override
-  String get emailChangeNewEmailSubmit => 'Doğrulama kodu gönder';
+  String get emailChangeNewEmailSubmit => 'Doğrulama Kodu Gönder';
 
   @override
   String get emailChangeVerifyNewTitle => 'Yeni e-postayı doğrula';
@@ -2578,7 +2579,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get emailChangeInvalidCode => 'Geçersiz veya süresi dolmuş kod';
 
   @override
-  String get resend => 'Tekrar gönder';
+  String get resend => 'Yeniden Gönder';
 
   @override
   String resendCountdown(int seconds) {
@@ -2586,7 +2587,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get verificationCode => 'Doğrulama kodu';
+  String get verificationCode => 'Doğrulama Kodu';
 
   @override
   String get verify => 'Doğrula';
@@ -2595,7 +2596,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get enable => 'Etkinleştir';
 
   @override
-  String get disable => 'Devre dışı bırak';
+  String get disable => 'Devre Dışı Bırak';
 
   @override
   String get delete => 'Sil';
@@ -2622,24 +2623,24 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'İki aşamalı doğrulama kodları oluşturmak için bir kimlik doğrulama uygulaması kullan';
 
   @override
-  String get securityTfaBackupCodes => 'Yedek kodlar';
+  String get securityTfaBackupCodes => 'Yedek Kodlar';
 
   @override
   String get securityTfaBackupCodesDescription =>
       'Hesap kurtarma için yedek kodlarını görüntüle ve yönet';
 
   @override
-  String get securityTfaViewCodes => 'Kodları görüntüle';
+  String get securityTfaViewCodes => 'Kodları Görüntüle';
 
   @override
-  String get securityPasskeysSectionTitle => 'Geçiş anahtarları';
+  String get securityPasskeysSectionTitle => 'Parola Anahtarları';
 
   @override
   String get securityPasskeysSectionDescription =>
       'Şifresiz giriş ve iki aşamalı doğrulama için geçiş anahtarlarını kullan';
 
   @override
-  String get securityPasskeysRegistered => 'Kayıtlı geçiş anahtarları';
+  String get securityPasskeysRegistered => 'Kayıtlı Parola Anahtarları';
 
   @override
   String get securityPasskeysNone => 'Hiçbir geçiş anahtarı kayıtlı değil';
@@ -2656,7 +2657,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeysAdd => 'Geçiş anahtarı ekle';
+  String get securityPasskeysAdd => 'Parola Anahtarı Ekle';
 
   @override
   String securityPasskeysAdded(String date) {
@@ -2669,10 +2670,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeysRename => 'Yeniden adlandır';
+  String get securityPasskeysRename => 'Yeniden Adlandır';
 
   @override
-  String get securityPasskeysDeleteTitle => 'Geçiş anahtarını sil';
+  String get securityPasskeysDeleteTitle => 'Parola Anahtarını Sil';
 
   @override
   String securityPasskeysDeleteDescription(String name) {
@@ -2680,16 +2681,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeyNameTitle => 'Geçiş anahtarını adlandır';
+  String get securityPasskeyNameTitle => 'Parola Anahtarını Adlandır';
 
   @override
-  String get securityPasskeyNameLabel => 'Geçiş anahtarı adı';
+  String get securityPasskeyNameLabel => 'Parola Anahtarı Adı';
 
   @override
-  String get securityPasskeyNameHint => 'örn. YubiKey, iPhone, iş bilgisayarı';
+  String get securityPasskeyNameHint => 'Örn: YubiKey, iPhone, İş Bilgisayarı';
 
   @override
-  String get securityClaimTitle => 'Güvenlik özellikleri';
+  String get securityClaimTitle => 'Güvenlik Özellikleri';
 
   @override
   String get securityClaimDescription =>
@@ -2727,7 +2728,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get totpDisableSuccess => 'İki aşamalı doğrulama devre dışı bırakıldı';
 
   @override
-  String get backupCodesTitle => 'Yedek kodlar';
+  String get backupCodesTitle => 'Yedek Kodlar';
 
   @override
   String get backupCodesWarning =>
@@ -2744,16 +2745,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Yedek kodlarımı indirdim veya kopyaladım ve güvenli bir yere sakladım.';
 
   @override
-  String get backupCodesDone => 'Bitti';
+  String get backupCodesDone => 'Tamamlandı';
 
   @override
-  String get dangerZoneSectionTitle => 'Tehlike bölgesi';
+  String get dangerZoneSectionTitle => 'Tehlike Bölgesi';
 
   @override
   String get dangerZoneSectionDescription => 'Geri alınamaz ve yıkıcı eylemler';
 
   @override
-  String get dangerZoneDisableTitle => 'Hesabı devre dışı bırak';
+  String get dangerZoneDisableTitle => 'Hesabı Devre Dışı Bırak';
 
   @override
   String get dangerZoneDisableDescription =>
@@ -2805,18 +2806,18 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get dangerZoneDeleteAppStoreBilling =>
-      'Plutonium aboneliğin Apple tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce App Store\'da iptal et.';
+      'Reverb aboneliğin Apple tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce App Store\'da iptal et.';
 
   @override
   String get dangerZoneDeleteGooglePlayBilling =>
-      'Plutonium aboneliğin Google Play tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce Google Play\'de iptal et.';
+      'Reverb aboneliğin Google Play tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce Google Play\'de iptal et.';
 
   @override
   String get dangerZoneDisableConfirmDescription =>
       'Hesabını devre dışı bırakırsan tüm oturumlardan çıkış yapılır. Tekrar giriş yaparak hesabını istediğin zaman yeniden etkinleştirebilirsin.';
 
   @override
-  String get dangerZoneDeleteTitle => 'Hesabı sil';
+  String get dangerZoneDeleteTitle => 'Hesabı Sil';
 
   @override
   String get dangerZoneDeleteCannotDeleteAccount => 'Hesap silinemiyor';
@@ -2843,14 +2844,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get claimAccountPasswordLabel => 'Şifre';
 
   @override
-  String get claimAccountSendCode => 'Kod gönder';
+  String get claimAccountSendCode => 'Kod Gönder';
 
   @override
   String get claimAccountVerifyDescription =>
       'E-postanı doğrulamak için sana gönderdiğimiz kodu gir. Kod onaylandıktan sonra şifren ayarlanacak.';
 
   @override
-  String get claimAccountSuccess => 'Hesap başarıyla sahiplenildi';
+  String get claimAccountSuccess => 'Hesap başarıyla alındı';
 
   @override
   String get genericError => 'Bir hata oluştu';
@@ -2998,7 +2999,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get relativeTimeJustNow => 'az önce';
 
   @override
-  String get authorizedAppsTitle => 'Yetkili uygulamalar';
+  String get authorizedAppsTitle => 'Yetkili Uygulamalar';
 
   @override
   String authorizedAppsDescription(String productName) {
@@ -3006,14 +3007,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get authorizedAppsEmptyTitle => 'Yetkili uygulama yok';
+  String get authorizedAppsEmptyTitle => 'Yetkili Uygulama Yok';
 
   @override
   String get authorizedAppsEmptyDescription =>
       'Hesabına erişmesi için henüz hiçbir uygulamaya yetki vermedin.';
 
   @override
-  String get authorizedAppsLoadError => 'Yetkili uygulamalar yüklenemedi';
+  String get authorizedAppsLoadError => 'Yetkili Uygulamalar Yüklenemedi';
 
   @override
   String authorizedAppsAuthorizedOn(String date) {
@@ -3024,7 +3025,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get authorizedAppsPermissionsGranted => 'Verilen izinler';
 
   @override
-  String get authorizedAppsRevoke => 'İptal et';
+  String get authorizedAppsRevoke => 'İptal Et';
 
   @override
   String get authorizedAppsRevokeTitle => 'Uygulama erişimini iptal et';
@@ -3341,14 +3342,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get applicationsSearchDocumentation => 'Belgeler';
 
   @override
-  String get blockedUsersTitle => 'Engellenen kullanıcılar';
+  String get blockedUsersTitle => 'Engellenen Kullanıcılar';
 
   @override
   String get blockedUsersDescription =>
       'Engellenen kullanıcılar sana arkadaşlık isteği gönderemez veya direkt mesaj atamaz.';
 
   @override
-  String get blockedUsersEmptyTitle => 'Engellenen kullanıcı yok';
+  String get blockedUsersEmptyTitle => 'Engellenen Kullanıcı Yok';
 
   @override
   String get blockedUsersEmptyDescription => 'Henüz kimseyi engellemedin.';
@@ -3357,10 +3358,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get blockedUsersLoadError => 'Engellenen kullanıcılar yüklenemedi';
 
   @override
-  String get blockedUsersUnblock => 'Engeli kaldır';
+  String get blockedUsersUnblock => 'Engellemeyi Kaldır';
 
   @override
-  String get blockedUsersUnblockTitle => 'Kullanıcının engelini kaldır';
+  String get blockedUsersUnblockTitle => 'Kullanıcı Engellemesini Kaldır';
 
   @override
   String blockedUsersUnblockDescription(String username) {
@@ -3368,10 +3369,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get blockedUsersCopyTag => 'Kullanıcı adını kopyala';
+  String get blockedUsersCopyTag => 'echowire Etiketi Kopyala';
 
   @override
-  String get blockedUsersCopyId => 'Kullanıcı kimliğini kopyala';
+  String get blockedUsersCopyId => 'Kullanıcı Kimliğini Kopyala';
 
   @override
   String get userProfileLoadError => 'Profil yüklenemedi';
@@ -3386,17 +3387,17 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userProfileMessage => 'Mesaj';
 
   @override
-  String get userProfileVoiceCall => 'Sesli arama';
+  String get userProfileVoiceCall => 'Sesli Arama';
 
   @override
-  String get userProfileVideoCall => 'Görüntülü arama';
+  String get userProfileVideoCall => 'Görüntülü Arama';
 
   @override
-  String get userProfileEditProfile => 'Profili düzenle';
+  String get userProfileEditProfile => 'Profili Düzenle';
 
   @override
   String userProfileStaffBadgeTooltip(String productName) {
-    return '$productName Çalışanı';
+    return '$productName Ekibi';
   }
 
   @override
@@ -3406,7 +3407,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String userProfilePartnerBadgeTooltip(String productName) {
-    return '$productName İş Ortağı';
+    return '$productName Partner';
   }
 
   @override
@@ -3442,19 +3443,19 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String userProfileMutualFriends(int count) {
-    return 'Ortak arkadaşlar ($count)';
+    return 'Ortak Arkadaşlar ($count)';
   }
 
   @override
   String userProfileMutualCommunities(int count) {
-    return 'Ortak topluluklar ($count)';
+    return 'Ortak Topluluklar ($count)';
   }
 
   @override
-  String get userProfileMutualFriendsTitle => 'Ortak arkadaşlar';
+  String get userProfileMutualFriendsTitle => 'Ortak Arkadaşlar';
 
   @override
-  String get userProfileMutualCommunitiesTitle => 'Ortak topluluklar';
+  String get userProfileMutualCommunitiesTitle => 'Ortak Topluluklar';
 
   @override
   String get userProfileNoMutualFriends => 'Ortak arkadaş bulunamadı.';
@@ -3468,7 +3469,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileOpenBlockedDmTitle => 'DM aç';
+  String get userProfileOpenBlockedDmTitle => 'Özel Mesaj Aç';
 
   @override
   String userProfileOpenBlockedDmDescription(String username) {
@@ -3476,10 +3477,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get blockedUserComposerBarrierAction => 'Engeli kaldır';
+  String get blockedUserComposerBarrierAction => 'Engeli Kaldır';
 
   @override
-  String get userProfileOpenDm => 'DM aç';
+  String get userProfileOpenDm => 'Özel Mesaj Aç';
 
   @override
   String get userProfileNoteTitle => 'Not';
@@ -3494,7 +3495,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userProfileNoteDelete => 'Sil';
 
   @override
-  String get userProfileMemberSince => 'Üye olma tarihi';
+  String get userProfileMemberSince => 'Üyelik Tarihi';
 
   @override
   String get userProfileAboutMe => 'Hakkımda';
@@ -3534,10 +3535,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsRolesTab => 'Roller';
 
   @override
-  String get memberRolesConfirmOk => 'Tamam';
+  String get memberRolesConfirmOk => 'OK';
 
   @override
-  String get userProfileLocalTime => 'Yerel saat';
+  String get userProfileLocalTime => 'Yerel Saat';
 
   @override
   String get profileLocalTimeSettingsTitle => 'Profil yerel saati';
@@ -3646,28 +3647,28 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileCopyUsername => 'Kullanıcı adını kopyala';
+  String get userProfileCopyUsername => 'Kullanıcı Adını Kopyala';
 
   @override
-  String get userProfileCopyUserId => 'Kullanıcı kimliğini kopyala';
+  String get userProfileCopyUserId => 'Kullanıcı Kimliğini Kopyala';
 
   @override
   String get userProfileViewMainProfile => 'Ana profili görüntüle';
 
   @override
-  String get userProfileViewCommunityProfile => 'Topluluk profilini görüntüle';
+  String get userProfileViewCommunityProfile => 'Topluluk Profilini Görüntüle';
 
   @override
-  String get userProfileBlockUser => 'Kullanıcıyı engelle';
+  String get userProfileBlockUser => 'Kullanıcıyı Engelle';
 
   @override
-  String get userProfileUnblockUser => 'Kullanıcının engelini kaldır';
+  String get userProfileUnblockUser => 'Kullanıcının Engelini Kaldır';
 
   @override
-  String get userProfileRemoveFriend => 'Arkadaşlıktan çıkar';
+  String get userProfileRemoveFriend => 'Arkadaşlıktan Çıkar';
 
   @override
-  String get userProfileBlockConfirmTitle => 'Kullanıcıyı engelle';
+  String get userProfileBlockConfirmTitle => 'Kullanıcıyı Engelle';
 
   @override
   String userProfileBlockConfirmDescription(String username) {
@@ -3675,7 +3676,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileUnblockConfirmTitle => 'Kullanıcının engelini kaldır';
+  String get userProfileUnblockConfirmTitle => 'Kullanıcının Engelini Kaldır';
 
   @override
   String userProfileUnblockConfirmDescription(String username) {
@@ -3683,7 +3684,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileRemoveFriendConfirmTitle => 'Arkadaşlıktan çıkar';
+  String get userProfileRemoveFriendConfirmTitle => 'Arkadaşlıktan Çıkar';
 
   @override
   String userProfileRemoveFriendConfirmDescription(String username) {
@@ -3703,16 +3704,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userProfileBan => 'Yasakla';
 
   @override
-  String get userProfileTimeout => 'Zaman aşımı uygula';
+  String get userProfileTimeout => 'Süre Aşımı';
 
   @override
-  String get userProfileRemoveTimeout => 'Zaman aşımını kaldır';
+  String get userProfileRemoveTimeout => 'Süre aşımını kaldır';
 
   @override
   String get userProfileTransferOwnership => 'Sahipliği devret';
 
   @override
-  String get userProfileReportMessage => 'Mesajı bildir';
+  String get userProfileReportMessage => 'Mesajı Bildir';
 
   @override
   String get userProfileReportUserProfile => 'Profili bildir';
@@ -3750,7 +3751,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileBanDurationLabel => 'Yasaklama süresi';
+  String get userProfileBanDurationLabel => 'Engelleme süresi';
 
   @override
   String get userProfileBanCustomSecondsLabel => 'Özel süre (saniye)';
@@ -3779,7 +3780,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userProfileBanReasonHint => 'Yasaklama nedenini gir';
 
   @override
-  String get userProfileBanSubmit => 'Üyeyi yasakla';
+  String get userProfileBanSubmit => 'Üyeyi engelle';
 
   @override
   String userProfileTimeoutSheetTitle(String username) {
@@ -3787,7 +3788,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileTimeoutDurationLabel => 'Zaman aşımı süresi';
+  String get userProfileTimeoutDurationLabel => 'Süre dolumu süresi';
 
   @override
   String get userProfileTimeoutSubmit => 'Üyeye zaman aşımı uygula';
@@ -3864,7 +3865,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get duration1Month => '1 ay';
 
   @override
-  String get durationCustom => 'Özel…';
+  String get durationCustom => 'Özel...';
 
   @override
   String typingIndicatorOne(String name) {
@@ -3912,12 +3913,12 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String systemJoinGladYoureHere(String username) {
-    return 'Burada olmana sevindik, $username!';
+    return '$username, burada olduğun için mutluyuz!';
   }
 
   @override
   String systemJoinWelcomeMakeYourselfAtHome(String username) {
-    return 'Hoş geldin, $username! Kendini evinde hisset.';
+    return 'Hoş geldin, $username! Kendine ait hisset.';
   }
 
   @override
@@ -3932,17 +3933,17 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String systemJoinHeyGreatToSeeYouHere(String username) {
-    return 'Selam $username, seni burada görmek harika!';
+    return 'Hey $username, seni burada görmek harika!';
   }
 
   @override
   String systemJoinHeyThereHopeYouEnjoyYourStay(String username) {
-    return 'Selam, $username! Umarız keyifli vakit geçirirsin.';
+    return 'Hey $username! Umarım burada kalışından keyif alırsın.';
   }
 
   @override
   String systemJoinHeyWelcomeAboard(String username) {
-    return 'Selam $username, aramıza hoş geldin!';
+    return 'Hey, $username, aramıza hoş geldin!';
   }
 
   @override
@@ -3952,7 +3953,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeIn(String username) {
-    return 'İçeri buyur, $username!';
+    return 'Hoş geldin, $username!';
   }
 
   @override
@@ -3962,12 +3963,12 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeWereGladYoureHere(String username) {
-    return 'Hoş geldin, $username! Aramıza katıldığın için mutluyuz.';
+    return 'Hoş geldin, $username! Burada olmandan mutluyuz.';
   }
 
   @override
   String systemJoinWelcomeHopeYouEnjoyYourTimeHere(String username) {
-    return 'Hoş geldin, $username! Burada iyi vakit geçirmeni dileriz.';
+    return 'Hoş geldin, $username! Umarım burada geçireceğin zamandan keyif alırsın.';
   }
 
   @override
@@ -3977,22 +3978,22 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeWereHappyToHaveYouHere(String username) {
-    return 'Hoş geldin, $username. Seni aramızda görmek güzel.';
+    return 'Hoş geldin, $username. Burada olmandan mutluyuz.';
   }
 
   @override
   String systemJoinGreatToSeeYouWelcomeIn(String username) {
-    return 'Seni görmek ne güzel, $username! Hoş geldin.';
+    return 'Seni görmek harika, $username! Hoş geldin.';
   }
 
   @override
   String systemJoinYoureHereGoodToHaveYouWithUs(String username) {
-    return 'Buradasın, $username! Aramıza katıldığına sevindik.';
+    return 'Buradasın, $username! Seninle birlikte olmamız güzel.';
   }
 
   @override
   String systemJoinYouveArrivedLetsGetStarted(String username) {
-    return 'Aramıza katıldın, $username! Haydi başlayalım.';
+    return 'Geldin, $username! Başlayalım.';
   }
 
   @override
@@ -4061,10 +4062,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Hesabına giriş yapmış tüm cihazları gör. Tanımadığın oturumları kapat.';
 
   @override
-  String get linkedDevicesCurrentDevice => 'Mevcut cihaz';
+  String get linkedDevicesCurrentDevice => 'Mevcut Cihaz';
 
   @override
-  String get linkedDevicesOtherDevices => 'Diğer cihazlar';
+  String get linkedDevicesOtherDevices => 'Diğer Cihazlar';
 
   @override
   String get linkedDevicesEnterSelection => 'Seçim moduna gir';
@@ -4073,13 +4074,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get linkedDevicesExitSelection => 'Seçim modundan çık';
 
   @override
-  String get linkedDevicesSelectAll => 'Tümünü seç';
+  String get linkedDevicesSelectAll => 'Tümünü Seç';
 
   @override
-  String get linkedDevicesClearSelection => 'Seçimi temizle';
+  String get linkedDevicesClearSelection => 'Seçimi Temizle';
 
   @override
-  String get linkedDevicesRevokeTooltip => 'Cihazın erişimini iptal et';
+  String get linkedDevicesRevokeTooltip => 'Cihazı kapat';
 
   @override
   String get linkedDevicesSignOutAll => 'Diğer tüm cihazlardan çıkış yap';
@@ -4135,7 +4136,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Çıkış yapılan tüm cihazlarda tekrar giriş yapman gerekecek';
 
   @override
-  String get linkedDevicesLoadErrorTitle => 'Ağ hatası';
+  String get linkedDevicesLoadErrorTitle => 'Ağ Hatası';
 
   @override
   String get linkedDevicesLoadErrorDescription =>
@@ -4331,7 +4332,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Kaydetmek için basılı tut. Silmek için çöp kutusuna sürükle, kilitlemek için yukarı kaydır veya göndermek için bırak.';
 
   @override
-  String get voiceMessageDiscard => 'Sesli mesajı sil';
+  String get voiceMessageDiscard => 'Sesli mesajı at';
 
   @override
   String get voiceMessageSend => 'Sesli mesaj gönder';
@@ -4365,7 +4366,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceMessageSeekBackward => 'Geri sar';
 
   @override
-  String get chatAttachmentEditTitle => 'Eki düzenle';
+  String get chatAttachmentEditTitle => 'Dosyayı düzenle';
 
   @override
   String get chatAttachmentFilenameLabel => 'Dosya adı';
@@ -4380,7 +4381,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatAttachmentSpoilerLabel => 'Spoiler olarak işaretle';
 
   @override
-  String get chatAttachmentRemove => 'Eki kaldır';
+  String get chatAttachmentRemove => 'Dosyayı kaldır';
 
   @override
   String get chatAttachmentDownload => 'İndir';
@@ -4492,7 +4493,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get chatTextualPreviewLoadError => 'Önizleme yüklenemedi.';
+  String get chatTextualPreviewLoadError => 'Önizleme yüklenemiyor.';
 
   @override
   String get chatTextualPreviewLanguagePlaintext => 'Düz metin';
@@ -4516,7 +4517,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatMediaSpoilerOverlayLabel => 'SPOILER';
 
   @override
-  String get chatMediaSpoilerRevealLabel => 'Spoiler\'ı göster';
+  String get chatMediaSpoilerRevealLabel => 'Spoileri göster';
 
   @override
   String get matureMediaRevealButton => 'Göster';
@@ -4535,37 +4536,37 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get matureContentTitle => 'Yetişkin içerik';
 
   @override
-  String get matureCommunityTitle => 'Yetişkinlere özel topluluk';
+  String get matureCommunityTitle => 'Hassas içerikli topluluk';
 
   @override
-  String get matureCategoryTitle => 'Yetişkinlere özel kategori';
+  String get matureCategoryTitle => 'Hassas içerikli kategori';
 
   @override
-  String get matureChannelTitle => 'Yetişkinlere özel kanal';
+  String get matureChannelTitle => 'Hassas içerikli kanal';
 
   @override
-  String get communityContentWarningTitle => 'Topluluk içeriği uyarısı';
+  String get communityContentWarningTitle => 'Topluluk içerik uyarısı';
 
   @override
-  String get categoryContentWarningTitle => 'Kategori içeriği uyarısı';
+  String get categoryContentWarningTitle => 'Kategori içerik uyarısı';
 
   @override
-  String get channelContentWarningTitle => 'Kanal içeriği uyarısı';
+  String get channelContentWarningTitle => 'Kanal içerik uyarısı';
 
   @override
   String get defaultContentWarningBody => 'Bu hassas içerik barındırıyor.';
 
   @override
   String get matureCommunityBody =>
-      'Bu topluluk yetişkinlere yönelik içerik olarak işaretlenmiştir ve bazı kullanıcılar için uygunsuz olabilecek materyaller içerebilir.';
+      'Bu topluluk hassas içerik için işaretlenmiştir ve bazı kullanıcılar için uygunsuz olabilecek materyaller içerebilir.';
 
   @override
   String get matureCategoryBody =>
-      'Bu kategori yetişkinlere yönelik içerik olarak işaretlenmiştir ve bazı kullanıcılar için uygunsuz olabilecek materyaller içerebilir.';
+      'Bu kategori hassas içerik için işaretlenmiştir ve bazı kullanıcılar için uygunsuz olabilecek materyaller içerebilir.';
 
   @override
   String get matureChannelBody =>
-      'Bu kanal yetişkinlere yönelik içerik olarak işaretlenmiştir ve bazı kullanıcılar için uygunsuz olabilecek materyaller içerebilir.';
+      'Bu kanal hassas içerik için işaretlenmiştir ve bazı kullanıcılar için uygunsuz olabilecek materyaller içerebilir.';
 
   @override
   String get matureVoiceChannelBody =>
@@ -4594,29 +4595,37 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get matureContentAppLockedBody =>
-      'iPhone ve iPad\'de 18+ içerik kapalı. 18+ olarak işaretlenmiş toplulukları ve kanalları burada görüntülemek için Fluxer\'ı web\'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad\'de 18+ içeriğe izin ver” seçeneğini aç.';
+      'iPhone ve iPad\'de 18+ içerik kapalı. 18+ olarak işaretlenmiş toplulukları ve kanalları burada görüntülemek için echowire\'ı web\'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad\'de 18+ içeriğe izin ver” seçeneğini aç.';
 
   @override
   String get matureMessageHiddenPreview => '18+ kanaldaki mesaj';
 
   @override
-  String get ageRangeUnderMinimumTitle => 'Fluxer bu hesapta kullanılamıyor';
+  String get ageRangeUnderMinimumTitle => 'echowire bu hesapta kullanılamıyor';
 
   @override
   String get ageRangeUnderMinimumBody =>
-      'Apple Hesabının paylaştığı yaş aralığı 13\'ün altında. Fluxer yalnızca 13 yaş ve üzerindeki kişiler içindir.';
+      'Apple Hesabının paylaştığı yaş aralığı 13\'ün altında. echowire yalnızca 13 yaş ve üzerindeki kişiler içindir.';
 
   @override
   String get ageRangeUnderMinimumBodyGoogle =>
-      'Google Hesabının paylaştığı yaş aralığı 13\'ün altında. Fluxer yalnızca 13 yaş ve üzeri kişiler içindir.';
+      'Google Hesabının paylaştığı yaş aralığı 13\'ün altında. echowire yalnızca 13 yaş ve üzeri kişiler içindir.';
+
+  @override
+  String get ageRangeUnlockBody =>
+      'Bulunduğun yerdeki yasalar gereği uygulamaya girdiğin doğum tarihi yetişkinlere yönelik içerikler için yeterli değil ve bu içeriklerin kilidini açmak için Apple Hesabındaki yaş aralığını kullanabilirsin. echowire yaş aralığını yalnızca 18 veya üzerindeyse alır. 18\'in altındaki bir yaş aralığı bu cihazda kalır.';
 
   @override
   String get ageRangeUnlockUnderAdult =>
-      'Apple Hesabındaki yaş aralığı 18\'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve Fluxer\'a gönderilmez.';
+      'Apple Hesabındaki yaş aralığı 18\'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve echowire\'a gönderilmez.';
 
   @override
   String get ageRangeUnlockUnderAdultGoogle =>
-      'Google Hesabındaki yaş aralığı 18\'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve Fluxer\'a gönderilmez.';
+      'Google Hesabındaki yaş aralığı 18\'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve echowire\'a gönderilmez.';
+
+  @override
+  String get ageRangeUnlockFailed =>
+      'echowire yetişkin içeriklerin kilidini açamadı. Lütfen daha sonra tekrar dene.';
 
   @override
   String get matureMediaBlurSkipTitle =>
@@ -4624,11 +4633,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipBody =>
-      'Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Apple Hesabındaki yaş aralığını paylaşabilirsin. Fluxer yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.';
+      'Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Apple Hesabındaki yaş aralığını paylaşabilirsin. echowire yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.';
 
   @override
   String get matureMediaBlurSkipBodyGoogle =>
-      'Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Google Hesabındaki yaş aralığını paylaşabilirsin. Fluxer yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.';
+      'Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Google Hesabındaki yaş aralığını paylaşabilirsin. echowire yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.';
 
   @override
   String get matureMediaBlurSkipHelpLink =>
@@ -4639,15 +4648,15 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get matureMediaBlurSkipFailed =>
-      'Fluxer yaş aralığını kullanamadı. Lütfen daha sonra tekrar dene.';
+      'echowire yaş aralığını kullanamadı. Lütfen daha sonra tekrar dene.';
 
   @override
   String get matureMediaBlurSkipSourceNotVerified =>
-      'Google, Google Hesabındaki yaşı doğrulamadığı için Fluxer bu yaşı bulanıklığı kaldırmak için kullanamıyor. Yine de her görsele veya videoya dokunarak gösterebilirsin.';
+      'Google, Google Hesabındaki yaşı doğrulamadığı için echowire bu yaşı bulanıklığı kaldırmak için kullanamıyor. Yine de her görsele veya videoya dokunarak gösterebilirsin.';
 
   @override
   String get matureMediaBlurSkipInstallFromPlayHint =>
-      'Google Hesabındaki yaş aralığını paylaşmak için Fluxer\'ın Google Play\'den yüklenmiş olması gerekir.';
+      'Google Hesabındaki yaş aralığını paylaşmak için echowire\'ın Google Play\'den yüklenmiş olması gerekir.';
 
   @override
   String get matureMediaBlurSkipFinishInPlayHint =>
@@ -4659,7 +4668,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get ageRangeUnlockDateOfBirthRequired =>
-      'Fluxer yaş aralığını kullanabilmeden önce hesabının bir doğum tarihine ihtiyacı var.';
+      'echowire yaş aralığını kullanabilmeden önce hesabının bir doğum tarihine ihtiyacı var.';
 
   @override
   String get matureContentProceedButton => 'Devam et';
@@ -4698,7 +4707,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get sensitiveContentAppLockedHint =>
-      'Burada “Göster” seçeneğini seçmek için Fluxer\'ı web\'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad\'de 18+ içeriğe izin ver” seçeneğini aç.';
+      'Burada “Göster” seçeneğini seçmek için echowire\'ı web\'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad\'de 18+ içeriğe izin ver” seçeneğini aç.';
+
+  @override
+  String get sensitiveContentInstallFromPlayHint =>
+      'Google Hesabıyla yetişkin içeriklerinin kilidini açmak için echowire\'ın Google Play kopyası gerekir.';
 
   @override
   String chatUploadingAttachmentsSummary(int count) {
@@ -4744,7 +4757,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get connectionsAddBluesky => 'Bluesky';
 
   @override
-  String get connectionsAddDomain => 'Alan adı';
+  String get connectionsAddDomain => 'Alan Adı';
 
   @override
   String get connectionsAddBlueskyAriaLabel => 'Bluesky bağlantısı ekle';
@@ -4765,16 +4778,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get connectionUnverifiedLabel => 'Bu bağlantı doğrulanmadı.';
 
   @override
-  String get connectionAddTitle => 'Bağlantı ekle';
+  String get connectionAddTitle => 'Bağlantı Ekle';
 
   @override
-  String get connectionTypeLabel => 'Bağlantı türü';
+  String get connectionTypeLabel => 'Bağlantı Türü';
 
   @override
-  String get connectionHandleLabel => 'Kullanıcı adı';
+  String get connectionHandleLabel => 'Kullanıcı Adı';
 
   @override
-  String get connectionDomainLabel => 'Alan adı';
+  String get connectionDomainLabel => 'Alan Adı';
 
   @override
   String get connectionHandlePlaceholder => 'kullaniciadi.bsky.social';
@@ -4789,10 +4802,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get connectionConnectBluesky => 'Bluesky ile bağlan';
 
   @override
-  String get connectionContinue => 'Devam et';
+  String get connectionContinue => 'Devam Et';
 
   @override
-  String get connectionVerifyTitle => 'Bağlantıyı doğrula';
+  String get connectionVerifyTitle => 'Bağlantıyı Doğrula';
 
   @override
   String get connectionVerifyInstructions =>
@@ -4802,7 +4815,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get connectionDnsRecordTitle => 'DNS TXT kaydı';
 
   @override
-  String get connectionDnsHostLabel => 'Ana bilgisayar';
+  String get connectionDnsHostLabel => 'Sunucu Adı';
 
   @override
   String get connectionDnsValueLabel => 'Değer';
@@ -4817,15 +4830,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get connectionCopied => 'Kopyalandı!';
 
   @override
-  String get connectionTokenFileTitle => 'Belirteç dosyasını sun';
+  String get connectionTokenFileTitle => 'Token dosyasını sun';
 
   @override
   String get connectionTokenFileDescription =>
       '**fluxer-verification** dosyasını indirip **.well-known** klasörüne yerleştir, böylece alan adını doğrulayabiliriz.';
 
   @override
-  String get connectionTokenFileDownload =>
-      'fluxer-verification dosyasını indir';
+  String get connectionTokenFileDownload => 'fluxer-verification\'ı indir';
 
   @override
   String connectionTokenFileMeta(String dnsUrl) {
@@ -4843,7 +4855,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get connectionBack => 'Geri';
 
   @override
-  String get connectionEditTitle => 'Bağlantıyı düzenle';
+  String get connectionEditTitle => 'Bağlantıyı Düzenle';
 
   @override
   String get connectionEditDescription =>
@@ -4864,14 +4876,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Arkadaşlarının bu bağlantıyı görmesine izin ver';
 
   @override
-  String get connectionVisibilityCommunityMembers => 'Topluluk üyeleri';
+  String get connectionVisibilityCommunityMembers => 'Topluluk Üyeleri';
 
   @override
   String get connectionVisibilityCommunityMembersDesc =>
       'Üyesi olduğun topluluklardaki üyelerin bu bağlantıyı görmesine izin ver';
 
   @override
-  String get connectionRemoveTitle => 'Bağlantıyı kaldır';
+  String get connectionRemoveTitle => 'Bağlantıyı Kaldır';
 
   @override
   String get connectionRemoveDescription =>
@@ -4976,19 +4988,19 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Yüksek dinamik aralıklı ekran modu';
 
   @override
-  String get lookAndFeelThemeDark => 'Koyu tema';
+  String get lookAndFeelThemeDark => 'Koyu Tema';
 
   @override
   String get lookAndFeelThemeDarkLegacy => 'Koyu (eski) tema';
 
   @override
-  String get lookAndFeelThemeCoal => 'Kömür teması';
+  String get lookAndFeelThemeCoal => 'Kömür Teması';
 
   @override
-  String get lookAndFeelThemeLight => 'Açık tema';
+  String get lookAndFeelThemeLight => 'Açık Tema';
 
   @override
-  String get lookAndFeelThemeSystem => 'Sistem teması';
+  String get lookAndFeelThemeSystem => 'Sistem Teması';
 
   @override
   String get lookAndFeelSyncThemeAcrossDevicesLabel =>
@@ -5195,7 +5207,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get lookAndFeelMessageDisplayDenseDescription =>
-      'Minimum boşlukla görünen mesaj sayısını en üst düzeye çıkarır.';
+      'Minimum aralıkla görünen mesajları en üst düzeye çıkarır.';
 
   @override
   String get lookAndFeelHideUserAvatarsLabel => 'Kullanıcı avatarlarını gizle';
@@ -5217,26 +5229,26 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsName =>
-      'Yazıyor göstergesi + avatarlar';
+      'Yazma Göstergesi + Avatarlar';
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsDescription =>
-      'Kanal listesinde kullanıcı avatarlarıyla yazıyor göstergesini göster';
+      'Kanal listesinde kullanıcı avatarlarıyla yazma göstergesini göster';
 
   @override
   String get lookAndFeelChannelTypingIndicatorOnlyName =>
-      'Yalnızca yazıyor göstergesi';
+      'Yalnızca Yazma Göstergesi';
 
   @override
   String get lookAndFeelChannelTypingIndicatorOnlyDescription =>
-      'Yalnızca yazıyor göstergesini göster (avatarsız)';
+      'Yalnızca yazma göstergesini avatarlar olmadan göster';
 
   @override
   String get lookAndFeelChannelTypingIndicatorHiddenName => 'Gizli';
 
   @override
   String get lookAndFeelChannelTypingIndicatorHiddenDescription =>
-      'Kanal listesinde yazıyor göstergesini gösterme';
+      'Kanal listesinde yazma göstergelerini gösterme';
 
   @override
   String get lookAndFeelShowSelectedChannelTypingIndicatorLabel =>
@@ -5250,7 +5262,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get lookAndFeelTypingIndicatorPreviewChannelName => 'genel';
 
   @override
-  String get lookAndFeelKeyboardHintsTitle => 'Klavye ipuçları';
+  String get lookAndFeelKeyboardHintsTitle => 'Klavye İpuçları';
 
   @override
   String get lookAndFeelKeyboardHintsDescription =>
@@ -5328,7 +5340,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bir topluluğa dokunduğunda doğrudan orada son görüntülediğin kanala gidersin. Kanal listesini görmek için sağa kaydır.';
 
   @override
-  String get lookAndFeelChannelListSectionTitle => 'Kanal listesi';
+  String get lookAndFeelChannelListSectionTitle => 'Kanal Listesi';
 
   @override
   String get lookAndFeelChannelListSectionDescription =>
@@ -5343,7 +5355,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Etkinleştirildiğinde, sessize alınmış kanallar sol tarafta soluk bir okunmamış göstergesi gösterir. Bahsetmeler bu ayardan bağımsız olarak görünmeye devam eder.';
 
   @override
-  String get lookAndFeelActiveNowSectionTitle => 'Şu an aktif';
+  String get lookAndFeelActiveNowSectionTitle => 'Şimdi Aktif';
 
   @override
   String get lookAndFeelActiveNowSectionDescription =>
@@ -5351,7 +5363,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get lookAndFeelShowActiveNowLabel =>
-      'Ana ekranda şu an aktif bölümünü göster';
+      'Ana ekranda Şimdi Aktif\'i göster';
 
   @override
   String get lookAndFeelShowActiveNowDescription =>
@@ -5365,7 +5377,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Uygulama genelinde favorilerin görünürlüğünü kontrol et.';
 
   @override
-  String get lookAndFeelEnableFavoritesLabel => 'Favorileri etkinleştir';
+  String get lookAndFeelEnableFavoritesLabel => 'Favorileri Etkinleştir';
 
   @override
   String get lookAndFeelEnableFavoritesDescription =>
@@ -5408,7 +5420,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get favoritesMute => 'Favorileri sessize al';
 
   @override
-  String get favoritesUnmute => 'Favorileri sessizden çıkar';
+  String get favoritesUnmute => 'Favorilerin sessizliğini aç';
 
   @override
   String get favoritesHeaderMenu => 'Favoriler menüsü';
@@ -5450,21 +5462,21 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get favoritesAddToFavorites => 'Favorilere ekle';
 
   @override
-  String get favoritesAddToSavedMedia => 'Kayıtlı medyaya ekle';
+  String get favoritesAddToSavedMedia => 'Kaydedilen medyaya ekle';
 
   @override
-  String get favoritesRemoveFromSavedMedia => 'Kayıtlı medyadan kaldır';
+  String get favoritesRemoveFromSavedMedia => 'Kaydedilmiş medyadan kaldır';
 
   @override
   String get favoritesAddToUrlOnlyGifFavorites =>
-      'Yalnızca URL\'den kaydedilen GIF favorilerine ekle';
+      'URL üzerinden GIF\'lere ekle';
 
   @override
   String get favoritesRemoveFromUrlOnlyGifFavorites =>
       'Yalnızca URL\'den kaydedilen GIF favorilerinden kaldır';
 
   @override
-  String get savedMediaAddTitle => 'Kayıtlı medyaya ekle';
+  String get savedMediaAddTitle => 'Kaydedilen medyaya ekle';
 
   @override
   String get savedMediaFormNameLabel => 'Ad';
@@ -5598,14 +5610,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Medya boyutu tercihlerini ve düğmelerini özelleştir.';
 
   @override
-  String get messagesMediaInputGroupTitle => 'Giriş';
+  String get messagesMediaInputGroupTitle => 'Girdi';
 
   @override
   String get messagesMediaInputGroupDescription =>
       'Mesaj girdi ayarlarını özelleştir.';
 
   @override
-  String get messagesMediaSidebarGroupTitle => 'Kenar çubuğu';
+  String get messagesMediaSidebarGroupTitle => 'Kenar Çubuğu';
 
   @override
   String get messagesMediaSidebarGroupDescription =>
@@ -5613,7 +5625,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsLabel =>
-      'Sessize alınmış kanalları varsayılan olarak gizle';
+      'Varsayılan olarak sessize alınmış kanalları gizle';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDescription =>
@@ -5621,7 +5633,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableTitle =>
-      'Sessize alınmış kanallar varsayılan olarak gizlensin mi?';
+      'Varsayılan olarak sessize alınmış kanalları gizlensin mi?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableDescription =>
@@ -5629,7 +5641,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableTitle =>
-      'Sessize alınmış kanallar varsayılan olarak gizlenmesin mi?';
+      'Varsayılan olarak sessize alınmış kanalları gizlemeyi durdur?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableDescription =>
@@ -5648,7 +5660,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Yalnızca yeni topluluklar';
 
   @override
-  String get messagesMediaDisplaySectionTitle => 'Medya gösterimi';
+  String get messagesMediaDisplaySectionTitle => 'Medya Görüntüleme';
 
   @override
   String get messagesMediaDisplaySectionDescription =>
@@ -5660,11 +5672,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String messagesMediaDisplayInlineAttachmentLabel(String productName) {
-    return 'Doğrudan $productName uygulamasına yüklendiğinde';
+    return 'Doğrudan $productName\'a yüklendiğinde';
   }
 
   @override
-  String get messagesMediaLinkPreviewsSectionTitle => 'Bağlantı önizlemeleri';
+  String get messagesMediaLinkPreviewsSectionTitle => 'Bağlantı Önizlemeleri';
 
   @override
   String get messagesMediaLinkPreviewsSectionDescription =>
@@ -5672,7 +5684,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get messagesMediaLinkPreviewsToggleLabel =>
-      'Gömülü içerikleri göster ve web sitesi bağlantılarını önizle';
+      'Bağlantı yerleştirmelerini ve önizleme web sitesi bağlantılarını göster';
 
   @override
   String get messagesMediaReactionsSectionTitle => 'Tepkiler';
@@ -5686,7 +5698,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Mesajlarda emoji tepkilerini göster';
 
   @override
-  String get messagesMediaSpoilersSectionTitle => 'Spoiler içeriği';
+  String get messagesMediaSpoilersSectionTitle => 'Gizli İçerik';
 
   @override
   String get messagesMediaSpoilersSectionDescription =>
@@ -5696,11 +5708,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get messagesMediaSpoilersRadioLabel => 'Spoiler içeriği göster';
 
   @override
-  String get messagesMediaSpoilersOnClickName => 'Tıklayınca';
+  String get messagesMediaSpoilersOnClickName => 'Tıklandığında';
 
   @override
   String get messagesMediaSpoilersOnClickDescription =>
-      'Tıklandığında spoiler içeriğini göster';
+      'Tıklandığında gizli içeriği göster';
 
   @override
   String get messagesMediaSpoilersIfModeratorName => 'Yönettiğim kanallarda';
@@ -5714,7 +5726,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get messagesMediaSpoilersAlwaysDescription =>
-      'Spoiler içeriğini her zaman göster';
+      'Gizli içeriği her zaman göster';
 
   @override
   String get messagesMediaSizeSectionTitle => 'Medya boyutu tercihleri';
@@ -5774,19 +5786,19 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get messagesMediaAutocompleteDefaultEmojisLabel =>
-      'İfade otomatik tamamlama özelliğinde varsayılan emojileri göster';
+      'İfade otomatik tamamlama\'da varsayılan emojileri göster';
 
   @override
   String get messagesMediaAutocompleteCustomEmojisLabel =>
-      'İfade otomatik tamamlama özelliğinde özel emojileri göster';
+      'İfade otomatik tamamlama\'da özel emojileri göster';
 
   @override
   String get messagesMediaAutocompleteStickersLabel =>
-      'İfade otomatik tamamlama özelliğinde çıkartmaları göster';
+      'İfade otomatik tamamlama\'da çıkartmaları göster';
 
   @override
   String get messagesMediaAutocompleteSavedMediaLabel =>
-      'Kayıtlı medyayı ifade otomatik tamamlamada göster';
+      'İfade otomatik tamamlama\'da kaydedilen medyayı göster';
 
   @override
   String get accessibilitySaturationTitle => 'Doygunluk';
@@ -5821,7 +5833,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get accessibilityDmMessagePreviewAllDescription =>
-      'Tüm DM sohbetleri için mesaj önizlemelerini göster';
+      'Tüm DM konuşmaları için mesaj önizlemelerini göster';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyName =>
@@ -5875,7 +5887,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String accessibilityPreviewLinksMessage(String linkPreviewExampleUrl) {
-    return 'Bağlantılar şu şekilde görünür: $linkPreviewExampleUrl';
+    return 'Bağlantı önizlemeleri şu şekilde görünür: $linkPreviewExampleUrl';
   }
 
   @override
@@ -5894,7 +5906,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get accessibilityShowContextMenuShortcutsLabel =>
-      'Bağlam menüsü kısayollarını göster';
+      'İçerik menüsü kısayollarını göster';
 
   @override
   String get accessibilityConfirmBeforeStartingCallsLabel =>
@@ -5958,7 +5970,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Çıkartmalar, üzerlerine geldiğinde veya onlarla etkileşim kurduğunda hareket eder';
 
   @override
-  String get accessibilityStickerNeverAnimateName => 'Asla canlandırma';
+  String get accessibilityStickerNeverAnimateName => 'Asla hareketlendirme';
 
   @override
   String get accessibilityStickerNeverAnimateDescription =>
@@ -6037,7 +6049,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Konuşma oynatılamadı. Tekrar dene veya ses çıkışının çalıştığından emin ol.';
 
   @override
-  String get ttsSubstitutionUnknownUser => 'bilinmeyen kullanıcı';
+  String get ttsSubstitutionUnknownUser => 'Bilinmeyen kullanıcı';
 
   @override
   String get ttsSubstitutionUnknownRole => 'bilinmeyen rol';
@@ -6049,7 +6061,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get ttsSubstitutionCodeBlock => 'kod bloğu';
 
   @override
-  String get ttsSubstitutionSpoiler => 'spoiler';
+  String get ttsSubstitutionSpoiler => 'gizli';
 
   @override
   String ttsSubstitutionEmoji(String emojiName) {
@@ -6058,7 +6070,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String ttsSubstitutionSlashCommand(String commandName) {
-    return '$commandName komutu';
+    return '/$commandName';
   }
 
   @override
@@ -6100,7 +6112,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get dmListSentAnAttachment => 'Bir ek gönderdi';
+  String get dmListSentAnAttachment => 'Bir ek gönderildi';
 
   @override
   String systemPreviewPinnedMessage(String username) {
@@ -6109,12 +6121,12 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String systemPreviewAddedToGroup(String username, String userName) {
-    return '$username, $userName kişisini gruba ekledi.';
+    return '$username, $userName\'ı gruba ekledi.';
   }
 
   @override
   String systemPreviewAddedSomeoneToGroup(String username) {
-    return '$username gruba birini ekledi.';
+    return '$username birini gruba ekledi.';
   }
 
   @override
@@ -6124,27 +6136,27 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String systemPreviewRemovedFromGroup(String username, String userName) {
-    return '$username, $userName kişisini gruptan çıkardı.';
+    return '$username kişisini gruptan $userName çıkardı.';
   }
 
   @override
   String systemPreviewRemovedSomeoneFromGroup(String username) {
-    return '$username gruptan birini çıkardı.';
+    return '$username birini gruptan çıkardı.';
   }
 
   @override
   String systemPreviewChangedChannelNameTo(String username, String newName) {
-    return '$username kanalın adını $newName olarak değiştirdi.';
+    return '$username, kanalın adını $newName olarak değiştirdi.';
   }
 
   @override
   String systemPreviewChangedChannelName(String username) {
-    return '$username kanal adını değiştirdi.';
+    return '$username, kanalın adını değiştirdi.';
   }
 
   @override
   String systemPreviewChangedChannelIcon(String username) {
-    return '$username kanal simgesini değiştirdi.';
+    return '$username, kanal simgesini değiştirdi.';
   }
 
   @override
@@ -6153,7 +6165,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get systemCallJoinTheCall => 'Aramaya katıl';
+  String get systemCallJoinTheCall => 'Aramaya katılın';
 
   @override
   String systemCallStartedThatLasted(String username, String duration) {
@@ -6227,7 +6239,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get voiceConnectionConfirmTitle => 'Ses bağlantısı onayı';
+  String get voiceConnectionConfirmTitle => 'Sesli Bağlantı Onayı';
 
   @override
   String voiceConnectionConfirmDescription(int count) {
@@ -6256,11 +6268,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get voiceConnectionConfirmSwitch => 'Bu cihaza geç';
+  String get voiceConnectionConfirmSwitch => 'Bu Cihaza Geç';
 
   @override
   String get voiceConnectionConfirmJustJoin =>
-      'Sadece katıl (diğer bağlantıları koru)';
+      'Sadece Katıl (Diğer Bağlantıları Koru)';
 
   @override
   String get voiceConnectionConfirmDoNothing =>
@@ -6300,7 +6312,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get voiceCallE2eeBroken =>
-      'Bu aramada desteklenmeyen bir katılımcı olduğu için uçtan uca şifreleme kullanılamıyor.';
+      'Desteklenmeyen bir katılımcı bu aramada olduğu için uçtan uca şifreleme kullanılamıyor.';
 
   @override
   String get voiceE2eeUpdateRequired =>
@@ -6331,7 +6343,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Topluluk tarafından sağırlaştırıldı';
 
   @override
-  String get voiceParticipantTooltipDeafened => 'Sağırlaştırıldı';
+  String get voiceParticipantTooltipDeafened => 'Sesi kapatıldı';
 
   @override
   String voiceParticipantTooltipConnection(String connectionId) {
@@ -6359,10 +6371,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceControlUnmute => 'Mikrofonu aç';
 
   @override
-  String get voiceControlDeafen => 'Sağırlaştır';
+  String get voiceControlDeafen => 'Sesi Tamamen Kapat';
 
   @override
-  String get voiceControlUndeafen => 'Sağırlaştırmayı kaldır';
+  String get voiceControlUndeafen => 'Sesi Tamamen Aç';
 
   @override
   String get voiceControlVideo => 'Video';
@@ -6392,13 +6404,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceControlFlipCamera => 'Kamerayı çevir';
 
   @override
-  String get voiceControlScreenShare => 'Ekran paylaşımı';
+  String get voiceControlScreenShare => 'Ekran Paylaşımı';
 
   @override
   String get voiceScreenShareNotificationText => 'Ekranını paylaşıyorsun.';
 
   @override
-  String get voiceControlDisconnect => 'Bağlantıyı kes';
+  String get voiceControlDisconnect => 'Bağlantıyı Kes';
 
   @override
   String get voiceInChat => 'Sesli sohbette';
@@ -6565,7 +6577,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceShowConnectionId => 'Bağlantı kimliğini göster';
 
   @override
-  String get voiceAudioProcessing => 'Ses işleme';
+  String get voiceAudioProcessing => 'Ses işleniyor';
 
   @override
   String get voiceConnectionSessionSection => 'Oturum';
@@ -6580,7 +6592,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceConnectionNetworkSection => 'Ağ';
 
   @override
-  String get voiceConnectionPingLabel => 'Ping';
+  String get voiceConnectionPingLabel => 'Gecikme';
 
   @override
   String get voiceConnectionJitterLabel => 'Titreşim';
@@ -6633,7 +6645,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceParticipantMenuFocus => 'Bu kişiye odaklan';
 
   @override
-  String get voiceParticipantMenuUnfocus => 'Odağı kaldır';
+  String get voiceParticipantMenuUnfocus => 'Odaklanmayı kaldır';
 
   @override
   String get voiceParticipantMenuCommunityMute => 'Toplulukta sustur';
@@ -6648,19 +6660,19 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceParticipantMenuStreamVolume => 'Yayın sesi';
 
   @override
-  String get voiceParticipantMenuStopStreaming => 'Yayını durdur';
+  String get voiceParticipantMenuStopStreaming => 'Akışı durdur';
 
   @override
   String get voiceControlChat => 'Sohbet';
 
   @override
-  String get voiceCallViewModeLabel => 'Görünüm';
+  String get voiceCallViewModeLabel => 'Görüntüle';
 
   @override
   String get voiceCallViewModeGrid => 'Izgara';
 
   @override
-  String get voiceCallViewModeFocus => 'Odak';
+  String get voiceCallViewModeFocus => 'Odaklanma';
 
   @override
   String get voicePanelSettingsSectionTitle => 'Ses ayarları';
@@ -6706,7 +6718,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voicePrioritizeSpeakersLabel => 'Konuşmacılara öncelik ver';
 
   @override
-  String get voiceTextChatShow => 'Sohbeti göster';
+  String get voiceTextChatShow => 'Sohbeti Göster';
 
   @override
   String voiceTextChatShowUnread(int count) {
@@ -6740,10 +6752,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu cihazda ekran paylaşımı mevcut değil.';
 
   @override
-  String get voiceWatchStream => 'Yayını izle';
+  String get voiceWatchStream => 'Akışı İzle';
 
   @override
-  String get voiceStopWatching => 'İzlemeyi durdur';
+  String get voiceStopWatching => 'İzlemeyi Durdur';
 
   @override
   String get voiceStopWatchingCurrentStreamTooltip =>
@@ -6871,7 +6883,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get voiceLiveBadge => 'Yayında';
 
   @override
-  String get dmVoiceViewCall => 'Aramayı görüntüle';
+  String get dmVoiceViewCall => 'Görüşmeyi Görüntüle';
 
   @override
   String get dmVoiceCallFullScreen => 'Tam ekran';
@@ -6883,10 +6895,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get dmVoiceStripStatusConnecting => 'Bağlanıyor…';
 
   @override
-  String get dmVoiceStripStatusInCall => 'Aramada';
+  String get dmVoiceStripStatusInCall => 'Görüşmede';
 
   @override
-  String get dmVoiceEmbeddedFallbackTitle => 'Sesli arama';
+  String get dmVoiceEmbeddedFallbackTitle => 'Sesli görüşme';
 
   @override
   String get dmVoiceCallBarConnecting => 'Bağlanıyor…';
@@ -6913,13 +6925,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get notificationsFilterUnreads => 'Okunmamışlar';
 
   @override
-  String get notificationsFilterMentions => 'Bahsetmeler';
+  String get notificationsFilterMentions => 'Bahsedilenler';
 
   @override
-  String get notificationsBookmarksTooltip => 'Yer işaretleri';
+  String get notificationsBookmarksTooltip => 'Yer imleri';
 
   @override
-  String get notificationsMentionFilterTooltip => 'Bahsetmeleri filtrele';
+  String get notificationsMentionFilterTooltip => 'Bahsedilenleri filtrele';
 
   @override
   String get notificationsMentionFiltersTitle => 'Bahsetme filtreleri';
@@ -6933,10 +6945,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get notificationsMentionIncludeGuilds =>
-      'Tüm topluluk bahsetmelerini dahil et';
+      'Tüm topluluk bahsedilenlerini dahil et';
 
   @override
-  String get notificationsNoUnreadTitle => 'Okunmamış mesaj yok';
+  String get notificationsNoUnreadTitle => 'Okunmamış Mesaj Yok';
 
   @override
   String get notificationsNoUnreadBody => 'Her şeyi gördün.';
@@ -6956,13 +6968,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Son bahsetmelerinin hepsini gördün. Merak etme, yakında burada yenileri görünecek.';
 
   @override
-  String get notificationsJump => 'Git';
+  String get notificationsJump => 'Atla';
 
   @override
-  String get notificationsRemoveMentionTooltip => 'Bahsetmeyi kaldır';
+  String get notificationsRemoveMentionTooltip => 'Bahsedileni kaldır';
 
   @override
-  String get notificationsViewAllUnread => 'Tüm okunmamışları gör';
+  String get notificationsViewAllUnread => 'Tüm okunmamışları görüntüle';
 
   @override
   String get notificationsMarkAsRead => 'Okundu olarak işaretle';
@@ -7062,7 +7074,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get chatSendFailureContentBlockedSelfHosted =>
-      'Mesajın güvenlik sistemlerimiz tarafından işaretlendiği için teslim edilemedi. Bunun bir hata olduğunu düşünüyorsan lütfen bu Fluxer sunucusunun yöneticileriyle iletişime geç.';
+      'Mesajın güvenlik sistemlerimiz tarafından işaretlendiği için teslim edilemedi. Bunun bir hata olduğunu düşünüyorsan lütfen bu echowire sunucusunun yöneticileriyle iletişime geç.';
 
   @override
   String get chatSendFailureNsfwEmojiSticker =>
@@ -7132,11 +7144,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardFriendRequestsFriendsOfFriends =>
-      'Arkadaşların arkadaşları';
+      'Arkadaşlarının Arkadaşları';
 
   @override
   String get privacyDashboardFriendRequestsCommunityMembers =>
-      'Topluluk üyeleri';
+      'Topluluk Üyeleri';
 
   @override
   String get privacyDashboardDirectMessagesTitle => 'Direkt mesajlar';
@@ -7157,7 +7169,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardIncomingCallNobodyDesc =>
-      'Tüm gelen aramaları engelle';
+      'Gelen tüm çağrıları engelle';
 
   @override
   String get privacyDashboardIncomingCallFriendsOnlyDesc =>
@@ -7175,7 +7187,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get privacyDashboardAdditionalGroups => 'Ek gruplar';
 
   @override
-  String get privacyDashboardRingBehavior => 'Zil davranışı';
+  String get privacyDashboardRingBehavior => 'Halka Davranışı';
 
   @override
   String get privacyDashboardSilentCalls => 'Herkesten sessiz aramalar';
@@ -7237,7 +7249,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String privacyDashboardVoiceActivityCooldown(String time) {
-    return '$time sonra tekrar kullanılabilir';
+    return 'Şu kadar süre sonra tekrar kullanılabilir: $time';
   }
 
   @override
@@ -7366,7 +7378,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Dahil edilmesini istediğin sohbet türlerini açıp kapat.';
 
   @override
-  String get privacyDashboardDataRequestKindDms => 'Açık DM\'ler';
+  String get privacyDashboardDataRequestKindDms => 'DM\'leri aç';
 
   @override
   String get privacyDashboardDataRequestKindDmsClosed => 'Kapatılan DM\'ler';
@@ -7854,13 +7866,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatMessagePin => 'Mesajı sabitle';
 
   @override
-  String get chatMessageUnpin => 'Mesajın sabitlemesini kaldır';
+  String get chatMessageUnpin => 'Mesajı sabitlemeyi kaldır';
 
   @override
   String get chatMessageUnpinIt => 'Sabitlemeyi kaldır';
 
   @override
-  String get chatMessageBookmark => 'Mesajı yer işaretlerine ekle';
+  String get chatMessageBookmark => 'Mesajı yer imlerine ekle';
 
   @override
   String get chatMessageRemoveBookmark => 'Yer işaretini kaldır';
@@ -7869,7 +7881,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatMessageMarkAsUnread => 'Okunmadı olarak işaretle';
 
   @override
-  String get chatMessageCopyMessageLink => 'Mesaj bağlantısını kopyala';
+  String get chatMessageCopyMessageLink => 'Mesaj Bağlantısını Kopyala';
 
   @override
   String get chatMessageOpenLink => 'Bağlantıyı aç';
@@ -7878,16 +7890,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatMessageCopyLink => 'Bağlantıyı kopyala';
 
   @override
-  String get chatMessageCopyMessageId => 'Mesaj kimliğini kopyala';
+  String get chatMessageCopyMessageId => 'Mesaj Kimliğini Kopyala';
 
   @override
-  String get chatMessageViewReactions => 'Tepkileri görüntüle';
+  String get chatMessageViewReactions => 'Tepkilere bak';
 
   @override
   String get chatMessageRemoveAllReactions => 'Tüm tepkileri kaldır';
 
   @override
-  String get chatMessageDebug => 'Mesajda hata ayıkla';
+  String get chatMessageDebug => 'Mesajı Ayıkla';
 
   @override
   String get messageAlertNote => 'Not';
@@ -7905,7 +7917,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get messageAlertCaution => 'Dikkat';
 
   @override
-  String get chatMessageDebugSheetTitle => 'Mesajda hata ayıkla';
+  String get chatMessageDebugSheetTitle => 'Mesajı ayıkla';
 
   @override
   String get chatMessageDebugCopyJson => 'JSON\'u kopyala';
@@ -7918,8 +7930,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatReactionsSheetTitle => 'Tepkiler';
 
   @override
-  String get chatReactionsSheetEmpty =>
-      'Henüz kimse bu ifadeyle tepki vermedi.';
+  String get chatReactionsSheetEmpty => 'Henüz kimse tepki vermedi.';
 
   @override
   String get chatReactionAddFailed => 'Tepki eklenemedi';
@@ -7928,7 +7939,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatReactionRemoveFailed => 'Tepki kaldırılamadı';
 
   @override
-  String get chatMessageReport => 'Mesajı bildir';
+  String get chatMessageReport => 'Mesajı Bildir';
 
   @override
   String get reportFlowTitleMessage => 'Mesajı bildir';
@@ -7996,7 +8007,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get reportFlowThankYouBodySelfHosted =>
-      'Bu Fluxer sunucusunun yöneticileri raporunu inceleyecek. Raporun senden geldiğini belli etmeyeceğiz.';
+      'Bu echowire sunucusunun yöneticileri raporunu inceleyecek. Raporun senden geldiğini belli etmeyeceğiz.';
 
   @override
   String get reportFlowThankYouNoReportBody =>
@@ -8060,36 +8071,36 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Rapor gönderebilmek için hesabını sahiplen ve e-postanı doğrula.';
 
   @override
-  String get chatMessageSuppressEmbeds => 'Gömülü içerikleri gizle';
+  String get chatMessageSuppressEmbeds => 'Gömülmeleri Gizle';
 
   @override
-  String get chatMessageUnsuppressEmbeds => 'Gömülü içerikleri göster';
+  String get chatMessageUnsuppressEmbeds => 'Gömülmeleri Göster';
 
   @override
-  String get chatMessageDelete => 'Mesajı sil';
+  String get chatMessageDelete => 'Mesajı Sil';
 
   @override
-  String get chatMessageDeleteConfirmTitle => 'Mesajı sil';
+  String get chatMessageDeleteConfirmTitle => 'Mesajı Sil';
 
   @override
   String get chatMessageDeleteConfirmDescription =>
       'Bu mesajı silmek istediğinden emin misin?';
 
   @override
-  String get chatMessageDeleteAttachment => 'Eki sil';
+  String get chatMessageDeleteAttachment => 'Ek Sil';
 
   @override
   String get chatMessageDeleteAttachmentConfirmDescription =>
       'Bu eki silmek istediğinden emin misin?';
 
   @override
-  String get chatMessageEditAttachmentAltText => 'Alternatif metni düzenle';
+  String get chatMessageEditAttachmentAltText => 'Alternatif Metni Düzenle';
 
   @override
-  String get chatMessageMore => 'Daha fazla';
+  String get chatMessageMore => 'Daha Fazla';
 
   @override
-  String get chatEditingMessage => 'Mesaj düzenleniyor';
+  String get chatEditingMessage => 'Mesaj Düzenleniyor';
 
   @override
   String get chatReplyOriginalDeleted => 'Orijinal mesaj silindi';
@@ -8098,7 +8109,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatReplyOriginalFailedToLoad => 'Orijinal mesaj yüklenemedi';
 
   @override
-  String get chatReplyAttachedMedia => 'Mesaj ekli medya içeriyor';
+  String get chatReplyAttachedMedia => 'Mesajda medya eklentisi var';
 
   @override
   String chatBlockedMessagesCollapsed(int count) {
@@ -8131,10 +8142,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Orijinal yazar spam gönderen olarak işaretlendiği için yanıt gizlendi.';
 
   @override
-  String get devMarkAsSpamLocally => 'Spam olarak işaretle (yerel)';
+  String get devMarkAsSpamLocally => 'Yerel olarak spam olarak işaretle';
 
   @override
-  String get devIgnoreSpamFlag => 'Spam işaretini yok say';
+  String get devIgnoreSpamFlag => 'Spam işaretini yoksay';
 
   @override
   String get chatMessagesLoadError => 'Mesajlar yüklenemedi.';
@@ -8150,7 +8161,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get chatReplyMentionOverrideTitle =>
-      'Bahsetme tercihi geçersiz kılınsın mı?';
+      'Bahsetme tercihini geçersiz kıl?';
 
   @override
   String chatReplyMentionPrefersMentionBody(String authorNickname) {
@@ -8159,11 +8170,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String chatReplyMentionPrefersNoMentionBody(String authorNickname) {
-    return '$authorNickname, yanıtlarda @bahsetme olmamasını tercih ediyor. Yine de bahsederek gönderilsin mi?';
+    return '$authorNickname, yanıtlarda @bahsetme tercih etmiyor. Yine de bahsetmeyle gönderilsin mi?';
   }
 
   @override
-  String get chatReplyMentionIgnorePreference => 'Tercihi yok say';
+  String get chatReplyMentionIgnorePreference => 'Tercihi yoksay';
 
   @override
   String get chatReplyMentionDisableTooltip =>
@@ -8227,7 +8238,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get chatForwardedFromLabel => 'Şuradan iletildi:';
 
   @override
-  String get chatReplyCancel => 'Yanıtlamayı iptal et';
+  String get chatReplyCancel => 'Yanıtı iptal et';
 
   @override
   String get chatEditMessageHint => 'Mesajı düzenle';
@@ -8262,7 +8273,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get mediaViewerImagePreview => 'Görsel önizlemesi';
+  String get mediaViewerImagePreview => 'Görüntü önizlemesi';
 
   @override
   String get mediaViewerClose => 'Medya görüntüleyiciyi kapat';
@@ -8348,7 +8359,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get composerAutocompleteRoleMentionDescription =>
-      'Bu role sahip olup bu kanalı görüntüleme izni olan kullanıcıları bilgilendir.';
+      'Bu role sahip ve bu kanalı görüntüleme izni olan kullanıcıları bilgilendir.';
 
   @override
   String get composerAutocompleteSuggestions => 'Öneriler';
@@ -8416,7 +8427,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get composerCommandSavedDescription =>
-      'Kayıtlı bir medya öğesi gönder.';
+      'Kaydedilmiş bir medya öğesi gönder.';
 
   @override
   String get composerCommandStickerDescription => 'Çıkartma gönder.';
@@ -8428,10 +8439,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get composerCommandMemberOption => 'Hedef üye.';
 
   @override
-  String get composerCommandReasonOption => 'Neden (isteğe bağlı).';
+  String get composerCommandReasonOption => 'Gerekçe (isteğe bağlı).';
 
   @override
-  String get composerCommandMessageOption => 'Gönderilecek mesaj.';
+  String get composerCommandMessageOption => 'Gönderilecek ileti.';
 
   @override
   String get composerCommandQueryOption => 'Aranacak ifade.';
@@ -8484,7 +8495,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get addGuildModalTitle => 'Topluluk ekle';
+  String get addGuildModalTitle => 'Bir topluluk ekle';
 
   @override
   String get addGuildModalLandingDescription =>
@@ -8561,7 +8572,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get addGuildCreateSingleCommunityBlocked =>
-      'Bu Fluxer sunucusu tek bir topluluktan oluşuyor. Bu nedenle başka topluluk oluşturulamaz.';
+      'Bu echowire sunucusu tek bir topluluktan oluşuyor. Bu nedenle başka topluluk oluşturulamaz.';
 
   @override
   String get addGuildCreateChangeIcon => 'Simgeyi değiştir';
@@ -8614,7 +8625,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get chatMessageRemoveAllReactionsConfirmTitle =>
-      'Tüm tepkileri kaldır';
+      'Tüm Tepkileri Kaldır';
 
   @override
   String get chatMessageRemoveAllReactionsConfirmDescription =>
@@ -8628,7 +8639,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu mesajı herkesin görmesi için kanala sabitle.';
 
   @override
-  String get chatMessageUnpinConfirmTitle => 'Mesajın sabitlemesini kaldır';
+  String get chatMessageUnpinConfirmTitle => 'Mesajı sabitlemeyi kaldır';
 
   @override
   String get chatMessageUnpinConfirmDescription =>
@@ -8678,13 +8689,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelDetailsChannelSettingsTitle => 'Kanal ayarları';
 
   @override
-  String get channelDetailsGroupSettingsTitle => 'Grup ayarları';
+  String get channelDetailsGroupSettingsTitle => 'Grup Ayarları';
 
   @override
-  String get channelDetailsDmSettingsTitle => 'DM ayarları';
+  String get channelDetailsDmSettingsTitle => 'DM Ayarları';
 
   @override
-  String get channelDetailsInvitePeople => 'Kişileri davet et';
+  String get channelDetailsInvitePeople => 'İnsan Davet Et';
 
   @override
   String get channelDetailsCopyLink => 'Bağlantıyı kopyala';
@@ -8711,7 +8722,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelSettingsEditCategory => 'Kategoriyi düzenle';
 
   @override
-  String get channelSettingsTabOverview => 'Genel bakış';
+  String get channelSettingsTabOverview => 'Genel Bakış';
 
   @override
   String get channelSettingsTabPermissions => 'İzinler';
@@ -8766,7 +8777,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get categoryMuteCategory => 'Kategoriyi sessize al';
 
   @override
-  String get categoryUnmuteCategory => 'Kategoriyi sessizden çıkar';
+  String get categoryUnmuteCategory => 'Kategorinin sesini aç';
 
   @override
   String get categoryCopyCategoryId => 'Kategori kimliğini kopyala';
@@ -9023,7 +9034,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Kanal üst kategoriyle eşitlendi';
 
   @override
-  String get channelSettingsPermissionsAddOverride => 'Geçersiz kılma ekle';
+  String get channelSettingsPermissionsAddOverride => 'Üye ekle';
 
   @override
   String get channelSettingsPermissionsSearchRolesOrMembers =>
@@ -9040,7 +9051,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelSettingsCopyInviteCode => 'Davet kodunu kopyala';
 
   @override
-  String get channelSettingsCopyInviteUrl => 'Davet URL\'sini kopyala';
+  String get channelSettingsCopyInviteUrl => 'Davet bağlantısını kopyala';
 
   @override
   String get channelSettingsWebhookCreated => 'Webhook oluşturuldu';
@@ -9074,7 +9085,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu kanala mesaj gönderebilen gelen webhook\'ları yönet.';
 
   @override
-  String get channelSettingsWebhooksEmpty => 'Webhook yok';
+  String get channelSettingsWebhooksEmpty => 'Web Kancası yok';
 
   @override
   String get channelSettingsWebhooksEmptyDescription =>
@@ -9082,7 +9093,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksUnsupported =>
-      'Bu kanal webhook\'ları desteklemiyor.';
+      'Bu kanal web kancalarını desteklemiyor.';
 
   @override
   String channelSettingsWebhooksPermissionRequired(String permission) {
@@ -9130,7 +9141,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelSettingsWebhooksDelete => 'Webhook\'u sil';
 
   @override
-  String get channelSettingsWebhooksDeleteFailed => 'Bu webhook silinemedi';
+  String get channelSettingsWebhooksDeleteFailed => 'Bu web kancası silinemedi';
 
   @override
   String get channelSettingsWebhooksDeleteConfirm =>
@@ -9182,7 +9193,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu işlem, bu kanalda bugüne kadar gönderdiğin tüm mesajları kalıcı olarak siler. Bu işlem geri alınamaz.';
 
   @override
-  String get channelMenuDeleteMyMessagesConfirm => 'Mesajlarımı sil';
+  String get channelMenuDeleteMyMessagesConfirm => 'Mesajlarımı Sil';
 
   @override
   String get channelMenuDeletedYourMessages => 'Mesajların silindi';
@@ -9289,7 +9300,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelHeaderMemberList => 'Üye listesi';
 
   @override
-  String get channelHeaderInbox => 'Gelen kutusu';
+  String get channelHeaderInbox => 'Gelen Kutusu';
 
   @override
   String get channelHeaderNotificationSettingsMuted =>
@@ -9302,13 +9313,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelDetailsSearchTitle => 'Ara';
 
   @override
-  String get channelDetailsSearchHint => 'Mesajları ara';
+  String get channelDetailsSearchHint => 'Mesajlarda ara';
 
   @override
   String get channelDetailsSearchFilterFrom => 'Kimden';
 
   @override
-  String get channelDetailsSearchFilterHas => 'İçerir';
+  String get channelDetailsSearchFilterHas => 'Var';
 
   @override
   String get channelDetailsSearchFilterIn => 'İçinde';
@@ -9402,10 +9413,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelDetailsSearchFilterSort => 'Sırala';
 
   @override
-  String get channelHeaderSearchFiltersTitle => 'Arama filtreleri';
+  String get channelHeaderSearchFiltersTitle => 'Arama Filtreleri';
 
   @override
-  String get channelHeaderSearchRecentTitle => 'Son aramalar';
+  String get channelHeaderSearchRecentTitle => 'Son Aramalar';
 
   @override
   String get channelHeaderSearchUsersTitle => 'Kullanıcılar';
@@ -9597,7 +9608,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get channelHeaderSearchFilterDescFileType =>
-      'bir dosya uzantısı, örn. png';
+      'bir dosya uzantısı, ör. png';
 
   @override
   String get channelHeaderSearchFilterDescSort => 'timestamp or relevance';
@@ -9687,7 +9698,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelDetailsSearchSortBy => 'Sonuçları sıralama ölçütü';
 
   @override
-  String get channelDetailsSearchIn => 'Şurada ara';
+  String get channelDetailsSearchIn => 'Şurada Ara';
 
   @override
   String get channelDetailsSearchEmptyTitle => 'Bu konuşmada ara';
@@ -9748,53 +9759,53 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get channelDetailsSearchResultTitle => 'Arama sonucu';
 
   @override
-  String get channelDetailsJumpToMessage => 'Mesaja atla';
+  String get channelDetailsJumpToMessage => 'Mesaja Git';
 
   @override
-  String get channelDetailsUnpinMessage => 'Mesajın sabitlemesini kaldır';
+  String get channelDetailsUnpinMessage => 'Mesajı sabitlemeyi kaldır';
 
   @override
-  String get channelDetailsCopyMessageLink => 'Mesaj bağlantısını kopyala';
+  String get channelDetailsCopyMessageLink => 'Mesaj Bağlantısını Kopyala';
 
   @override
-  String get channelDetailsCopyMessageId => 'Mesaj kimliğini kopyala';
+  String get channelDetailsCopyMessageId => 'Mesaj Kimliğini Kopyala';
 
   @override
   String get channelDetailsMessageUnpinned => 'Mesajın sabitlemesi kaldırıldı';
 
   @override
-  String get channelDetailsSearchScopeCurrentCommunity => 'Mevcut topluluk';
+  String get channelDetailsSearchScopeCurrentCommunity => 'Mevcut Topluluk';
 
   @override
   String get channelDetailsSearchScopeCurrentDm => 'Mevcut DM';
 
   @override
-  String get channelDetailsSearchScopeAllCommunities => 'Tüm topluluklar';
+  String get channelDetailsSearchScopeAllCommunities => 'Tüm Topluluklar';
 
   @override
-  String get channelDetailsSearchScopeAllDmsOnlyGuild => 'Yalnızca tüm DM\'ler';
+  String get channelDetailsSearchScopeAllDmsOnlyGuild => 'Tüm DM\'ler Yalnızca';
 
   @override
   String get channelDetailsSearchScopeAllDms => 'Tüm DM\'ler';
 
   @override
   String get channelDetailsSearchScopeOpenDmsOnlyGuild =>
-      'Yalnızca açık DM\'ler';
+      'Yalnızca Açık DM\'ler';
 
   @override
-  String get channelDetailsSearchScopeOpenDms => 'Açık DM\'ler';
+  String get channelDetailsSearchScopeOpenDms => 'DM\'leri aç';
 
   @override
   String get channelDetailsSearchScopeAllDmsAndCommunities =>
-      'Tüm DM\'ler + topluluklar';
+      'Tüm DM\'ler + Topluluklar';
 
   @override
   String get channelDetailsSearchScopeOpenDmsAndCommunities =>
-      'Açık DM\'ler + topluluklar';
+      'Açık DM\'ler + Topluluklar';
 
   @override
   String get channelDetailsSearchScopeCurrentCommunityDescription =>
-      'Yalnızca mevcut toplulukta ara';
+      'Yalnızca bu Toplulukta ara';
 
   @override
   String get channelDetailsSearchScopeCurrentDmDescription =>
@@ -9829,13 +9840,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Şu anda açık olan tüm DM\'lerinde + şu anda üyesi olduğun tüm topluluklarda';
 
   @override
-  String get channelDetailsSearchSortNewest => 'Önce en yeni';
+  String get channelDetailsSearchSortNewest => 'Önce En Yeni';
 
   @override
-  String get channelDetailsSearchSortOldest => 'Önce en eski';
+  String get channelDetailsSearchSortOldest => 'En Eski Önce';
 
   @override
-  String get channelDetailsSearchSortRelevance => 'En alakalı';
+  String get channelDetailsSearchSortRelevance => 'En Son';
 
   @override
   String get channelDetailsSearchSortNewestDescription =>
@@ -9843,30 +9854,30 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchSortOldestDescription =>
-      'En eski mesajları önce göster';
+      'Önce en eski mesajları göster';
 
   @override
   String get channelDetailsSearchSortRelevanceDescription =>
       'En alakalı mesajları önce göster';
 
   @override
-  String get channelDetailsSearchContentImage => 'Görsel yükleme';
+  String get channelDetailsSearchContentImage => 'Resim Yükleme';
 
   @override
-  String get channelDetailsSearchContentVideo => 'Video yükleme';
+  String get channelDetailsSearchContentVideo => 'Video Yükleme';
 
   @override
-  String get channelDetailsSearchContentAudio => 'Ses yükleme';
+  String get channelDetailsSearchContentAudio => 'Ses Yüklemesi';
 
   @override
-  String get channelDetailsSearchContentFile => 'Dosya yükleme';
+  String get channelDetailsSearchContentFile => 'Dosya Yükleme';
 
   @override
   String get channelDetailsSearchContentLink => 'Bağlantı';
 
   @override
   String get channelDetailsSearchContentEmbed =>
-      'Bağlantı önizlemesi veya gömülü içerik';
+      'Bağlantı Önizlemesi veya Gömme';
 
   @override
   String get channelDetailsSearchContentSticker => 'Çıkartma';
@@ -9893,7 +9904,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchContentEmbedDescription =>
-      'Yüklemeler değil, çözümlenmiş önizlemeler ve zengin gömülü içerikler';
+      'Yüklemeler değil, çözümlenmiş önizlemeler ve zengin yerleştirmeler';
 
   @override
   String get channelDetailsSearchContentStickerDescription =>
@@ -10036,7 +10047,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Yalnızca grup sahibi davetleri yönetebilir.';
 
   @override
-  String get groupDmNoInvitesCreated => 'Henüz davet oluşturulmadı';
+  String get groupDmNoInvitesCreated => 'Henüz davetiye oluşturulmadı';
 
   @override
   String get groupDmLoadingInvites => 'Davetler yükleniyor...';
@@ -10046,7 +10057,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get groupDmInvitesRevokeConfirm =>
-      'Bu davet iptal edilsin mi? Geri alınamaz.';
+      'Bu daveti iptal edilsin mi? Geri alınamaz.';
 
   @override
   String get groupDmInviteRevoked => 'Davet iptal edildi';
@@ -10085,7 +10096,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String channelComposerHint(String channelName) {
-    return '#$channelName kanalına mesaj gönder';
+    return 'Message #$channelName';
   }
 
   @override
@@ -10095,7 +10106,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String groupDmNamedComposerHint(String groupName) {
-    return '$groupName grubuna mesaj gönder';
+    return 'Message $groupName';
   }
 
   @override
@@ -10234,7 +10245,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userSettingsSearchClear => 'Aramayı temizle';
 
   @override
-  String get userSettingsSearchNoResults => 'Ayar bulunamadı';
+  String get userSettingsSearchNoResults => 'Ayarlar bulunamadı';
 
   @override
   String get userSettingsCopyLinkToSection => 'Bölüm bağlantısını kopyala';
@@ -10254,7 +10265,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userSettingsNavSecurityLogin => 'Güvenlik ve giriş';
 
   @override
-  String get userSettingsNavFluxerPlutonium => 'Fluxer Plutonium';
+  String get userSettingsNavFluxerPlutonium => 'echowire Reverb';
 
   @override
   String get userSettingsNavGiftsAndCodes => 'Hediyeler';
@@ -10264,14 +10275,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get giftSettingsClaimAccountDescription =>
-      'Plutonium hediye kodlarını kullanmak veya yönetmek için hesabını sahiplen.';
+      'Reverb hediye kodlarını kullanmak veya yönetmek için hesabını sahiplen.';
 
   @override
   String get giftSettingsRedeemTitle => 'Hediye kullan';
 
   @override
   String get giftSettingsRedeemDescription =>
-      'Plutonium\'u hesabında kullanmak için bir hediye kodu gir.';
+      'Reverb\'u hesabında kullanmak için bir hediye kodu gir.';
 
   @override
   String get giftSettingsRedeemPlaceholder => 'Hediye kodunu gir…';
@@ -10281,24 +10292,24 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get giftSettingsRedeemSuccess =>
-      'Hediye başarıyla kullanıldı. Plutonium\'un tadını çıkar.';
+      'Hediye başarıyla kullanıldı. Reverb\'un tadını çıkar.';
 
   @override
   String get giftSettingsPurchasedTitle => 'Satın alınan hediyeler';
 
   @override
   String get giftSettingsPurchasedDescription =>
-      'Satın aldığın Plutonium hediye kodlarını yönet. Hediye URL\'sini özel biriyle paylaş veya kendin kullan!';
+      'Satın aldığın Reverb hediye kodlarını yönet. Hediye URL\'sini özel biriyle paylaş veya kendin kullan!';
 
   @override
   String get giftSettingsEmptyTitle => 'Henüz hediye yok';
 
   @override
   String get giftSettingsEmptyDescription =>
-      'Arkadaşlarınla paylaşmak için Plutonium sekmesinden bir Plutonium hediyesi satın al.';
+      'Arkadaşlarınla paylaşmak için Reverb sekmesinden bir Reverb hediyesi satın al.';
 
   @override
-  String get giftSettingsGoToPlutonium => 'Plutonium\'a git';
+  String get giftSettingsGoToPlutonium => 'Reverb\'a git';
 
   @override
   String get giftSettingsLoadFailedTitle => 'Hediye envanteri yüklenemedi';
@@ -10858,17 +10869,24 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get premiumYearly => 'Yıllık';
 
   @override
-  String get premiumBuyGift => 'Hediye satın al';
+  String get premiumBuyGift => 'Hediye al';
 
   @override
   String get premiumScrollPrompt =>
-      'Plutonium\'un sunduğu tüm avantajları görmek için aşağı kaydır';
+      'Reverb\'un sunduğu tüm avantajları görmek için aşağı kaydır';
 
   @override
-  String get premiumFreeVsPlutonium => 'Ücretsiz ve Plutonium';
+  String get premiumFreeVsPlutonium => 'Ücretsiz ve Reverb';
 
   @override
   String get premiumFreeColumn => 'Ücretsiz';
+
+  @override
+  String get premiumGiftSectionTitle => 'Reverb Hediye Et';
+
+  @override
+  String get premiumGiftSectionDescription =>
+      'Arkadaşlarınızla Reverb deneyimini hediye abonelik satın alarak paylaşın.';
 
   @override
   String get premiumGiftBannerOne => 'Yeni bir hediye kodun seni bekliyor!';
@@ -10897,7 +10915,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get premiumGiftBadge => 'Hediye';
 
   @override
-  String get premiumCancelSubscriptionTitle => 'Abonelik iptal edilsin mi?';
+  String get premiumCancelSubscriptionTitle => 'Aboneliği iptal et?';
 
   @override
   String get premiumCancelSubscriptionBody =>
@@ -10978,7 +10996,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get premiumGiftGraceEnded =>
-      'Hediye süren sona erdi. Plutonium\'u korumak için abone ol.';
+      'Hediye süren sona erdi. Reverb\'u korumak için abone ol.';
 
   @override
   String get premiumGiftTimeAddedAfterSubscription =>
@@ -11010,7 +11028,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get premiumPlanUnavailableSelfHosted =>
-      'Bu plan kullanılamıyor. Bu Fluxer sunucusunun yöneticileriyle iletişime geç.';
+      'Bu plan kullanılamıyor. Bu echowire sunucusunun yöneticileriyle iletişime geç.';
 
   @override
   String premiumDistributionPriceNote(String percent) {
@@ -11022,7 +11040,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get premiumCompletePaymentBody =>
-      'Ödemeyi tamamlamak için şimdi Stripe\'a yönlendiriliyorsun. Tamamladıktan sonra Fluxer\'a geri dön.';
+      'Ödemeyi tamamlamak için şimdi Stripe\'a yönlendiriliyorsun. Tamamladıktan sonra echowire\'a geri dön.';
 
   @override
   String get premiumChoosePaymentMethodTitle => 'Ödeme yöntemi seç';
@@ -11063,7 +11081,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get premiumExistingSubscriptionBody =>
-      'Bu hesap için mevcut bir Fluxer Plutonium aboneliği bulduk. Ödeme ayrıntılarını güncellemek veya yenileme durumunu kontrol etmek için aboneliğini güvenli fatura portalından yönetebilirsin. Ödemeni az önce yaptıysan bir dakika bekleyip bu sayfayı yeniden aç.';
+      'Bu hesap için mevcut bir echowire Reverb aboneliği bulduk. Ödeme ayrıntılarını güncellemek veya yenileme durumunu kontrol etmek için aboneliğini güvenli fatura portalından yönetebilirsin. Ödemeni az önce yaptıysan bir dakika bekleyip bu sayfayı yeniden aç.';
 
   @override
   String get premiumPurchasesDisabledTitle => 'Satın alımlar kullanılamıyor';
@@ -11075,15 +11093,15 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get premiumPurchasesDisabledBodySelfHosted =>
-      'Bu hesap için satın alımlar devre dışı bırakıldı. Yanlış görünüyorsa bu Fluxer sunucusunun yöneticileriyle iletişime geç.';
+      'Bu hesap için satın alımlar devre dışı bırakıldı. Yanlış görünüyorsa bu echowire sunucusunun yöneticileriyle iletişime geç.';
 
   @override
   String get premiumClaimAccountToPurchase =>
-      'Fluxer Plutonium satın almak için hesabını sahiplen.';
+      'echowire Reverb satın almak için hesabını sahiplen.';
 
   @override
   String get premiumVerifyEmailToPurchase =>
-      'Fluxer Plutonium satın almadan önce e-postanı doğrulaman gerekiyor.';
+      'Reverb satın almadan önce e-postanı doğrulaman gerekiyor.';
 
   @override
   String get premiumPerkCommunities => 'Topluluklar';
@@ -11098,7 +11116,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get premiumPerkFileUploadSize => 'Dosya yükleme boyutu';
 
   @override
-  String get premiumPerkUseAnimatedEmojis => 'Hareketli emoji kullanımı';
+  String get premiumPerkUseAnimatedEmojis => 'Hareketli emojileri kullanın';
 
   @override
   String get premiumPerkVideoQuality => 'Video kalitesi';
@@ -11126,6 +11144,9 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get storePlutoniumManageHeading => 'Aboneliğin';
+
+  @override
+  String get storePlutoniumCompareTitle => 'Compare Free and Reverb';
 
   @override
   String get storePlutoniumCompareProfile =>
@@ -11183,6 +11204,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Visionary hakkında daha fazla bilgi al.';
 
   @override
+  String get storePlutoniumDonatePrompt =>
+      'Just want to support echowire\'s open source development? ';
+
+  @override
   String premiumPageSummaryLead(String productName) {
     return 'Abone olarak $productName uygulamasına destek olur ve şunların kilidini açarsın';
   }
@@ -11234,11 +11259,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get storePlutoniumRestorePurchases => 'Satın alımları geri yükle';
 
   @override
-  String get storePlutoniumRestoreDone => 'Plutonium aboneliğin geri yüklendi.';
+  String get storePlutoniumRestoreDone => 'Reverb aboneliğin geri yüklendi.';
 
   @override
   String get storePlutoniumRestoreNothing =>
-      'Bu Apple Hesabı için geri yüklenecek bir Plutonium aboneliği yok.';
+      'Bu Apple Hesabı için geri yüklenecek bir Reverb aboneliği yok.';
 
   @override
   String get storePlutoniumRestoreFailed =>
@@ -11246,30 +11271,30 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get storePlutoniumAlreadySubscribed =>
-      'Zaten bir Fluxer Plutonium aboneliğin var.';
+      'Zaten bir echowire Reverb aboneliğin var.';
 
   @override
   String get storePlutoniumOwnedByOtherAccount =>
-      'Bu cihazdaki Apple Hesabı, farklı bir Fluxer hesabı için zaten Plutonium ödemesi yapıyor.';
+      'Bu cihazdaki Apple Hesabı, farklı bir echowire hesabı için zaten Reverb ödemesi yapıyor.';
 
   @override
   String get storePlutoniumClaimFailedTitle => 'Plutonium eklenmedi';
 
   @override
   String get storePlutoniumClaimFailedBody =>
-      'App Store satın alımını onayladı ancak Plutonium bu hesaba eklenemedi. Tekrar denemek için “Satın alımları geri yükle” seçeneğine dokun veya sorun devam ederse destek ekibiyle iletişime geç.';
+      'App Store satın alımını onayladı ancak Reverb bu hesaba eklenemedi. Tekrar denemek için “Satın alımları geri yükle” seçeneğine dokun veya sorun devam ederse destek ekibiyle iletişime geç.';
 
   @override
   String get storePlutoniumWaiting =>
-      'Satın alma alındı. Plutonium etkinleştiğinde burada görünecek.';
+      'Satın alma alındı. Reverb etkinleştiğinde burada görünecek.';
 
   @override
   String get storePlutoniumApprovalPending =>
-      'Satın alımın onay bekliyor. Onaylandığında Plutonium hesabına eklenir.';
+      'Satın alımın onay bekliyor. Onaylandığında Reverb hesabına eklenir.';
 
   @override
   String get storePlutoniumLoadFailed =>
-      'Plutonium planları yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+      'Reverb planları yüklenemedi. Bağlantını kontrol edip tekrar dene.';
 
   @override
   String get storePlutoniumRetry => 'Tekrar dene';
@@ -11349,10 +11374,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get premiumPageAboutCompany =>
-      'Fluxer, İsveç\'te küçük ve bağımsız bir şirket olan Fluxer Platform AB tarafından geliştiriliyor. Risk sermayesi almadık ve almayacağız da. Fluxer\'ın masraflarını, onu kullanan ve desteklemeyi seçen kişiler karşılıyor.';
+      'echowire, İsveç\'te küçük ve bağımsız bir şirket olan echowire tarafından geliştiriliyor. Risk sermayesi almadık ve almayacağız da. echowire\'ın masraflarını, onu kullanan ve desteklemeyi seçen kişiler karşılıyor.';
 
   @override
-  String get premiumPageAboutFounderRole => 'Fluxer\'ın kurucusu';
+  String get premiumPageAboutFounderRole => 'echowire\'ın kurucusu';
 
   @override
   String premiumPageAboutLink(String productName, String premiumProductName) {
@@ -11534,13 +11559,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userSettingsNavPrivacyDashboard => 'Gizlilik paneli';
 
   @override
-  String get userSettingsNavAuthorizedApps => 'Yetkili uygulamalar';
+  String get userSettingsNavAuthorizedApps => 'Yetkili Uygulamalar';
 
   @override
-  String get userSettingsNavBlockedUsers => 'Engellenen kullanıcılar';
+  String get userSettingsNavBlockedUsers => 'Engellenen Kullanıcılar';
 
   @override
-  String get userSettingsNavLinkedDevices => 'Bağlı cihazlar';
+  String get userSettingsNavLinkedDevices => 'Bağlı Cihazlar';
 
   @override
   String get userSettingsNavConnections => 'Bağlantılar';
@@ -11552,10 +11577,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userSettingsNavAccessibility => 'Erişilebilirlik';
 
   @override
-  String get userSettingsNavChat => 'Sohbet';
+  String get userSettingsNavChat => 'Mesajlar ve Medya';
 
   @override
-  String get userSettingsNavAudioAndVideo => 'Ses ve görüntü';
+  String get userSettingsNavAudioAndVideo => 'Ses ve Görüntü';
 
   @override
   String get userSettingsNavShortcuts => 'Kısayollar';
@@ -11589,7 +11614,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get audioAndVideoInputDeviceLabel => 'Giriş cihazı';
 
   @override
-  String get audioAndVideoOutputDeviceLabel => 'Çıkış cihazı';
+  String get audioAndVideoOutputDeviceLabel => 'Çıkış aygıtı';
 
   @override
   String get audioAndVideoDefaultDeviceLabel => 'Varsayılan';
@@ -11699,7 +11724,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String audioAndVideoExternalProcessorWarning(String processor) {
-    return 'Görünüşe göre $processor kullanıyorsun. Üzerine Fluxer\'ın ses işlemesini de eklemek sesin dalgalanmasına veya bozulmasına neden olabilir. Doğrudan giriş, sesini hiç değiştirmeden aktarır.';
+    return 'Görünüşe göre $processor kullanıyorsun. Üzerine echowire\'ın ses işlemesini de eklemek sesin dalgalanmasına veya bozulmasına neden olabilir. Doğrudan giriş, sesini hiç değiştirmeden aktarır.';
   }
 
   @override
@@ -11734,7 +11759,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get audioAndVideoScreenShareQualitySectionTitle =>
-      'Ekran paylaşımı kalitesi';
+      'Ekran paylaşım kalitesi';
 
   @override
   String get audioAndVideoFrameRateSectionTitle => 'Kare hızı';
@@ -11899,7 +11924,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get notificationsPushInactiveTimeoutLabel =>
-      'Anlık bildirim hareketsizlik süresi';
+      'Anlık bildirim etkin değil zaman aşımı';
 
   @override
   String notificationsPushInactiveTimeoutDescription(String productName) {
@@ -11931,7 +11956,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Yanıt verirken senden @bahsedip bahsetmeyeceklerine kişiler karar verir.';
 
   @override
-  String get notificationsMentionPreferMentionName => '@bahsedilmeyi tercih et';
+  String get notificationsMentionPreferMentionName => '@bahsetmeyi tercih et';
 
   @override
   String get notificationsMentionPreferMentionBody =>
@@ -11968,7 +11993,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get notificationsMentionPreferenceSearchLock => 'Kilit';
 
   @override
-  String get notificationsTtsSectionTitle => 'Metin okuma bildirimleri';
+  String get notificationsTtsSectionTitle => 'Metinden konuşmaya bildirimleri';
 
   @override
   String get notificationsTtsEnableCommandLabel =>
@@ -12014,7 +12039,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get notificationsTtsModeNeverDescription =>
-      'Birisi /tts komutunu manuel olarak çalıştırmadıkça sessiz kalır.';
+      'Birisi /tts komutunu manuel olarak çalıştırmadıkça sessiz kal.';
 
   @override
   String get notificationsTtsModeAriaLabel => 'Tüm mesajları sesli oku';
@@ -12057,7 +12082,8 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Daha fazla ses efekti göster';
 
   @override
-  String get notificationsShowFewerSoundEffects => 'Daha az ses efekti göster';
+  String get notificationsShowFewerSoundEffects =>
+      'Daha az yaygın ses efektlerini gizle';
 
   @override
   String get notificationsPreviewSound => 'Sesi önizle';
@@ -12071,7 +12097,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String notificationsPerSoundVolumeOverrideDescription(int overrideCount) {
-    return 'Etkin özel ses düzeyi geçersiz kılmaları: $overrideCount.';
+    return 'Etkin özel ses yüksekliği ayarları: $overrideCount.';
   }
 
   @override
@@ -12089,12 +12115,12 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String notificationsMuteSound(String label) {
-    return '$label sesini kapat';
+    return '$label\'ı sustur';
   }
 
   @override
   String notificationsUnmuteSound(String label) {
-    return '$label sesini aç';
+    return '$label\'ın sesini aç';
   }
 
   @override
@@ -12105,19 +12131,19 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get notificationsSoundSameChannelMessage =>
-      'Mevcut kanal mesaj bildirimleri';
+      'Geçerli kanal mesaj bildirimleri';
 
   @override
-  String get notificationsSoundMute => 'Mikrofon kapatıldı';
+  String get notificationsSoundMute => 'Sesli bildirimleri kapat';
 
   @override
-  String get notificationsSoundUnmute => 'Mikrofon açıldı';
+  String get notificationsSoundUnmute => 'Sesli sessizliği aç';
 
   @override
-  String get notificationsSoundDeaf => 'Sağırlaştırıldı';
+  String get notificationsSoundDeaf => 'Ses kapatma';
 
   @override
-  String get notificationsSoundUndeaf => 'Sağırlaştırma kaldırıldı';
+  String get notificationsSoundUndeaf => 'Sesli sohbetin sesi açıldı';
 
   @override
   String get notificationsSoundUserJoin => 'Kullanıcı kanala katıldı';
@@ -12195,10 +12221,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get notificationsPushDeliveryBackgroundAllowAccessibility =>
-      'Arka plan teslimatı kısıtlandı. Bildirimlerin zamanında gelmesi için Fluxer uygulamasının arka planda çalışmasına izin ver';
+      'Arka plan teslimatı kısıtlandı. Bildirimlerin zamanında gelmesi için echowire uygulamasının arka planda çalışmasına izin ver';
 
   @override
-  String get notificationsPushDeliveryRelayLabel => 'Fluxer Push aktarıcısı';
+  String get notificationsPushDeliveryRelayLabel => 'echowire Push aktarıcısı';
 
   @override
   String get notificationsPushDeliveryRelayInUse => 'Kullanımda';
@@ -12290,12 +12316,12 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String languageAndTimeTimeFormatAppLanguage(String format) {
-    return 'Uygulama dilinin saat biçimi: $format';
+    return 'Uygulama dili: $format';
   }
 
   @override
   String languageAndTimeTimeFormatSystemLocale(String format) {
-    return 'Sistemin saat biçimi: $format';
+    return 'Sistem yerel ayarı: $format';
   }
 
   @override
@@ -12345,7 +12371,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get appIconAndroidChangeDescription =>
-      'Yeni ana ekran simgesini uygulamak için Fluxer yeniden başlatılacak.';
+      'Yeni ana ekran simgesini uygulamak için echowire yeniden başlatılacak.';
 
   @override
   String get appIconAndroidChangeConfirm => 'Simgeyi değiştir';
@@ -12389,7 +12415,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingSectionDescription =>
-      'Çökme ve performans verilerini paylaşarak Fluxer\'ın bu uygulamadaki hataları düzeltmesine yardımcı ol. Bu ayar varsayılan olarak kapalıdır.';
+      'Çökme ve performans verilerini paylaşarak echowire\'ın bu uygulamadaki hataları düzeltmesine yardımcı ol. Bu ayar varsayılan olarak kapalıdır.';
 
   @override
   String get advancedPerformanceReportingLabel =>
@@ -12397,7 +12423,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingDescription =>
-      'Raporlar, başka bir sunucuya giriş yapmış olsan bile Fluxer\'ın hata izleyicisine gider. Bu yüklemeye ait rastgele bir kimlikle ilişkilendirilir ve hesap kimliğini, sunucu adlarını veya mesaj içeriğini içermez.';
+      'Raporlar, başka bir sunucuya giriş yapmış olsan bile echowire\'ın hata izleyicisine gider. Bu yüklemeye ait rastgele bir kimlikle ilişkilendirilir ve hesap kimliğini, sunucu adlarını veya mesaj içeriğini içermez.';
 
   @override
   String get observabilityReportingConsentTitle =>
@@ -12405,11 +12431,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get observabilityReportingConsentSubtitle =>
-      'Fluxer beklenmedik şekilde kapandı. Çökme raporu göndermek, sorunu daha hızlı bulup düzeltmemize yardımcı olur.';
+      'echowire beklenmedik şekilde kapandı. Anonim çökme ve hata verilerini paylaşmak, sorunları daha hızlı düzeltmemize yardımcı olur.';
 
   @override
   String get observabilityReportingConsentBody =>
-      'Raporlar; çökme günlüklerini, hataları, performans verilerini, ağ isteği sürelerini ve bir soruna yol açan ekranlarla dokunuşları içerir ve bu yükleme için rastgele bir kimliğe bağlanır. Raporlar hiçbir zaman mesaj içeriği içermez ve yalnızca Fluxer\'ın kendi hata izleyicisine gider. Bunu istediğin zaman kapatabilirsin.';
+      'Raporlar; çökme günlüklerini, hataları, performans verilerini, ağ isteği sürelerini ve bir soruna yol açan ekranlarla dokunuşları içerir ve bu yükleme için rastgele bir kimliğe bağlanır. Raporlar hiçbir zaman mesaj içeriği içermez ve yalnızca echowire\'ın kendi hata izleyicisine gider. Bunu istediğin zaman kapatabilirsin.';
 
   @override
   String observabilityReportingConsentEnableLater(String reportingToggle) {
@@ -12463,7 +12489,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingVideoSeekThumbnailsDescription =>
-      'Videoyu sararken küçük resim veya canlı kare göster';
+      'Video oynatılırken küçük resim veya canlı kare göster';
 
   @override
   String get advancedSettingHapticFeedbackLabel => 'Dokunsal geri bildirim';
@@ -12473,7 +12499,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Dokunma ve eylemler için titreşim geri bildirimi. Cihazlar arasında eşitlenmez.';
 
   @override
-  String get advancedSettingShowNekoLabel => 'Neko\'yu göster';
+  String get advancedSettingShowNekoLabel => 'Pickles\'ı göster';
 
   @override
   String get advancedSettingShowNekoDescription =>
@@ -12481,7 +12507,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowNekoDescriptionTouch =>
-      'Sohbet girişinde Neko\'yu göster';
+      'Sohbet girişinde Pickles\'ı göster';
 
   @override
   String get advancedSettingMobileSplashZoomAnimationLabel =>
@@ -12503,7 +12529,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingKeyboardHintsDescription =>
-      'Araç ipuçlarında klavye kısayolu ipuçları';
+      'Klavye kısayolu ipuçları (araç ipuçlarında)';
 
   @override
   String get advancedSettingEnableFavoritesLabel => 'Favorileri etkinleştir';
@@ -12538,7 +12564,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingSaveGifFavoritesLabel =>
-      'GIF favorilerini kayıtlı medya olarak kaydet';
+      'GIF favorilerini kaydedilen medya olarak kaydet';
 
   @override
   String get advancedSettingSaveGifFavoritesDescription =>
@@ -12553,11 +12579,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingPreuploadAttachmentsLabel =>
-      'Göndermeden önce ekleri yükle';
+      'Gönderimden önce ekler yükleyin';
 
   @override
   String get advancedSettingPreuploadAttachmentsDescription =>
-      'Ekler, mesaj girişine eklenir eklenmez yüklenmeye başlar';
+      'Mesaj girişine eklenen dosyalar yüklemeye hemen başlar';
 
   @override
   String get advancedSettingStripTrackingLabel =>
@@ -12586,11 +12612,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Seçili metinden kullanılacak çeviri sağlayıcılarını yapılandır';
 
   @override
-  String get advancedSettingReverseImageSearchLabel => 'Ters görsel arama';
+  String get advancedSettingReverseImageSearchLabel => 'Görselle arama';
 
   @override
   String get advancedSettingReverseImageSearchDescription =>
-      'Ters görsel arama sağlayıcıları';
+      'Tersine görsel arama sağlayıcıları';
 
   @override
   String get advancedSettingMessageActionBarLabel => 'Mesaj işlem çubuğu';
@@ -12672,7 +12698,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableShiftToExpandLabel =>
-      'Shift ile genişletmeyi etkinleştir';
+      'Genişletmek için Shift\'e basın';
 
   @override
   String get advancedSettingShowDefaultEmojisAutocompleteLabel =>
@@ -12688,7 +12714,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowSavedMediaAutocompleteLabel =>
-      'Kayıtlı medyayı ifade otomatik tamamlamada göster';
+      'Kaydedilen medyayı ifade otomatik tamamlamada göster';
 
   @override
   String get advancedSettingShowGifsButtonLabel => 'GIF düğmesini göster';
@@ -12712,11 +12738,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingNewDeviceAlertsDescription =>
-      'Yeni ses cihazı bağlandığında sor';
+      'Yeni ses cihazları için istem';
 
   @override
   String get advancedSettingConnectionVolumeControlsLabel =>
-      'Bağlantı sesi düzeyi denetimleri';
+      'Bağlantı ses seviyesi denetimleri';
 
   @override
   String get advancedSettingConnectionVolumeControlsDescription =>
@@ -12728,7 +12754,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorDescription =>
-      'Önizleme, açılır pencere ve yayın küçük resmi davranışı';
+      'Önizleme, açılır pencere ve akış küçük resim davranışı';
 
   @override
   String get advancedSettingScreenShareCodecLabel => 'Ekran paylaşımı kodeği';
@@ -12813,7 +12839,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Seçili metni çevirirken varsayılan olarak hangi çevirmenin kullanılacağını seç.';
 
   @override
-  String get advancedSettingBuiltInTranslatorsLabel => 'Yerleşik çevirmenler';
+  String get advancedSettingBuiltInTranslatorsLabel => 'Yerleşik çeviriciler';
 
   @override
   String get advancedSettingBuiltInTranslatorsDescription =>
@@ -12839,7 +12865,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingDefaultReverseImageSearchLabel =>
-      'Varsayılan ters görsel arama';
+      'Varsayılan görselle arama';
 
   @override
   String get advancedSettingDefaultReverseImageSearchDescription =>
@@ -12855,7 +12881,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingCustomReverseImageSearchLabel =>
-      'Özel ters görsel arama';
+      'Özel görselle ters arama';
 
   @override
   String advancedSettingCustomReverseImageSearchDescription(Object url) {
@@ -12882,7 +12908,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingRemoveReverseImageSearchLabel =>
-      'Ters görsel aramayı kaldır';
+      'Görselle tersine aramayı kaldır';
 
   @override
   String get advancedSettingAddSearchEngineTitle => 'Arama motoru ekle';
@@ -12903,7 +12929,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingEditReverseImageSearchTitle =>
-      'Ters görsel arama motorunu düzenle';
+      'Görsel arama motorunu düzenle';
 
   @override
   String get advancedSettingSearchProviderNameLabel => 'Ad';
@@ -12921,7 +12947,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get advancedSettingSearchProviderNameImagePlaceholder =>
-      'Ters görsel aramam';
+      'Görselle aramam';
 
   @override
   String advancedSettingSearchProviderUrlTextHint(Object query) {
@@ -12982,7 +13008,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get userSettingsNavFluxerAppPrivacyPolicy =>
-      'Fluxer uygulaması gizlilik politikası';
+      'echowire uygulaması gizlilik politikası';
 
   @override
   String get userSettingsTitle => 'Ayarlar';
@@ -12991,7 +13017,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userSettingsCopyAppInfo => 'Uygulama bilgilerini kopyala';
 
   @override
-  String get userSettingsNavDeveloperTools => 'Geliştirici araçları';
+  String get userSettingsNavDeveloperTools => 'Geliştirici Araçları';
 
   @override
   String get userSettingsNavLimitsConfig => 'Limit yapılandırması';
@@ -13006,7 +13032,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get userSettingsNavWhatsNew => 'Yenilikler';
 
   @override
-  String get userSettingsJoinFluxerLabs => 'Fluxer Labs\'a katıl';
+  String get userSettingsJoinFluxerLabs => 'echowire Labs\'a katıl';
 
   @override
   String get userSettingsGiveFeedback => 'Geri bildirim ver';
@@ -13034,7 +13060,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get userSettingsNavLogOut => 'Çıkış yap';
+  String get userSettingsNavLogOut => 'Oturumu Kapat';
 
   @override
   String get userSettingsLogOutConfirmTitle => 'Çıkış yapılsın mı?';
@@ -13108,16 +13134,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get quickSwitcherDirectMessagesLabel => 'Direkt mesajlar';
 
   @override
-  String get quickSwitcherFavoritesLabel => 'Favoriler';
+  String get quickSwitcherFavoritesLabel => 'Sık Kullanılanlar';
 
   @override
-  String get quickSwitcherUserSettingsLabel => 'Kullanıcı ayarları';
+  String get quickSwitcherUserSettingsLabel => 'Kullanıcı Ayarları';
 
   @override
   String get quickSwitcherNotificationsLabel => 'Bildirimler';
 
   @override
-  String get quickSwitcherBookmarksLabel => 'Yer işaretleri';
+  String get quickSwitcherBookmarksLabel => 'Yer İşaretleri';
 
   @override
   String get savedMessagesEmptyTitle => 'Yer işareti yok';
@@ -13139,7 +13165,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get savedMessagesRemovedToast => 'Yer işaretlerinden kaldırıldı';
 
   @override
-  String get quickSwitcherMentionsLabel => 'Bahsetmeler';
+  String get quickSwitcherMentionsLabel => 'Bahsedilenler';
 
   @override
   String get quickSwitcherFriendsEmptyTitle => 'Henüz arkadaş yok';
@@ -13148,8 +13174,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get quickSwitcherFriendsEmptyHint => 'Başlamak için bir arkadaş ekle.';
 
   @override
-  String get quickSwitcherFriendsNoMatchTitle =>
-      'Bu aramaya uyan arkadaş bulunamadı';
+  String get quickSwitcherFriendsNoMatchTitle => 'Bu aramaya uyan arkadaş yok';
 
   @override
   String get quickSwitcherFriendsNoMatchHint => 'Farklı bir ad dene.';
@@ -13179,7 +13204,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get uiStartCall => 'Aramayı başlat';
 
   @override
-  String get uiStartVideoCall => 'Görüntülü arama başlat';
+  String get uiStartVideoCall => 'Görüntülü aramayı başlat';
 
   @override
   String get uiPlay => 'Oynat';
@@ -13243,7 +13268,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get mentionConfirmButton => 'Bahset';
+  String get mentionConfirmButton => 'Etiketle';
 
   @override
   String get composerEmojiUnavailable => 'Bu emojiyi burada kullanamazsın.';
@@ -13259,7 +13284,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Resmi sunucu için fluxer.com\'u ya da kendi barındırdığın bir sunucunun tam URL\'sini kullan.';
 
   @override
-  String get resetToDefaultInstance => 'Fluxer\'a sıfırla';
+  String get resetToDefaultInstance => 'echowire\'a sıfırla';
 
   @override
   String get instanceConnect => 'Bağlan';
@@ -13281,17 +13306,17 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String instanceOutdatedForClient(String domain) {
-    return 'Bu sunucudaki Fluxer sürümü bu uygulama için çok eski. $domain yöneticisinden Fluxer\'ı güncellemesini iste.';
+    return 'Bu sunucudaki echowire sürümü bu uygulama için çok eski. $domain yöneticisinden echowire\'ı güncellemesini iste.';
   }
 
   @override
   String instanceRequiresNewerClient(String domain) {
-    return '$domain, bu uygulamadan daha yeni bir Fluxer sürümü çalıştırıyor. Uygulamayı güncelleyip tekrar dene.';
+    return '$domain, bu uygulamadan daha yeni bir echowire sürümü çalıştırıyor. Uygulamayı güncelleyip tekrar dene.';
   }
 
   @override
   String instanceInsecureConnection(String domain) {
-    return '$domain güvenli bağlantı (https) kullanmıyor. Fluxer, yalnızca yerel ağındaki sunuculara http üzerinden bağlanır.';
+    return '$domain güvenli bağlantı (https) kullanmıyor. echowire, yalnızca yerel ağındaki sunuculara http üzerinden bağlanır.';
   }
 
   @override
@@ -13379,22 +13404,22 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get discoveryCategoryEducation => 'Eğitim';
 
   @override
-  String get discoveryCategoryScienceAndTechnology => 'Bilim ve teknoloji';
+  String get discoveryCategoryScienceAndTechnology => 'Bilim ve Teknoloji';
 
   @override
-  String get discoveryCategoryContentCreator => 'İçerik üreticisi';
+  String get discoveryCategoryContentCreator => 'İçerik Üreticisi';
 
   @override
-  String get discoveryCategoryAnimeAndManga => 'Anime ve manga';
+  String get discoveryCategoryAnimeAndManga => 'Anime ve Manga';
 
   @override
-  String get discoveryCategoryMoviesAndTv => 'Filmler ve TV';
+  String get discoveryCategoryMoviesAndTv => 'Film ve TV';
 
   @override
   String get discoveryCategoryOther => 'Diğer';
 
   @override
-  String get discoveryNoCommunitiesMatch => 'Hiçbir topluluk eşleşmiyor.';
+  String get discoveryNoCommunitiesMatch => 'Eşleşen topluluk yok.';
 
   @override
   String get discoveryJoinCommunity => 'Topluluğa katıl';
@@ -13468,7 +13493,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorNotAvailableTitle =>
-      'Bu topluluk artık kullanılamıyor';
+      'Bu topluluk artık mevcut değil';
 
   @override
   String get discoveryJoinErrorNotAvailableMessage =>
@@ -13482,7 +13507,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Lütfen biraz bekleyip tekrar dene.';
 
   @override
-  String get guildNavbarAddCommunity => 'Topluluk ekle';
+  String get guildNavbarAddCommunity => 'Topluluk Ekle';
 
   @override
   String get guildNavbarHelp => 'Yardım';
@@ -13499,7 +13524,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get guildNavbarGuildSelected => 'seçildi';
+  String get guildNavbarGuildSelected => 'Seçildi';
 
   @override
   String get guildNavbarGuildUnread => 'okunmamış';
@@ -13516,7 +13541,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get navigationItemMuted => 'sessize alındı';
+  String get navigationItemMuted => 'sessiz';
 
   @override
   String get authShowPassword => 'Şifreyi göster';
@@ -13549,7 +13574,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get friendsCancelRequest => 'Arkadaşlık isteğini iptal et';
 
   @override
-  String get friendsOpenInbox => 'Gelen kutusu';
+  String get friendsOpenInbox => 'Gelen Kutusu';
 
   @override
   String get friendsPageTitle => 'Arkadaşlarım';
@@ -13629,7 +13654,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get profileRemoveFriend => 'Arkadaşlıktan çıkar';
 
   @override
-  String get profileUnblockUser => 'Kullanıcının engelini kaldır';
+  String get profileUnblockUser => 'Engellemeyi kaldır';
 
   @override
   String get profileAcceptFriendRequest => 'Arkadaşlık isteğini kabul et';
@@ -13699,7 +13724,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildBulkMuteCommunities => 'Toplulukları sessize al';
 
   @override
-  String get guildBulkUnmuteCommunities => 'Toplulukları sessizden çıkar';
+  String get guildBulkUnmuteCommunities => 'Toplulukların sesini aç';
 
   @override
   String get guildBulkCommunityNotificationSettings =>
@@ -13712,7 +13737,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildBulkAllowEveryoneAndHere => '@everyone ve @here\'a izin ver';
 
   @override
-  String get guildBulkAllowRoleMentions => 'Rol bahsetmelerine izin ver';
+  String get guildBulkAllowRoleMentions => 'Rol etiketlerine izin ver';
 
   @override
   String get guildBulkEnableMobilePush =>
@@ -13820,7 +13845,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildNavbarNoFriendsYet => 'Henüz arkadaş yok';
 
   @override
-  String get guildNavbarNoResults => 'Sonuç bulunamadı';
+  String get guildNavbarNoResults => 'Sonuç yok';
 
   @override
   String get guildNavbarInviteLinkPrompt =>
@@ -13841,7 +13866,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildNavbarInviteNeverExpires =>
-      'Bu davet bağlantısının süresi hiç dolmaz.';
+      'Bu davet bağlantısı asla sona ermez.';
 
   @override
   String guildNavbarInviteExpiresIn(String duration) {
@@ -13855,10 +13880,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildNavbarInviteLinkSettings => 'Davet bağlantısı ayarları';
 
   @override
-  String get guildNavbarExpireAfter => 'Sona erme süresi';
+  String get guildNavbarExpireAfter => 'Sonra Erir';
 
   @override
-  String get guildNavbarMaxUses => 'Maksimum kullanım sayısı';
+  String get guildNavbarMaxUses => 'Maksimum Kullanım Sayısı';
 
   @override
   String get guildNavbarGrantTemporaryMembership => 'Geçici üyelik ver';
@@ -13868,7 +13893,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Rol atanmadığı sürece üyeler çevrimdışı olduklarında kaldırılacaktır';
 
   @override
-  String get guildNavbarCreateNewLink => 'Yeni bağlantı oluştur';
+  String get guildNavbarCreateNewLink => 'Yeni Bağlantı Oluştur';
 
   @override
   String get guildNavbarSent => 'Gönderildi';
@@ -13877,14 +13902,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildNavbarInvite => 'Davet et';
 
   @override
-  String get guildNavbarLeaveCommunityTitle => 'Topluluktan ayrıl';
+  String get guildNavbarLeaveCommunityTitle => 'Topluluktan Ayrıl';
 
   @override
   String get guildNavbarLeaveCommunityDescription =>
       'Bu topluluktan ayrılmak istediğinden emin misin? Artık hiçbir mesajı göremeyeceksin.';
 
   @override
-  String get guildNavbarLeaveCommunityConfirm => 'Topluluktan ayrıl';
+  String get guildNavbarLeaveCommunityConfirm => 'Topluluktan Ayrıl';
 
   @override
   String get guildNavbarDeleteMyMessagesTitle =>
@@ -13895,7 +13920,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Burada, her kanalda gönderdiğin tüm mesajları kalıcı olarak sil. Geri alınamaz.';
 
   @override
-  String get guildNavbarDeleteMyMessagesConfirm => 'Mesajlarımı sil';
+  String get guildNavbarDeleteMyMessagesConfirm => 'Mesajlarımı Sil';
 
   @override
   String get guildNavbarDeletedYourMessages => 'Mesajların silindi';
@@ -13957,7 +13982,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildNavbarNever => 'Asla';
 
   @override
-  String get guildNavbarNoLimit => 'Sınır yok';
+  String get guildNavbarNoLimit => 'Sınırsız';
 
   @override
   String get guildNavbarOneUse => '1 kullanım';
@@ -13968,31 +13993,31 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get guildMenuMarkAsRead => 'Okundu olarak işaretle';
+  String get guildMenuMarkAsRead => 'Okundu Olarak İşaretle';
 
   @override
-  String get guildMenuInviteMembers => 'Üye davet et';
+  String get guildMenuInviteMembers => 'Üye Davet Et';
 
   @override
-  String get guildMenuCommunitySettings => 'Topluluk ayarları';
+  String get guildMenuCommunitySettings => 'Topluluk Ayarları';
 
   @override
-  String get guildMenuEditCommunityProfile => 'Topluluk profilini düzenle';
+  String get guildMenuEditCommunityProfile => 'Topluluk Profilini Düzenle';
 
   @override
-  String get guildMenuUnmuteCommunity => 'Topluluğu sessizden çıkar';
+  String get guildMenuUnmuteCommunity => 'Topluluğun Sesini Aç';
 
   @override
-  String get guildMenuMuteCommunity => 'Topluluğu sessize al';
+  String get guildMenuMuteCommunity => 'Topluluğu Sessize Al';
 
   @override
-  String get guildMenuHideMutedChannels => 'Sessize alınmış kanalları gizle';
+  String get guildMenuHideMutedChannels => 'Sessize Alınan Kanalları Gizle';
 
   @override
-  String get guildMenuDebugCommunity => 'Toplulukta hata ayıkla';
+  String get guildMenuDebugCommunity => 'Topluluğu Ayıkla';
 
   @override
-  String get guildMenuCopyCommunityId => 'Topluluk kimliğini kopyala';
+  String get guildMenuCopyCommunityId => 'Topluluk Kimliğini Kopyala';
 
   @override
   String get guildMenuReportCommunity => 'Topluluğu bildir';
@@ -14018,13 +14043,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildMenuSettingsSafetyModeration => 'Güvenlik ve moderasyon';
 
   @override
-  String get guildMenuSettingsActivityLog => 'Etkinlik günlüğü';
+  String get guildMenuSettingsActivityLog => 'Etkinlik Günlüğü';
 
   @override
   String get guildMenuSettingsWebhooks => 'Webhook\'lar';
 
   @override
-  String get guildMenuSettingsDiscovery => 'Keşfet';
+  String get guildMenuSettingsDiscovery => 'Keşif';
 
   @override
   String get guildMenuSettingsMembers => 'Üyeler';
@@ -14103,7 +14128,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesAllowMentions =>
-      'Bu rolden bahsedilmesine izin ver';
+      'Bu rol için bahsetmelere izin ver';
 
   @override
   String guildSettingsRolesAllowMentionsHelper(String permission) {
@@ -14459,7 +14484,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get permissionMentionEveryoneDescription =>
-      'Herkesten veya herhangi bir rolden bahset (rol bahsedilebilir olarak ayarlanmamış olsa bile).';
+      'Herkese veya herhangi bir role bahset (rolün bahsedilebilir olarak ayarlanmamış olsa bile).';
 
   @override
   String get permissionUseExternalEmoji => 'Harici emojileri kullan';
@@ -14486,7 +14511,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Kanal başına mesaj gönderme hız limitlerini yok say.';
 
   @override
-  String get permissionTimeOutMembers => 'Üyelere zaman aşımı uygula';
+  String get permissionTimeOutMembers => 'Üyeleri zaman aşımına uğrat';
 
   @override
   String get permissionTimeOutMembersDescription =>
@@ -14525,7 +14550,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get permissionMuteMembers => 'Üyeleri sustur';
 
   @override
-  String get permissionDeafenMembers => 'Üyeleri sağırlaştır';
+  String get permissionDeafenMembers => 'Üyelerin sesini kapat';
 
   @override
   String get permissionMoveMembers => 'Üyeleri taşı';
@@ -14916,7 +14941,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsStickersEmpty => 'Henüz özel çıkartma yok.';
 
   @override
-  String get guildSettingsModerationVerificationTitle => 'Üye doğrulama';
+  String get guildSettingsModerationVerificationTitle => 'Üye doğrulaması';
 
   @override
   String get guildSettingsModerationVerificationDescription =>
@@ -14946,11 +14971,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu topluluğu yetişkin içerik barındırıyor olarak işaretle.';
 
   @override
-  String get guildSettingsVerificationNone => 'Yok';
+  String get guildSettingsVerificationNone => 'Hiçbiri';
 
   @override
   String get guildSettingsVerificationNoneDescription =>
-      'Doğrulama gerekmiyor.';
+      'Herhangi bir doğrulama gerekmez.';
 
   @override
   String get guildSettingsVerificationLow => 'Düşük';
@@ -14971,7 +14996,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsVerificationHighDescription =>
-      'Orta seviyedeki her şeye ek olarak, topluluğun en az 10 dakikadır üyesi olmayı gerektirir.';
+      'Ortadaki her şeyi gerektirir, artı topluluğun üyesi olmanın üzerinden en az 10 dakika geçmiş olması.';
 
   @override
   String get guildSettingsAuditLogDescription =>
@@ -14982,7 +15007,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsAuditLogEmptyDescription =>
-      'Moderasyon işlemleri ve topluluk değişiklikleri burada görünecektir.';
+      'Gösterilecek kayıt girişi olmadığında etkinlik günlüğü sekmesindeki boş durum başlığı.';
 
   @override
   String get guildSettingsAuditLogFilterAllUsers => 'Tüm kullanıcılar';
@@ -15058,7 +15083,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get auditLogActionMemberBanAdd => 'Üye yasaklandı';
 
   @override
-  String get auditLogActionMemberBanRemove => 'Üyenin yasağı kaldırıldı';
+  String get auditLogActionMemberBanRemove => 'Üye yasaklaması kaldırıldı';
 
   @override
   String get auditLogActionMemberUpdate => 'Üye güncellendi';
@@ -15130,7 +15155,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get auditLogActionMessagePin => 'Mesaj sabitlendi';
 
   @override
-  String get auditLogActionMessageUnpin => 'Mesajın sabitlemesi kaldırıldı';
+  String get auditLogActionMessageUnpin => 'Mesaj sabitlenmesi kaldırıldı';
 
   @override
   String auditLogSummaryGuildUpdate(String actor) {
@@ -15636,7 +15661,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Topluluğunda yapılandırılmış tüm webhook\'ları görüntüle ve yönet.';
 
   @override
-  String get guildSettingsWebhooksEmpty => 'Webhook yok';
+  String get guildSettingsWebhooksEmpty => 'Web Kancası yok';
 
   @override
   String guildSettingsWebhooksEmptyDescription(String channelSettingsPath) {
@@ -15787,18 +15812,18 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsDiscoverySave => 'Kaydet';
 
   @override
-  String get guildSettingsDiscoveryWithdraw => 'Geri çek';
+  String get guildSettingsDiscoveryWithdraw => 'Geri Çek';
 
   @override
   String get guildSettingsDiscoveryApplicationSent =>
-      'Keşfet başvurusu gönderildi';
+      'Keşif başvurusu gönderildi';
 
   @override
   String get guildSettingsDiscoveryListingUpdated => 'Keşfet kaydı güncellendi';
 
   @override
   String get guildSettingsDiscoveryApplicationWithdrawn =>
-      'Keşfet başvurusu geri çekildi';
+      'Keşif başvurusu geri çekildi';
 
   @override
   String get guildSettingsDiscoveryWithdrawErrorTitle =>
@@ -15818,7 +15843,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get guildMembersRecentTitle => 'Son katılan üyeler';
+  String get guildMembersRecentTitle => 'Yeni üyeler';
 
   @override
   String guildMembersShowingCount(int displayedCount, int totalCount) {
@@ -15829,7 +15854,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildMembersSort => 'Sırala';
 
   @override
-  String get guildSettingsMembersSortNewest => 'Önce en yeni';
+  String get guildSettingsMembersSortNewest => 'En yeniden önce';
 
   @override
   String get guildMembersSortOldest => 'Önce en eski';
@@ -15917,7 +15942,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildMembersIndexing => 'Üyeler dizine ekleniyor…';
 
   @override
-  String get guildMembersJoinSourceCreator => 'Topluluk kurucusu';
+  String get guildMembersJoinSourceCreator => 'Topluluk yaratıcısı';
 
   @override
   String get guildMembersJoinSourceInvite => 'Davet';
@@ -16007,7 +16032,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesShowCreatedDate =>
-      'Sona erme tarihi yerine oluşturulma tarihini göster';
+      'Son kullanma tarihi yerine oluşturulma tarihini göster';
 
   @override
   String get guildSettingsInvitesPauseInvites => 'Davetleri duraklat';
@@ -16025,11 +16050,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesPauseConfirmDescription =>
-      'Davetler duraklatılsın mı? Yeniden etkinleştirene kadar yeni kullanıcılar davet bağlantılarıyla katılamaz. Mevcut üyeler etkilenmez.';
+      'Davetleri duraklatılsın mı? Yeniden etkinleştirene kadar yeni kullanıcılar davet bağlantıları aracılığıyla katılamaz. Mevcut üyeler etkilenmez.';
 
   @override
   String get guildSettingsInvitesEnableConfirmDescription =>
-      'Davetler etkinleştirilsin mi? Kullanıcılar bu topluluğa davet bağlantıları aracılığıyla tekrar katılabilecek.';
+      'Davetleri etkinleştireyim mi? Kullanıcılar bu topluluğa davet bağlantıları aracılığıyla tekrar katılabilecek.';
 
   @override
   String get guildSettingsInvitesPause => 'Duraklat';
@@ -16040,7 +16065,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String guildSettingsInvitesPausedBecauseRaid(String productName) {
-    return '$productName olası bir baskın algıladığı için davetler duraklatıldı. Yeni kullanıcılar şu anda katılamaz.';
+    return 'Olası bir saldırı algılandığı için davetler $productName tarafından duraklatıldı. Yeni kullanıcılar şu anda katılamaz.';
   }
 
   @override
@@ -16053,13 +16078,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsInvitesLabelCode => 'Kod:';
 
   @override
-  String get guildSettingsInvitesLabelUses => 'Kullanım:';
+  String get guildSettingsInvitesLabelUses => 'Kullanır:';
 
   @override
   String get guildSettingsInvitesLabelCreated => 'Oluşturuldu:';
 
   @override
-  String get guildSettingsInvitesLabelExpires => 'Sona eriyor:';
+  String get guildSettingsInvitesLabelExpires => 'Sona erer:';
 
   @override
   String get guildSettingsInvitesUnknown => 'Bilinmiyor';
@@ -16077,7 +16102,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsInvitesCopyLink => 'Davet bağlantısını kopyala';
 
   @override
-  String get guildSettingsInvitesRevoke => 'Daveti iptal et';
+  String get guildSettingsInvitesRevoke => 'Daveti geri çek';
 
   @override
   String get guildSettingsInvitesRevokeFailedTitle => 'Davet iptal edilemedi';
@@ -16088,10 +16113,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsBansDescription =>
-      'Yasaklı kullanıcıları görüntüle ve yönet.';
+      'Yasaklanmış kullanıcıları görüntüleyin ve yönetin.';
 
   @override
-  String get guildSettingsBansSearchHint => 'Yasaklıları ara';
+  String get guildSettingsBansSearchHint => 'Yasaklamaları ara';
 
   @override
   String get guildSettingsBansEmpty => 'Yasaklanmış kullanıcı yok.';
@@ -16113,7 +16138,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsBannedOn => 'Yasaklanma tarihi';
 
   @override
-  String get guildSettingsBannedBy => 'Yasaklayan';
+  String get guildSettingsBannedBy => 'Yasaklayan kişi';
 
   @override
   String get guildSettingsRevokeBanTitle => 'Yasağı kaldır';
@@ -16129,7 +16154,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get guildSettingsCommunitySettings => 'Topluluk ayarları';
+  String get guildSettingsCommunitySettings => 'Topluluk Ayarları';
 
   @override
   String get guildSettingsDeleteCommunity => 'Topluluğu sil';
@@ -16157,7 +16182,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsCategoryPeople => 'Kişiler';
 
   @override
-  String get guildSettingsOverviewBrandingTitle => 'Marka';
+  String get guildSettingsOverviewBrandingTitle => 'Markalaşma';
 
   @override
   String get guildSettingsOverviewBrandingDescription =>
@@ -16167,7 +16192,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsOverviewBannerUpload => 'Afiş yükle';
 
   @override
-  String get guildSettingsOverviewIdleTitle => 'Boşta kalma ayarları';
+  String get guildSettingsOverviewIdleTitle => 'Boşta ayarları';
 
   @override
   String get guildSettingsOverviewIdleDescription =>
@@ -16190,7 +16215,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewFlexibleNames =>
-      'Esnek metin kanalı adlarına izin ver';
+      'Metin kanalı adlarında esnekliğe izin ver';
 
   @override
   String get guildSettingsOverviewHideOwnerCrown =>
@@ -16214,13 +16239,13 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewEmbedSplashTitle =>
-      'Sohbet gömülü içerik arka planı';
+      'Sohbet yerleştirme arka planı';
 
   @override
   String get guildSettingsOverviewUploadBackground => 'Arka plan yükle';
 
   @override
-  String get guildSettingsOverviewNoCommunityBanner => 'Topluluk afişi yok';
+  String get guildSettingsOverviewNoCommunityBanner => 'Topluluk banneri yok';
 
   @override
   String get guildSettingsOverviewNoInviteBackground => 'Davet arka planı yok';
@@ -16274,7 +16299,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewMessageHistoryOpen =>
-      'Mesaj geçmişi eşiği ayarlarını aç';
+      'Mesaj geçmişi eşiğini aç';
 
   @override
   String get guildSettingsMessageHistoryThresholdTitle => 'Mesaj geçmişi eşiği';
@@ -16296,7 +16321,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewFlexibleNamesHint =>
-      'Metin kanalı adlarında büyük harflere ve boşluklara izin ver. Kapalı olduğunda adlar küçük harflerle, kısa çizgi ve alt çizgiyle sınırlanır.';
+      'Metin kanalı adlarında büyük harf ve boşluk kullanımına izin verin. Kapalı olduğunda adlar küçük harf, tire ve alt çizgi ile sınırlıdır.';
 
   @override
   String get guildSettingsOverviewHideOwnerCrownHint =>
@@ -16391,7 +16416,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsModerationContentFilterDescription =>
-      'Yetişkinlere yönelik içerik olarak işaretlenmemiş kanallardaki mesajları müstehcen içeriğe karşı otomatik olarak tarar.';
+      'Yetişkinlere yönelik olarak işaretlenmemiş kanallardaki mesajları otomatik olarak tarayın.';
 
   @override
   String get guildSettingsModerationContentFilterDiscoveryNote =>
@@ -16402,7 +16427,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentFilterOffDescription =>
-      'Topluluğun kendi kendini denetlemesine izin ver';
+      'Topluluğun kendi kendini yönetmesine izin ver';
 
   @override
   String get guildSettingsContentFilterNoRole =>
@@ -16434,7 +16459,8 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu hassas içerik barındırıyor.';
 
   @override
-  String get guildSettingsModeration2faTitle => '2FA gereksinimi';
+  String get guildSettingsModeration2faTitle =>
+      'İki faktörlü kimlik doğrulama gereksinimi';
 
   @override
   String get guildSettingsModeration2faDescription =>
@@ -16442,14 +16468,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsModeration2faSwitchLabel =>
-      'Moderasyon işlemleri için 2FA zorunlu kıl';
+      'Moderasyon işlemleri için iki faktörlü kimlik doğrulaması gerektir';
 
   @override
   String get guildSettingsModeration2faEnableFirstTooltip =>
       'Bu ayarı değiştirmek için hesabında 2FA\'yı etkinleştir';
 
   @override
-  String get guildSettingsEmojiSearchHint => 'Emojileri ara';
+  String get guildSettingsEmojiSearchHint => 'Emoji ara';
 
   @override
   String get guildSettingsEmojiUploadTitle => 'Emoji yükle';
@@ -16475,7 +16501,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String guildSettingsEmojiUploadRequirements(String maxSize) {
-    return 'Emoji adları en az 2 karakter olmalıdır ve harf, rakam ve alt çizgi içerebilir. Emojiler $maxSize boyutunun altında olmalıdır. Statik görseller otomatik olarak 128x128 piksele yeniden boyutlandırılır ve sıkıştırılır. Hareketli emojiler ve SVG\'ler bu sınıra baştan uymalıdır.';
+    return 'Emoji adları en az 2 karakter içermelidir ve harf, sayı ve alt çizgi kullanılabilir. Emojiler $maxSize\'dan küçük olmalıdır. Statik resimler otomatik olarak 128x128 piksele yeniden boyutlandırılır ve sıkıştırılır. Animasyonlu emojiler ve SVG\'lerin zaten limite uygun olması gerekir.';
   }
 
   @override
@@ -16508,7 +16534,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get guildSettingsEmojiNameTooShort =>
-      'Emoji adı en az 2 karakter uzunluğunda olmalıdır';
+      'Emoji adı en az 2 karakter uzunluğunda olmalı';
 
   @override
   String get guildSettingsEmojiNameTooLong =>
@@ -16522,7 +16548,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu emojinin adı değiştirilemedi';
 
   @override
-  String get guildSettingsEmojiDeleteFailedTitle => 'Bu emoji silinemedi';
+  String get guildSettingsEmojiDeleteFailedTitle => 'Bu emojiyi silemedik';
 
   @override
   String get guildSettingsCloneEmojiTitle =>
@@ -16583,7 +16609,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsStickerDensityCozy => 'Rahat';
 
   @override
-  String get guildSettingsStickerDensityCompact => 'Kompakt';
+  String get guildSettingsStickerDensityCompact => 'Sıkı';
 
   @override
   String get guildSettingsStickersLoadFailedTitle => 'Çıkartmalar yüklenemedi';
@@ -16673,10 +16699,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   }
 
   @override
-  String get guildSettingsBannedUsersTitle => 'Yasaklı kullanıcılar';
+  String get guildSettingsBannedUsersTitle => 'Yasaklanan kullanıcılar';
 
   @override
-  String get guildSettingsInvitesTableInviter => 'Davet eden';
+  String get guildSettingsInvitesTableInviter => 'Davet Eden';
 
   @override
   String get guildSettingsInvitesTableChannel => 'Kanal';
@@ -16685,7 +16711,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get guildSettingsInvitesTableCode => 'Kod';
 
   @override
-  String get guildSettingsInvitesTableUses => 'Kullanım';
+  String get guildSettingsInvitesTableUses => 'Kullanımlar';
 
   @override
   String get guildSettingsInvitesTableCreated => 'Oluşturulma';
@@ -16819,7 +16845,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get keybindSectionChat => 'Sohbet';
 
   @override
-  String get keybindSectionVoiceAndVideo => 'Ses ve video';
+  String get keybindSectionVoiceAndVideo => 'Sesli ve görüntülü';
 
   @override
   String get keybindSectionMisc => 'Çeşitli';
@@ -16902,7 +16928,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get keybindActionGoToEighthCommunity => 'Sekizinci topluluğa git';
 
   @override
-  String get keybindActionToggleQuickSwitcher => 'Hızlı geçişi aç/kapat';
+  String get keybindActionToggleQuickSwitcher => 'Hızlı değiştiriciyi aç/kapat';
 
   @override
   String get keybindActionCreateOrJoinCommunity =>
@@ -16959,7 +16985,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get keybindActionToggleStickerPicker => 'Çıkartma seçiciyi aç/kapat';
 
   @override
-  String get keybindActionScrollChatUp => 'Sohbeti yukarı kaydır';
+  String get keybindActionScrollChatUp => 'Sohbette yukarı kaydır';
 
   @override
   String get keybindActionScrollChatDown => 'Sohbeti aşağı kaydır';
@@ -16977,7 +17003,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get keybindActionCopyChannelLink => 'Kanal bağlantısını kopyala';
 
   @override
-  String get keybindActionToggleSavedMedia => 'Kayıtlı medyayı aç/kapat';
+  String get keybindActionToggleSavedMedia => 'Kaydedilen medyayı aç/kapat';
 
   @override
   String get keybindActionSendVoiceMessage => 'Sesli mesaj gönder';
@@ -16996,7 +17022,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get keybindActionToggleCompactCallView =>
-      'Kompakt arama görünümünü genişlet veya daralt';
+      'Yoğun arama görünümünü genişlet veya daralt';
 
   @override
   String get keybindActionPushToTalkPriority => 'Bas-konuş (öncelikli)';
@@ -17011,10 +17037,10 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get keybindActionSearchMessages => 'Mesajları ara';
 
   @override
-  String get keybindActionOpenContextMenu => 'Bağlam menüsünü aç';
+  String get keybindActionOpenContextMenu => 'İçerik menüsünü aç';
 
   @override
-  String get keybindActionOpenSettings => 'Ayarları aç';
+  String get keybindActionOpenSettings => 'Ayarlarınızı açın';
 
   @override
   String get keybindActionOpenThemeStudio =>
@@ -17037,7 +17063,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get homeQuickActionDms => 'DM\'ler';
 
   @override
-  String get assistantNeedsLogin => 'Önce Fluxer\'ı aç ve giriş yap.';
+  String get assistantNeedsLogin => 'Önce echowire\'ı aç ve giriş yap.';
 
   @override
   String get assistantNotInVoice => 'Bir aramada değilsin.';
@@ -18128,7 +18154,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get errorContentBlockedSelfHostedMessage =>
-      'İşlemin güvenlik sistemlerimiz tarafından işaretlendiği için tamamlanamadı. Bunun bir hata olduğunu düşünüyorsan lütfen bu Fluxer sunucusunun yöneticileriyle iletişime geç.';
+      'İşlemin güvenlik sistemlerimiz tarafından işaretlendiği için tamamlanamadı. Bunun bir hata olduğunu düşünüyorsan lütfen bu echowire sunucusunun yöneticileriyle iletişime geç.';
 
   @override
   String get channelDeletedToast => 'Kanal silindi';
@@ -18436,7 +18462,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get appLockSettingDescription =>
-      'Fluxer, seçtiğin süre boyunca arka planda kaldıktan sonra PIN kodunu sorar. Uygulama kilidi, bu cihazdaki her hesap için geçerlidir.';
+      'echowire, seçtiğin süre boyunca arka planda kaldıktan sonra PIN kodunu sorar. Uygulama kilidi, bu cihazdaki her hesap için geçerlidir.';
 
   @override
   String get appLockTimeoutLabel => 'Şu süre sonra kilitle';
@@ -18466,7 +18492,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get appLockTurnOffConfirmTitle => 'Uygulama kilidi kapatılsın mı?';
 
   @override
-  String get appLockTurnOffConfirmBody => 'Fluxer PIN sormadan açılacak.';
+  String get appLockTurnOffConfirmBody => 'echowire PIN sormadan açılacak.';
 
   @override
   String get appLockEnterCurrentPinTitle => 'PIN kodunu gir';
@@ -18496,7 +18522,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Çok fazla deneme yapıldı. Tekrar denemeden önce biraz bekle.';
 
   @override
-  String get appLockUnlockTitle => 'Fluxer\'ın kilidini aç';
+  String get appLockUnlockTitle => 'echowire\'ın kilidini aç';
 
   @override
   String appLockUnlockSubtitlePin(int digits) {
@@ -18523,7 +18549,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
       'Bu cihazdaki her hesaptan çıkış yapılacak ve uygulama kilidi kapatılacak.';
 
   @override
-  String get appLockBiometricReason => 'Fluxer\'ın kilidini aç';
+  String get appLockBiometricReason => 'echowire\'ın kilidini aç';
 
   @override
   String get appLockPinFieldLabel => 'PIN';
@@ -18568,7 +18594,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get appLockChangePinButton => 'PIN değiştir';
 
   @override
-  String get appLockRowDescription => 'Fluxer\'ı açmak için PIN iste';
+  String get appLockRowDescription => 'echowire\'ı açmak için PIN iste';
 
   @override
   String appLockRowDescriptionEnabled(String duration) {
@@ -18577,11 +18603,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get appLockRowDescriptionEnabledImmediately =>
-      'Açık. Fluxer\'dan ayrılır ayrılmaz uygulama kilitlenir.';
+      'Açık. echowire\'dan ayrılır ayrılmaz uygulama kilitlenir.';
 
   @override
   String appLockRowDescriptionWithBiometric(String method) {
-    return 'Fluxer\'ı açmak için PIN veya $method iste';
+    return 'echowire\'ı açmak için PIN veya $method iste';
   }
 
   @override
@@ -19294,14 +19320,14 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get operatorPassWallReleaseListDescription =>
-      'Yıllık listeler, bir Fluxer sürümünün notlarına ve kaynak kodundaki bir dosyaya eklenir. Önceki sürümler ve başkalarının yaptığı kopyalar geri alınamaz.';
+      'Yıllık listeler, bir echowire sürümünün notlarına ve kaynak kodundaki bir dosyaya eklenir. Önceki sürümler ve başkalarının yaptığı kopyalar geri alınamaz.';
 
   @override
-  String get operatorPassLabsTitle => 'Fluxer Labs';
+  String get operatorPassLabsTitle => 'echowire Labs';
 
   @override
   String get operatorPassLabsDescription =>
-      'Operator Pass\'in, kendi sunucunda barındırma, botlar ve API hakkında konuşabileceğin Fluxer Labs içindeki #operators kanalını açar.';
+      'Operator Pass\'in, kendi sunucunda barındırma, botlar ve API hakkında konuşabileceğin echowire Labs içindeki #operators kanalını açar.';
 
   @override
   String get operatorPassShowOperatorsLabel => '#operators kanalını göster';
@@ -19320,6 +19346,50 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   @override
   String get operatorPassUpdateFailed =>
       'Operator Pass ayarların güncellenemedi.';
+
+  @override
+  String get advancedPerformanceReportingSectionDescription =>
+      'Help improve echowire by sharing anonymous crash and performance data.';
+
+  @override
+  String get advancedPerformanceReportingDescription =>
+      'All reported data is anonymous and is sent only to echowire\'s own monitoring service — no third-party providers are used.';
+
+  @override
+  String get captchaTitle => 'İnsan olduğunuzu doğrulayın';
+
+  @override
+  String get captchaDescription =>
+      'Bot olmadığınızdan emin olmamız gerekiyor. Lütfen aşağıdaki doğrulamayı tamamlayın.';
+
+  @override
+  String get captchaSwitchToHcaptcha =>
+      'Sorun mu yaşıyorsunuz? Bunun yerine hCaptcha\'yı deneyin';
+
+  @override
+  String get captchaSwitchToTurnstile => 'Bunun yerine Turnstile\'ı deneyin';
+
+  @override
+  String get phoneCaptchaRequired =>
+      'Telefon doğrulamadan önce bir tarayıcı kontrolü gerekiyor. Giriş sayfasından tekrar deneyin veya destekle iletişime geçin.';
+
+  @override
+  String get advancedSettingShowNekoKeywordCat => 'Kedi';
+
+  @override
+  String get advancedSettingShowNekoKeywordNeko => 'Neko';
+
+  @override
+  String get threadsAddMember => 'Add member';
+
+  @override
+  String get threadsAddMemberSearchLabel => 'Search members';
+
+  @override
+  String get threadsAddMemberNoResults => 'No members match that search.';
+
+  @override
+  String get threadsMemberAddedToast => 'Member added';
 
   @override
   String get macPermissionMicrophone => 'Mikrofon';
@@ -20591,7 +20661,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get stageJoinClientUnsupported =>
-      'Bu bağlantıdan henüz bu sahneye katılınamıyor. Fluxer\'ı yeniden başlat ve tekrar dene.';
+      'Bu bağlantıdan henüz bu sahneye katılınamıyor. echowire\'ı yeniden başlat ve tekrar dene.';
 
   @override
   String get channelTypeStage => 'Sahne';
@@ -23409,11 +23479,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesMissingFolder =>
-      'Fluxer klasörü bulamıyor. Sürücüyü yeniden bağla veya başka bir klasör seç.';
+      'echowire klasörü bulamıyor. Sürücüyü yeniden bağla veya başka bir klasör seç.';
 
   @override
   String get favoriteItemsCopiesNoPermission =>
-      'Fluxer\'ın bu klasöre yazma izni yok. Başka bir klasör seç veya izinlerini değiştir.';
+      'echowire\'ın bu klasöre yazma izni yok. Başka bir klasör seç veya izinlerini değiştir.';
 
   @override
   String get favoriteItemsCopiesOtherAccount =>
@@ -23450,7 +23520,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesTextPhone =>
-      'Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+      'echowire saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
 
   @override
   String get favoriteItemsCopiesTurnedOffPhone =>
@@ -23466,7 +23536,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get favoriteItemsCopiesSaveFailedPhone =>
-      'Fluxer couldn\'t save copies on this phone. Try again.';
+      'echowire couldn\'t save copies on this phone. Try again.';
 
   @override
   String favoriteItemsRestoreMismatchPhone(String name) {
@@ -23494,7 +23564,7 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeepCopiesText =>
-      'Fluxer her favoriyi seçtiğin bir klasöre dosya olarak kaydeder ve favori ekleyip kaldırdığında klasörü günceller. Bir favorinin orijinal dosyası artık kullanılamıyorsa onu bu kopyadan geri yükleyebilirsin.';
+      'echowire her favoriyi seçtiğin bir klasöre dosya olarak kaydeder ve favori ekleyip kaldırdığında klasörü günceller. Bir favorinin orijinal dosyası artık kullanılamıyorsa onu bu kopyadan geri yükleyebilirsin.';
 
   @override
   String get favoriteItemsCopiesTurnedOff =>
@@ -23748,11 +23818,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get favoriteItemsImportUnreadable =>
-      'Bu dosya okunamıyor. Bir Fluxer favori arşivi (.zip) veya bağlantı listesi (.txt) seç.';
+      'Bu dosya okunamıyor. Bir echowire favori arşivi (.zip) veya bağlantı listesi (.txt) seç.';
 
   @override
   String get favoriteItemsImportNewer =>
-      'Bu arşiv Fluxer\'ın daha yeni bir sürümüyle oluşturuldu. Uygulamayı güncelleyip tekrar dene.';
+      'Bu arşiv echowire\'ın daha yeni bir sürümüyle oluşturuldu. Uygulamayı güncelleyip tekrar dene.';
 
   @override
   String get favoriteItemsExportCancelled => 'Dışa aktarma iptal edildi';
@@ -23784,4 +23854,16 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
 
   @override
   String get favoriteItemsKeywordRestore => 'Geri yükle';
+
+  @override
+  String get ageRangeUnlockBodyGoogle =>
+      'Bulunduğun yerde yasalar gereği uygulamaya girdiğin doğum tarihi yetişkinlere yönelik içerikler için yeterli değil ve bu içeriklerin kilidini açmak için Google Hesabındaki yaş aralığını kullanabilirsin. echowire yaş aralığını yalnızca 18 veya üzerindeyse alır. 18\'in altındaki bir yaş aralığı bu cihazda kalır.';
+
+  @override
+  String get storePlutoniumTagFootnote =>
+      'You can only pick a tag that nobody else with the same username already has. Usernames aren\'t case sensitive, so Mina#4821 and mina#4821 count as the same. The #0000 tag is reserved for echowire Visionary members.';
+
+  @override
+  String get storePlutoniumHighlightsLead =>
+      'Subscribing funds echowire and unlocks';
 }

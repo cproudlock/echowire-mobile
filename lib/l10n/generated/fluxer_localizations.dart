@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'fluxer_localizations_ar.dart';
@@ -116,7 +116,8 @@ abstract class FluxerLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -124,7 +125,9 @@ abstract class FluxerLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -251,7 +254,7 @@ abstract class FluxerLocalizations {
   /// Body on the full-screen block shown when the active instance is down. The app retries on its own and the user can switch accounts.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer keeps trying to reconnect. In the meantime, you can switch to an account on another instance.'**
+  /// **'echowire keeps trying to reconnect. In the meantime, you can switch to an account on another instance.'**
   String get instanceUnavailableBody;
 
   /// Title on the full-screen block shown while the active instance is down for maintenance.
@@ -263,7 +266,7 @@ abstract class FluxerLocalizations {
   /// Body on the full-screen block shown while the active instance is down for maintenance.
   ///
   /// In en, this message translates to:
-  /// **'{domain} is undergoing maintenance. Fluxer reconnects on its own once it\'s back.'**
+  /// **'{domain} is undergoing maintenance. echowire reconnects on its own once it\'s back.'**
   String instanceMaintenanceBody(String domain);
 
   /// Line under the maintenance body with the local time maintenance is expected to end.
@@ -299,7 +302,7 @@ abstract class FluxerLocalizations {
   /// Banner shown instead of the reconnecting message when the device has no network connection. The app keeps showing cached content and reconnects on its own.
   ///
   /// In en, this message translates to:
-  /// **'You\'re offline. Fluxer reconnects when you\'re back online.'**
+  /// **'You\'re offline. echowire reconnects when you\'re back online.'**
   String get gatewayOfflineToast;
 
   /// Toast shown when the stored session is rejected by the server and the user is signed out to the login screen.
@@ -2093,16 +2096,16 @@ abstract class FluxerLocalizations {
   /// **'Couldn\'t redeem this gift. Try again.'**
   String get giftRedeemFailedMessage;
 
-  /// Error modal title when a Visionary user cannot redeem Plutonium.
+  /// Error modal title when a Visionary user cannot redeem Reverb.
   ///
   /// In en, this message translates to:
   /// **'Can\'t redeem this gift'**
   String get giftVisionaryCannotRedeemTitle;
 
-  /// Error modal body when a Visionary user cannot redeem Plutonium.
+  /// Error modal body when a Visionary user cannot redeem Reverb.
   ///
   /// In en, this message translates to:
-  /// **'Visionary accounts can\'t redeem Plutonium gifts. Copy the link to share it with a friend instead.'**
+  /// **'Visionary accounts can\'t redeem Reverb gifts. Copy the link to share it with a friend instead.'**
   String get giftVisionaryCannotRedeemMessage;
 
   /// Button to copy a gift share URL.
@@ -3164,10 +3167,10 @@ abstract class FluxerLocalizations {
   /// Upsell banner text in emoji picker for non-premium users.
   ///
   /// In en, this message translates to:
-  /// **'Unlock {emojiCount} from {communityCount} with Plutonium.'**
+  /// **'Unlock {emojiCount} from {communityCount} with Reverb.'**
   String emojiPlutoniumUpsellText(String emojiCount, String communityCount);
 
-  /// Dismiss link on the Plutonium upsell banner.
+  /// Dismiss link on the Reverb upsell banner.
   ///
   /// In en, this message translates to:
   /// **'Don\'t show this again'**
@@ -3248,7 +3251,7 @@ abstract class FluxerLocalizations {
   /// Primary warning text shown in the external link warning modal.
   ///
   /// In en, this message translates to:
-  /// **'You are about to leave {productName}'**
+  /// **'You are about to leave echowire'**
   String externalLinkWarningLeaving(String productName);
 
   /// Supporting text shown in the external link warning modal.
@@ -3374,13 +3377,13 @@ abstract class FluxerLocalizations {
   /// Toast shown when non-premium user tries uploading animated avatar.
   ///
   /// In en, this message translates to:
-  /// **'Animated avatars require Plutonium'**
+  /// **'Animated avatars require Reverb'**
   String get animatedAvatarsRequirePlutonium;
 
   /// Toast shown when non-premium user tries uploading animated banner.
   ///
   /// In en, this message translates to:
-  /// **'Animated banners require Plutonium'**
+  /// **'Animated banners require Reverb'**
   String get animatedBannersRequirePlutonium;
 
   /// Title for animated AVIF confirmation sheet.
@@ -3500,13 +3503,13 @@ abstract class FluxerLocalizations {
   /// Warning body when premium subscription has a known expiry date.
   ///
   /// In en, this message translates to:
-  /// **'Your custom 4-digit tag is only available while your Plutonium subscription is active. When your subscription expires on {date}, your tag will revert to a randomly assigned number after a 3-day grace period.'**
+  /// **'Your custom 4-digit tag is only available while your Reverb subscription is active. When your subscription expires on {date}, your tag will revert to a randomly assigned number after a 3-day grace period.'**
   String customTagTemporaryBodyWithDate(String date);
 
   /// Warning body when premium subscription expiry date is unknown.
   ///
   /// In en, this message translates to:
-  /// **'Your custom 4-digit tag is only available while your Plutonium subscription is active. When your subscription expires, your tag will revert to a randomly assigned number after a 3-day grace period.'**
+  /// **'Your custom 4-digit tag is only available while your Reverb subscription is active. When your subscription expires, your tag will revert to a randomly assigned number after a 3-day grace period.'**
   String get customTagTemporaryBody;
 
   /// Button to acknowledge a warning and proceed.
@@ -3518,16 +3521,16 @@ abstract class FluxerLocalizations {
   /// Warning shown when premium user is about to change their discriminator.
   ///
   /// In en, this message translates to:
-  /// **'If you save this username, your custom 4-digit tag will revert to a random number when your Plutonium subscription ends. If your subscription fails to renew, you\'ll have a 3-day grace period before the tag changes.'**
+  /// **'If you save this username, your custom 4-digit tag will revert to a random number when your Reverb subscription ends. If your subscription fails to renew, you\'ll have a 3-day grace period before the tag changes.'**
   String get premiumWarningPendingDiscriminator;
 
   /// Warning shown when premium user already has a custom discriminator.
   ///
   /// In en, this message translates to:
-  /// **'Your custom 4-digit tag (#{discriminator}) is active while your Plutonium subscription is active. If your subscription ends or fails to renew after a 3-day grace period, your tag will revert to a random number.'**
+  /// **'Your custom 4-digit tag (#{discriminator}) is active while your Reverb subscription is active. If your subscription ends or fails to renew after a 3-day grace period, your tag will revert to a random number.'**
   String premiumWarningActiveDiscriminator(String discriminator);
 
-  /// Upsell text encouraging non-premium users to get Plutonium for tag customization.
+  /// Upsell text encouraging non-premium users to get Reverb for tag customization.
   ///
   /// In en, this message translates to:
   /// **'Customize your 4-digit tag or keep it when changing your username'**
@@ -3584,7 +3587,7 @@ abstract class FluxerLocalizations {
   /// Tooltip on the Plutonium upsell button next to the username button.
   ///
   /// In en, this message translates to:
-  /// **'Customize your 4-digit tag (#{discriminator}) to your liking with Plutonium'**
+  /// **'Customize your 4-digit tag (#{discriminator}) to your liking with Reverb'**
   String customizeTagWithPlutoniumTooltip(String discriminator);
 
   /// Hint text below the username buttons.
@@ -3596,7 +3599,7 @@ abstract class FluxerLocalizations {
   /// Warning shown when user has a premium discriminator that is not lifetime.
   ///
   /// In en, this message translates to:
-  /// **'Your custom tag (#{discriminator}) is tied to your Plutonium subscription and will revert to a random tag if it expires.'**
+  /// **'Your custom tag (#{discriminator}) is tied to your Reverb subscription and will revert to a random tag if it expires.'**
   String customTagSubscriptionWarning(String discriminator);
 
   /// Label for the display name input.
@@ -3752,43 +3755,43 @@ abstract class FluxerLocalizations {
   /// Heading for the premium badge privacy settings section.
   ///
   /// In en, this message translates to:
-  /// **'Plutonium badge privacy'**
+  /// **'Reverb Badge Privacy'**
   String get plutoniumBadgePrivacyTitle;
 
   /// Subheading for the premium badge privacy settings section.
   ///
   /// In en, this message translates to:
-  /// **'Control how your Plutonium badge is displayed to others'**
+  /// **'Control how your Reverb badge is displayed to others'**
   String get plutoniumBadgePrivacyDescription;
 
-  /// Label for the toggle to hide the Plutonium badge.
+  /// Label for the toggle to hide the Reverb badge.
   ///
   /// In en, this message translates to:
-  /// **'Hide Plutonium badge entirely'**
+  /// **'Hide Reverb badge entirely'**
   String get hidePlutoniumBadgeLabel;
 
-  /// Description for the toggle to hide the Plutonium badge.
+  /// Description for the toggle to hide the Reverb badge.
   ///
   /// In en, this message translates to:
-  /// **'Completely hide your Plutonium badge from other users'**
+  /// **'Completely hide your Reverb badge from other users'**
   String get hidePlutoniumBadgeDescription;
 
-  /// Label for the toggle to hide the Plutonium purchase date.
+  /// Label for the toggle to hide the Reverb purchase date.
   ///
   /// In en, this message translates to:
-  /// **'Hide Plutonium purchase date'**
+  /// **'Hide Reverb purchase date'**
   String get hidePlutoniumPurchaseDate;
 
-  /// Label for the toggle to hide the Plutonium purchase date, showing the actual date.
+  /// Label for the toggle to hide the Reverb purchase date, showing the actual date.
   ///
   /// In en, this message translates to:
-  /// **'Hide Plutonium purchase date ({date})'**
+  /// **'Hide Reverb purchase date ({date})'**
   String hidePlutoniumPurchaseDateWithDate(String date);
 
-  /// Description for the toggle to hide the Plutonium purchase date.
+  /// Description for the toggle to hide the Reverb purchase date.
   ///
   /// In en, this message translates to:
-  /// **'Remove when you first bought Plutonium from your badge'**
+  /// **'Remove when you first bought Reverb from your badge'**
   String get hidePurchaseDateDescription;
 
   /// Label for the toggle to mask Visionary as a regular subscription.
@@ -3851,10 +3854,10 @@ abstract class FluxerLocalizations {
   /// **'Hide how many Operator Passes you have'**
   String get operatorPassHideCount;
 
-  /// Avatar helper text for non-premium users, mentioning Plutonium requirement for animated avatars.
+  /// Avatar helper text for non-premium users, mentioning Reverb requirement for animated avatars.
   ///
   /// In en, this message translates to:
-  /// **'JPEG, PNG, WebP. Max 10MB. Recommended: 512×512px. Animated avatars (GIF) require Plutonium.'**
+  /// **'JPEG, PNG, WebP. Max 10MB. Recommended: 512×512px. Animated avatars (GIF) require Reverb.'**
   String get avatarDescriptionNonPremium;
 
   /// Upsell text shown in place of banner upload for non-premium users.
@@ -3863,16 +3866,16 @@ abstract class FluxerLocalizations {
   /// **'Customize your profile with a static or animated banner image to make it stand out.'**
   String get bannerPlutoniumUpsell;
 
-  /// Button label for the Plutonium upsell call-to-action.
+  /// Button label for the Reverb upsell call-to-action.
   ///
   /// In en, this message translates to:
-  /// **'Get Plutonium'**
+  /// **'Get Reverb'**
   String get getPlutonium;
 
-  /// Title for the Plutonium not-available-yet bottom sheet.
+  /// Title for the Reverb not-available-yet bottom sheet.
   ///
   /// In en, this message translates to:
-  /// **'Plutonium'**
+  /// **'Reverb'**
   String get plutoniumNotAvailableTitle;
 
   /// Body of the sheet shown when someone taps a Plutonium upsell in a build that does not sell Plutonium, and the message on the Plutonium page when purchases are off in this build.
@@ -3896,7 +3899,7 @@ abstract class FluxerLocalizations {
   /// Label for the member-since date in the profile preview card.
   ///
   /// In en, this message translates to:
-  /// **'{productName} member since'**
+  /// **'echowire Member Since'**
   String profilePreviewMemberSince(String productName);
 
   /// Title for the unclaimed account warning bar.
@@ -3944,7 +3947,7 @@ abstract class FluxerLocalizations {
   /// Upsell text for per-guild premium features
   ///
   /// In en, this message translates to:
-  /// **'Customizing your banner, accent color, and bio for individual communities requires Plutonium. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Plutonium.'**
+  /// **'Customizing your banner, accent color, and bio for individual communities requires Reverb. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Reverb.'**
   String get perGuildPremiumUpsellText;
 
   /// Avatar/banner mode: inherit from global profile
@@ -4112,7 +4115,7 @@ abstract class FluxerLocalizations {
   /// Description for email settings section.
   ///
   /// In en, this message translates to:
-  /// **'Manage the email address you use to sign in to {productName}'**
+  /// **'Manage the email address you use to sign in to echowire'**
   String securityLoginEmailSectionDescription(String productName);
 
   /// Label for email address row.
@@ -4934,7 +4937,7 @@ abstract class FluxerLocalizations {
   /// Description under the Authorized Applications section title.
   ///
   /// In en, this message translates to:
-  /// **'These applications have been granted access to your {productName} account.'**
+  /// **'These applications have been granted access to your echowire account.'**
   String authorizedAppsDescription(String productName);
 
   /// Title shown when the user has no authorized OAuth2 applications.
@@ -5618,25 +5621,25 @@ abstract class FluxerLocalizations {
   /// Short badge title in the user profile badges popout. English locales use Title Case for official badge titles; other locales should use natural local capitalization.
   ///
   /// In en, this message translates to:
-  /// **'{productName} Staff'**
+  /// **'echowire Staff'**
   String userProfileStaffBadgeTooltip(String productName);
 
   /// Short badge title in the user profile badges popout. English locales use Title Case for official badge titles; other locales should use natural local capitalization.
   ///
   /// In en, this message translates to:
-  /// **'{productName} Community Team'**
+  /// **'echowire Community Team'**
   String userProfileCtpBadgeTooltip(String productName);
 
   /// Short badge title in the user profile badges popout. English locales use Title Case for official badge titles; other locales should use natural local capitalization.
   ///
   /// In en, this message translates to:
-  /// **'{productName} Partner'**
+  /// **'echowire Partner'**
   String userProfilePartnerBadgeTooltip(String productName);
 
   /// Short badge title in the user profile badges popout. English locales use Title Case for official badge titles; other locales should use natural local capitalization.
   ///
   /// In en, this message translates to:
-  /// **'{productName} Bug Hunter'**
+  /// **'echowire Bug Hunter'**
   String userProfileBugHunterBadgeTooltip(String productName);
 
   /// Badge label with a date in the user profile badges popout. Preserve {premiumProductFullName} and {date}; they are inserted by code. premiumProductFullName is the instance product name followed by its premium product name, for example Fluxer Plutonium. In English, keep "subscriber since" lowercase. Other locales should use natural local capitalization.
@@ -5651,13 +5654,13 @@ abstract class FluxerLocalizations {
   /// Short badge title in the user profile badges popout. English locales use Title Case for official badge titles; other locales should use natural local capitalization.
   ///
   /// In en, this message translates to:
-  /// **'{productName} Visionary'**
+  /// **'echowire Visionary'**
   String userProfileVisionaryBadgeTooltip(String productName);
 
   /// Badge title with a date in the user profile badges popout. Preserve {date}; it is inserted by code. English locales use Title Case for the badge title part; other locales should use natural local capitalization.
   ///
   /// In en, this message translates to:
-  /// **'{productName} Visionary since {date}'**
+  /// **'echowire Visionary since {date}'**
   String userProfileVisionaryBadgeSinceTooltip(String productName, String date);
 
   /// Short label in the user profile badges popout. Keep it concise. Preserve {sequence}; it is inserted by code.
@@ -6785,7 +6788,7 @@ abstract class FluxerLocalizations {
   /// **'You can\'t send messages in this channel.'**
   String get channelNoSendPermissionHint;
 
-  /// Read-only system DM barrier message. productName is the Fluxer product name.
+  /// Read-only system DM barrier message. productName is the echowire product name.
   ///
   /// In en, this message translates to:
   /// **'System announcements from {productName} staff. You can\'t reply here.'**
@@ -7316,7 +7319,7 @@ abstract class FluxerLocalizations {
   /// Body of the gate shown in place of an 18+ community or channel in the iOS app when the account has not allowed 18+ content on the web. The quoted labels must match the web app's Privacy tab and switch.
   ///
   /// In en, this message translates to:
-  /// **'18+ content is off on iPhone and iPad. To view communities and channels marked 18+ here, open Fluxer on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".'**
+  /// **'18+ content is off on iPhone and iPad. To view communities and channels marked 18+ here, open echowire on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".'**
   String get matureContentAppLockedBody;
 
   /// Shown instead of a message preview in the inbox, mentions, saved messages and the DM list when 18+ content is not available to the account or device.
@@ -7328,32 +7331,44 @@ abstract class FluxerLocalizations {
   /// Title of the full-screen page shown on iPhone and iPad when the age range shared by the Apple Account is under 13.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer isn\'t available on this account'**
+  /// **'echowire isn\'t available on this account'**
   String get ageRangeUnderMinimumTitle;
 
   /// Body of the full-screen page shown on iPhone and iPad when the age range shared by the Apple Account is under 13.
   ///
   /// In en, this message translates to:
-  /// **'The age range shared by your Apple Account is under 13. Fluxer is only for people aged 13 and over.'**
+  /// **'The age range shared by your Apple Account is under 13. echowire is only for people aged 13 and over.'**
   String get ageRangeUnderMinimumBody;
 
   /// Body of the full-screen page shown on Android when the age range shared through Google Play is under 13.
   ///
   /// In en, this message translates to:
-  /// **'The age range shared by your Google Account is under 13. Fluxer is only for people aged 13 and over.'**
+  /// **'The age range shared by your Google Account is under 13. echowire is only for people aged 13 and over.'**
   String get ageRangeUnderMinimumBodyGoogle;
+
+  /// No description provided for @ageRangeUnlockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Apple Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.'**
+  String get ageRangeUnlockBody;
 
   /// Shown in the sensitive content settings on iPhone and iPad when the age range from the Apple Account is under 18. The app keeps it on the device and never sends it.
   ///
   /// In en, this message translates to:
-  /// **'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.'**
+  /// **'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to echowire.'**
   String get ageRangeUnlockUnderAdult;
 
   /// Shown in the sensitive content settings on Android when the age range from the Google Account is under 18. The app keeps it on the device and never sends it.
   ///
   /// In en, this message translates to:
-  /// **'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.'**
+  /// **'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to echowire.'**
   String get ageRangeUnlockUnderAdultGoogle;
+
+  /// No description provided for @ageRangeUnlockFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'echowire couldn\'t unlock mature content. Please try again later.'**
+  String get ageRangeUnlockFailed;
 
   /// Title of the optional setting in the sensitive content settings that stops images and videos in 18+ channels from starting blurred.
   ///
@@ -7364,13 +7379,13 @@ abstract class FluxerLocalizations {
   /// Helper text under "Show images and videos in 18+ channels without the blur" in the sensitive content settings on iPhone and iPad.
   ///
   /// In en, this message translates to:
-  /// **'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.'**
+  /// **'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.'**
   String get matureMediaBlurSkipBody;
 
   /// Helper text under "Show images and videos in 18+ channels without the blur" in the sensitive content settings on Android.
   ///
   /// In en, this message translates to:
-  /// **'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.'**
+  /// **'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.'**
   String get matureMediaBlurSkipBodyGoogle;
 
   /// Link to the help article about 18+ content, shown in the sensitive content settings.
@@ -7388,19 +7403,19 @@ abstract class FluxerLocalizations {
   /// Hint under the "Share age range" button when sending the age range failed.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer couldn\'t use your age range. Please try again later.'**
+  /// **'echowire couldn\'t use your age range. Please try again later.'**
   String get matureMediaBlurSkipFailed;
 
   /// Hint under the "Share age range" button on Android when the age on the Google Account was only typed in by the user.
   ///
   /// In en, this message translates to:
-  /// **'Google hasn\'t verified the age on your Google Account, so Fluxer can\'t use it to skip the blur. You can still tap each image or video to show it.'**
+  /// **'Google hasn\'t verified the age on your Google Account, so echowire can\'t use it to skip the blur. You can still tap each image or video to show it.'**
   String get matureMediaBlurSkipSourceNotVerified;
 
   /// Hint under the "Share age range" button on Android when the app was not installed from Google Play.
   ///
   /// In en, this message translates to:
-  /// **'Sharing the age range on your Google Account needs the copy of Fluxer from Google Play.'**
+  /// **'Sharing the age range on your Google Account needs the copy of echowire from Google Play.'**
   String get matureMediaBlurSkipInstallFromPlayHint;
 
   /// Hint under the "Share age range" button on Android when Google Play needs the user to finish a step in the Play Store first. The quoted label must match the "Share age range" button.
@@ -7418,7 +7433,7 @@ abstract class FluxerLocalizations {
   /// Shown under the "Unlock mature content" button when the account has no date of birth, which Fluxer needs before it accepts an age range.
   ///
   /// In en, this message translates to:
-  /// **'Your account needs a date of birth before Fluxer can use your age range.'**
+  /// **'Your account needs a date of birth before echowire can use your age range.'**
   String get ageRangeUnlockDateOfBirthRequired;
 
   /// Primary action on mature content gates.
@@ -7490,8 +7505,14 @@ abstract class FluxerLocalizations {
   /// Hint under the sensitive content settings in the iOS app when the account has not allowed 18+ content on the web. The quoted labels must match the web app's labels.
   ///
   /// In en, this message translates to:
-  /// **'To choose \"Show\" here, open Fluxer on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".'**
+  /// **'To choose \"Show\" here, open echowire on the web or on desktop, go to \"Privacy\" in your settings and turn on \"Allow 18+ content on iPhone and iPad\".'**
   String get sensitiveContentAppLockedHint;
+
+  /// No description provided for @sensitiveContentInstallFromPlayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocking mature content with your Google Account needs the copy of echowire from Google Play.'**
+  String get sensitiveContentInstallFromPlayHint;
 
   /// Filename-like progress label for a temporary message attachment while multiple selected files are uploading.
   ///
@@ -7520,7 +7541,7 @@ abstract class FluxerLocalizations {
   /// Description shown under the Connections settings page title.
   ///
   /// In en, this message translates to:
-  /// **'Link external accounts and domains to your {productName} profile. Verified connections will be displayed on your profile for others to see.'**
+  /// **'Link external accounts and domains to your echowire profile. Verified connections will be displayed on your profile for others to see.'**
   String connectionsDescription(String productName);
 
   /// Empty-state title when the user has no connections.
@@ -8480,7 +8501,7 @@ abstract class FluxerLocalizations {
   /// **'temporarily unavailable'**
   String get guildNavbarTemporarilyUnavailable;
 
-  /// Toggle label — collapse unread DMs into the Fluxer button folder.
+  /// Toggle label — collapse unread DMs into the echowire button folder.
   ///
   /// In en, this message translates to:
   /// **'Collapse DMs into folder'**
@@ -8489,7 +8510,7 @@ abstract class FluxerLocalizations {
   /// Toggle description for the DM folder collapse behavior.
   ///
   /// In en, this message translates to:
-  /// **'When enabled, unread DMs in the community list are collapsed into a folder on the {productName} button. Click the {productName} button while on the DMs page to expand or collapse the folder.'**
+  /// **'When enabled, unread DMs in the community list are collapsed into a folder on the echowire button. Click the echowire button while on the DMs page to expand or collapse the folder.'**
   String lookAndFeelCollapseDMsDescription(String productName);
 
   /// Toggle label. When on, tapping a community in the community list opens the last channel the user viewed there instead of its channel list.
@@ -9095,7 +9116,7 @@ abstract class FluxerLocalizations {
   /// Toggle label for inlining media for direct uploads.
   ///
   /// In en, this message translates to:
-  /// **'When uploaded directly to {productName}'**
+  /// **'When uploaded directly to echowire'**
   String messagesMediaDisplayInlineAttachmentLabel(String productName);
 
   /// Section title for link preview settings.
@@ -9632,7 +9653,7 @@ abstract class FluxerLocalizations {
   /// **'Use this device\'s system reduced motion preference, or customize it below.'**
   String get accessibilitySyncReducedMotionWithSystemDescription;
 
-  /// Toggle label for reducing motion in Fluxer.
+  /// Toggle label for reducing motion in echowire.
   ///
   /// In en, this message translates to:
   /// **'Reduce motion'**
@@ -11298,7 +11319,7 @@ abstract class FluxerLocalizations {
   /// **'Messages can be up to {maxLength} characters. Shorten this one to send it.'**
   String characterCounterTooLongToast(int maxLength);
 
-  /// Character counter tooltip with a Plutonium upsell when nearing the limit.
+  /// Character counter tooltip with a Reverb upsell when nearing the limit.
   ///
   /// In en, this message translates to:
   /// **'{remaining} characters left. Get {productName} to write up to {premiumMaxLength} characters.'**
@@ -11320,25 +11341,25 @@ abstract class FluxerLocalizations {
   /// **'Failed to send message. Tap for options.'**
   String get chatMessageFailedToSendTapForOptions;
 
-  /// Fluxerbot system message when a DM cannot be delivered due to privacy restrictions.
+  /// echowirebot system message when a DM cannot be delivered due to privacy restrictions.
   ///
   /// In en, this message translates to:
   /// **'Your message could not be delivered. This is usually because you don\'t share a community with the recipient or the recipient is only accepting direct messages from friends. You may also need to adjust your own direct message privacy settings in {settingsPath}.'**
   String chatSendFailureDmRestricted(String settingsPath);
 
-  /// Fluxerbot system message when an unclaimed account tries to send a DM.
+  /// echowirebot system message when an unclaimed account tries to send a DM.
   ///
   /// In en, this message translates to:
   /// **'Your message could not be delivered. You need to claim your account to send direct messages.'**
   String get chatSendFailureUnclaimedDm;
 
-  /// Fluxerbot system message when an unclaimed account tries to send a message.
+  /// echowirebot system message when an unclaimed account tries to send a message.
   ///
   /// In en, this message translates to:
   /// **'Your message could not be delivered. You need to claim your account to send messages.'**
   String get chatSendFailureUnclaimedGeneral;
 
-  /// Fluxerbot system message when message content is blocked by safety systems.
+  /// echowirebot system message when message content is blocked by safety systems.
   ///
   /// In en, this message translates to:
   /// **'Your message could not be delivered because it was flagged by our safety systems. If you believe this is a mistake, please contact support.'**
@@ -11350,19 +11371,19 @@ abstract class FluxerLocalizations {
   /// **'Your message could not be delivered because it was flagged by our safety systems. If you believe this is a mistake, please contact the administrators of this instance.'**
   String get chatSendFailureContentBlockedSelfHosted;
 
-  /// Fluxerbot system message when mature emoji or stickers are blocked.
+  /// echowirebot system message when mature emoji or stickers are blocked.
   ///
   /// In en, this message translates to:
   /// **'Your message could not be delivered because it contains mature emoji or stickers that are not allowed in this context.'**
   String get chatSendFailureNsfwEmojiSticker;
 
-  /// Footer on ephemeral Fluxerbot client system messages.
+  /// Footer on ephemeral echowirebot client system messages.
   ///
   /// In en, this message translates to:
   /// **'Only you can see this message.'**
   String get chatClientSystemOnlyYouCanSee;
 
-  /// Action to remove an ephemeral Fluxerbot client system message locally.
+  /// Action to remove an ephemeral echowirebot client system message locally.
   ///
   /// In en, this message translates to:
   /// **'Dismiss'**
@@ -13884,7 +13905,7 @@ abstract class FluxerLocalizations {
   /// **'Remove icon'**
   String get addGuildImportRemoveIcon;
 
-  /// API error when Fluxer rejects the imported community template payload.
+  /// API error when echowire rejects the imported community template payload.
   ///
   /// In en, this message translates to:
   /// **'The community template data is invalid or malformed.'**
@@ -16650,10 +16671,10 @@ abstract class FluxerLocalizations {
   /// **'Security & login'**
   String get userSettingsNavSecurityLogin;
 
-  /// User settings navigation item for Fluxer Plutonium subscription settings.
+  /// User settings navigation item for echowire Reverb subscription settings.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer Plutonium'**
+  /// **'echowire Reverb'**
   String get userSettingsNavFluxerPlutonium;
 
   /// User settings navigation item for gifts and promo codes.
@@ -16671,7 +16692,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @giftSettingsClaimAccountDescription.
   ///
   /// In en, this message translates to:
-  /// **'Claim your account to redeem or manage Plutonium gift codes.'**
+  /// **'Claim your account to redeem or manage Reverb gift codes.'**
   String get giftSettingsClaimAccountDescription;
 
   /// No description provided for @giftSettingsRedeemTitle.
@@ -16683,7 +16704,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @giftSettingsRedeemDescription.
   ///
   /// In en, this message translates to:
-  /// **'Enter a gift code to redeem Plutonium for your account.'**
+  /// **'Enter a gift code to redeem Reverb for your account.'**
   String get giftSettingsRedeemDescription;
 
   /// No description provided for @giftSettingsRedeemPlaceholder.
@@ -16701,7 +16722,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @giftSettingsRedeemSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Gift redeemed successfully. Enjoy your Plutonium.'**
+  /// **'Gift redeemed successfully. Enjoy your Reverb.'**
   String get giftSettingsRedeemSuccess;
 
   /// No description provided for @giftSettingsPurchasedTitle.
@@ -16713,7 +16734,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @giftSettingsPurchasedDescription.
   ///
   /// In en, this message translates to:
-  /// **'Manage your purchased Plutonium gift codes. Share the gift URL with someone special or redeem it for yourself!'**
+  /// **'Manage your purchased Reverb gift codes. Share the gift URL with someone special or redeem it for yourself!'**
   String get giftSettingsPurchasedDescription;
 
   /// No description provided for @giftSettingsEmptyTitle.
@@ -16725,13 +16746,13 @@ abstract class FluxerLocalizations {
   /// No description provided for @giftSettingsEmptyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Buy a Plutonium gift from the Plutonium tab to share with friends.'**
+  /// **'Buy a Reverb gift from the Reverb tab to share with friends.'**
   String get giftSettingsEmptyDescription;
 
   /// No description provided for @giftSettingsGoToPlutonium.
   ///
   /// In en, this message translates to:
-  /// **'Go to Plutonium'**
+  /// **'Go to Reverb'**
   String get giftSettingsGoToPlutonium;
 
   /// No description provided for @giftSettingsLoadFailedTitle.
@@ -17544,13 +17565,13 @@ abstract class FluxerLocalizations {
   /// No description provided for @premiumScrollPrompt.
   ///
   /// In en, this message translates to:
-  /// **'Scroll down to view all the perks included with Plutonium'**
+  /// **'Scroll down to view all the perks included with Reverb'**
   String get premiumScrollPrompt;
 
   /// No description provided for @premiumFreeVsPlutonium.
   ///
   /// In en, this message translates to:
-  /// **'Free vs Plutonium'**
+  /// **'Free vs Reverb'**
   String get premiumFreeVsPlutonium;
 
   /// No description provided for @premiumFreeColumn.
@@ -17558,6 +17579,18 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Free'**
   String get premiumFreeColumn;
+
+  /// No description provided for @premiumGiftSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift Reverb'**
+  String get premiumGiftSectionTitle;
+
+  /// No description provided for @premiumGiftSectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the Reverb experience with your friends by purchasing a gift subscription.'**
+  String get premiumGiftSectionDescription;
 
   /// No description provided for @premiumGiftBannerOne.
   ///
@@ -17772,7 +17805,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @premiumCompletePaymentBody.
   ///
   /// In en, this message translates to:
-  /// **'You are now navigating to Stripe to complete the payment. Return to Fluxer once you\'ve completed it.'**
+  /// **'You are now navigating to Stripe to complete the payment. Return to echowire once you\'ve completed it.'**
   String get premiumCompletePaymentBody;
 
   /// No description provided for @premiumChoosePaymentMethodTitle.
@@ -17844,7 +17877,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @premiumExistingSubscriptionBody.
   ///
   /// In en, this message translates to:
-  /// **'We found an existing Fluxer Plutonium subscription for this account. Manage it in the secure billing portal to update payment details or check renewal status. If you just paid, wait a minute and reopen this page.'**
+  /// **'We found an existing Reverb subscription for this account. Manage it in the secure billing portal to update payment details or check renewal status. If you just paid, wait a minute and reopen this page.'**
   String get premiumExistingSubscriptionBody;
 
   /// No description provided for @premiumPurchasesDisabledTitle.
@@ -17868,13 +17901,13 @@ abstract class FluxerLocalizations {
   /// No description provided for @premiumClaimAccountToPurchase.
   ///
   /// In en, this message translates to:
-  /// **'Claim your account to purchase Fluxer Plutonium.'**
+  /// **'Claim your account to purchase Reverb.'**
   String get premiumClaimAccountToPurchase;
 
   /// No description provided for @premiumVerifyEmailToPurchase.
   ///
   /// In en, this message translates to:
-  /// **'You need to verify your email before you can purchase Fluxer Plutonium.'**
+  /// **'You need to verify your email before you can purchase Reverb.'**
   String get premiumVerifyEmailToPurchase;
 
   /// No description provided for @premiumPerkCommunities.
@@ -17954,6 +17987,12 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Your subscription'**
   String get storePlutoniumManageHeading;
+
+  /// No description provided for @storePlutoniumCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare Free and Reverb'**
+  String get storePlutoniumCompareTitle;
 
   /// No description provided for @storePlutoniumCompareProfile.
   ///
@@ -18045,6 +18084,12 @@ abstract class FluxerLocalizations {
   /// **'Learn more about Visionary.'**
   String get storePlutoniumLearnVisionary;
 
+  /// No description provided for @storePlutoniumDonatePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Just want to support echowire\'s open source development? '**
+  String get storePlutoniumDonatePrompt;
+
   /// Heading of the summary card in the premium page hero, followed by a short list of perks. productName is the app name.
   ///
   /// In en, this message translates to:
@@ -18132,13 +18177,13 @@ abstract class FluxerLocalizations {
   /// No description provided for @storePlutoniumAlreadySubscribed.
   ///
   /// In en, this message translates to:
-  /// **'You already have a Fluxer Plutonium subscription.'**
+  /// **'You already have an echowire Reverb subscription.'**
   String get storePlutoniumAlreadySubscribed;
 
   /// Shown on the iOS Plutonium page when the App Store subscription on this device belongs to another Fluxer account.
   ///
   /// In en, this message translates to:
-  /// **'The Apple Account on this device already pays for Plutonium on a different Fluxer account.'**
+  /// **'The Apple Account on this device already pays for Plutonium on a different echowire account.'**
   String get storePlutoniumOwnedByOtherAccount;
 
   /// Title of the dialog shown when the App Store confirmed a purchase but the server refused to add Plutonium.
@@ -18156,7 +18201,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @storePlutoniumWaiting.
   ///
   /// In en, this message translates to:
-  /// **'Purchase received. Plutonium will show here once it activates.'**
+  /// **'Purchase received. Reverb will show here once it activates.'**
   String get storePlutoniumWaiting;
 
   /// Status line on the Plutonium page while a purchase waits for approval, for example Ask to Buy.
@@ -18276,13 +18321,13 @@ abstract class FluxerLocalizations {
   /// Quote from the founder of Fluxer on the premium page, shown above his photo and name. Keep Fluxer Platform AB unchanged.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won\'t take any. Fluxer is paid for by the people who use it and choose to support it.'**
+  /// **'echowire is made by echowire, a small independent company in Sweden. We have no venture capital, and we won\'t take any. echowire is paid for by the people who use it and choose to support it.'**
   String get premiumPageAboutCompany;
 
   /// Role shown under the name of the founder of Fluxer, below his quote on the premium page.
   ///
   /// In en, this message translates to:
-  /// **'Creator of Fluxer'**
+  /// **'Creator of echowire'**
   String get premiumPageAboutFounderRole;
 
   /// Link at the end of the premium page section about the company. Opens a help article on the website. productName is the app name and premiumProductName is the paid tier name.
@@ -18777,7 +18822,7 @@ abstract class FluxerLocalizations {
   /// Warning when the input device belongs to external audio software. {processor} is a product name such as NVIDIA Broadcast.
   ///
   /// In en, this message translates to:
-  /// **'Looks like you\'re using {processor}. Stacking Fluxer\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.'**
+  /// **'Looks like you\'re using {processor}. Stacking echowire\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.'**
   String audioAndVideoExternalProcessorWarning(String processor);
 
   /// Button that switches voice processing to the direct input profile.
@@ -19590,13 +19635,13 @@ abstract class FluxerLocalizations {
   /// Accessibility label for the row that opens the system prompt to lift battery restrictions.
   ///
   /// In en, this message translates to:
-  /// **'Background delivery restricted. Allow Fluxer to run in the background so notifications arrive on time'**
+  /// **'Background delivery restricted. Allow echowire to run in the background so notifications arrive on time'**
   String get notificationsPushDeliveryBackgroundAllowAccessibility;
 
   /// Label for Fluxer Push relay status on notification settings.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer Push relay'**
+  /// **'echowire push relay'**
   String get notificationsPushDeliveryRelayLabel;
 
   /// Fluxer relay is active for this device.
@@ -19626,13 +19671,13 @@ abstract class FluxerLocalizations {
   /// Notification settings section description explaining why the push relay exists.
   ///
   /// In en, this message translates to:
-  /// **'{pushProvider} only delivers push notifications through their own service, so pushes for this device pass through the Fluxer relay.'**
+  /// **'{pushProvider} only delivers push notifications through their own service, so pushes for this device pass through the echowire relay.'**
   String notificationsPushRelaySectionDescription(String pushProvider);
 
   /// Toggle label for agreeing to the Fluxer push relay on this device.
   ///
   /// In en, this message translates to:
-  /// **'Use the Fluxer push relay'**
+  /// **'Use the echowire push relay'**
   String get notificationsPushRelayConsentLabel;
 
   /// Toggle description explaining that revoking push relay consent unregisters the device.
@@ -19650,7 +19695,7 @@ abstract class FluxerLocalizations {
   /// Subtitle of the push relay consent sheet explaining why the relay exists.
   ///
   /// In en, this message translates to:
-  /// **'{pushProvider} only delivers push notifications through their own service, so pushes for this device pass through the Fluxer relay.'**
+  /// **'{pushProvider} only delivers push notifications through their own service, so pushes for this device pass through the echowire relay.'**
   String pushRelayConsentDescription(String pushProvider);
 
   /// Text before the push relay privacy notice link in the consent sheet.
@@ -19842,7 +19887,7 @@ abstract class FluxerLocalizations {
   /// Body for the confirmation sheet before changing the app icon on Android.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer will restart to apply the new home screen icon.'**
+  /// **'echowire will restart to apply the new home screen icon.'**
   String get appIconAndroidChangeDescription;
 
   /// Confirm button for changing the app icon on Android.
@@ -19926,7 +19971,7 @@ abstract class FluxerLocalizations {
   /// Advanced settings section description for opt-in crash and performance reporting, which is off until the user turns it on. Keep the name Fluxer as is. Fluxer is the company that runs the error tracker.
   ///
   /// In en, this message translates to:
-  /// **'Help Fluxer fix bugs in this app by sharing crash and performance data. This is off by default.'**
+  /// **'Help echowire fix bugs in this app by sharing crash and performance data. This is off by default.'**
   String get advancedCrashReportingSectionDescription;
 
   /// Toggle label for opting into crash and performance reporting.
@@ -19938,7 +19983,7 @@ abstract class FluxerLocalizations {
   /// Toggle description for crash and performance reporting. Reports always go to the error tracker run by Fluxer, the company, never to the instance the user is signed in to. They are tied to a random per-install ID and leave out the account ID, instance names and message content. Keep the name Fluxer as is.
   ///
   /// In en, this message translates to:
-  /// **'Reports go to Fluxer\'s error tracker, even when you\'re signed in to another instance. They\'re linked to a random ID for this install and don\'t include your account ID, instance names or message content.'**
+  /// **'Reports go to echowire\'s error tracker, whichever instance you\'re signed in to. They don\'t include instance names, IDs or message content.'**
   String get advancedCrashReportingDescription;
 
   /// Title of the post-crash opt-in sheet for crash and error reporting.
@@ -19950,13 +19995,13 @@ abstract class FluxerLocalizations {
   /// Subtitle on the post-crash crash reporting opt-in sheet. Keep the name Fluxer as is.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer closed unexpectedly. Sending a crash report helps us find and fix the problem faster.'**
+  /// **'echowire closed unexpectedly. Sharing anonymous crash and error data helps us fix issues faster.'**
   String get observabilityReportingConsentSubtitle;
 
   /// Body copy on the post-crash crash reporting opt-in sheet explaining what is collected.
   ///
   /// In en, this message translates to:
-  /// **'Reports include crash logs, errors, performance data, network request timings and the screens and taps that led up to a problem, linked to a random ID for this install. They never include message content, and they go only to Fluxer\'s own error tracker. You can turn this off at any time.'**
+  /// **'Reports include crash logs, errors, performance data, network request timings and the screens and taps that led up to a problem, linked to a random ID for this install. They never include message content, and they go only to echowire\'s own error tracker. You can turn this off at any time.'**
   String get observabilityReportingConsentBody;
 
   /// Hint on the post-crash crash reporting opt-in sheet for finding the setting later.
@@ -20070,19 +20115,19 @@ abstract class FluxerLocalizations {
   /// No description provided for @advancedSettingShowNekoLabel.
   ///
   /// In en, this message translates to:
-  /// **'Show Neko'**
+  /// **'Show Pickles'**
   String get advancedSettingShowNekoLabel;
 
   /// No description provided for @advancedSettingShowNekoDescription.
   ///
   /// In en, this message translates to:
-  /// **'Neko cat that chases your cursor'**
+  /// **'Pickles, the cat that chases your cursor'**
   String get advancedSettingShowNekoDescription;
 
   /// No description provided for @advancedSettingShowNekoDescriptionTouch.
   ///
   /// In en, this message translates to:
-  /// **'Show Neko on your chat input'**
+  /// **'Show Pickles on your chat input'**
   String get advancedSettingShowNekoDescriptionTouch;
 
   /// No description provided for @advancedSettingMobileSplashZoomAnimationLabel.
@@ -20882,7 +20927,7 @@ abstract class FluxerLocalizations {
   /// User settings navigation item shown on self-hosted instances. It opens the privacy policy of Fluxer, the company that makes the app, which still receives push relay traffic and opt-in crash reports. Keep the name Fluxer as is.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer app privacy policy'**
+  /// **'echowire app privacy policy'**
   String get userSettingsNavFluxerAppPrivacyPolicy;
 
   /// Title of the user settings sheet on phones.
@@ -21367,28 +21412,28 @@ abstract class FluxerLocalizations {
   /// Placeholder for the instance URL input.
   ///
   /// In en, this message translates to:
-  /// **'fluxer.com'**
+  /// **'echowire.org'**
   String get instanceUrlPlaceholder;
 
   /// Helper text explaining official vs self-hosted instance URLs.
   ///
   /// In en, this message translates to:
-  /// **'Use fluxer.com for the official instance, or the exact URL of a self-hosted instance.'**
+  /// **'Use echowire.org for the official instance, or the exact URL of a self-hosted instance.'**
   String get instanceUrlHelper;
 
-  /// Tooltip for the button that resets the instance URL to the official Fluxer instance.
+  /// Tooltip for the button that resets the instance URL to the official echowire instance.
   ///
   /// In en, this message translates to:
-  /// **'Reset to Fluxer'**
+  /// **'Reset to echowire'**
   String get resetToDefaultInstance;
 
-  /// Button label to connect to a custom Fluxer instance.
+  /// Button label to connect to a custom echowire instance.
   ///
   /// In en, this message translates to:
   /// **'Connect'**
   String get instanceConnect;
 
-  /// Status text while discovering a custom Fluxer instance.
+  /// Status text while discovering a custom echowire instance.
   ///
   /// In en, this message translates to:
   /// **'Connecting…'**
@@ -21415,19 +21460,19 @@ abstract class FluxerLocalizations {
   /// Error when the instance api_code_version is below what this client requires.
   ///
   /// In en, this message translates to:
-  /// **'This instance is out of date for this app. Ask whoever runs {domain} to update Fluxer.'**
+  /// **'This instance is out of date for this app. Ask whoever runs {domain} to update echowire.'**
   String instanceOutdatedForClient(String domain);
 
   /// Error when the instance speaks a protocol generation this client does not support.
   ///
   /// In en, this message translates to:
-  /// **'{domain} runs a newer version of Fluxer than this app. Update the app, then try again.'**
+  /// **'{domain} runs a newer version of echowire than this app. Update the app, then try again.'**
   String instanceRequiresNewerClient(String domain);
 
   /// Error when adding an instance whose address uses http on the public internet. domain is the instance address.
   ///
   /// In en, this message translates to:
-  /// **'{domain} doesn\'t use a secure connection (https). Fluxer connects over http only to instances on your local network.'**
+  /// **'{domain} doesn\'t use a secure connection (https). echowire connects over http only to instances on your local network.'**
   String instanceInsecureConnection(String domain);
 
   /// Title on the full-screen instance compatibility blocker.
@@ -21478,7 +21523,7 @@ abstract class FluxerLocalizations {
   /// **'Connect to instance'**
   String get instanceSheetTitle;
 
-  /// Link to change the connected Fluxer instance.
+  /// Link to change the connected echowire instance.
   ///
   /// In en, this message translates to:
   /// **'Change'**
@@ -22531,7 +22576,7 @@ abstract class FluxerLocalizations {
   /// Guild tooltip when the community is staff-only.
   ///
   /// In en, this message translates to:
-  /// **'Only accessible to {productName} staff'**
+  /// **'Only accessible to echowire staff'**
   String guildNavbarStaffOnlyAccessible(String productName);
 
   /// Guild tooltip when invites are disabled.
@@ -27672,7 +27717,7 @@ abstract class FluxerLocalizations {
   /// Siri/Shortcuts result when the user is logged out.
   ///
   /// In en, this message translates to:
-  /// **'Open Fluxer and sign in first.'**
+  /// **'Open echowire and sign in first.'**
   String get assistantNeedsLogin;
 
   /// Siri/Shortcuts result when mute or leave runs with no live call.
@@ -27684,7 +27729,7 @@ abstract class FluxerLocalizations {
   /// Siri/Shortcuts result when a friend, channel, or community cannot be resolved.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer could not find that.'**
+  /// **'echowire could not find that.'**
   String get assistantNotFound;
 
   /// Siri/Shortcuts result when DM actions are blocked by instance config.
@@ -27696,7 +27741,7 @@ abstract class FluxerLocalizations {
   /// Siri/Shortcuts fallback when an assistant command fails.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer could not complete that.'**
+  /// **'echowire could not complete that.'**
   String get assistantFailed;
 
   /// No description provided for @assistantOkMuted.
@@ -27738,7 +27783,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @assistantOkOpened.
   ///
   /// In en, this message translates to:
-  /// **'Opening Fluxer.'**
+  /// **'Opening echowire.'**
   String get assistantOkOpened;
 
   /// No description provided for @assistantOkMessageSent.
@@ -29952,7 +29997,7 @@ abstract class FluxerLocalizations {
   /// App lock: appLockSettingDescription
   ///
   /// In en, this message translates to:
-  /// **'Fluxer asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.'**
+  /// **'echowire asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.'**
   String get appLockSettingDescription;
 
   /// App lock: appLockTimeoutLabel
@@ -30012,7 +30057,7 @@ abstract class FluxerLocalizations {
   /// App lock: appLockTurnOffConfirmBody
   ///
   /// In en, this message translates to:
-  /// **'Fluxer will open without asking for your PIN.'**
+  /// **'echowire will open without asking for your PIN.'**
   String get appLockTurnOffConfirmBody;
 
   /// App lock: appLockEnterCurrentPinTitle
@@ -30060,7 +30105,7 @@ abstract class FluxerLocalizations {
   /// App lock: appLockUnlockTitle
   ///
   /// In en, this message translates to:
-  /// **'Unlock Fluxer'**
+  /// **'Unlock echowire'**
   String get appLockUnlockTitle;
 
   /// App lock: appLockUnlockSubtitlePin
@@ -30102,7 +30147,7 @@ abstract class FluxerLocalizations {
   /// App lock: appLockBiometricReason
   ///
   /// In en, this message translates to:
-  /// **'Unlock Fluxer'**
+  /// **'Unlock echowire'**
   String get appLockBiometricReason;
 
   /// App lock: appLockPinFieldLabel
@@ -30180,7 +30225,7 @@ abstract class FluxerLocalizations {
   /// App lock: appLockRowDescription
   ///
   /// In en, this message translates to:
-  /// **'Require a PIN to open Fluxer'**
+  /// **'Require a PIN to open echowire'**
   String get appLockRowDescription;
 
   /// App lock: settings row description while app lock is on
@@ -30192,13 +30237,13 @@ abstract class FluxerLocalizations {
   /// App lock: settings row description while app lock is on with no delay
   ///
   /// In en, this message translates to:
-  /// **'On. Locks as soon as you leave Fluxer.'**
+  /// **'On. Locks as soon as you leave echowire.'**
   String get appLockRowDescriptionEnabledImmediately;
 
   /// App lock: appLockRowDescriptionWithBiometric
   ///
   /// In en, this message translates to:
-  /// **'Require a PIN or {method} to open Fluxer'**
+  /// **'Require a PIN or {method} to open echowire'**
   String appLockRowDescriptionWithBiometric(String method);
 
   /// App lock: appLockBiometricSwitchHint
@@ -31356,7 +31401,7 @@ abstract class FluxerLocalizations {
   /// Description under the yearly Operators list toggle.
   ///
   /// In en, this message translates to:
-  /// **'Each yearly list goes into the notes of a Fluxer release and a file in its source code. Earlier versions and copies others made can\'t be recalled.'**
+  /// **'Each yearly list goes into the notes of an echowire release and a file in its source code. Earlier versions and copies others made can\'t be recalled.'**
   String get operatorPassWallReleaseListDescription;
 
   /// Operator Pass settings section for the Fluxer Labs community.
@@ -31400,6 +31445,84 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t update your Operator Pass settings.'**
   String get operatorPassUpdateFailed;
+
+  /// No description provided for @advancedPerformanceReportingSectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve echowire by sharing anonymous crash and performance data.'**
+  String get advancedPerformanceReportingSectionDescription;
+
+  /// No description provided for @advancedPerformanceReportingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'All reported data is anonymous and is sent only to echowire\'s own monitoring service — no third-party providers are used.'**
+  String get advancedPerformanceReportingDescription;
+
+  /// Title for the captcha verification modal.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify you\'re human'**
+  String get captchaTitle;
+
+  /// Explanatory text in the captcha modal body.
+  ///
+  /// In en, this message translates to:
+  /// **'We need to make sure you\'re not a bot. Please complete the verification below.'**
+  String get captchaDescription;
+
+  /// Link to switch from Turnstile to hCaptcha provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Having issues? Try hCaptcha instead'**
+  String get captchaSwitchToHcaptcha;
+
+  /// Link to switch from hCaptcha to Turnstile provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Turnstile instead'**
+  String get captchaSwitchToTurnstile;
+
+  /// Captcha required for phone verification.
+  ///
+  /// In en, this message translates to:
+  /// **'A browser check is required before phone verification. Try again from the sign-in page or contact support.'**
+  String get phoneCaptchaRequired;
+
+  /// Settings search keyword for the Pickles cat sprite setting.
+  ///
+  /// In en, this message translates to:
+  /// **'cat'**
+  String get advancedSettingShowNekoKeywordCat;
+
+  /// Settings search keyword: the former name of Pickles, the cat sprite, kept so the old name still finds the setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Neko'**
+  String get advancedSettingShowNekoKeywordNeko;
+
+  /// Button that opens the picker for adding someone to a thread.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get threadsAddMember;
+
+  /// Label of the search field in the thread add member picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Search members'**
+  String get threadsAddMemberSearchLabel;
+
+  /// Shown when the thread add member search finds nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No members match that search.'**
+  String get threadsAddMemberNoResults;
+
+  /// Toast confirming someone was added to a thread.
+  ///
+  /// In en, this message translates to:
+  /// **'Member added'**
+  String get threadsMemberAddedToast;
 
   /// Name of the macOS Microphone permission. Use the name macOS shows under System Settings, Privacy & Security in this language.
   ///
@@ -33429,7 +33552,7 @@ abstract class FluxerLocalizations {
   /// Error shown when the gateway does not support stage channels yet.
   ///
   /// In en, this message translates to:
-  /// **'This stage can\'t be joined from this connection yet. Restart Fluxer and try again.'**
+  /// **'This stage can\'t be joined from this connection yet. Restart echowire and try again.'**
   String get stageJoinClientUnsupported;
 
   /// Channel type label for a stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
@@ -37315,13 +37438,13 @@ abstract class FluxerLocalizations {
   /// Error when the folder for copies of favorites is gone, for example an unplugged drive.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer can\'t find the folder. Reconnect the drive or choose another folder.'**
+  /// **'echowire can\'t find the folder. Reconnect the drive or choose another folder.'**
   String get favoriteItemsCopiesMissingFolder;
 
   /// Error when the folder for copies of favorites cannot be written to.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer isn\'t allowed to write to this folder. Choose another folder or change its permissions.'**
+  /// **'echowire isn\'t allowed to write to this folder. Choose another folder or change its permissions.'**
   String get favoriteItemsCopiesNoPermission;
 
   /// Error when the chosen folder already holds copies for a different account.
@@ -37387,7 +37510,7 @@ abstract class FluxerLocalizations {
   /// Description of the switch that keeps copies of favorites on this phone.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.'**
+  /// **'echowire saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.'**
   String get favoriteItemsKeepCopiesTextPhone;
 
   /// Description of the copies switch on a phone after someone turned copying off.
@@ -37411,7 +37534,7 @@ abstract class FluxerLocalizations {
   /// Error when copies of favorites can't be saved on a phone for another reason.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer couldn\'t save copies on this phone. Try again.'**
+  /// **'echowire couldn\'t save copies on this phone. Try again.'**
   String get favoriteItemsCopiesSaveFailedPhone;
 
   /// Error when a favorite's copy on this phone doesn't match the original file.
@@ -37441,7 +37564,7 @@ abstract class FluxerLocalizations {
   /// Description of the switch that keeps copies of favorites on this computer.
   ///
   /// In en, this message translates to:
-  /// **'Fluxer saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.'**
+  /// **'echowire saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.'**
   String get favoriteItemsKeepCopiesText;
 
   /// Shown under the copies switch while it is off and a folder exists.
@@ -37723,13 +37846,13 @@ abstract class FluxerLocalizations {
   /// Toast when the chosen import file is not a favorites archive.
   ///
   /// In en, this message translates to:
-  /// **'That file can\'t be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt).'**
+  /// **'That file can\'t be read. Choose a echowire favorites archive (.zip) or a list of links (.txt).'**
   String get favoriteItemsImportUnreadable;
 
   /// Toast when the favorites archive has a newer format version.
   ///
   /// In en, this message translates to:
-  /// **'This archive was made by a newer version of Fluxer. Update the app and try again.'**
+  /// **'This archive was made by a newer version of echowire. Update the app and try again.'**
   String get favoriteItemsImportNewer;
 
   /// Toast after someone cancelled an export of favorites.
@@ -37785,6 +37908,24 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Restore'**
   String get favoriteItemsKeywordRestore;
+
+  /// No description provided for @ageRangeUnlockBodyGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Google Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.'**
+  String get ageRangeUnlockBodyGoogle;
+
+  /// No description provided for @storePlutoniumTagFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only pick a tag that nobody else with the same username already has. Usernames aren\'t case sensitive, so Mina#4821 and mina#4821 count as the same. The #0000 tag is reserved for echowire Visionary members.'**
+  String get storePlutoniumTagFootnote;
+
+  /// No description provided for @storePlutoniumHighlightsLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribing funds echowire and unlocks'**
+  String get storePlutoniumHighlightsLead;
 }
 
 class _FluxerLocalizationsDelegate

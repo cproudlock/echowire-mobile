@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "在個別社群中自訂您的橫幅、強調色和個人簡介，需要訂閱 Plutonium。社群暱稱、頭像和代名詞則開放給所有人免費使用。動態頭像需要訂閱 Plutonium。",
+    "perGuildPremiumUpsellText": "在個別社群中自訂您的橫幅、強調色和個人簡介，需要訂閱 Reverb。社群暱稱、頭像和代名詞則開放給所有人免費使用。動態頭像需要訂閱 Reverb。",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

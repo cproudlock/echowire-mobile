@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "يتطلب تخصيص اللافتة ولون التمييز والنبذة الشخصية لكل مجتمع على حدة Plutonium. الأسماء المستعارة والصور الرمزية والضمائر في المجتمعات مجانية للجميع. تتطلب الصور الرمزية المتحركة Plutonium.",
+    "perGuildPremiumUpsellText": "يتطلب تخصيص اللافتة ولون التمييز والنبذة الشخصية لكل مجتمع على حدة Reverb. الأسماء المستعارة والصور الرمزية والضمائر في المجتمعات مجانية للجميع. تتطلب الصور الرمزية المتحركة Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

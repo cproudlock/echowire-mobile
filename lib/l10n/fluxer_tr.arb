@@ -437,7 +437,7 @@
     "@recoverAccountDescription": {
         "description": "Description on the account recovery screen."
     },
-    "recoverAccountNoKit": "Kurtarma kitin yok mu? Şifre sıfırlama bağlantısı için bu Fluxer sunucusunun bir yöneticisine başvur.",
+    "recoverAccountNoKit": "Kurtarma kitin yok mu? Şifre sıfırlama bağlantısı için bu echowire sunucusunun bir yöneticisine başvur.",
     "@recoverAccountNoKit": {
         "description": "Hint under the account recovery form for people without a recovery kit."
     },
@@ -1469,7 +1469,7 @@
     "@emojiCategoryFlags": {
         "description": "Flags category."
     },
-    "emojiPlutoniumUpsellText": "Plutonium ile {communityCount} içinden {emojiCount} kullanabilirsin.",
+    "emojiPlutoniumUpsellText": "Reverb ile {communityCount} içinden {emojiCount} kullanabilirsin.",
     "@emojiPlutoniumUpsellText": {
         "description": "Upsell banner text in emoji picker for non-premium users.",
         "placeholders": {
@@ -1601,11 +1601,11 @@
     "@imageFileTooLarge": {
         "description": "Error when a selected image exceeds the maximum file size."
     },
-    "animatedAvatarsRequirePlutonium": "Hareketli avatarlar Plutonium gerektirir",
+    "animatedAvatarsRequirePlutonium": "Hareketli avatarlar Reverb gerektirir",
     "@animatedAvatarsRequirePlutonium": {
         "description": "Toast shown when non-premium user tries uploading animated avatar."
     },
-    "animatedBannersRequirePlutonium": "Hareketli afişler Plutonium gerektirir",
+    "animatedBannersRequirePlutonium": "Hareketli afişler Reverb gerektirir",
     "@animatedBannersRequirePlutonium": {
         "description": "Toast shown when non-premium user tries uploading animated banner."
     },
@@ -1695,7 +1695,7 @@
     "@customTagIsTemporary": {
         "description": "Title for the temporary tag warning sheet."
     },
-    "customTagTemporaryBodyWithDate": "Özel 4 haneli etiketin yalnızca Plutonium aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi {date} tarihinde dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.",
+    "customTagTemporaryBodyWithDate": "Özel 4 haneli etiketin yalnızca Reverb aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi {date} tarihinde dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.",
     "@customTagTemporaryBodyWithDate": {
         "description": "Warning body when premium subscription has a known expiry date.",
         "placeholders": {
@@ -1704,7 +1704,7 @@
             }
         }
     },
-    "customTagTemporaryBody": "Özel 4 haneli etiketin yalnızca Plutonium aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.",
+    "customTagTemporaryBody": "Özel 4 haneli etiketin yalnızca Reverb aboneliğin aktif olduğu sürece kullanılabilir. Aboneliğinin süresi dolduğunda, 3 günlük ödemesiz dönemin ardından etiketin rastgele atanan bir numaraya geri döner.",
     "@customTagTemporaryBody": {
         "description": "Warning body when premium subscription expiry date is unknown."
     },
@@ -1712,11 +1712,11 @@
     "@iUnderstandContinue": {
         "description": "Button to acknowledge a warning and proceed."
     },
-    "premiumWarningPendingDiscriminator": "Bu kullanıcı adını kaydedersen Plutonium aboneliğin sona erdiğinde özel 4 haneli etiketin rastgele bir sayıya geri döner. Aboneliğin yenilenmezse etiket değişmeden önce 3 günlük ödemesiz dönemin olur.",
+    "premiumWarningPendingDiscriminator": "Bu kullanıcı adını kaydedersen Reverb aboneliğin sona erdiğinde özel 4 haneli etiketin rastgele bir sayıya geri döner. Aboneliğin yenilenmezse etiket değişmeden önce 3 günlük ödemesiz dönemin olur.",
     "@premiumWarningPendingDiscriminator": {
         "description": "Warning shown when premium user is about to change their discriminator."
     },
-    "premiumWarningActiveDiscriminator": "Özel 4 haneli etiketin (#{discriminator}) Plutonium aboneliğin aktif olduğu sürece geçerlidir. Aboneliğin sona ererse ya da yenilenmezse 3 günlük ödemesiz dönemin ardından etiketin rastgele bir sayıya geri döner.",
+    "premiumWarningActiveDiscriminator": "Özel 4 haneli etiketin (#{discriminator}) Reverb aboneliğin aktif olduğu sürece geçerlidir. Aboneliğin sona ererse ya da yenilenmezse 3 günlük ödemesiz dönemin ardından etiketin rastgele bir sayıya geri döner.",
     "@premiumWarningActiveDiscriminator": {
         "description": "Warning shown when premium user already has a custom discriminator.",
         "placeholders": {
@@ -1774,7 +1774,7 @@
     "@changeUsernameAndTagHint": {
         "description": "Hint text below the username buttons."
     },
-    "customTagSubscriptionWarning": "Özel etiketin (#{discriminator}) Plutonium aboneliğine bağlıdır ve abonelik sona ererse rastgele bir etikete geri döner.",
+    "customTagSubscriptionWarning": "Özel etiketin (#{discriminator}) Reverb aboneliğine bağlıdır ve abonelik sona ererse rastgele bir etikete geri döner.",
     "@customTagSubscriptionWarning": {
         "description": "Warning shown when user has a premium discriminator that is not lifetime.",
         "placeholders": {
@@ -1843,7 +1843,7 @@
     "@emojiPickerTitle": {
         "description": "Title for the emoji picker sheet."
     },
-    "plutoniumBadgePrivacyTitle": "Plutonium rozeti gizliliği",
+    "plutoniumBadgePrivacyTitle": "Reverb rozeti gizliliği",
     "@plutoniumBadgePrivacyTitle": {
         "description": "Heading for the premium badge privacy settings section."
     },
@@ -1901,7 +1901,7 @@
     "@hideVisionaryIdDescription": {
         "description": "Description for the toggle to hide the Visionary ID badge."
     },
-    "avatarDescriptionNonPremium": "JPEG, PNG, WebP. Maksimum 10MB. Önerilen: 512×512px. Hareketli avatarlar (GIF) Plutonium gerektirir.",
+    "avatarDescriptionNonPremium": "JPEG, PNG, WebP. Maksimum 10MB. Önerilen: 512×512px. Hareketli avatarlar (GIF) Reverb gerektirir.",
     "@avatarDescriptionNonPremium": {
         "description": "Avatar helper text for non-premium users, mentioning Reverb requirement for animated avatars."
     },
@@ -1909,7 +1909,7 @@
     "@bannerPlutoniumUpsell": {
         "description": "Upsell text shown in place of banner upload for non-premium users."
     },
-    "getPlutonium": "Plutonium al",
+    "getPlutonium": "Reverb al",
     "@getPlutonium": {
         "description": "Button label for the Reverb upsell call-to-action."
     },
@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Afişini, vurgu rengini ve biyografini topluluk bazında özelleştirmek için Plutonium gerekir. Topluluk takma adları, avatarlar ve zamirler herkes için ücretsizdir. Hareketli avatarlar için Plutonium gerekir.",
+    "perGuildPremiumUpsellText": "Afişini, vurgu rengini ve biyografini topluluk bazında özelleştirmek için Reverb gerekir. Topluluk takma adları, avatarlar ve zamirler herkes için ücretsizdir. Hareketli avatarlar için Reverb gerekir.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },
@@ -5215,7 +5215,7 @@
     "@chatSendFailureContentBlocked": {
         "description": "echowirebot system message when message content is blocked by safety systems."
     },
-    "chatSendFailureContentBlockedSelfHosted": "Mesajın güvenlik sistemlerimiz tarafından işaretlendiği için teslim edilemedi. Bunun bir hata olduğunu düşünüyorsan lütfen bu Fluxer sunucusunun yöneticileriyle iletişime geç.",
+    "chatSendFailureContentBlockedSelfHosted": "Mesajın güvenlik sistemlerimiz tarafından işaretlendiği için teslim edilemedi. Bunun bir hata olduğunu düşünüyorsan lütfen bu echowire sunucusunun yöneticileriyle iletişime geç.",
     "@chatSendFailureContentBlockedSelfHosted": {
         "description": "Fluxerbot system message on a self-hosted instance when message content is blocked by safety systems. Names no support mailbox."
     },
@@ -8546,7 +8546,7 @@
             }
         }
     },
-    "addGuildCreateSingleCommunityBlocked": "Bu Fluxer sunucusu tek bir topluluktan oluşuyor. Bu nedenle başka topluluk oluşturulamaz.",
+    "addGuildCreateSingleCommunityBlocked": "Bu echowire sunucusu tek bir topluluktan oluşuyor. Bu nedenle başka topluluk oluşturulamaz.",
     "@addGuildCreateSingleCommunityBlocked": {
         "description": "Error when creation is blocked because the instance only allows one community."
     },
@@ -11808,7 +11808,7 @@
     "@giftVisionaryCannotRedeemTitle": {
         "description": "Error modal title when a Visionary user cannot redeem Reverb."
     },
-    "giftVisionaryCannotRedeemMessage": "Visionary hesapları Plutonium hediyelerini kullanamaz. Bunun yerine bağlantıyı kopyalayıp bir arkadaşınla paylaş.",
+    "giftVisionaryCannotRedeemMessage": "Visionary hesapları Reverb hediyelerini kullanamaz. Bunun yerine bağlantıyı kopyalayıp bir arkadaşınla paylaş.",
     "@giftVisionaryCannotRedeemMessage": {
         "description": "Error modal body when a Visionary user cannot redeem Reverb."
     },
@@ -14188,14 +14188,14 @@
         "description": "Empty state shown when user settings search has no matches."
     },
     "giftSettingsClaimAccountTitle": "Hesabını sahiplen",
-    "giftSettingsClaimAccountDescription": "Plutonium hediye kodlarını kullanmak veya yönetmek için hesabını sahiplen.",
+    "giftSettingsClaimAccountDescription": "Reverb hediye kodlarını kullanmak veya yönetmek için hesabını sahiplen.",
     "giftSettingsRedeemTitle": "Hediye kullan",
-    "giftSettingsRedeemDescription": "Plutonium'u hesabında kullanmak için bir hediye kodu gir.",
+    "giftSettingsRedeemDescription": "Reverb'u hesabında kullanmak için bir hediye kodu gir.",
     "giftSettingsRedeemPlaceholder": "Hediye kodunu gir…",
     "giftSettingsRedeemButton": "Kullan",
-    "giftSettingsRedeemSuccess": "Hediye başarıyla kullanıldı. Plutonium'un tadını çıkar.",
+    "giftSettingsRedeemSuccess": "Hediye başarıyla kullanıldı. Reverb'un tadını çıkar.",
     "giftSettingsPurchasedTitle": "Satın alınan hediyeler",
-    "giftSettingsPurchasedDescription": "Satın aldığın Plutonium hediye kodlarını yönet. Hediye URL'sini özel biriyle paylaş veya kendin kullan!",
+    "giftSettingsPurchasedDescription": "Satın aldığın Reverb hediye kodlarını yönet. Hediye URL'sini özel biriyle paylaş veya kendin kullan!",
     "giftSettingsEmptyTitle": "Henüz hediye yok",
     "giftSettingsEmptyDescription": "Arkadaşlarınla paylaşmak için Reverb sekmesinden bir Reverb hediyesi satın al.",
     "giftSettingsGoToPlutonium": "Reverb'a git",
@@ -14235,7 +14235,7 @@
     "premiumMonthly": "Aylık",
     "premiumYearly": "Yıllık",
     "premiumBuyGift": "Hediye al",
-    "premiumScrollPrompt": "Plutonium'un sunduğu tüm avantajları görmek için aşağı kaydır",
+    "premiumScrollPrompt": "Reverb'un sunduğu tüm avantajları görmek için aşağı kaydır",
     "premiumFreeVsPlutonium": "Ücretsiz ve Reverb",
     "premiumFreeColumn": "Ücretsiz",
     "premiumGiftSectionTitle": "Reverb Hediye Et",
@@ -14291,7 +14291,7 @@
             }
         }
     },
-    "premiumGiftGraceEnded": "Hediye süren sona erdi. Plutonium'u korumak için abone ol.",
+    "premiumGiftGraceEnded": "Hediye süren sona erdi. Reverb'u korumak için abone ol.",
     "@premiumGiftGraceEnded": {
         "description": "Plutonium settings summary line shown during the grace period after gifted Plutonium time runs out."
     },
@@ -14306,7 +14306,7 @@
     "premiumCheckoutStartFailedTitle": "Ödeme başlatılamadı",
     "premiumCheckoutStartFailedBody": "Ödeme başlatılırken bir sorun oluştu. Lütfen birazdan tekrar dene.",
     "premiumPlanUnavailable": "Bu plan kullanılamıyor. Destekle iletişime geç.",
-    "premiumPlanUnavailableSelfHosted": "Bu plan kullanılamıyor. Bu Fluxer sunucusunun yöneticileriyle iletişime geç.",
+    "premiumPlanUnavailableSelfHosted": "Bu plan kullanılamıyor. Bu echowire sunucusunun yöneticileriyle iletişime geç.",
     "@premiumPlanUnavailableSelfHosted": {
         "description": "Error shown on a self-hosted instance when the selected Plutonium plan is not available. Names no support mailbox."
     },
@@ -14320,7 +14320,7 @@
         }
     },
     "premiumCompletePaymentTitle": "Ödemeyi tamamla",
-    "premiumCompletePaymentBody": "Ödemeyi tamamlamak için şimdi Stripe'a yönlendiriliyorsun. Tamamladıktan sonra Fluxer'a geri dön.",
+    "premiumCompletePaymentBody": "Ödemeyi tamamlamak için şimdi Stripe'a yönlendiriliyorsun. Tamamladıktan sonra echowire'a geri dön.",
     "premiumChoosePaymentMethodTitle": "Ödeme yöntemi seç",
     "premiumPixPaymentPromptDescription": "Brezilya'daki bankandan doğrudan yinelenen ödemeleri yetkilendirmek için Pix automático ile öde. Ya da Stripe'ın bir sonraki ekranında kredi kartı girmek için Kart kullan seçeneğini seç.",
     "premiumUsePix": "Pix kullan",
@@ -14332,7 +14332,7 @@
     "premiumAlreadyVisionaryTitle": "Zaten Visionary üyesisin",
     "premiumAlreadyVisionaryBody": "Visionary zaten kalıcı erişim içerir, bu yüzden yinelenen bir aboneliğe gerek yok. Yine de başkalarına hediye alabilirsin.",
     "premiumExistingSubscriptionTitle": "Abonelik zaten mevcut",
-    "premiumExistingSubscriptionBody": "Bu hesap için mevcut bir Fluxer Plutonium aboneliği bulduk. Ödeme ayrıntılarını güncellemek veya yenileme durumunu kontrol etmek için aboneliğini güvenli fatura portalından yönetebilirsin. Ödemeni az önce yaptıysan bir dakika bekleyip bu sayfayı yeniden aç.",
+    "premiumExistingSubscriptionBody": "Bu hesap için mevcut bir echowire Reverb aboneliği bulduk. Ödeme ayrıntılarını güncellemek veya yenileme durumunu kontrol etmek için aboneliğini güvenli fatura portalından yönetebilirsin. Ödemeni az önce yaptıysan bir dakika bekleyip bu sayfayı yeniden aç.",
     "premiumPurchasesDisabledTitle": "Satın alımlar kullanılamıyor",
     "premiumPurchasesDisabledBody": "Bu hesap için satın alımlar devre dışı bırakıldı. Yanlış görünüyorsa {supportEmail} ile iletişime geç.",
     "@premiumPurchasesDisabledBody": {
@@ -14343,11 +14343,11 @@
             }
         }
     },
-    "premiumPurchasesDisabledBodySelfHosted": "Bu hesap için satın alımlar devre dışı bırakıldı. Yanlış görünüyorsa bu Fluxer sunucusunun yöneticileriyle iletişime geç.",
+    "premiumPurchasesDisabledBodySelfHosted": "Bu hesap için satın alımlar devre dışı bırakıldı. Yanlış görünüyorsa bu echowire sunucusunun yöneticileriyle iletişime geç.",
     "@premiumPurchasesDisabledBodySelfHosted": {
         "description": "Shown on a self-hosted instance when purchases are disabled for the account. Names no email address."
     },
-    "premiumClaimAccountToPurchase": "Fluxer Plutonium satın almak için hesabını sahiplen.",
+    "premiumClaimAccountToPurchase": "echowire Reverb satın almak için hesabını sahiplen.",
     "premiumVerifyEmailToPurchase": "Reverb satın almadan önce e-postanı doğrulaman gerekiyor.",
     "premiumPerkCommunities": "Topluluklar",
     "premiumPerkMessageCharacterLimit": "Mesaj karakter sınırı",
@@ -14390,8 +14390,8 @@
     "storePlutoniumHighlightsMore": "Ve daha fazlası",
     "storePlutoniumRenewsThroughPlay": "İptal edene kadar Google Play üzerinden otomatik olarak yenilenir.",
     "storePlutoniumRenewsThroughAppStore": "İptal edene kadar App Store üzerinden otomatik olarak yenilenir.",
-    "storePlutoniumAlreadySubscribed": "Zaten bir Fluxer Plutonium aboneliğin var.",
-    "storePlutoniumWaiting": "Satın alma alındı. Plutonium etkinleştiğinde burada görünecek.",
+    "storePlutoniumAlreadySubscribed": "Zaten bir echowire Reverb aboneliğin var.",
+    "storePlutoniumWaiting": "Satın alma alındı. Reverb etkinleştiğinde burada görünecek.",
     "storePlutoniumVisionaryStatus": "Visionary zaten kalıcı erişim içerdiği için yinelenen bir aboneliğe gerek yok.",
     "userSettingsNavShortcuts": "Kısayollar",
     "@userSettingsNavShortcuts": {
@@ -14651,7 +14651,7 @@
             }
         }
     },
-    "userSettingsJoinFluxerLabs": "Fluxer Labs'a katıl",
+    "userSettingsJoinFluxerLabs": "echowire Labs'a katıl",
     "@userSettingsJoinFluxerLabs": {
         "description": "User settings What's New action to join the Fluxer Labs community."
     },
@@ -15493,7 +15493,7 @@
     "@homeQuickActionDms": {
         "description": "Home screen quick action that opens Direct Messages."
     },
-    "assistantNeedsLogin": "Önce Fluxer'ı aç ve giriş yap.",
+    "assistantNeedsLogin": "Önce echowire'ı aç ve giriş yap.",
     "@assistantNeedsLogin": {
         "description": "Siri/Shortcuts result when the user is logged out."
     },
@@ -17195,7 +17195,7 @@
     "@errorContentBlockedMessage": {
         "description": "Body of the content blocked dialog on the official instance."
     },
-    "errorContentBlockedSelfHostedMessage": "İşlemin güvenlik sistemlerimiz tarafından işaretlendiği için tamamlanamadı. Bunun bir hata olduğunu düşünüyorsan lütfen bu Fluxer sunucusunun yöneticileriyle iletişime geç.",
+    "errorContentBlockedSelfHostedMessage": "İşlemin güvenlik sistemlerimiz tarafından işaretlendiği için tamamlanamadı. Bunun bir hata olduğunu düşünüyorsan lütfen bu echowire sunucusunun yöneticileriyle iletişime geç.",
     "@errorContentBlockedSelfHostedMessage": {
         "description": "Body of the content blocked dialog on a self-hosted instance."
     },
@@ -17944,11 +17944,11 @@
     "@appIconOptionGreyscaleBrutalist": {
         "description": "App icon option for the greyscale brutalist alternate icon."
     },
-    "advancedCrashReportingSectionDescription": "Çökme ve performans verilerini paylaşarak Fluxer'ın bu uygulamadaki hataları düzeltmesine yardımcı ol. Bu ayar varsayılan olarak kapalıdır.",
+    "advancedCrashReportingSectionDescription": "Çökme ve performans verilerini paylaşarak echowire'ın bu uygulamadaki hataları düzeltmesine yardımcı ol. Bu ayar varsayılan olarak kapalıdır.",
     "@advancedCrashReportingSectionDescription": {
         "description": "Advanced settings section description for opt-in crash and performance reporting, which is off until the user turns it on. Keep the name Fluxer as is. Fluxer is the company that runs the error tracker."
     },
-    "advancedCrashReportingDescription": "Raporlar, başka bir sunucuya giriş yapmış olsan bile Fluxer'ın hata izleyicisine gider. Bu yüklemeye ait rastgele bir kimlikle ilişkilendirilir ve hesap kimliğini, sunucu adlarını veya mesaj içeriğini içermez.",
+    "advancedCrashReportingDescription": "Raporlar, başka bir sunucuya giriş yapmış olsan bile echowire'ın hata izleyicisine gider. Bu yüklemeye ait rastgele bir kimlikle ilişkilendirilir ve hesap kimliğini, sunucu adlarını veya mesaj içeriğini içermez.",
     "@advancedCrashReportingDescription": {
         "description": "Toggle description for crash and performance reporting. Reports always go to the error tracker run by Fluxer, the company, never to the instance the user is signed in to, and leave out instance names, IDs and message content. Keep the name Fluxer as is."
     },
@@ -17978,7 +17978,7 @@
     "@instanceInvalidDiscoveryResponse": {
         "description": "Error when the instance discovery document cannot be parsed."
     },
-    "instanceOutdatedForClient": "Bu sunucudaki Fluxer sürümü bu uygulama için çok eski. {domain} yöneticisinden Fluxer'ı güncellemesini iste.",
+    "instanceOutdatedForClient": "Bu sunucudaki echowire sürümü bu uygulama için çok eski. {domain} yöneticisinden echowire'ı güncellemesini iste.",
     "@instanceOutdatedForClient": {
         "description": "Error when the instance api_code_version is below what this client requires.",
         "placeholders": {
@@ -17987,7 +17987,7 @@
             }
         }
     },
-    "instanceRequiresNewerClient": "{domain}, bu uygulamadan daha yeni bir Fluxer sürümü çalıştırıyor. Uygulamayı güncelleyip tekrar dene.",
+    "instanceRequiresNewerClient": "{domain}, bu uygulamadan daha yeni bir echowire sürümü çalıştırıyor. Uygulamayı güncelleyip tekrar dene.",
     "@instanceRequiresNewerClient": {
         "description": "Error when the instance speaks a protocol generation this client does not support.",
         "placeholders": {
@@ -18671,7 +18671,7 @@
     "@animatedImageUseStatic": {
         "description": "Body of the dialog shown when an animated image can't be used on this account."
     },
-    "gatewayOfflineToast": "Çevrimdışısın. Fluxer, tekrar çevrimiçi olduğunda yeniden bağlanır.",
+    "gatewayOfflineToast": "Çevrimdışısın. echowire, tekrar çevrimiçi olduğunda yeniden bağlanır.",
     "@gatewayOfflineToast": {
         "description": "Banner shown instead of the reconnecting message when the device has no network connection. The app keeps showing cached content and reconnects on its own."
     },
@@ -18857,7 +18857,7 @@
     "@registerDateOfBirthNotSet": {
         "description": "VoiceOver value of the date of birth field before a date is chosen."
     },
-    "registerConsentBuiltInRules": "Bu Fluxer sunucusunun uygunsuz içeriğe ve kötü niyetli kullanıcılara hiç tolerans göstermediğini ve yöneticilerinin bu kuralları ihlal eden içerikleri ve hesapları kaldırabileceğini kabul ediyorum.",
+    "registerConsentBuiltInRules": "Bu echowire sunucusunun uygunsuz içeriğe ve kötü niyetli kullanıcılara hiç tolerans göstermediğini ve yöneticilerinin bu kuralları ihlal eden içerikleri ve hesapları kaldırabileceğini kabul ediyorum.",
     "@registerConsentBuiltInRules": {
         "description": "Sign-up consent checkbox text on an instance that has no terms or privacy policy links."
     },
@@ -18893,7 +18893,7 @@
     "@stickerPickerNoResultsBody": {
         "description": "Body shown in the sticker picker when the search matches nothing."
     },
-    "stickerPlutoniumUpsellText": "Plutonium ile {communityCount} içinden {stickerCount} kullanabilirsin.",
+    "stickerPlutoniumUpsellText": "Reverb ile {communityCount} içinden {stickerCount} kullanabilirsin.",
     "@stickerPlutoniumUpsellText": {
         "description": "Upsell banner text in the sticker picker for users without Plutonium. {stickerCount} is a sticker count label and {communityCount} is a community count label.",
         "placeholders": {
@@ -19095,11 +19095,11 @@
     "@dangerZoneDeleteNowConfirmBody": {
         "description": "Body of the confirmation sheet after tapping \"Delete now\"."
     },
-    "dangerZoneDeleteAppStoreBilling": "Plutonium aboneliğin Apple tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce App Store'da iptal et.",
+    "dangerZoneDeleteAppStoreBilling": "Reverb aboneliğin Apple tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce App Store'da iptal et.",
     "@dangerZoneDeleteAppStoreBilling": {
         "description": "Notice in the delete account sheet when the Plutonium subscription was bought in the App Store."
     },
-    "dangerZoneDeleteGooglePlayBilling": "Plutonium aboneliğin Google Play tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce Google Play'de iptal et.",
+    "dangerZoneDeleteGooglePlayBilling": "Reverb aboneliğin Google Play tarafından faturalandırılıyor. Hesabını silmek aboneliği iptal etmez, bu yüzden önce Google Play'de iptal et.",
     "@dangerZoneDeleteGooglePlayBilling": {
         "description": "Notice in the delete account sheet when the Plutonium subscription was bought in Google Play."
     },
@@ -19123,7 +19123,7 @@
     "@matureMediaMinorLockedLabel": {
         "description": "Shown on blurred sensitive media when the account belongs to a minor, in place of the reveal button."
     },
-    "matureContentAppLockedBody": "iPhone ve iPad'de 18+ içerik kapalı. 18+ olarak işaretlenmiş toplulukları ve kanalları burada görüntülemek için Fluxer'ı web'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad'de 18+ içeriğe izin ver” seçeneğini aç.",
+    "matureContentAppLockedBody": "iPhone ve iPad'de 18+ içerik kapalı. 18+ olarak işaretlenmiş toplulukları ve kanalları burada görüntülemek için echowire'ı web'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad'de 18+ içeriğe izin ver” seçeneğini aç.",
     "@matureContentAppLockedBody": {
         "description": "Body of the gate shown in place of an 18+ community or channel in the iOS app when the account has not allowed 18+ content on the web. The quoted labels must match the web app's Privacy tab and switch."
     },
@@ -19135,11 +19135,11 @@
     "@ageRangeUnderMinimumTitle": {
         "description": "Title of the full-screen page shown on iPhone and iPad when the age range shared by the Apple Account is under 13."
     },
-    "ageRangeUnderMinimumBody": "Apple Hesabının paylaştığı yaş aralığı 13'ün altında. Fluxer yalnızca 13 yaş ve üzerindeki kişiler içindir.",
+    "ageRangeUnderMinimumBody": "Apple Hesabının paylaştığı yaş aralığı 13'ün altında. echowire yalnızca 13 yaş ve üzerindeki kişiler içindir.",
     "@ageRangeUnderMinimumBody": {
         "description": "Body of the full-screen page shown on iPhone and iPad when the age range shared by the Apple Account is under 13."
     },
-    "sensitiveContentAppLockedHint": "Burada “Göster” seçeneğini seçmek için Fluxer'ı web'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad'de 18+ içeriğe izin ver” seçeneğini aç.",
+    "sensitiveContentAppLockedHint": "Burada “Göster” seçeneğini seçmek için echowire'ı web'de veya masaüstünde aç, ayarlarında “Gizlilik” bölümüne git ve “iPhone ve iPad'de 18+ içeriğe izin ver” seçeneğini aç.",
     "@sensitiveContentAppLockedHint": {
         "description": "Hint under the sensitive content settings in the iOS app when the account has not allowed 18+ content on the web. The quoted labels must match the web app's labels."
     },
@@ -19273,7 +19273,7 @@
     "@reportFlowSelectedCommunity": {
         "description": "Report sheet heading above the card of the community being reported."
     },
-    "reportFlowThankYouBodySelfHosted": "Bu Fluxer sunucusunun yöneticileri raporunu inceleyecek. Raporun senden geldiğini belli etmeyeceğiz.",
+    "reportFlowThankYouBodySelfHosted": "Bu echowire sunucusunun yöneticileri raporunu inceleyecek. Raporun senden geldiğini belli etmeyeceğiz.",
     "@reportFlowThankYouBodySelfHosted": {
         "description": "Report sheet thank-you text on a self-hosted instance, where the instance administrators review reports."
     },
@@ -19341,11 +19341,11 @@
     "@storePlutoniumAppleEula": {
         "description": "Link under the iOS Plutonium buttons to Apple's standard end user licence agreement."
     },
-    "storePlutoniumRestoreDone": "Plutonium aboneliğin geri yüklendi.",
+    "storePlutoniumRestoreDone": "Reverb aboneliğin geri yüklendi.",
     "@storePlutoniumRestoreDone": {
         "description": "Toast after \"Restore purchases\" on the iOS Plutonium page found and restored a subscription."
     },
-    "storePlutoniumRestoreNothing": "Bu Apple Hesabı için geri yüklenecek bir Plutonium aboneliği yok.",
+    "storePlutoniumRestoreNothing": "Bu Apple Hesabı için geri yüklenecek bir Reverb aboneliği yok.",
     "@storePlutoniumRestoreNothing": {
         "description": "Toast after \"Restore purchases\" on the iOS Plutonium page found nothing to restore."
     },
@@ -19353,7 +19353,7 @@
     "@storePlutoniumRestoreFailed": {
         "description": "Toast when \"Restore purchases\" on the iOS Plutonium page failed."
     },
-    "storePlutoniumOwnedByOtherAccount": "Bu cihazdaki Apple Hesabı, farklı bir Fluxer hesabı için zaten Plutonium ödemesi yapıyor.",
+    "storePlutoniumOwnedByOtherAccount": "Bu cihazdaki Apple Hesabı, farklı bir echowire hesabı için zaten Reverb ödemesi yapıyor.",
     "@storePlutoniumOwnedByOtherAccount": {
         "description": "Shown on the iOS Plutonium page when the App Store subscription on this device belongs to another Fluxer account."
     },
@@ -19361,15 +19361,15 @@
     "@storePlutoniumClaimFailedTitle": {
         "description": "Title of the dialog shown when the App Store confirmed a purchase but the server refused to add Plutonium."
     },
-    "storePlutoniumClaimFailedBody": "App Store satın alımını onayladı ancak Plutonium bu hesaba eklenemedi. Tekrar denemek için “Satın alımları geri yükle” seçeneğine dokun veya sorun devam ederse destek ekibiyle iletişime geç.",
+    "storePlutoniumClaimFailedBody": "App Store satın alımını onayladı ancak Reverb bu hesaba eklenemedi. Tekrar denemek için “Satın alımları geri yükle” seçeneğine dokun veya sorun devam ederse destek ekibiyle iletişime geç.",
     "@storePlutoniumClaimFailedBody": {
         "description": "Body of the dialog shown when the App Store confirmed a purchase but the server refused to add Plutonium."
     },
-    "storePlutoniumApprovalPending": "Satın alımın onay bekliyor. Onaylandığında Plutonium hesabına eklenir.",
+    "storePlutoniumApprovalPending": "Satın alımın onay bekliyor. Onaylandığında Reverb hesabına eklenir.",
     "@storePlutoniumApprovalPending": {
         "description": "Status line on the Plutonium page while a purchase waits for approval, for example Ask to Buy."
     },
-    "storePlutoniumLoadFailed": "Plutonium planları yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+    "storePlutoniumLoadFailed": "Reverb planları yüklenemedi. Bağlantını kontrol edip tekrar dene.",
     "@storePlutoniumLoadFailed": {
         "description": "Message on the Plutonium page when the plans failed to load."
     },
@@ -19381,7 +19381,7 @@
     "@observabilityReportingConsentSubtitle": {
         "description": "Subtitle on the post-crash crash reporting opt-in sheet. Keep the name Fluxer as is."
     },
-    "observabilityReportingConsentBody": "Raporlar; çökme günlüklerini, hataları, performans verilerini, ağ isteği sürelerini ve bir soruna yol açan ekranlarla dokunuşları içerir ve bu yükleme için rastgele bir kimliğe bağlanır. Raporlar hiçbir zaman mesaj içeriği içermez ve yalnızca Fluxer'ın kendi hata izleyicisine gider. Bunu istediğin zaman kapatabilirsin.",
+    "observabilityReportingConsentBody": "Raporlar; çökme günlüklerini, hataları, performans verilerini, ağ isteği sürelerini ve bir soruna yol açan ekranlarla dokunuşları içerir ve bu yükleme için rastgele bir kimliğe bağlanır. Raporlar hiçbir zaman mesaj içeriği içermez ve yalnızca echowire'ın kendi hata izleyicisine gider. Bunu istediğin zaman kapatabilirsin.",
     "@observabilityReportingConsentBody": {
         "description": "Body copy on the post-crash crash reporting opt-in sheet explaining what is collected."
     },
@@ -19432,7 +19432,7 @@
     "@userSettingsNavHelp": {
         "description": "User settings navigation item that opens the help center on the official instance."
     },
-    "instanceInsecureConnection": "{domain} güvenli bağlantı (https) kullanmıyor. Fluxer, yalnızca yerel ağındaki sunuculara http üzerinden bağlanır.",
+    "instanceInsecureConnection": "{domain} güvenli bağlantı (https) kullanmıyor. echowire, yalnızca yerel ağındaki sunuculara http üzerinden bağlanır.",
     "@instanceInsecureConnection": {
         "description": "Error when adding an instance whose address uses http on the public internet. domain is the instance address.",
         "placeholders": {
@@ -20157,7 +20157,7 @@
     "@voiceAudioProcessingCustomNoSuppression": {
         "description": "Tooltip in the voice status for the custom profile without noise suppression."
     },
-    "audioAndVideoExternalProcessorWarning": "Görünüşe göre {processor} kullanıyorsun. Üzerine Fluxer'ın ses işlemesini de eklemek sesin dalgalanmasına veya bozulmasına neden olabilir. Doğrudan giriş, sesini hiç değiştirmeden aktarır.",
+    "audioAndVideoExternalProcessorWarning": "Görünüşe göre {processor} kullanıyorsun. Üzerine echowire'ın ses işlemesini de eklemek sesin dalgalanmasına veya bozulmasına neden olabilir. Doğrudan giriş, sesini hiç değiştirmeden aktarır.",
     "@audioAndVideoExternalProcessorWarning": {
         "description": "Warning when the input device belongs to external audio software. {processor} is a product name such as NVIDIA Broadcast.",
         "placeholders": {
@@ -20513,7 +20513,7 @@
     "@appLockConfigure": {
         "description": "App lock: appLockConfigure"
     },
-    "appLockSettingDescription": "Fluxer, seçtiğin süre boyunca arka planda kaldıktan sonra PIN kodunu sorar. Uygulama kilidi, bu cihazdaki her hesap için geçerlidir.",
+    "appLockSettingDescription": "echowire, seçtiğin süre boyunca arka planda kaldıktan sonra PIN kodunu sorar. Uygulama kilidi, bu cihazdaki her hesap için geçerlidir.",
     "@appLockSettingDescription": {
         "description": "App lock: appLockSettingDescription"
     },
@@ -20739,7 +20739,7 @@
             }
         }
     },
-    "instanceUnavailableBody": "Fluxer yeniden bağlanmayı denemeye devam ediyor. Bu sırada başka bir sunucudaki hesaba geçebilirsin.",
+    "instanceUnavailableBody": "echowire yeniden bağlanmayı denemeye devam ediyor. Bu sırada başka bir sunucudaki hesaba geçebilirsin.",
     "@instanceUnavailableBody": {
         "description": "Body on the full-screen block shown when the active instance is down. The app retries on its own and the user can switch accounts."
     },
@@ -20747,7 +20747,7 @@
     "@instanceMaintenanceTitle": {
         "description": "Title on the full-screen block shown while the active instance is down for maintenance."
     },
-    "instanceMaintenanceBody": "{domain} şu anda bakımda. Tekrar erişilebilir olduğunda Fluxer kendiliğinden yeniden bağlanır.",
+    "instanceMaintenanceBody": "{domain} şu anda bakımda. Tekrar erişilebilir olduğunda echowire kendiliğinden yeniden bağlanır.",
     "@instanceMaintenanceBody": {
         "description": "Body on the full-screen block shown while the active instance is down for maintenance.",
         "placeholders": {
@@ -20795,11 +20795,11 @@
         "description": "Toggle description for screen reader announcements when people join or leave your voice call."
     },
     "ageRangeUnlockBody": "Bulunduğun yerdeki yasalar gereği uygulamaya girdiğin doğum tarihi yetişkinlere yönelik içerikler için yeterli değil ve bu içeriklerin kilidini açmak için Apple Hesabındaki yaş aralığını kullanabilirsin. echowire yaş aralığını yalnızca 18 veya üzerindeyse alır. 18'in altındaki bir yaş aralığı bu cihazda kalır.",
-    "ageRangeUnlockUnderAdultGoogle": "Google Hesabındaki yaş aralığı 18'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve Fluxer'a gönderilmez.",
+    "ageRangeUnlockUnderAdultGoogle": "Google Hesabındaki yaş aralığı 18'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve echowire'a gönderilmez.",
     "@ageRangeUnlockUnderAdultGoogle": {
         "description": "Shown in the sensitive content settings on Android when the age range from the Google Account is under 18. The app keeps it on the device and never sends it."
     },
-    "ageRangeUnlockUnderAdult": "Apple Hesabındaki yaş aralığı 18'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve Fluxer'a gönderilmez.",
+    "ageRangeUnlockUnderAdult": "Apple Hesabındaki yaş aralığı 18'in altında olduğu için yetişkin içerik kapalı kalır. Yaş aralığı bu cihazda kalır ve echowire'a gönderilmez.",
     "@ageRangeUnlockUnderAdult": {
         "description": "Shown in the sensitive content settings on iPhone and iPad when the age range from the Apple Account is under 18. The app keeps it on the device and never sends it."
     },
@@ -21619,11 +21619,11 @@
     "@languageAndTimeDateFormatMonthFirst": {
         "description": "Date format option month/day/year."
     },
-    "appLockRowDescriptionEnabledImmediately": "Açık. Fluxer'dan ayrılır ayrılmaz uygulama kilitlenir.",
+    "appLockRowDescriptionEnabledImmediately": "Açık. echowire'dan ayrılır ayrılmaz uygulama kilitlenir.",
     "@appLockRowDescriptionEnabledImmediately": {
         "description": "App lock: settings row description while app lock is on with no delay"
     },
-    "appLockRowDescriptionWithBiometric": "Fluxer'ı açmak için PIN veya {method} iste",
+    "appLockRowDescriptionWithBiometric": "echowire'ı açmak için PIN veya {method} iste",
     "@appLockRowDescriptionWithBiometric": {
         "description": "App lock: appLockRowDescriptionWithBiometric",
         "placeholders": {
@@ -22558,15 +22558,15 @@
     "@operatorPassWallReleaseListLabel": {
         "description": "Operator Pass setting, off by default, that adds the wall name to the published yearly Operators list."
     },
-    "operatorPassWallReleaseListDescription": "Yıllık listeler, bir Fluxer sürümünün notlarına ve kaynak kodundaki bir dosyaya eklenir. Önceki sürümler ve başkalarının yaptığı kopyalar geri alınamaz.",
+    "operatorPassWallReleaseListDescription": "Yıllık listeler, bir echowire sürümünün notlarına ve kaynak kodundaki bir dosyaya eklenir. Önceki sürümler ve başkalarının yaptığı kopyalar geri alınamaz.",
     "@operatorPassWallReleaseListDescription": {
         "description": "Description under the yearly Operators list toggle."
     },
-    "operatorPassLabsTitle": "Fluxer Labs",
+    "operatorPassLabsTitle": "echowire Labs",
     "@operatorPassLabsTitle": {
         "description": "Operator Pass settings section for the Fluxer Labs community."
     },
-    "operatorPassLabsDescription": "Operator Pass'in, kendi sunucunda barındırma, botlar ve API hakkında konuşabileceğin Fluxer Labs içindeki #operators kanalını açar.",
+    "operatorPassLabsDescription": "Operator Pass'in, kendi sunucunda barındırma, botlar ve API hakkında konuşabileceğin echowire Labs içindeki #operators kanalını açar.",
     "@operatorPassLabsDescription": {
         "description": "Description of the Fluxer Labs section. #operators is a channel name, keep it as is."
     },
@@ -23824,7 +23824,7 @@
     "@stageJoinFull": {
         "description": "Error shown when a stage channel is full."
     },
-    "stageJoinClientUnsupported": "Bu bağlantıdan henüz bu sahneye katılınamıyor. Fluxer'ı yeniden başlat ve tekrar dene.",
+    "stageJoinClientUnsupported": "Bu bağlantıdan henüz bu sahneye katılınamıyor. echowire'ı yeniden başlat ve tekrar dene.",
     "@stageJoinClientUnsupported": {
         "description": "Error shown when the gateway does not support stage channels yet."
     },
@@ -26190,11 +26190,11 @@
     "@matureMediaBlurSkipTitle": {
         "description": "Title of the optional setting in the sensitive content settings that stops images and videos in 18+ channels from starting blurred."
     },
-    "matureMediaBlurSkipBody": "Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Apple Hesabındaki yaş aralığını paylaşabilirsin. Fluxer yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.",
+    "matureMediaBlurSkipBody": "Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Apple Hesabındaki yaş aralığını paylaşabilirsin. echowire yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.",
     "@matureMediaBlurSkipBody": {
         "description": "Helper text under \"Show images and videos in 18+ channels without the blur\" in the sensitive content settings on iPhone and iPad."
     },
-    "matureMediaBlurSkipBodyGoogle": "Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Google Hesabındaki yaş aralığını paylaşabilirsin. Fluxer yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.",
+    "matureMediaBlurSkipBodyGoogle": "Bazı ülkelerde 18+ kanallardaki görsel ve videolar bulanık durur ve her birini göstermek için dokunman gerekir. Dokunmakla uğraşmamak için Google Hesabındaki yaş aralığını paylaşabilirsin. echowire yaş aralığını yalnızca 18 veya üzeriyse alır. 18 yaş altı bir yaş aralığı bu cihazda kalır.",
     "@matureMediaBlurSkipBodyGoogle": {
         "description": "Helper text under \"Show images and videos in 18+ channels without the blur\" in the sensitive content settings on Android."
     },
@@ -26206,15 +26206,15 @@
     "@matureMediaBlurSkipButton": {
         "description": "Button under \"Show images and videos in 18+ channels without the blur\" that asks Apple or Google for the age range on the account."
     },
-    "matureMediaBlurSkipFailed": "Fluxer yaş aralığını kullanamadı. Lütfen daha sonra tekrar dene.",
+    "matureMediaBlurSkipFailed": "echowire yaş aralığını kullanamadı. Lütfen daha sonra tekrar dene.",
     "@matureMediaBlurSkipFailed": {
         "description": "Hint under the \"Share age range\" button when sending the age range failed."
     },
-    "matureMediaBlurSkipSourceNotVerified": "Google, Google Hesabındaki yaşı doğrulamadığı için Fluxer bu yaşı bulanıklığı kaldırmak için kullanamıyor. Yine de her görsele veya videoya dokunarak gösterebilirsin.",
+    "matureMediaBlurSkipSourceNotVerified": "Google, Google Hesabındaki yaşı doğrulamadığı için echowire bu yaşı bulanıklığı kaldırmak için kullanamıyor. Yine de her görsele veya videoya dokunarak gösterebilirsin.",
     "@matureMediaBlurSkipSourceNotVerified": {
         "description": "Hint under the \"Share age range\" button on Android when the age on the Google Account was only typed in by the user."
     },
-    "matureMediaBlurSkipInstallFromPlayHint": "Google Hesabındaki yaş aralığını paylaşmak için Fluxer'ın Google Play'den yüklenmiş olması gerekir.",
+    "matureMediaBlurSkipInstallFromPlayHint": "Google Hesabındaki yaş aralığını paylaşmak için echowire'ın Google Play'den yüklenmiş olması gerekir.",
     "@matureMediaBlurSkipInstallFromPlayHint": {
         "description": "Hint under the \"Share age range\" button on Android when the app was not installed from Google Play."
     },
@@ -27678,11 +27678,11 @@
     "@favoriteItemsCopiesDiskFull": {
         "description": "Error when copies of favorites cannot be written because the disk is full."
     },
-    "favoriteItemsCopiesMissingFolder": "Fluxer klasörü bulamıyor. Sürücüyü yeniden bağla veya başka bir klasör seç.",
+    "favoriteItemsCopiesMissingFolder": "echowire klasörü bulamıyor. Sürücüyü yeniden bağla veya başka bir klasör seç.",
     "@favoriteItemsCopiesMissingFolder": {
         "description": "Error when the folder for copies of favorites is gone, for example an unplugged drive."
     },
-    "favoriteItemsCopiesNoPermission": "Fluxer'ın bu klasöre yazma izni yok. Başka bir klasör seç veya izinlerini değiştir.",
+    "favoriteItemsCopiesNoPermission": "echowire'ın bu klasöre yazma izni yok. Başka bir klasör seç veya izinlerini değiştir.",
     "@favoriteItemsCopiesNoPermission": {
         "description": "Error when the folder for copies of favorites cannot be written to."
     },
@@ -27710,7 +27710,7 @@
     "@favoriteItemsKeepCopies": {
         "description": "Switch in Favorites settings in the desktop app."
     },
-    "favoriteItemsKeepCopiesText": "Fluxer her favoriyi seçtiğin bir klasöre dosya olarak kaydeder ve favori ekleyip kaldırdığında klasörü günceller. Bir favorinin orijinal dosyası artık kullanılamıyorsa onu bu kopyadan geri yükleyebilirsin.",
+    "favoriteItemsKeepCopiesText": "echowire her favoriyi seçtiğin bir klasöre dosya olarak kaydeder ve favori ekleyip kaldırdığında klasörü günceller. Bir favorinin orijinal dosyası artık kullanılamıyorsa onu bu kopyadan geri yükleyebilirsin.",
     "@favoriteItemsKeepCopiesText": {
         "description": "Description of the switch that keeps copies of favorites on this computer."
     },
@@ -27982,11 +27982,11 @@
             }
         }
     },
-    "favoriteItemsImportUnreadable": "Bu dosya okunamıyor. Bir Fluxer favori arşivi (.zip) veya bağlantı listesi (.txt) seç.",
+    "favoriteItemsImportUnreadable": "Bu dosya okunamıyor. Bir echowire favori arşivi (.zip) veya bağlantı listesi (.txt) seç.",
     "@favoriteItemsImportUnreadable": {
         "description": "Toast when the chosen import file is not a favorites archive."
     },
-    "favoriteItemsImportNewer": "Bu arşiv Fluxer'ın daha yeni bir sürümüyle oluşturuldu. Uygulamayı güncelleyip tekrar dene.",
+    "favoriteItemsImportNewer": "Bu arşiv echowire'ın daha yeni bir sürümüyle oluşturuldu. Uygulamayı güncelleyip tekrar dene.",
     "@favoriteItemsImportNewer": {
         "description": "Toast when the favorites archive has a newer format version."
     },
@@ -28439,11 +28439,11 @@
             }
         }
     },
-    "premiumPageAboutCompany": "Fluxer, İsveç'te küçük ve bağımsız bir şirket olan Fluxer Platform AB tarafından geliştiriliyor. Risk sermayesi almadık ve almayacağız da. Fluxer'ın masraflarını, onu kullanan ve desteklemeyi seçen kişiler karşılıyor.",
+    "premiumPageAboutCompany": "echowire, İsveç'te küçük ve bağımsız bir şirket olan echowire tarafından geliştiriliyor. Risk sermayesi almadık ve almayacağız da. echowire'ın masraflarını, onu kullanan ve desteklemeyi seçen kişiler karşılıyor.",
     "@premiumPageAboutCompany": {
         "description": "Quote from the founder of Fluxer on the premium page, shown above his photo and name. Keep Fluxer Platform AB unchanged."
     },
-    "premiumPageAboutFounderRole": "Fluxer'ın kurucusu",
+    "premiumPageAboutFounderRole": "echowire'ın kurucusu",
     "@premiumPageAboutFounderRole": {
         "description": "Role shown under the name of the founder of Fluxer, below his quote on the premium page."
     },

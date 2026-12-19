@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Customising your banner, accent colour, and bio for individual communities requires Plutonium. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Plutonium.",
+    "perGuildPremiumUpsellText": "Customising your banner, accent colour, and bio for individual communities requires Reverb. Community nicknames, avatars, and pronouns are free for everyone. Animated avatars need Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },
@@ -20176,7 +20176,7 @@
             }
         }
     },
-    "instanceUnavailableBody": "Fluxer keeps trying to reconnect. In the meantime, you can switch to an account on another instance.",
+    "instanceUnavailableBody": "echowire keeps trying to reconnect. In the meantime, you can switch to an account on another instance.",
     "@instanceUnavailableBody": {
         "description": "Body on the full-screen block shown when the active instance is down. The app retries on its own and the user can switch accounts."
     },
@@ -20184,7 +20184,7 @@
     "@instanceMaintenanceTitle": {
         "description": "Title on the full-screen block shown while the active instance is down for maintenance."
     },
-    "instanceMaintenanceBody": "{domain} is undergoing maintenance. Fluxer reconnects on its own once it's back.",
+    "instanceMaintenanceBody": "{domain} is undergoing maintenance. echowire reconnects on its own once it's back.",
     "@instanceMaintenanceBody": {
         "description": "Body on the full-screen block shown while the active instance is down for maintenance.",
         "placeholders": {

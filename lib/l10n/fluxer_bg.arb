@@ -2473,7 +2473,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Персонализирането на банера, акцентния цвят и биографията ти за отделни общности изисква Plutonium. Прякорите, аватарите и местоименията в общностите са безплатни за всички. Анимираните аватари изискват Plutonium.",
+    "perGuildPremiumUpsellText": "Персонализирането на банера, акцентния цвят и биографията ти за отделни общности изисква Reverb. Прякорите, аватарите и местоименията в общностите са безплатни за всички. Анимираните аватари изискват Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

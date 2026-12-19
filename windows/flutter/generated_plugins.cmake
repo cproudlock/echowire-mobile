@@ -23,6 +23,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   permission_handler_windows
   record_windows
   screen_retriever_windows
+  sentry_flutter
   url_launcher_windows
   share_plus
   media_kit_video

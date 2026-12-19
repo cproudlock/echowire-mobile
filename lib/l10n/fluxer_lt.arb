@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Norint tinkinti reklamjuostę, akcento spalvą ir skiltį „Apie mane“ atskiroms bendruomenėms, reikalinga Plutonium prenumerata. Bendruomenės slapyvardis, avataras ir įvardžiai nemokami visiems. Animuotiems avatarams reikalinga Plutonium prenumerata.",
+    "perGuildPremiumUpsellText": "Norint tinkinti reklamjuostę, akcento spalvą ir skiltį „Apie mane“ atskiroms bendruomenėms, reikalinga Reverb prenumerata. Bendruomenės slapyvardis, avataras ir įvardžiai nemokami visiems. Animuotiems avatarams reikalinga Reverb prenumerata.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

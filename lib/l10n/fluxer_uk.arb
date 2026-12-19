@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Щоб налаштувати свій банер, акцентний колір та біографію для окремих спільнот, потрібен Plutonium. Псевдоніми, аватари й займенники у спільнотах безкоштовні для всіх. Для анімованих аватарів потрібен Plutonium.",
+    "perGuildPremiumUpsellText": "Щоб налаштувати свій банер, акцентний колір та біографію для окремих спільнот, потрібен Reverb. Псевдоніми, аватари й займенники у спільнотах безкоштовні для всіх. Для анімованих аватарів потрібен Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

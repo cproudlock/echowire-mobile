@@ -236,7 +236,6 @@ dev_dependencies:
   file: ^7.0.1
   flutter_driver:
     sdk: flutter
-  flutter_launcher_icons: ^0.14.4
   flutter_test:
     sdk: flutter
   integration_test:
@@ -250,7 +249,9 @@ dev_dependencies:
   riverpod_lint: ^3.1.9
   test: ^1.31.0
 
-# Echowire app icon generation. Regenerate with: dart run flutter_launcher_icons
+# Echowire app icon generation. flutter_launcher_icons is not a dev dependency: its cli_util ^0.4
+# cannot resolve next to flutter_svg 2.6 (upstream 2026-12-19). To regenerate the icons run it from a
+# scratch project: dart pub global activate flutter_launcher_icons && dart pub global run flutter_launcher_icons
 flutter_launcher_icons:
   image_path: "assets/images/echowire-app-icon.png"
   android: "ic_launcher"

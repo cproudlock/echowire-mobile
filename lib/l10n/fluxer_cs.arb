@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "Úpravy banneru, barvy zvýraznění a popisu profilu pro jednotlivé komunity vyžadují Plutonium. Přezdívky, avatary a zájmena v komunitách jsou zdarma pro všechny. Animované avatary vyžadují Plutonium.",
+    "perGuildPremiumUpsellText": "Úpravy banneru, barvy zvýraznění a popisu profilu pro jednotlivé komunity vyžadují Reverb. Přezdívky, avatary a zájmena v komunitách jsou zdarma pro všechny. Animované avatary vyžadují Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },

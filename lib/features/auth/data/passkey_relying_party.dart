@@ -1,4 +1,3 @@
-import 'package:fluxer_app/core/instance/endpoint_normalizer.dart';
 import 'package:passkeys/exceptions.dart';
 
 const String kPasskeyMigrationRpId = 'fluxer.com';

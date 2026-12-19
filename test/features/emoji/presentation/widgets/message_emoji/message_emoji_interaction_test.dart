@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fluxer_app/core/instance/instance_constants.dart';
 import 'package:fluxer_app/core/theme/fluxer_layout_theme.dart';
 import 'package:fluxer_app/core/theme/fluxer_text_theme.dart';
 import 'package:fluxer_app/core/theme/fluxer_theme.dart';
@@ -108,7 +109,11 @@ void main() {
 
     expect(find.text(testL10n.messageEmojiTooltipHint), findsNothing);
     expect(
-      find.text(testL10n.emojiInfoDefaultDescription('Fluxer')),
+      find.text(
+        testL10n.emojiInfoDefaultDescription(
+          InstanceConstants.defaultProductName,
+        ),
+      ),
       findsOneWidget,
     );
   });
@@ -120,14 +125,22 @@ void main() {
     await tester.tap(find.byKey(_emojiKey));
     await tester.pumpAndSettle();
     expect(
-      find.text(testL10n.emojiInfoDefaultDescription('Fluxer')),
+      find.text(
+        testL10n.emojiInfoDefaultDescription(
+          InstanceConstants.defaultProductName,
+        ),
+      ),
       findsNothing,
     );
 
     await tester.longPress(find.byKey(_emojiKey));
     await tester.pumpAndSettle();
     expect(
-      find.text(testL10n.emojiInfoDefaultDescription('Fluxer')),
+      find.text(
+        testL10n.emojiInfoDefaultDescription(
+          InstanceConstants.defaultProductName,
+        ),
+      ),
       findsOneWidget,
     );
   });

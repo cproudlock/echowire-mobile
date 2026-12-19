@@ -1962,7 +1962,7 @@
     "@communityNicknameLabel": {
         "description": "Label for the community nickname field"
     },
-    "perGuildPremiumUpsellText": "A personalização do banner, da cor de destaque e da biografia por comunidade requer o Plutonium. As alcunhas, os avatares e os pronomes por comunidade são gratuitos para todos. Os avatares animados requerem o Plutonium.",
+    "perGuildPremiumUpsellText": "A personalização do banner, da cor de destaque e da biografia por comunidade requer o Reverb. As alcunhas, os avatares e os pronomes por comunidade são gratuitos para todos. Os avatares animados requerem o Reverb.",
     "@perGuildPremiumUpsellText": {
         "description": "Upsell text for per-guild premium features"
     },
@@ -14793,7 +14793,7 @@
     "@appIconUnsupported": {
         "description": "Shown when alternate app icons cannot be used on the current platform."
     },
-    "advancedCrashReportingSectionDescription": "Ajuda a Fluxer a corrigir bugs nesta aplicação partilhando dados de falhas e de desempenho. Isto está desativado por padrão.",
+    "advancedCrashReportingSectionDescription": "Ajuda a echowire a corrigir bugs nesta aplicação partilhando dados de falhas e de desempenho. Isto está desativado por padrão.",
     "@advancedCrashReportingSectionDescription": {
         "description": "Advanced settings section description for opt-in crash and performance reporting, which is off until the user turns it on. Keep the name Fluxer as is. Fluxer is the company that runs the error tracker."
     },
@@ -15103,7 +15103,7 @@
     "@instanceInvalidDiscoveryResponse": {
         "description": "Error when the instance discovery document cannot be parsed."
     },
-    "instanceOutdatedForClient": "Esta instância está desatualizada para esta aplicação. Pede a quem administra {domain} para atualizar o Fluxer.",
+    "instanceOutdatedForClient": "Esta instância está desatualizada para esta aplicação. Pede a quem administra {domain} para atualizar o echowire.",
     "@instanceOutdatedForClient": {
         "description": "Error when the instance api_code_version is below what this client requires.",
         "placeholders": {
@@ -15112,7 +15112,7 @@
             }
         }
     },
-    "instanceRequiresNewerClient": "{domain} usa uma versão do Fluxer mais recente que esta aplicação. Atualiza a aplicação e tenta de novo.",
+    "instanceRequiresNewerClient": "{domain} usa uma versão do echowire mais recente que esta aplicação. Atualiza a aplicação e tenta de novo.",
     "@instanceRequiresNewerClient": {
         "description": "Error when the instance speaks a protocol generation this client does not support.",
         "placeholders": {

@@ -92,14 +92,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get instanceUnavailableBody =>
-      'echowire keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
+      'Fluxer keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
 
   @override
   String get instanceMaintenanceTitle => 'Down for maintenance';
 
   @override
   String instanceMaintenanceBody(String domain) {
-    return '$domain is undergoing maintenance. echowire reconnects on its own once it\'s back.';
+    return '$domain is undergoing maintenance. Fluxer reconnects on its own once it\'s back.';
   }
 
   @override
@@ -111,7 +111,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get instanceMaintenanceDetails => 'View maintenance details';
 
   @override
-  String get gatewayReconnectingToast => 'Перепідключення…';
+  String get gatewayReconnectingToast => 'Повторне підключення…';
 
   @override
   String get gatewayReconnectTryAgain => 'Спробувати ще раз';
@@ -121,7 +121,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get gatewayOfflineToast =>
-      'Ви офлайн. echowire підключиться знову, щойно з\'явиться мережа.';
+      'Ви офлайн. Fluxer підключиться знову, щойно з\'явиться мережа.';
 
   @override
   String get sessionExpiredToast =>
@@ -188,11 +188,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get nagbarMaintenanceComplete => 'Обслуговування завершено.';
+  String get nagbarMaintenanceComplete => 'Технічне обслуговування завершено.';
 
   @override
   String nagbarUnclaimedAccountMessage(String displayName) {
-    return 'Привіт, $displayName, підтвердьте свій обліковий запис, щоб не втратити доступ.';
+    return 'Привіт, $displayName, зареєструйте свій обліковий запис, щоб не втратити доступ.';
   }
 
   @override
@@ -299,18 +299,8 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get nagbarEnableMfa => 'Увімкнути двофакторну автентифікацію';
 
   @override
-  String nagbarGuildMembershipCta(String communityName) {
-    return 'Приєднуйтеся до спільноти «$communityName», щоб спілкуватися з командою та бути в курсі подій.';
-  }
-
-  @override
   String nagbarGuildMfaRequirement(String communityName) {
     return 'Moderation actions in $communityName require two-factor authentication. Enable 2FA to kick, ban, time out, or delete messages here.';
-  }
-
-  @override
-  String nagbarJoinCommunity(String communityName) {
-    return 'Приєднатися до $communityName';
   }
 
   @override
@@ -351,6 +341,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Couldn\'t sign in with your browser. Try again.';
 
   @override
+  String get signInFinishInBrowser =>
+      'Finish signing in in your browser. This window closes when you\'re done.';
+
+  @override
+  String get signInBrowserOpenFailed =>
+      'Couldn\'t open your browser. Set a default browser and try again.';
+
+  @override
   String loginLegalAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
       'both':
@@ -370,10 +368,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get organizationSsoProvider =>
-      'Увійдіть за допомогою постачальника єдиного входу вашої організації.';
+      'Увійдіть за допомогою єдиного входу вашої організації.';
 
   @override
-  String get failedToStartSso => 'Не вдалося розпочати SSO';
+  String get failedToStartSso => 'Не вдалося запустити SSO';
 
   @override
   String get ssoCancelled => 'Вхід через SSO було скасовано';
@@ -384,7 +382,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get needAccountPrompt => 'Немає облікового запису? ';
+  String get needAccountPrompt => 'Потрібен обліковий запис? ';
 
   @override
   String get register => 'Зареєструватися';
@@ -460,7 +458,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get mfaMethodTotp => 'Програма-автентифікатор';
 
   @override
-  String get mfaMethodWebauthn => 'Ключ безпеки / Ключ доступу';
+  String get mfaMethodWebauthn => 'Ключ безпеки / ключ доступу';
 
   @override
   String get mfaTotpDescription =>
@@ -481,7 +479,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'This app can\'t use passkeys on Linux, and your account has no other verification method. Add an authenticator app to your account on another device, then sign in here with its code.';
 
   @override
-  String get mfaUseSecurityKey => 'Спробуйте ключ безпеки / пароль';
+  String get mfaUseSecurityKey => 'Спробувати ключ безпеки / ключ доступу';
 
   @override
   String get mfaUseBackupCode => 'Використати резервний код';
@@ -495,7 +493,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get accountSelectorDescription =>
-      'Виберіть обліковий запис для продовження або додайте інший.';
+      'Виберіть обліковий запис, щоб продовжити, або додайте інший.';
 
   @override
   String get accountAdd => 'Додати обліковий запис';
@@ -518,20 +516,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get accountManageTitle => 'Керування обліковими записами';
+  String get accountManageTitle => 'Керувати обліковими записами';
 
   @override
   String get accountSwitchFailed =>
-      'Не вдалося переключити облікові записи. Спробуйте ще раз.';
+      'Не вдалося змінити обліковий запис. Спробуйте ще раз.';
 
   @override
-  String get profileTabMenuSwitchAccounts => 'Переключити облікові записи';
+  String get profileTabMenuSwitchAccounts => 'Змінити обліковий запис';
 
   @override
-  String get statusChangeSheetTitle => 'Встановити статус';
+  String get profileTabMenuFriends => 'Friends';
 
   @override
-  String get statusOnlineStatusSection => 'Статус онлайн';
+  String get statusChangeSheetTitle => 'Установити статус';
+
+  @override
+  String get statusOnlineStatusSection => 'Онлайн-статус';
 
   @override
   String get statusOnline => 'Онлайн';
@@ -546,10 +547,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get statusInvisible => 'Невидимий';
 
   @override
-  String get statusOffline => 'Офлайн';
+  String get statusOffline => 'Не в мережі';
 
   @override
-  String get statusUntilIChangeIt => 'Доки я не змінюю';
+  String get statusUntilIChangeIt => 'Доки я не зміню';
 
   @override
   String get statusDontClear => 'Не очищати';
@@ -586,10 +587,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get statusDndDescription =>
-      'Ви не отримуватимете сповіщень на робочому столі';
+      'Ви не отримуватимете сповіщення на комп\'ютері';
 
   @override
-  String get statusInvisibleDescription => 'Ви будете виглядати офлайн';
+  String get statusInvisibleDescription => 'Для інших ви будете офлайн';
 
   @override
   String get customStatusSetTitle => 'Встановити власний статус';
@@ -604,10 +605,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get customStatusPlaceholder => 'Що відбувається?';
 
   @override
-  String get customStatusChooseEmoji => 'Вибрати емоджі';
+  String get customStatusChooseEmoji => 'Виберіть емоджі';
 
   @override
-  String get customStatusClearAfter => 'Очистити після';
+  String get customStatusClearAfter => 'Очистити через';
 
   @override
   String get customStatusSave => 'Зберегти';
@@ -703,7 +704,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get forgotPasswordBackToLogin => 'Повернутися до входу';
 
   @override
-  String get resetPasswordTitle => 'Встановіть новий пароль';
+  String get resetPasswordTitle => 'Встановити новий пароль';
 
   @override
   String get resetPasswordDescription =>
@@ -890,10 +891,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get registerTitle => 'Створити обліковий запис';
 
   @override
-  String get registerDisplayName => 'Відображуване ім\'я (необов\'язково)';
+  String get registerDisplayName => 'Ім\'я для відображення (необов\'язково)';
 
   @override
-  String get registerDisplayNameHint => 'Як до вас звертатися?';
+  String get registerDisplayNameHint => 'Як вас називати?';
 
   @override
   String get registerUsername => 'Ім\'я користувача (необов\'язково)';
@@ -1046,7 +1047,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get embedInviteJoinGroup => 'Приєднатися до групи';
 
   @override
-  String get embedInviteAlreadyJoined => 'Уже приєднано';
+  String get embedInviteAlreadyJoined => 'Ви вже учасник';
 
   @override
   String get embedInviteDisabled => 'Запрошення вимкнено';
@@ -1056,7 +1057,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String embedInvitePausedRaid(String productName) {
-    return '$productName виявив потенційну атаку, тому нові користувачі наразі не можуть приєднатися.';
+    return '$productName виявив потенційний рейд, тому нові користувачі наразі не можуть приєднатися.';
   }
 
   @override
@@ -1065,11 +1066,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String inviteAcceptRaidInvitesPaused(String productName) {
-    return '$productName виявив потенційну атаку в цій спільноті. Запрошення призупинено, тому нові користувачі наразі не можуть приєднатися.';
+    return '$productName виявив потенційний рейд у цій спільноті. Запрошення призупинено, тому нові користувачі наразі не можуть приєднатися.';
   }
 
   @override
-  String get inviteAcceptTitle => 'Вас запросили приєднатися';
+  String get inviteAcceptTitle => 'Вас запросили приєднатися до спільноти';
 
   @override
   String get inviteAcceptJoinButton => 'Приєднатися до спільноти';
@@ -1116,7 +1117,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelAccessDeniedDescription =>
-      'У вас немає доступу до каналу, де було надіслано це повідомлення.';
+      'У вас немає доступу до каналу, куди було надіслано це повідомлення.';
 
   @override
   String get messageJumpLinkNoAccess => 'Немає доступу';
@@ -1125,7 +1126,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get okay => 'Гаразд';
 
   @override
-  String get embedThemeTitle => 'Спільна тема';
+  String get embedThemeTitle => 'Тема, якою поділилися';
 
   @override
   String get embedThemeWebOnly =>
@@ -1193,14 +1194,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get embedGiftClaimAccountHelp =>
-      'Щоб активувати цей подарунок, увійдіть в обліковий запис.';
+      'Щоб активувати цей подарунок, зареєструйте свій обліковий запис.';
 
   @override
-  String get embedGiftClaim => 'Забрати подарунок';
+  String get embedGiftClaim => 'Отримати подарунок';
 
   @override
   String get embedGiftClaimAccount =>
-      'Щоб активувати, увійдіть в обліковий запис';
+      'Зареєструвати обліковий запис для активації';
 
   @override
   String get embedGiftUnknownTitle => 'Невідомий подарунок';
@@ -1259,23 +1260,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get giftVisionaryCannotRedeemMessage =>
-      'Облікові записи Visionary не можуть активувати подарунки Reverb. Натомість скопіюйте посилання, щоб поділитися ним з другом.';
+      'Облікові записи Visionary не можуть активувати подарунки Plutonium. Натомість скопіюйте посилання, щоб поділитися ним з другом.';
 
   @override
   String get giftCopyLink => 'Копіювати посилання на подарунок';
 
   @override
-  String get privacySettings => 'Налаштування конфіденційності';
+  String get privacySettings => 'Налаштування приватності';
 
   @override
-  String get privacyDirectMessages => 'Приватні повідомлення';
+  String get privacyDirectMessages => 'Особисті повідомлення';
 
   @override
   String get privacyDirectMessagesDescription =>
       'Дозволити приватні повідомлення від інших учасників цієї спільноти';
 
   @override
-  String get privacyBotDirectMessages => 'Приватні повідомлення від ботів';
+  String get privacyBotDirectMessages => 'Особисті повідомлення від бота';
 
   @override
   String get privacyBotDirectMessagesDescription =>
@@ -1289,7 +1290,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get communityDebug => 'Налагодження спільноти';
 
   @override
-  String get copiedToClipboard => 'Скопійовано до буфера обміну';
+  String get copiedToClipboard => 'Скопійовано в буфер обміну';
 
   @override
   String get notificationSettings => 'Налаштування сповіщень';
@@ -1326,7 +1327,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get notificationMobilePush => 'Мобільні push-сповіщення';
 
   @override
-  String get notificationOverrides => 'Налаштування сповіщень';
+  String get notificationOverrides => 'Перевизначення сповіщень';
 
   @override
   String get notificationSelectChannel => 'Виберіть канал або категорію';
@@ -1335,14 +1336,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get notificationOnlyAtMentions => 'Лише @згадки';
 
   @override
-  String get notificationMuteChannel => 'Вимкнути канал';
+  String get notificationMuteChannel => 'Вимкнути сповіщення каналу';
 
   @override
-  String get notificationUnmuteChannel => 'Увімкнути канал';
+  String get notificationUnmuteChannel => 'Увімкнути сповіщення каналу';
 
   @override
   String get notificationUseCategoryDefault =>
-      'Використовувати стандартні налаштування категорії';
+      'Використовувати типове значення категорії';
 
   @override
   String get notificationUseCommunityDefault =>
@@ -1355,16 +1356,16 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmMarkAsRead => 'Позначити як прочитане';
 
   @override
-  String get dmMuteConversation => 'Вимкнути приватне повідомлення';
+  String get dmMuteConversation => 'Вимкнути сповіщення';
 
   @override
-  String get dmUnmuteConversation => 'Увімкнути приватне повідомлення';
+  String get dmUnmuteConversation => 'Увімкнути сповіщення';
 
   @override
-  String get dmPinDm => 'Закріпити приватне повідомлення';
+  String get dmPinDm => 'Закріпити приватний чат';
 
   @override
-  String get dmUnpinDm => 'Відкріпити приватне повідомлення';
+  String get dmUnpinDm => 'Відкріпити приватний чат';
 
   @override
   String get dmAlwaysShowInSidebar => 'Завжди показувати в бічній панелі';
@@ -1373,10 +1374,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmRemoveFromAlwaysShown => 'Видалити з «Завжди показувати»';
 
   @override
-  String get dmCloseDm => 'Закрити приватне повідомлення';
+  String get dmCloseDm => 'Закрити приватний чат';
 
   @override
-  String get dmCloseDmConfirmTitle => 'Закрити приватне повідомлення';
+  String get dmCloseDmConfirmTitle => 'Закрити приватний чат';
 
   @override
   String dmCloseDmConfirmDescription(String username) {
@@ -1385,29 +1386,29 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get dmDeleteMyMessagesTitle =>
-      'Видалити ваші повідомлення в цій бесіді?';
+      'Видалити ваші повідомлення в цій розмові?';
 
   @override
   String get dmDeleteMyMessagesDescription =>
-      'Це назавжди видалить усі повідомлення, які ви коли-небудь надсилали в цій бесіді. Цю дію не можна скасувати.';
+      'Це назавжди видалить усі повідомлення, які ви коли-небудь надсилали в цій розмові. Цю дію не можна скасувати.';
 
   @override
-  String get dmCopyChannelId => 'Скопіювати ID каналу';
+  String get dmCopyChannelId => 'Копіювати ID каналу';
 
   @override
-  String get dmChannelIdCopied => 'ID каналу скопійовано';
+  String get dmChannelIdCopied => 'Ідентифікатор каналу скопійовано';
 
   @override
-  String get dmCopyUserId => 'Скопіювати ID користувача';
+  String get dmCopyUserId => 'Копіювати ID користувача';
 
   @override
-  String get dmUserIdCopied => 'ID користувача скопійовано';
+  String get dmUserIdCopied => 'Ідентифікатор користувача скопійовано';
 
   @override
   String get dmViewProfile => 'Переглянути профіль';
 
   @override
-  String get dmVoiceCall => 'Розпочати голосовий виклик';
+  String get dmVoiceCall => 'Почати голосовий дзвінок';
 
   @override
   String get incomingVoiceCallTitle => 'Вхідний голосовий виклик';
@@ -1422,7 +1423,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get incomingVoiceCallDecline => 'Відхилити';
 
   @override
-  String get incomingVoiceCallLabel => 'Вхідний виклик';
+  String get incomingVoiceCallLabel => 'Вхідний дзвінок';
 
   @override
   String get incomingVoiceCallNotificationChannel => 'Incoming calls';
@@ -1462,7 +1463,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmBlock => 'Заблокувати';
 
   @override
-  String get dmLeaveGroup => 'Покинути групу';
+  String get dmLeaveGroup => 'Вийти з групи';
 
   @override
   String dmInviteSentFor(String communityName) {
@@ -1511,42 +1512,42 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmMuteFor3Days => 'На 3 дні';
 
   @override
-  String get dmMuteForever => 'Доки не ввімкну знову';
+  String get dmMuteForever => 'Доки я не ввімкну знову';
 
   @override
-  String get dmPinGroupDm => 'Закріпити групове приватне повідомлення';
+  String get dmPinGroupDm => 'Закріпити груповий чат';
 
   @override
-  String get dmUnpinGroupDm => 'Відкріпити груповий DM';
+  String get dmUnpinGroupDm => 'Відкріпити груповий чат';
 
   @override
-  String get dmUnnamedGroup => 'Безіменна група';
+  String get dmUnnamedGroup => 'Група без назви';
 
   @override
   String dmOwnersGroup(String resolvedName) {
-    return 'Група \"$resolvedName\"';
+    return 'Група «$resolvedName»';
   }
 
   @override
-  String get dmFavoriteDm => 'Додати DM до вибраного';
+  String get dmFavoriteDm => 'Додати приватний чат до вибраного';
 
   @override
-  String get dmUnfavoriteDm => 'Видалити DM з вибраного';
+  String get dmUnfavoriteDm => 'Видалити приватний чат з вибраного';
 
   @override
-  String get dmFavoriteGroupDm => 'Додати груповий DM до вибраного';
+  String get dmFavoriteGroupDm => 'Додати груповий чат до вибраного';
 
   @override
-  String get dmUnfavoriteGroupDm => 'Видалити груповий DM з вибраного';
+  String get dmUnfavoriteGroupDm => 'Видалити груповий чат з вибраного';
 
   @override
   String get dmChangeFriendNickname => 'Змінити псевдонім друга';
 
   @override
-  String get dmRemoveFriend => 'Видалити друга';
+  String get dmRemoveFriend => 'Видалити з друзів';
 
   @override
-  String get dmAddFriend => 'Додати друга';
+  String get dmAddFriend => 'Додати в друзі';
 
   @override
   String get dmAcceptFriendRequest => 'Прийняти запит на додавання в друзі';
@@ -1555,7 +1556,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmIgnoreFriendRequest => 'Ігнорувати запит на додавання в друзі';
 
   @override
-  String get dmFriendRequestSent => 'Запит надіслано';
+  String get dmFriendRequestSent => 'Запит на додавання в друзі надіслано';
 
   @override
   String get dmUnblock => 'Розблокувати';
@@ -1570,10 +1571,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmDebugCategory => 'Налагодити категорію';
 
   @override
-  String get dmPinned => 'Закріплений DM';
+  String get dmPinned => 'Закріплений приватний чат';
 
   @override
-  String get dmUnpinned => 'Відкріплений DM';
+  String get dmUnpinned => 'Відкріплений приватний чат';
 
   @override
   String get dmMuted => 'Вимкнено звук DM';
@@ -1582,7 +1583,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmUnmuted => 'Увімкнено звук DM';
 
   @override
-  String get dmRemoveFriendConfirmTitle => 'Видалити друга';
+  String get dmRemoveFriendConfirmTitle => 'Видалити з друзів';
 
   @override
   String dmRemoveFriendConfirmDescription(String username) {
@@ -1598,13 +1599,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get dmFriendRequestSentToast => 'Запит надіслано';
+  String get dmFriendRequestSentToast => 'Запит на додавання в друзі надіслано';
 
   @override
   String get dmAddFriends => 'Додати друзів';
 
   @override
-  String get addFriendSheetTitle => 'Додати друга';
+  String get addFriendSheetTitle => 'Додати в друзі';
 
   @override
   String get addFriendUsernameLabel => 'Ім\'я користувача друга';
@@ -1613,31 +1614,31 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get addFriendSendRequest => 'Надіслати запит';
 
   @override
-  String get addFriendNoUserFound => 'Користувача з таким ім\'ям не знайдено.';
+  String get addFriendNoUserFound => 'Користувача з таким іменем не знайдено.';
 
   @override
   String get addFriendInvalidUsername =>
       'Введіть дійсне ім\'я користувача (Ім\'я користувача#0000).';
 
   @override
-  String get addFriendOutgoingSuccess => 'Запит надіслано';
+  String get addFriendOutgoingSuccess => 'Запит на додавання в друзі надіслано';
 
   @override
-  String get addFriendClaimTitle => 'Підтвердіть свій обліковий запис';
+  String get addFriendClaimTitle => 'Зареєструйте свій обліковий запис';
 
   @override
   String get addFriendClaimDescription =>
-      'Підтвердьте свій обліковий запис, щоб надсилати запити на додавання в друзі.';
+      'Зареєструйте свій обліковий запис, щоб надсилати запити на додавання в друзі.';
 
   @override
   String get addFriendVerifyTitle => 'Підтвердьте свою електронну пошту';
 
   @override
   String get addFriendVerifyDescription =>
-      'Вам потрібно підтвердити свою електронну пошту, перш ніж ви зможете надсилати запити на додавання в друзі.';
+      'Щоб надсилати запити на додавання в друзі, потрібно підтвердити свою електронну адресу.';
 
   @override
-  String get addFriendVerifyEmail => 'Підтвердити пошту';
+  String get addFriendVerifyEmail => 'Підтвердити електронну пошту';
 
   @override
   String addFriendIncomingRequests(int count) {
@@ -1650,10 +1651,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get addFriendIncomingStatus => 'Вхідний запит';
+  String get addFriendIncomingStatus => 'Вхідний запит на додавання в друзі';
 
   @override
-  String get addFriendOutgoingStatus => 'Запит надіслано';
+  String get addFriendOutgoingStatus => 'Запит на додавання в друзі надіслано';
 
   @override
   String get addFriendViewProfile => 'Переглянути профіль';
@@ -1668,16 +1669,16 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get addFriendAcceptTitle => 'Прийняти запит на додавання в друзі';
 
   @override
-  String get addFriendIgnoreTitle => 'Ігнорувати запит у друзі';
+  String get addFriendIgnoreTitle => 'Ігнорувати запит на додавання в друзі';
 
   @override
   String addFriendAcceptConfirmDescription(String userName) {
-    return 'Прийняти запит у друзі від $userName?';
+    return 'Прийняти запит на додавання в друзі від $userName?';
   }
 
   @override
   String addFriendIgnoreConfirmDescription(String displayName) {
-    return 'Ігнорувати запит у друзі від $displayName?';
+    return 'Ігнорувати запит на додавання в друзі від $displayName?';
   }
 
   @override
@@ -1685,26 +1686,26 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get addFriendCancelRequestFailed =>
-      'Не вдалося скасувати запит у друзі. Спробуйте ще раз.';
+      'Не вдалося скасувати запит на додавання в друзі. Спробуйте ще раз.';
 
   @override
   String get addFriendNotAcceptingRequests =>
-      'Зараз вони не приймають запити в друзі.';
+      'Ця людина зараз не приймає запити на додавання в друзі.';
 
   @override
   String get addFriendUnblockFirst =>
-      'Спочатку розблокуйте їх, щоб надіслати запит у друзі.';
+      'Щоб надіслати запит на додавання в друзі, спочатку розблокуйте користувача.';
 
   @override
   String get addFriendCannotSendToSelf =>
-      'Ви не можете надіслати запит у друзі самому собі.';
+      'Ви не можете надіслати собі запит на додавання в друзі.';
 
   @override
-  String get addFriendAlreadyFriends => 'Ви вже дружите з цим користувачем.';
+  String get addFriendAlreadyFriends => 'Ви вже друзі з цим користувачем.';
 
   @override
   String get addFriendClaimToSend =>
-      'Завершіть реєстрацію, щоб надсилати запити в друзі.';
+      'Завершіть реєстрацію, щоб надсилати запити на додавання в друзі.';
 
   @override
   String get addFriendVerifyToSend =>
@@ -1712,7 +1713,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get addFriendFriendsListFull =>
-      'Ваш список друзів заповнений, або заповнений у них. Видаліть когось і спробуйте ще раз.';
+      'Ваш або їхній список друзів заповнений. Видаліть когось і спробуйте ще раз.';
 
   @override
   String get addFriendSendFailedTitle =>
@@ -1739,6 +1740,9 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get emojiAutocompleteDefaultLabel => 'Стандартний емоджі';
+
+  @override
+  String get messageEmojiTooltipHint => 'Click to learn more';
 
   @override
   String emojiInfoDefaultDescription(String productName) {
@@ -1773,13 +1777,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get emojiInfoAddToFavorites => 'Додати до вибраного';
 
   @override
-  String get emojiInfoRemoveFromFavorites => 'Видалити з обраного';
+  String get emojiInfoRemoveFromFavorites => 'Видалити з вибраного';
 
   @override
-  String get emojiFrequentlyUsed => 'Часто використовувані';
+  String get emojiFrequentlyUsed => 'Часто вживані';
 
   @override
-  String get emojiTabGifs => 'GIF';
+  String get emojiTabGifs => 'GIF-файли';
 
   @override
   String get emojiTabMedia => 'Медіа';
@@ -1803,14 +1807,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get gifPickerFavorites => 'Вибране';
 
   @override
-  String get gifPickerFavoritesEmptyTitle => 'Улюблених GIF-ок ще немає';
+  String get gifPickerFavoritesEmptyTitle => 'Вибраних GIF ще немає';
 
   @override
   String get gifPickerFavoritesEmptyDescription =>
       'Додайте GIF до вибраного, щоб побачити його тут.';
 
   @override
-  String get gifPickerTrending => 'Популярні GIF';
+  String get gifPickerTrending => 'Популярні GIF-файли';
 
   @override
   String get gifPickerNoResultsTitle => 'Немає результатів пошуку';
@@ -1851,11 +1855,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String emojiPlutoniumUpsellText(String emojiCount, String communityCount) {
-    return 'Розблокуйте $emojiCount з $communityCount за допомогою Reverb.';
+    return 'Розблокуйте $emojiCount з $communityCount за допомогою Plutonium.';
   }
 
   @override
-  String get emojiPlutoniumUpsellDismiss => 'Не показувати знову';
+  String get emojiPlutoniumUpsellDismiss => 'Більше не показувати';
 
   @override
   String emojiPlutoniumUpsellCustomEmoji(int count) {
@@ -1928,7 +1932,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String externalLinkWarningLeaving(String productName) {
-    return 'Ви збираєтеся покинути $productName';
+    return 'Ви покидаєте $productName';
   }
 
   @override
@@ -1960,11 +1964,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get externalLinkStripTrackingLabel =>
-      'Видаляти параметри відстеження з URL';
+      'Видаляти параметри відстеження з посилань';
 
   @override
   String get externalLinkStripTrackingDescription =>
-      'Автоматично видаляйте параметри відстеження (як-от utm_source, fbclid, gclid) з URL у повідомленнях, які ви надсилаєте. Посилання очищується перед тим, як потрапити до когось іншого.';
+      'Автоматично видаляти параметри відстеження (як-от utm_source, fbclid, gclid) з URL-адрес у повідомленнях, які ви надсилаєте. Очищає посилання до того, як воно дійде до інших.';
 
   @override
   String get externalLinkTrustAllConfirmTitle =>
@@ -1972,7 +1976,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get externalLinkTrustAllConfirmDescription =>
-      'Це дозволить довіряти всім зовнішнім посиланням і пропускати попередження для кожного домену. Ваші наявні довірені домени будуть замінені. Це менш безпечно.';
+      'Це дозволить довіряти всім зовнішнім посиланням і пропускати попередження для кожного домену. Ваші наявні довірені домени буде замінено. Це менш безпечно.';
 
   @override
   String get externalLinkTrustAllConfirmAction => 'Довіряти всім';
@@ -1983,14 +1987,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get externalLinkStopTrustingAllDescription =>
-      'Попередження про зовнішні посилання знову з\'являтимуться. Вам потрібно буде додавати довірені домени окремо.';
+      'Знову відображатимуться попередження про зовнішні посилання. Вам потрібно буде додавати довірені домени окремо.';
 
   @override
   String get externalLinkStopTrustingAllAction => 'Вимкнути довіру до всіх';
 
   @override
   String get externalLinkTrustedAllDescription =>
-      'Усім зовнішнім посиланням довіряють. Попередження не відображатимуться.';
+      'Усі зовнішні посилання надійні. Попередження не відображатимуться.';
 
   @override
   String externalLinkTrustedDomainsDescription(int count) {
@@ -2007,11 +2011,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get animatedAvatarsRequirePlutonium =>
-      'Анімовані аватари потребують Reverb';
+      'Анімовані аватари потребують Plutonium';
 
   @override
   String get animatedBannersRequirePlutonium =>
-      'Анімовані банери потребують Reverb';
+      'Анімовані банери потребують Plutonium';
 
   @override
   String get animatedAvifNotSupported => 'Анімовані AVIF не підтримуються';
@@ -2048,11 +2052,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Перетягніть кути, щоб змінити розмір, перетягніть усередині, щоб перемістити';
 
   @override
-  String get changeYourFluxerTag => 'Змінити ваш Ім\'я користувача';
+  String get changeYourFluxerTag => 'Змінити ім\'я користувача';
 
   @override
   String get fluxerTagDescriptionBase =>
-      'Імена користувачів можуть містити лише літери (a-z, A-Z), цифри (0-9) та підкреслення. Імена користувачів нечутливі до регістру.';
+      'Імена користувачів можуть містити лише літери (a-z, A-Z), цифри (0-9) та символи підкреслення. Імена користувачів не чутливі до регістру.';
 
   @override
   String get fluxerTagDescriptionVisionary =>
@@ -2069,10 +2073,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get validationAllowedChars =>
-      'Лише літери (a-z, A-Z), цифри (0-9) та підкреслення (_)';
+      'Лише літери (a-z, A-Z), цифри (0-9) та символи підкреслення (_)';
 
   @override
-  String get fluxerTagAlreadyTaken => 'Ім\'я користувача вже зайнятий';
+  String get fluxerTagAlreadyTaken => 'Ім\'я користувача вже зайняте';
 
   @override
   String fluxerTagAlreadyTakenBody(String username, String discriminator) {
@@ -2084,23 +2088,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String customTagTemporaryBodyWithDate(String date) {
-    return 'Ваш власний 4-значний тег доступний лише під час активної підписки Reverb. Коли ваша підписка закінчиться $date, ваш тег буде замінено випадковим номером після 3-денного пільгового періоду.';
+    return 'Ваш власний 4-значний тег доступний лише під час активної підписки Plutonium. Коли ваша підписка закінчиться $date, ваш тег буде замінено випадковим номером після 3-денного пільгового періоду.';
   }
 
   @override
   String get customTagTemporaryBody =>
-      'Ваш власний 4-значний тег доступний лише під час активної підписки Reverb. Коли ваша підписка закінчиться, ваш тег буде замінено випадковим номером після 3-денного пільгового періоду.';
+      'Ваш власний 4-значний тег доступний лише під час активної підписки Plutonium. Коли ваша підписка закінчиться, ваш тег буде замінено випадковим номером після 3-денного пільгового періоду.';
 
   @override
   String get iUnderstandContinue => 'Я розумію, продовжувати';
 
   @override
   String get premiumWarningPendingDiscriminator =>
-      'Якщо ви збережете цей Ім\'я користувача, ваш власний 4-значний тег буде замінено випадковим номером після закінчення вашої підписки Reverb. Якщо ваша підписка не буде поновлена, у вас буде 3-денний пільговий період перед зміною тегу.';
+      'Якщо ви збережете цей Ім\'я користувача, ваш власний 4-значний тег буде замінено випадковим номером після закінчення вашої підписки Plutonium. Якщо ваша підписка не буде поновлена, у вас буде 3-денний пільговий період перед зміною тегу.';
 
   @override
   String premiumWarningActiveDiscriminator(String discriminator) {
-    return 'Ваш власний 4-значний тег (#$discriminator) активний під час активної підписки Reverb. Якщо ваша підписка закінчиться або не буде поновлена після 3-денного пільгового періоду, ваш тег буде замінено випадковим номером.';
+    return 'Ваш власний 4-значний тег (#$discriminator) активний під час активної підписки Plutonium. Якщо ваша підписка закінчиться або не буде поновлена після 3-денного пільгового періоду, ваш тег буде замінено випадковим номером.';
   }
 
   @override
@@ -2122,21 +2126,21 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get profileCustomizationDescription =>
-      'Редагуйте зовнішній вигляд свого профілю та переглядайте його в реальному часі';
+      'Редагуйте вигляд свого профілю й одразу переглядайте результат';
 
   @override
   String get usernameLabel => 'Ім\'я користувача';
 
   @override
   String get claimAccountToChangeFluxerTag =>
-      'Підтвердьте свій обліковий запис, щоб змінити свій Ім\'я користувача';
+      'Зареєструйте обліковий запис, щоб змінити ім\'я користувача';
 
   @override
-  String get changeFluxerTag => 'Змінити Ім\'я користувача';
+  String get changeFluxerTag => 'Змінити ім\'я користувача';
 
   @override
   String customizeTagWithPlutoniumTooltip(String discriminator) {
-    return 'Налаштуйте свій 4-значний тег (#$discriminator) на свій смак за допомогою Reverb';
+    return 'Налаштуйте свій 4-значний тег (#$discriminator) на свій смак за допомогою Plutonium';
   }
 
   @override
@@ -2145,11 +2149,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String customTagSubscriptionWarning(String discriminator) {
-    return 'Ваш власний тег (#$discriminator) прив\'язаний до вашої підписки Reverb і буде замінений випадковим тегом, якщо вона закінчиться.';
+    return 'Ваш власний тег (#$discriminator) прив\'язаний до вашої підписки Plutonium і буде замінений випадковим тегом, якщо вона закінчиться.';
   }
 
   @override
-  String get displayNameLabel => 'Відображуване ім\'я';
+  String get displayNameLabel => 'Ім\'я для відображення';
 
   @override
   String get pronounsLabel => 'Займенники';
@@ -2181,7 +2185,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'PNG, JPEG, WebP, GIF. Макс. 10 МБ. Мінімум: 960×540px (16:9)';
 
   @override
-  String get accentColorLabel => 'Акцентний колір';
+  String get accentColorLabel => 'Колір акценту';
 
   @override
   String get accentColorDescription =>
@@ -2193,6 +2197,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get aboutMeHelperText =>
       'Можна використовувати посилання, емоджі та Markdown.';
+
+  @override
+  String get aboutMePlaceholder =>
+      'Doc, I\'m from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985.';
 
   @override
   String get emojiPickerTitle => 'Емоджі';
@@ -2242,40 +2250,40 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Показується, лише коли ваш значок Visionary видимий і не замаскований під підписку.';
 
   @override
-  String get plutoniumBadgePrivacyTitle => 'Приватність значка Reverb';
+  String get plutoniumBadgePrivacyTitle => 'Приватність значка Plutonium';
 
   @override
   String get plutoniumBadgePrivacyDescription =>
-      'Керуйте тим, як ваш значок Reverb відображається іншим';
+      'Керуйте тим, як ваш значок Plutonium відображається іншим';
 
   @override
-  String get hidePlutoniumBadgeLabel => 'Повністю приховати значок Reverb';
+  String get hidePlutoniumBadgeLabel => 'Повністю приховати значок Plutonium';
 
   @override
   String get hidePlutoniumBadgeDescription =>
-      'Повністю приховати ваш значок Reverb від інших користувачів';
+      'Повністю приховати ваш значок Plutonium від інших користувачів';
 
   @override
-  String get hidePlutoniumPurchaseDate => 'Приховати дату придбання Reverb';
+  String get hidePlutoniumPurchaseDate => 'Приховати дату придбання Plutonium';
 
   @override
   String hidePlutoniumPurchaseDateWithDate(String date) {
-    return 'Приховати дату придбання Reverb ($date)';
+    return 'Приховати дату придбання Plutonium ($date)';
   }
 
   @override
   String get hidePurchaseDateDescription =>
-      'Приховати дату першого придбання Reverb зі свого значка';
+      'Приховати дату першого придбання Plutonium зі свого значка';
 
   @override
   String get maskVisionaryAsSubscription => 'Маскувати Visionary як підписку';
 
   @override
   String get maskVisionaryDescription =>
-      'Відображати ваш Visionary як звичайну підписку';
+      'Натомість показувати Visionary як звичайну підписку';
 
   @override
-  String get hideVisionaryIdBadge => 'Приховати значок ID Visionary';
+  String get hideVisionaryIdBadge => 'Сховати значок Visionary ID';
 
   @override
   String hideVisionaryIdBadgeWithSequence(int sequence) {
@@ -2283,7 +2291,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get hideVisionaryIdDescription => 'Видалити ваш значок ID Visionary';
+  String get hideVisionaryIdDescription => 'Видалити значок Visionary ID';
 
   @override
   String get operatorPassName => 'Operator Pass';
@@ -2308,17 +2316,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get avatarDescriptionNonPremium =>
-      'JPEG, PNG, WebP. Макс. 10 МБ. Рекомендовано: 512×512px. Анімовані аватари (GIF) потребують Reverb.';
+      'JPEG, PNG, WebP. Макс. 10 МБ. Рекомендовано: 512×512px. Анімовані аватари (GIF) потребують Plutonium.';
 
   @override
   String get bannerPlutoniumUpsell =>
       'Налаштуйте свій профіль за допомогою статичного або анімованого зображення банера, щоб він виділявся.';
 
   @override
-  String get getPlutonium => 'Отримати Reverb';
+  String get getPlutonium => 'Отримати Plutonium';
 
   @override
-  String get plutoniumNotAvailableTitle => 'Reverb';
+  String get plutoniumNotAvailableTitle => 'Plutonium';
 
   @override
   String get plutoniumNotSoldHere =>
@@ -2336,14 +2344,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get unclaimedAccountTitle => 'Непідтверджений обліковий запис';
+  String get unclaimedAccountTitle => 'Незареєстрований обліковий запис';
 
   @override
   String get unclaimedAccountDescription =>
       'Ваш обліковий запис ще не підтверджено. Без електронної пошти та пароля ви можете втратити доступ. Підтвердьте свій обліковий запис зараз, щоб захистити його.';
 
   @override
-  String get claimAccount => 'Підтвердити обліковий запис';
+  String get claimAccount => 'Зареєструвати обліковий запис';
 
   @override
   String get profileTypeLabel => 'Тип профілю';
@@ -2353,20 +2361,20 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get profileTypeGuildDescription =>
-      'Ви редагуєте свій профіль для спільноти. Цей профіль буде видно лише в цій спільноті та замінить ваш глобальний профіль.';
+      'Ви редагуєте свій профіль для спільноти. Цей профіль буде видимий лише в цій спільноті та замінить ваш глобальний профіль.';
 
   @override
-  String get communityNicknameLabel => 'Нікнейм спільноти';
+  String get communityNicknameLabel => 'Псевдонім у спільноті';
 
   @override
   String get perGuildPremiumUpsellText =>
-      'Налаштування вашого аватара, банера, акцентного кольору та біографії для окремих спільнот вимагає Reverb. Прізвиська спільноти та займенники безкоштовні для всіх.';
+      'Щоб налаштувати свій банер, акцентний колір та біографію для окремих спільнот, потрібен Plutonium. Псевдоніми, аватари й займенники у спільнотах безкоштовні для всіх. Для анімованих аватарів потрібен Plutonium.';
 
   @override
   String get avatarModeInherit => 'Використовувати глобальний профіль';
 
   @override
-  String get avatarModeCustom => 'Використовувати власне зображення';
+  String get avatarModeCustom => 'Використати власне зображення';
 
   @override
   String get avatarModeUnset => 'Не показувати';
@@ -2459,13 +2467,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get securityLoginEmailAddressLabel => 'Адреса електронної пошти';
+  String get securityLoginEmailAddressLabel => 'Електронна адреса';
 
   @override
-  String get securityLoginNoEmailSet => 'Електронну адресу не встановлено';
+  String get securityLoginNoEmailSet => 'Електронну адресу не вказано';
 
   @override
-  String get securityLoginChangeEmail => 'Змінити електронну пошту';
+  String get securityLoginChangeEmail => 'Змінити електронну адресу';
 
   @override
   String get securityLoginAddEmail => 'Додати електронну пошту';
@@ -2474,7 +2482,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get securityLoginReveal => 'Показати';
 
   @override
-  String get securityLoginHide => 'Приховати';
+  String get securityLoginHide => 'Сховати';
 
   @override
   String get securityLoginPasswordSectionTitle => 'Пароль';
@@ -2528,7 +2536,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get passwordChangeVerify => 'Підтвердити';
 
   @override
-  String get passwordChangeNewPasswordTitle => 'Встановіть новий пароль';
+  String get passwordChangeNewPasswordTitle => 'Встановити новий пароль';
 
   @override
   String get passwordChangeNewPasswordDescription =>
@@ -2553,7 +2561,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get passwordChangeInvalidCode => 'Недійсний або прострочений код';
 
   @override
-  String get emailChangeTitle => 'Змінити електронну пошту';
+  String get emailChangeTitle => 'Змінити електронну адресу';
 
   @override
   String get emailChangeIntroDescription =>
@@ -2571,14 +2579,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Введіть код підтвердження, надісланий на вашу поточну електронну адресу.';
 
   @override
-  String get emailChangeNewEmailTitle => 'Введіть нову електронну пошту';
+  String get emailChangeNewEmailTitle => 'Введіть нову електронну адресу';
 
   @override
   String get emailChangeNewEmailDescription =>
       'Введіть нову адресу електронної пошти, яку ви хочете використовувати.';
 
   @override
-  String get emailChangeNewEmailLabel => 'Нова електронна пошта';
+  String get emailChangeNewEmailLabel => 'Нова електронна адреса';
 
   @override
   String get emailChangeNewEmailSubmit => 'Надіслати код підтвердження';
@@ -2627,25 +2635,25 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get securityTfaSectionDescription =>
-      'Додайте додатковий рівень безпеки до свого облікового запису';
+      'Додайте ще один рівень безпеки для свого облікового запису';
 
   @override
   String get securityTfaAuthenticatorApp => 'Програма автентифікації';
 
   @override
   String get securityTfaAuthenticatorEnabled =>
-      'Двофакторна автентифікація увімкнена';
+      'Двофакторну автентифікацію ввімкнено';
 
   @override
   String get securityTfaAuthenticatorDisabled =>
-      'Використовуйте програму автентифікації для генерації кодів для двофакторної автентифікації';
+      'Використовуйте застосунок автентифікації для генерації кодів двофакторної автентифікації';
 
   @override
   String get securityTfaBackupCodes => 'Резервні коди';
 
   @override
   String get securityTfaBackupCodesDescription =>
-      'Перегляньте та керуйте своїми резервними кодами для відновлення облікового запису';
+      'Переглядайте резервні коди для відновлення облікового запису та керуйте ними';
 
   @override
   String get securityTfaViewCodes => 'Переглянути коди';
@@ -2699,21 +2707,21 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeyNameTitle => 'Назва ключа доступу';
+  String get securityPasskeyNameTitle => 'Назвати ключ доступу';
 
   @override
   String get securityPasskeyNameLabel => 'Назва ключа доступу';
 
   @override
   String get securityPasskeyNameHint =>
-      'напр. YubiKey, iPhone, робочий комп\'ютер';
+      'наприклад, YubiKey, iPhone, робочий комп\'ютер';
 
   @override
   String get securityClaimTitle => 'Функції безпеки';
 
   @override
   String get securityClaimDescription =>
-      'Підтвердьте свій обліковий запис, щоб отримати доступ до функцій безпеки, таких як двофакторна автентифікація та ключі доступу.';
+      'Зареєструйте свій обліковий запис, щоб отримати доступ до функцій безпеки, таких як двофакторна автентифікація та ключі доступу.';
 
   @override
   String get securityVerifyEmailRequired =>
@@ -2737,7 +2745,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get totpEnableSuccess => 'Двофакторну автентифікацію ввімкнено';
 
   @override
-  String get totpDisableTitle => 'Видалення програми автентифікації';
+  String get totpDisableTitle => 'Видалити застосунок автентифікації';
 
   @override
   String get totpDisableDescription =>
@@ -2777,7 +2785,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get dangerZoneDisableDescription =>
-      'Тимчасово вимкніть свій обліковий запис. Ви зможете активувати його пізніше, увійшовши знову.';
+      'Тимчасово деактивувати обліковий запис. Ви зможете відновити його пізніше, увійшовши знову.';
 
   @override
   String get dangerZoneDeleteEntryDescription =>
@@ -2841,7 +2849,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get dangerZoneDeleteCannotDeleteAccount =>
-      'Не вдалося видалити обліковий запис';
+      'Неможливо видалити обліковий запис';
 
   @override
   String get dangerZoneDeleteOwnsCommunitiesList =>
@@ -2852,11 +2860,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Торкніться спільноти, щоб відкрити її налаштування. Кнопка «Видалити спільноту» внизу. Щоб передати спільноту, відкрийте «Учасники», торкніться учасника, торкніться трьох крапок у його профілі й виберіть «Передати право власності».';
 
   @override
-  String get claimAccountTitle => 'Підтвердьте свій обліковий запис';
+  String get claimAccountTitle => 'Зареєструйте свій обліковий запис';
 
   @override
   String get claimAccountDescription =>
-      'Підтвердьте свій обліковий запис, додавши електронну адресу та пароль. Ми надішлемо код підтвердження для перевірки вашої електронної адреси перед завершенням.';
+      'Зареєструйте свій обліковий запис, додавши електронну пошту та пароль. Перед завершенням ми надішлемо код для підтвердження вашої адреси.';
 
   @override
   String get claimAccountEmailLabel => 'Електронна пошта';
@@ -2872,7 +2880,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Введіть код, який ми надіслали на вашу електронну пошту, щоб підтвердити її. Ваш пароль буде встановлено після підтвердження коду.';
 
   @override
-  String get claimAccountSuccess => 'Обліковий запис успішно отримано';
+  String get claimAccountSuccess => 'Обліковий запис успішно зареєстровано';
 
   @override
   String get genericError => 'Виникла помилка';
@@ -3022,7 +3030,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get relativeTimeJustNow => 'щойно';
 
   @override
-  String get authorizedAppsTitle => 'Авторизовані програми';
+  String get authorizedAppsTitle => 'Авторизовані застосунки';
 
   @override
   String authorizedAppsDescription(String productName) {
@@ -3030,15 +3038,15 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get authorizedAppsEmptyTitle => 'Немає авторизованих програм';
+  String get authorizedAppsEmptyTitle => 'Немає авторизованих застосунків';
 
   @override
   String get authorizedAppsEmptyDescription =>
-      'Ви ще не надали доступ до свого облікового запису жодній програмі.';
+      'Ви ще не авторизували жодних застосунків для доступу до вашого облікового запису.';
 
   @override
   String get authorizedAppsLoadError =>
-      'Не вдалося завантажити авторизовані програми';
+      'Не вдалося завантажити авторизовані застосунки';
 
   @override
   String authorizedAppsAuthorizedOn(String date) {
@@ -3049,7 +3057,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get authorizedAppsPermissionsGranted => 'Надані дозволи';
 
   @override
-  String get authorizedAppsRevoke => 'Відкликати';
+  String get authorizedAppsRevoke => 'Скасувати';
 
   @override
   String get authorizedAppsRevokeTitle => 'Відкликати доступ програми';
@@ -3064,20 +3072,19 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Доступ до основної інформації вашого профілю (ім\'я користувача, аватар тощо)';
 
   @override
-  String get authorizedAppsScopeEmail =>
-      'Переглядати вашу адресу електронної пошти';
+  String get authorizedAppsScopeEmail => 'Переглянути вашу електронну адресу';
 
   @override
   String get authorizedAppsScopeGuilds =>
-      'Переглядати спільноти, учасником яких ви є';
+      'Переглянути спільноти, учасником яких ви є';
 
   @override
   String get authorizedAppsScopeConnections =>
-      'Переглядати ваші підключені облікові записи';
+      'Переглянути підключені облікові записи';
 
   @override
   String get authorizedAppsScopeBot =>
-      'Додавати бота до спільноти з запитаними дозволами';
+      'Додати бота до спільноти із запитаними дозволами';
 
   @override
   String get authorizedAppsScopeAdmin =>
@@ -3375,7 +3382,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get blockedUsersDescription =>
-      'Заблоковані користувачі не можуть надсилати вам запити на дружбу або писати вам особисті повідомлення.';
+      'Заблоковані користувачі не можуть надсилати вам запити на додавання в друзі або писати вам безпосередньо.';
 
   @override
   String get blockedUsersEmptyTitle => 'Немає заблокованих користувачів';
@@ -3399,7 +3406,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get blockedUsersCopyTag => 'Копіювати Ім\'я користувача';
+  String get blockedUsersCopyTag => 'Копіювати ім\'я користувача';
 
   @override
   String get blockedUsersCopyId => 'Копіювати ID користувача';
@@ -3417,17 +3424,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get userProfileMessage => 'Повідомлення';
 
   @override
-  String get userProfileVoiceCall => 'Голосовий виклик';
+  String get userProfileVoiceCall => 'Голосовий дзвінок';
 
   @override
-  String get userProfileVideoCall => 'Відеовиклик';
+  String get userProfileVideoCall => 'Відеодзвінок';
 
   @override
   String get userProfileEditProfile => 'Редагувати профіль';
 
   @override
   String userProfileStaffBadgeTooltip(String productName) {
-    return 'Команда $productName';
+    return 'Співробітник $productName';
   }
 
   @override
@@ -3499,7 +3506,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileOpenBlockedDmTitle => 'Відкрити приватне повідомлення';
+  String get userProfileOpenBlockedDmTitle => 'Відкрити приватний чат';
 
   @override
   String userProfileOpenBlockedDmDescription(String username) {
@@ -3510,7 +3517,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get blockedUserComposerBarrierAction => 'Розблокувати';
 
   @override
-  String get userProfileOpenDm => 'Відкрити приватне повідомлення';
+  String get userProfileOpenDm => 'Відкрити приватний чат';
 
   @override
   String get userProfileNoteTitle => 'Примітка';
@@ -3565,7 +3572,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsRolesTab => 'Ролі';
 
   @override
-  String get memberRolesConfirmOk => 'OK';
+  String get memberRolesConfirmOk => 'Гаразд';
 
   @override
   String get userProfileLocalTime => 'Місцевий час';
@@ -3629,12 +3636,12 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String userProfileTimeAheadOfYou(String duration) {
-    return 'на $duration попереду вас';
+    return 'На $duration попереду вас';
   }
 
   @override
   String userProfileTimeBehindYou(String duration) {
-    return 'На $duration пізніше, ніж у вас';
+    return 'На $duration позаду вас';
   }
 
   @override
@@ -3725,25 +3732,25 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get userProfileFailedSaveNote => 'Не вдалося зберегти примітку';
 
   @override
-  String get userProfileChangeNickname => 'Змінити нікнейм';
+  String get userProfileChangeNickname => 'Змінити псевдонім';
 
   @override
   String get userProfileKick => 'Вигнати';
 
   @override
-  String get userProfileBan => 'Заборонити';
+  String get userProfileBan => 'Заблокувати';
 
   @override
-  String get userProfileTimeout => 'Тимчасово заблокувати';
+  String get userProfileTimeout => 'Тайм-аут';
 
   @override
-  String get userProfileRemoveTimeout => 'Зняти тимчасове блокування';
+  String get userProfileRemoveTimeout => 'Зняти тайм-аут';
 
   @override
-  String get userProfileTransferOwnership => 'Передати власність';
+  String get userProfileTransferOwnership => 'Передати право власності';
 
   @override
-  String get userProfileReportMessage => 'Повідомити про повідомлення';
+  String get userProfileReportMessage => 'Поскаржитися на повідомлення';
 
   @override
   String get userProfileReportUserProfile => 'Поскаржитися на профіль';
@@ -3797,10 +3804,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get userProfileBanDeleteNone => 'Не видаляти жодних';
 
   @override
-  String get userProfileBanDelete24h => 'Попередні 24 години';
+  String get userProfileBanDelete24h => 'За останні 24 години';
 
   @override
-  String get userProfileBanDelete7d => 'Попередні 7 днів';
+  String get userProfileBanDelete7d => 'За останні 7 днів';
 
   @override
   String get userProfileBanReasonLabel => 'Причина (необов\'язково)';
@@ -3855,7 +3862,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get userProfileNicknameSuccess => 'Псевдонім оновлено';
 
   @override
-  String get userProfileTransferSuccess => 'Власність передано';
+  String get userProfileTransferSuccess => 'Право власності передано';
 
   @override
   String get durationPermanent => 'Назавжди';
@@ -3894,25 +3901,36 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get duration1Month => '1 місяць';
 
   @override
-  String get durationCustom => 'Власна…';
+  String get durationCustom => 'Власне…';
 
   @override
   String typingIndicatorOne(String name) {
-    return 'Набирає текст $name...';
+    return '$name друкує...';
   }
 
   @override
   String typingIndicatorTwo(String name1, String name2) {
-    return 'Набирають текст $name1 та $name2...';
+    return '$name1 та $name2 друкують...';
   }
 
   @override
   String typingIndicatorThree(String name1, String name2, String name3) {
-    return 'Набирають текст $name1, $name2 та $name3...';
+    return '$name1, $name2 та $name3 друкують...';
   }
 
   @override
-  String get typingIndicatorMultiple => 'Кілька людей набирають текст...';
+  String get typingIndicatorMultiple => 'Кілька людей друкують...';
+
+  @override
+  String typingIndicatorPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are typing...',
+      one: '$count person is typing...',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get typingIndicatorHandful =>
@@ -3930,42 +3948,42 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String systemJoinGladYoureHere(String username) {
-    return 'Раді, що ти тут, $username!';
+    return 'Раді, що ви тут, $username!';
   }
 
   @override
   String systemJoinWelcomeMakeYourselfAtHome(String username) {
-    return 'Ласкаво просимо, $username! Почувайся як удома.';
+    return 'Вітаємо, $username! Почувайтеся як удома.';
   }
 
   @override
   String systemJoinHelloNiceToHaveYouHere(String username) {
-    return 'Привіт, $username! Раді бачити тебе тут.';
+    return 'Привіт, $username! Раді вас бачити.';
   }
 
   @override
   String systemJoinHelloJumpInWheneverYoureReady(String username) {
-    return 'Привіт, $username! Долучайся, коли будеш готовий.';
+    return 'Привіт, $username! Приєднуйтесь, коли будете готові.';
   }
 
   @override
   String systemJoinHeyGreatToSeeYouHere(String username) {
-    return 'Привіт, $username, радий бачити тебе тут!';
+    return 'Привіт, $username, раді вас тут бачити!';
   }
 
   @override
   String systemJoinHeyThereHopeYouEnjoyYourStay(String username) {
-    return 'Привіт, $username! Сподіваємося, тобі сподобається.';
+    return 'Привіт, $username! Сподіваємося, вам тут сподобається.';
   }
 
   @override
   String systemJoinHeyWelcomeAboard(String username) {
-    return 'Привіт, $username, ласкаво просимо на борт!';
+    return 'Привіт, $username, ласкаво просимо!';
   }
 
   @override
   String systemJoinGladYouMadeIt(String username) {
-    return 'Раді, що ти приєднався, $username!';
+    return 'Раді, що ви приєдналися, $username!';
   }
 
   @override
@@ -3975,46 +3993,46 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String systemJoinWelcome(String username) {
-    return 'Ласкаво просимо, $username!';
+    return 'Вітаємо, $username!';
   }
 
   @override
   String systemJoinWelcomeWereGladYoureHere(String username) {
-    return 'Ласкаво просимо, $username! Ми раді, що ти тут.';
+    return 'Вітаємо, $username! Ми раді, що ви з нами.';
   }
 
   @override
   String systemJoinWelcomeHopeYouEnjoyYourTimeHere(String username) {
-    return 'Ласкаво просимо, $username! Сподіваємося, тобі сподобається час тут.';
+    return 'Вітаємо, $username! Сподіваємося, вам тут сподобається.';
   }
 
   @override
   String systemJoinWelcomeYourNextConversationStartsHere(String username) {
-    return 'Ласкаво просимо, $username! Твоя наступна розмова починається тут.';
+    return 'Вітаємо, $username! Ваша наступна розмова починається тут.';
   }
 
   @override
   String systemJoinWelcomeWereHappyToHaveYouHere(String username) {
-    return 'Ласкаво просимо, $username. Ми раді, що ти тут.';
+    return 'Вітаємо, $username. Ми раді, що ви з нами.';
   }
 
   @override
   String systemJoinGreatToSeeYouWelcomeIn(String username) {
-    return 'Раді бачити тебе, $username! Ласкаво просимо.';
+    return 'Раді вас бачити, $username! Ласкаво просимо.';
   }
 
   @override
   String systemJoinYoureHereGoodToHaveYouWithUs(String username) {
-    return 'Ти тут, $username! Добре, що ти з нами.';
+    return 'Ви тут, $username! Раді, що ви з нами.';
   }
 
   @override
   String systemJoinYouveArrivedLetsGetStarted(String username) {
-    return 'Ти прибув, $username! Почнемо.';
+    return 'Ви прибули, $username! Почнімо.';
   }
 
   @override
-  String get relativeTimeShortNow => 'щойно';
+  String get relativeTimeShortNow => 'зараз';
 
   @override
   String relativeTimeShortMinutes(int count) {
@@ -4091,7 +4109,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get linkedDevicesExitSelection => 'Вийти з режиму вибору';
 
   @override
-  String get linkedDevicesSelectAll => 'Вибрати все';
+  String get linkedDevicesSelectAll => 'Виділити все';
 
   @override
   String get linkedDevicesClearSelection => 'Очистити вибір';
@@ -4207,19 +4225,6 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get linkedDevicesUnknown => 'Невідомо';
 
   @override
-  String slowmodeLabel(String duration) {
-    return '$duration режим сповільнення';
-  }
-
-  @override
-  String get slowmodeTooltipActive =>
-      'Ви перебуваєте в режимі сповільнення. Будь ласка, зачекайте перед надсиланням наступного повідомлення.';
-
-  @override
-  String get slowmodeTooltipImmune =>
-      'Режим сповільнення увімкнено, але ви захищені від нього.';
-
-  @override
   String get slowmodeStatusEnabled => 'Увімкнено повільний режим';
 
   @override
@@ -4243,29 +4248,55 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
+  String slowmodeDurationSeconds(int count) {
+    return '$count sec';
+  }
+
+  @override
+  String slowmodeDurationMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String slowmodeDurationHours(int count) {
+    return '$count hr';
+  }
+
+  @override
+  String slowmodeDurationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get channelNoSendPermissionHint =>
       'Ви не можете надсилати повідомлення в цьому каналі.';
 
   @override
   String systemDmComposerBarrier(String productName) {
-    return 'Системні оголошення від співробітників $productName. Тут не можна відповідати.';
+    return 'Системні оголошення від команди $productName. Тут не можна відповідати.';
   }
 
   @override
   String get channelComposerBarrierGuildSendDisabled =>
-      'Надсилання повідомлень тимчасово призупинено в цій спільноті.';
+      'Обмін повідомленнями в цій спільноті тимчасово призупинено.';
 
   @override
   String get channelComposerBarrierTimedOut =>
-      'Ви тимчасово заблоковані. Надсилання повідомлень, реакції та голосовий зв\'язок призупинено до закінчення терміну блокування.';
+      'У вас тайм-аут. Обмін повідомленнями, реакції та голосовий зв\'язок призупинено до закінчення тайм-ауту.';
 
   @override
   String get channelComposerBarrierUnclaimedAccount =>
-      'Вам потрібно підтвердити свій обліковий запис, щоб надсилати повідомлення в цій спільноті.';
+      'Щоб надсилати повідомлення в цій спільноті, потрібно зареєструвати свій обліковий запис.';
 
   @override
   String get channelComposerBarrierUnverifiedEmail =>
-      'Вам потрібно підтвердити свою електронну пошту, щоб надсилати повідомлення в цій спільноті.';
+      'Щоб надсилати повідомлення в цій спільноті, потрібно підтвердити свою електронну адресу.';
 
   @override
   String get channelComposerBarrierAccountTooNew =>
@@ -4273,7 +4304,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelComposerBarrierNotMemberLongEnough =>
-      'Ви недостатньо довго є учасником цієї спільноти, щоб надсилати повідомлення.';
+      'Ви ще недостатньо довго є учасником цієї спільноти, щоб надсилати повідомлення.';
 
   @override
   String get channelComposerBarrierVerifyEmail =>
@@ -4346,7 +4377,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get voiceMessageMicPermissionDenied =>
-      'Не вдалося розпочати запис. Надайте доступ до мікрофона.';
+      'Не вдається розпочати запис. Дозвольте доступ до мікрофона.';
 
   @override
   String get voiceMessageMicInUse =>
@@ -4354,7 +4385,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get voiceMessageRecordingFailed =>
-      'Запис не вдався. Спробуйте ще раз.';
+      'Не вдалося записати. Спробуйте ще раз.';
 
   @override
   String get voiceMessageSendFailed =>
@@ -4364,7 +4395,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceMessagePlay => 'Відтворити';
 
   @override
-  String get voiceMessagePause => 'Призупинити';
+  String get voiceMessagePause => 'Пауза';
 
   @override
   String get voiceMessageSeekForward => 'Перемотати вперед';
@@ -4407,7 +4438,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get chatAttachmentExpiredTooltip => 'Вкладення застаріло';
+  String get chatAttachmentExpiredTooltip => 'Термін дії вкладення закінчився';
 
   @override
   String chatTextualPreviewExpandLines(int count) {
@@ -4567,27 +4598,27 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get channelContentWarningTitle => 'Попередження про вміст каналу';
 
   @override
-  String get defaultContentWarningBody => 'Це містить чутливий вміст.';
+  String get defaultContentWarningBody => 'Тут міститься делікатний вміст.';
 
   @override
   String get matureCommunityBody =>
-      'Ця спільнота позначена як така, що містить матеріали для дорослих, і може містити те, що може бути неприйнятним для деяких користувачів.';
+      'Ця спільнота позначена як така, що містить контент для дорослих, і може містити матеріали, які можуть бути неприйнятними для деяких користувачів.';
 
   @override
   String get matureCategoryBody =>
-      'Ця категорія позначена як така, що містить матеріали для дорослих, і може містити те, що може бути неприйнятним для деяких користувачів.';
+      'Ця категорія позначена як така, що містить контент для дорослих, і може містити матеріали, які можуть бути неприйнятними для деяких користувачів.';
 
   @override
   String get matureChannelBody =>
-      'Цей канал позначений як такий, що містить матеріали для дорослих, і може містити те, що може бути неприйнятним для деяких користувачів.';
+      'Цей канал позначено як такий, що містить контент для дорослих, і може містити матеріали, які можуть бути неприйнятними для деяких користувачів.';
 
   @override
   String get matureVoiceChannelBody =>
-      'Цей голосовий канал позначений як такий, що містить матеріали для дорослих, і може містити те, що може бути неприйнятним для деяких користувачів.';
+      'Цей голосовий канал позначено як такий, що містить контент для дорослих, і в ньому можуть бути матеріали, неприйнятні для деяких користувачів.';
 
   @override
   String get matureLinkChannelBody =>
-      'Цей посилальний канал позначений як такий, що містить матеріали для дорослих, і може відкривати те, що може бути неприйнятним для деяких користувачів.';
+      'Цей канал за посиланням позначено як такий, що містить контент для дорослих, і може відкривати матеріали, які можуть бути неприйнятними для деяких користувачів.';
 
   @override
   String get matureCommunityUnavailableBody =>
@@ -4608,56 +4639,71 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get matureContentAppLockedBody =>
-      'Контент 18+ вимкнено на iPhone та iPad. Щоб переглядати тут спільноти й канали з позначкою 18+, відкрийте echowire у вебверсії або на комп\'ютері, перейдіть до розділу «Приватність» у налаштуваннях і ввімкніть «Дозволити контент 18+ на iPhone та iPad».';
-
-  @override
-  String get matureContentRegionLockedBody =>
-      'Через закони щодо контенту для дорослих у вашому регіоні такий контент тут недоступний.';
+      'Контент 18+ вимкнено на iPhone та iPad. Щоб переглядати тут спільноти й канали з позначкою 18+, відкрийте Fluxer у вебверсії або на комп\'ютері, перейдіть до розділу «Приватність» у налаштуваннях і ввімкніть «Дозволити контент 18+ на iPhone та iPad».';
 
   @override
   String get matureMessageHiddenPreview => 'Повідомлення в каналі 18+';
 
   @override
   String get ageRangeUnderMinimumTitle =>
-      'echowire недоступний для цього облікового запису';
+      'Fluxer недоступний для цього облікового запису';
 
   @override
   String get ageRangeUnderMinimumBody =>
-      'Віковий діапазон, який повідомляє ваш Apple Account, — до 13 років. echowire призначений лише для людей віком від 13 років.';
+      'Віковий діапазон, який повідомляє ваш Apple Account, — до 13 років. Fluxer призначений лише для людей віком від 13 років.';
 
   @override
   String get ageRangeUnderMinimumBodyGoogle =>
-      'The age range shared by your Google Account is under 13. echowire is only for people aged 13 and over.';
-
-  @override
-  String get ageRangeUnlockBody =>
-      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Apple Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
-
-  @override
-  String get ageRangeUnlockBodyGoogle =>
-      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Google Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
-
-  @override
-  String get ageRangeUnlockHelpLink => 'How unlocking mature content works';
-
-  @override
-  String get ageRangeUnlockButton => 'Unlock mature content';
+      'The age range shared by your Google Account is under 13. Fluxer is only for people aged 13 and over.';
 
   @override
   String get ageRangeUnlockUnderAdult =>
-      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
+      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
 
   @override
   String get ageRangeUnlockUnderAdultGoogle =>
-      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
+      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
 
   @override
-  String get ageRangeUnlockFailed =>
-      'echowire couldn\'t unlock mature content. Please try again later.';
+  String get matureMediaBlurSkipTitle =>
+      'Show images and videos in 18+ channels without the blur';
+
+  @override
+  String get matureMediaBlurSkipBody =>
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+
+  @override
+  String get matureMediaBlurSkipBodyGoogle =>
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+
+  @override
+  String get matureMediaBlurSkipHelpLink => 'Learn more about 18+ content';
+
+  @override
+  String get matureMediaBlurSkipButton => 'Share age range';
+
+  @override
+  String get matureMediaBlurSkipFailed =>
+      'Fluxer couldn\'t use your age range. Please try again later.';
+
+  @override
+  String get matureMediaBlurSkipSourceNotVerified =>
+      'Google hasn\'t verified the age on your Google Account, so Fluxer can\'t use it to skip the blur. You can still tap each image or video to show it.';
+
+  @override
+  String get matureMediaBlurSkipInstallFromPlayHint =>
+      'Sharing the age range on your Google Account needs the copy of Fluxer from Google Play.';
+
+  @override
+  String get matureMediaBlurSkipFinishInPlayHint =>
+      'Google Play needs one more step before it can share an age range. Open the Play Store to finish it, then come back and press \"Share age range\" again.';
+
+  @override
+  String get communityAdultsOnlyMessage => 'This community is for adults only.';
 
   @override
   String get ageRangeUnlockDateOfBirthRequired =>
-      'Your account needs a date of birth before echowire can use your age range.';
+      'Your account needs a date of birth before Fluxer can use your age range.';
 
   @override
   String get matureContentProceedButton => 'Продовжити';
@@ -4669,16 +4715,18 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get matureContentOpenLinkButton => 'Відкрити посилання';
 
   @override
-  String get sensitiveContentFriendDmLabel => 'Прямі повідомлення від друзів';
+  String get sensitiveContentFriendDmLabel =>
+      'Особисті повідомлення від друзів';
 
   @override
-  String get sensitiveContentNonFriendDmLabel => 'Прямі повідомлення від інших';
+  String get sensitiveContentNonFriendDmLabel =>
+      'Особисті повідомлення від інших';
 
   @override
   String get sensitiveContentGuildLabel => 'Повідомлення в каналах спільноти';
 
   @override
-  String get sensitiveContentFilterShow => 'Показати';
+  String get sensitiveContentFilterShow => 'Показувати';
 
   @override
   String get sensitiveContentFilterBlur => 'Розмити';
@@ -4694,15 +4742,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get sensitiveContentAppLockedHint =>
-      'Щоб вибрати тут «Показувати», відкрийте echowire у вебверсії або на комп\'ютері, перейдіть до розділу «Приватність» у налаштуваннях і ввімкніть «Дозволити контент 18+ на iPhone та iPad».';
-
-  @override
-  String get sensitiveContentInstallFromPlayHint =>
-      'Unlocking mature content with your Google Account needs the copy of echowire from Google Play.';
-
-  @override
-  String get sensitiveContentFinishInPlayHint =>
-      'Google Play needs one more step before it can share an age range. Open the Play Store to finish it, then come back and press \"Unlock mature content\" again.';
+      'Щоб вибрати тут «Показувати», відкрийте Fluxer у вебверсії або на комп\'ютері, перейдіть до розділу «Приватність» у налаштуваннях і ввімкніть «Дозволити контент 18+ на iPhone та iPad».';
 
   @override
   String chatUploadingAttachmentsSummary(int count) {
@@ -4717,7 +4757,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String chatAttachmentExpiresOn(String date) {
-    return 'Термін дії до $date';
+    return 'Термін дії закінчується $date';
   }
 
   @override
@@ -4763,10 +4803,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get connectionRemove => 'Видалити';
 
   @override
-  String get connectionVerifiedLabel => 'Це підключення було перевірено.';
+  String get connectionVerifiedLabel => 'Це підключення підтверджено.';
 
   @override
-  String get connectionUnverifiedLabel => 'Це підключення не було перевірено.';
+  String get connectionUnverifiedLabel => 'Це підключення не підтверджено.';
 
   @override
   String get connectionAddTitle => 'Додати підключення';
@@ -4775,7 +4815,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get connectionTypeLabel => 'Тип підключення';
 
   @override
-  String get connectionHandleLabel => 'Дескриптор';
+  String get connectionHandleLabel => 'Ім\'я користувача';
 
   @override
   String get connectionDomainLabel => 'Домен';
@@ -4796,14 +4836,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get connectionContinue => 'Продовжити';
 
   @override
-  String get connectionVerifyTitle => 'Перевірити підключення';
+  String get connectionVerifyTitle => 'Підтвердити підключення';
 
   @override
   String get connectionVerifyInstructions =>
       'Використовуйте запис нижче, щоб підтвердити володіння доменом.';
 
   @override
-  String get connectionDnsRecordTitle => 'Запис TXT DNS';
+  String get connectionDnsRecordTitle => 'Запис DNS TXT';
 
   @override
   String get connectionDnsHostLabel => 'Хост';
@@ -4821,7 +4861,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get connectionCopied => 'Скопійовано!';
 
   @override
-  String get connectionTokenFileTitle => 'Надати файл токена';
+  String get connectionTokenFileTitle => 'Розмістіть файл токена';
 
   @override
   String get connectionTokenFileDescription =>
@@ -4839,7 +4879,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get connectionSaveTokenDialogTitle => 'Зберегти fluxer-verification';
 
   @override
-  String get connectionVerifyButton => 'Перевірити';
+  String get connectionVerifyButton => 'Підтвердити';
 
   @override
   String get connectionBack => 'Назад';
@@ -4870,7 +4910,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get connectionVisibilityCommunityMembersDesc =>
-      'Дозволити учасникам спільнот, до яких ви належите, бачити це підключення';
+      'Дозволити учасникам спільнот, у яких ви перебуваєте, бачити це підключення';
 
   @override
   String get connectionRemoveTitle => 'Видалити підключення';
@@ -4971,11 +5011,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get lookAndFeelHdrStandardDescription =>
-      'Тонування HDR-зображень до стандартного діапазону, зменшуючи пікову яскравість.';
+      'Перетворювати HDR-зображення у стандартний діапазон, зменшуючи пікову яскравість.';
 
   @override
   String get lookAndFeelHdrDisplayModeLabel =>
-      'Режим дисплея з широким динамічним діапазоном';
+      'Режим дисплея з високим динамічним діапазоном';
 
   @override
   String get lookAndFeelThemeDark => 'Темна тема';
@@ -4984,7 +5024,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get lookAndFeelThemeDarkLegacy => 'Темна (застаріла) тема';
 
   @override
-  String get lookAndFeelThemeCoal => 'Вугільна тема';
+  String get lookAndFeelThemeCoal => 'Тема «Вугілля»';
 
   @override
   String get lookAndFeelThemeLight => 'Світла тема';
@@ -5116,7 +5156,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get lookAndFeelAppZoomTitle => 'Масштаб застосунку';
 
   @override
-  String get lookAndFeelAppZoomDescription => 'Налаштувати масштаб програми.';
+  String get lookAndFeelAppZoomDescription => 'Налаштуйте масштаб застосунку.';
 
   @override
   String get lookAndFeelChatWallpaperTitle => 'Шпалери чату';
@@ -5206,11 +5246,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get lookAndFeelInterfaceDescription =>
-      'Налаштуйте елементи та поведінку інтерфейсу.';
+      'Налаштуйте елементи інтерфейсу та поведінку.';
 
   @override
   String get lookAndFeelChannelTypingIndicatorsTitle =>
-      'Індикатори набору тексту в списку каналів';
+      'Індикатори набору тексту у списку каналів';
 
   @override
   String get lookAndFeelChannelTypingIndicatorsDescription =>
@@ -5218,7 +5258,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsName =>
-      'Індикатор набору тексту + Аватари';
+      'Індикатор набору тексту + аватари';
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsDescription =>
@@ -5237,7 +5277,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorHiddenDescription =>
-      'Не показувати індикатори набору тексту в списку каналів';
+      'Не показувати індикатори набору тексту у списку каналів';
 
   @override
   String get lookAndFeelShowSelectedChannelTypingIndicatorLabel =>
@@ -5333,18 +5373,18 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelListSectionDescription =>
-      'Керуйте відображенням непрочитаних повідомлень для вимкнених каналів у списках каналів.';
+      'Керуйте поведінкою індикатора непрочитаних повідомлень для каналів із вимкненими сповіщеннями у списках каналів.';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsLabel =>
-      'Показувати індикатор непрочитаних на вимкнених каналах';
+      'Показувати індикатор непрочитаних повідомлень на каналах із вимкненими сповіщеннями';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsDescription =>
       'Якщо ввімкнено, вимкнені канали показують блідий індикатор непрочитаних зліва. Згадки все одно з\'являтимуться незалежно від цього налаштування.';
 
   @override
-  String get lookAndFeelActiveNowSectionTitle => 'Зараз активно';
+  String get lookAndFeelActiveNowSectionTitle => 'Зараз активні';
 
   @override
   String get lookAndFeelActiveNowSectionDescription =>
@@ -5352,11 +5392,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get lookAndFeelShowActiveNowLabel =>
-      'Показувати \"Зараз активно\" на головному екрані';
+      'Показувати «Зараз активні» на головному екрані';
 
   @override
   String get lookAndFeelShowActiveNowDescription =>
-      'Показувати \"Зараз активно\" на головному екрані, щоб відображати друзів, активних у голосовому чаті. Ви побачите попередній перегляд, контекст каналу, хто вже там, і швидкий спосіб приєднатися.';
+      'Показувати «Зараз активні» на головному екрані, щоб бачити друзів, які спілкуються голосом. Ви побачите попередній перегляд, контекст каналу, хто вже там, і швидкий спосіб приєднатися.';
 
   @override
   String get lookAndFeelFavoritesSectionTitle => 'Вибране';
@@ -5383,32 +5423,32 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Позначайте канали зі списку чатів зірочкою, щоб вони зберігалися тут.';
 
   @override
-  String get favoritesWelcomeTitle => 'Ласкаво просимо до обраного';
+  String get favoritesWelcomeTitle => 'Ласкаво просимо до вибраного';
 
   @override
   String get favoritesWelcomeDescription =>
-      'Ваш особистий простір для швидкого доступу до каналів, особистих повідомлень і груп, які вам подобаються. Натисніть зірочку біля будь-якого каналу, щоб додати його сюди.';
+      'Ваш особистий простір для швидкого доступу до улюблених каналів, особистих повідомлень і груп. Натисніть зірочку на будь-якому каналі, щоб додати його сюди.';
 
   @override
-  String get favoritesWelcomeTip => 'Не подобається? Вимкніть будь-коли.';
+  String get favoritesWelcomeTip => 'Не для вас? Вимкніть у будь-який час.';
 
   @override
-  String get favoritesDisableButton => 'Вимкнути обране';
+  String get favoritesDisableButton => 'Вимкнути вибране';
 
   @override
-  String get favoritesAddedToast => 'Додано до обраного';
+  String get favoritesAddedToast => 'Додано до вибраного';
 
   @override
-  String get favoritesRemovedToast => 'Видалено з обраного';
+  String get favoritesRemovedToast => 'Видалено з вибраного';
 
   @override
   String get favoritesHiddenToast => 'Обране приховано';
 
   @override
-  String get favoritesMute => 'Вимкнути сповіщення для обраного';
+  String get favoritesMute => 'Вимкнути сповіщення для вибраного';
 
   @override
-  String get favoritesUnmute => 'Увімкнути сповіщення для обраного';
+  String get favoritesUnmute => 'Увімкнути сповіщення для вибраного';
 
   @override
   String get favoritesHeaderMenu => 'Меню обраного';
@@ -5420,10 +5460,12 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get favoritesCategoryNameLabel => 'Назва категорії';
 
   @override
-  String get favoritesHideMutedChannels => 'Приховувати вимкнені канали';
+  String get favoritesHideMutedChannels =>
+      'Приховати канали з вимкненими сповіщеннями';
 
   @override
-  String get favoritesShowMutedChannels => 'Показувати вимкнені канали';
+  String get favoritesShowMutedChannels =>
+      'Показати канали з вимкненими сповіщеннями';
 
   @override
   String get favoritesSetNickname => 'Встановити псевдонім';
@@ -5444,24 +5486,24 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get favoritesOtherCategory => 'Інше';
 
   @override
-  String get favoritesRemoveFromFavorites => 'Видалити з обраного';
+  String get favoritesRemoveFromFavorites => 'Видалити з вибраного';
 
   @override
-  String get favoritesAddToFavorites => 'Додати до обраного';
+  String get favoritesAddToFavorites => 'Додати до вибраного';
 
   @override
   String get favoritesAddToSavedMedia => 'Додати до збережених медіа';
 
   @override
-  String get favoritesRemoveFromSavedMedia => 'Видалити з вибраних медіафайлів';
+  String get favoritesRemoveFromSavedMedia => 'Видалити зі збережених медіа';
 
   @override
   String get favoritesAddToUrlOnlyGifFavorites =>
-      'Додати до улюблених GIF-файлів за URL-адресою';
+      'Додати до вибраних GIF за URL-адресою';
 
   @override
   String get favoritesRemoveFromUrlOnlyGifFavorites =>
-      'Видалити з улюблених GIF-зображень, збережених за URL-адресою';
+      'Видалити з вибраних GIF за URL-адресою';
 
   @override
   String get savedMediaAddTitle => 'Додати до збережених медіа';
@@ -5488,7 +5530,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get savedMediaSaveError => 'Не вдалося оновити збережені медіа.';
 
   @override
-  String get savedMediaNameRequired => 'Введіть ім\'я.';
+  String get savedMediaNameRequired => 'Введіть назву.';
 
   @override
   String get savedMediaEdit => 'Редагувати';
@@ -5576,7 +5618,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Використовувати збережені медіа';
 
   @override
-  String get favoritesHideConfirmTitle => 'Приховати обране';
+  String get favoritesHideConfirmTitle => 'Сховати вибране';
 
   @override
   String get favoritesHideConfirmDescription =>
@@ -5615,7 +5657,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsLabel =>
-      'Приховувати вимкнені канали за замовчуванням';
+      'Приховувати канали з вимкненими сповіщеннями за замовчуванням';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDescription =>
@@ -5623,19 +5665,19 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableTitle =>
-      'Приховувати вимкнені канали за замовчуванням?';
+      'Приховувати канали з вимкненими сповіщеннями за замовчуванням?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableDescription =>
-      'У нових спільнотах, до яких ви приєднаєтеся, вимкнені канали будуть автоматично приховані. Бажаєте також застосувати це налаштування до всіх наявних спільнот?';
+      'У нових спільнотах, до яких ви приєднаєтеся, канали з вимкненими сповіщеннями автоматично приховуватимуться. Застосувати це налаштування й до всіх наявних спільнот?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableTitle =>
-      'Припинити приховувати вимкнені канали за замовчуванням?';
+      'Припинити приховувати канали з вимкненими сповіщеннями за замовчуванням?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableDescription =>
-      'У нових спільнотах, до яких ви приєднаєтеся, вимкнені канали більше не будуть автоматично приховані. Бажаєте також показувати вимкнені канали у всіх наявних спільнотах?';
+      'У нових спільнотах, до яких ви приєднаєтеся, канали з вимкненими сповіщеннями більше не приховуватимуться автоматично. Показувати такі канали й в усіх наявних спільнотах?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsApplyAllAction =>
@@ -5643,7 +5685,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsShowAllAction =>
-      'Показати у всіх спільнотах';
+      'Показувати в усіх спільнотах';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsNewOnlyAction =>
@@ -5662,7 +5704,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String messagesMediaDisplayInlineAttachmentLabel(String productName) {
-    return 'Під час завантаження безпосередньо до $productName';
+    return 'Під час завантаження безпосередньо в $productName';
   }
 
   @override
@@ -5675,7 +5717,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get messagesMediaLinkPreviewsToggleLabel =>
-      'Показувати вбудовані елементи та попередній перегляд веб-посилань';
+      'Показувати вбудований вміст і попередній перегляд посилань на сайти';
 
   @override
   String get messagesMediaReactionsSectionTitle => 'Реакції';
@@ -5686,10 +5728,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get messagesMediaReactionsToggleLabel =>
-      'Показувати реакції емоджі на повідомлення';
+      'Показувати реакції емоджі на повідомленнях';
 
   @override
-  String get messagesMediaSpoilersSectionTitle => 'Прихований вміст';
+  String get messagesMediaSpoilersSectionTitle => 'Вміст спойлера';
 
   @override
   String get messagesMediaSpoilersSectionDescription =>
@@ -5699,7 +5741,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get messagesMediaSpoilersRadioLabel => 'Показувати прихований вміст';
 
   @override
-  String get messagesMediaSpoilersOnClickName => 'За натисканням';
+  String get messagesMediaSpoilersOnClickName => 'При натисканні';
 
   @override
   String get messagesMediaSpoilersOnClickDescription =>
@@ -5781,21 +5823,21 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get messagesMediaAutocompleteCustomEmojisLabel =>
-      'Показувати власні емоджі в автодоповненні виразів';
+      'Показувати власні емоджі в автозаповненні виразів';
 
   @override
   String get messagesMediaAutocompleteStickersLabel =>
-      'Показувати стікери в автодоповненні виразів';
+      'Показувати стікери в автозаповненні виразів';
 
   @override
   String get messagesMediaAutocompleteSavedMediaLabel =>
-      'Показувати збережені медіа в автодоповненні виразів';
+      'Показувати збережені медіа в автозаповненні виразів';
 
   @override
   String get accessibilitySaturationTitle => 'Насиченість';
 
   @override
-  String get accessibilityVisualGroupTitle => 'Візуальні';
+  String get accessibilityVisualGroupTitle => 'Візуальні налаштування';
 
   @override
   String get accessibilityAlwaysUnderlineLinksLabel =>
@@ -5815,37 +5857,36 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get accessibilityDmMessagePreviewGroupTitle =>
-      'Попередній перегляд повідомлень у прямих повідомленнях';
+      'Попередній перегляд повідомлень у приватних чатах';
 
   @override
   String get accessibilityDmMessagePreviewModeLabel =>
-      'Режим попереднього перегляду повідомлень у прямих повідомленнях';
+      'Режим попереднього перегляду повідомлень у приватних чатах';
 
   @override
   String get accessibilityDmMessagePreviewAllName => 'Усі повідомлення';
 
   @override
   String get accessibilityDmMessagePreviewAllDescription =>
-      'Показувати попередній перегляд повідомлень для всіх діалогів у прямих повідомленнях';
+      'Показувати попередній перегляд повідомлень для всіх приватних чатів';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyName =>
-      'Лише непрочитані прямі повідомлення';
+      'Лише непрочитані приватні чати';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyDescription =>
-      'Показувати попередній перегляд повідомлень лише для прямих повідомлень з непрочитаними повідомленнями';
+      'Показувати попередній перегляд повідомлень лише для приватних чатів із непрочитаними повідомленнями';
 
   @override
   String get accessibilityDmMessagePreviewNoneName => 'Немає';
 
   @override
   String get accessibilityDmMessagePreviewNoneDescription =>
-      'Не показувати попередній перегляд повідомлень у списку прямих повідомлень';
+      'Не показувати попередній перегляд повідомлень у списку приватних чатів';
 
   @override
-  String get accessibilityScreenReaderGroupTitle =>
-      'Екранний ріOutput only the localized string. Do not output JSON, notes, labels, quotes, or Markdown fences.';
+  String get accessibilityScreenReaderGroupTitle => 'Програма читання з екрана';
 
   @override
   String accessibilityScreenReaderGroupDescription(String productName) {
@@ -5861,7 +5902,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Дозволити програмам читання з екрана оголошувати нові повідомлення, що надходять у відкритий канал. Звуки сповіщень залишаються без змін.';
 
   @override
-  String get accessibilityTtsGroupTitle => 'Текст в мовлення';
+  String get accessibilityTtsGroupTitle => 'Перетворення тексту на мовлення';
 
   @override
   String get accessibilityTtsGroupDescription =>
@@ -5897,11 +5938,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get accessibilityEscapeExitsKeyboardModeLabel =>
-      'Клавіша Esc виходить з режиму клавіатури';
+      'Клавіша Esc вимикає режим клавіатури';
 
   @override
   String get accessibilityShowContextMenuShortcutsLabel =>
-      'Показувати швидкі клавіші контекстного меню';
+      'Показувати комбінації клавіш контекстного меню';
 
   @override
   String get accessibilityConfirmBeforeStartingCallsLabel =>
@@ -5951,7 +5992,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get accessibilityStickerAlwaysAnimateDescription =>
-      'Стікери завжди будуть анімовані';
+      'Стікери завжди анімуватимуться';
 
   @override
   String get accessibilityStickerAnimateOnInteractionName =>
@@ -5999,6 +6040,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get accessibilityReducedMotionOverrideLabel => 'Зменшити рух';
 
   @override
+  String get accessibilityStayInteractiveWhenUnfocusedLabel =>
+      'Stay fully interactive when unfocused';
+
+  @override
+  String get accessibilityStayInteractiveWhenUnfocusedDescription =>
+      'Keep hover effects and message action buttons working while the window is unfocused.';
+
+  @override
   String get accessibilityReducedMotionOverrideSyncedDescription =>
       'Вимкнути анімації та переходи. Наразі керується системними налаштуваннями.';
 
@@ -6034,7 +6083,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get accessibilityTtsPlaybackFailedDescription =>
-      'Відтворення мовлення не вдалося. Спробуйте ще раз або перевірте, чи працює виведення звуку.';
+      'Не вдалося відтворити мовлення. Спробуйте ще раз або перевірте, чи працює виведення звуку.';
 
   @override
   String get ttsSubstitutionUnknownUser => 'невідомий користувач';
@@ -6063,7 +6112,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String ttsAuthorSaid(String authorName, String formatted) {
-    return '$authorName сказав(-ла): $formatted';
+    return '$authorName каже: $formatted';
   }
 
   @override
@@ -6072,7 +6121,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
     String authorName,
     String formatted,
   ) {
-    return 'У відповідь $replyAuthorName, $authorName сказав(-ла): $formatted';
+    return 'У відповідь $replyAuthorName, $authorName каже: $formatted';
   }
 
   @override
@@ -6100,56 +6149,56 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get dmListSentAnAttachment => 'Надіслав вкладення';
+  String get dmListSentAnAttachment => 'Надіслано вкладення';
 
   @override
   String systemPreviewPinnedMessage(String username) {
-    return '$username закріпив повідомлення в цьому каналі.';
+    return '$username закріпив(-ла) повідомлення в цьому каналі.';
   }
 
   @override
   String systemPreviewAddedToGroup(String username, String userName) {
-    return '$username додав $userName до групи.';
+    return '$username додав(-ла) $userName до групи.';
   }
 
   @override
   String systemPreviewAddedSomeoneToGroup(String username) {
-    return '$username додав когось до групи.';
+    return '$username додав(-ла) учасника до групи.';
   }
 
   @override
   String systemPreviewHasLeftGroup(String username) {
-    return '$username покинув групу.';
+    return '$username вийшов(-ла) з групи.';
   }
 
   @override
   String systemPreviewRemovedFromGroup(String username, String userName) {
-    return '$username видалив $userName з групи.';
+    return '$username вилучив(-ла) $userName із групи.';
   }
 
   @override
   String systemPreviewRemovedSomeoneFromGroup(String username) {
-    return '$username видалив когось із групи.';
+    return '$username вилучив(-ла) учасника з групи.';
   }
 
   @override
   String systemPreviewChangedChannelNameTo(String username, String newName) {
-    return '$username змінив назву каналу на $newName.';
+    return '$username змінив(-ла) назву каналу на «$newName».';
   }
 
   @override
   String systemPreviewChangedChannelName(String username) {
-    return '$username змінив назву каналу.';
+    return '$username змінив(-ла) назву каналу.';
   }
 
   @override
   String systemPreviewChangedChannelIcon(String username) {
-    return '$username змінив значок каналу.';
+    return '$username змінив(-ла) іконку каналу.';
   }
 
   @override
   String systemPreviewStartedCall(String username) {
-    return '$username розпочав дзвінок.';
+    return '$username розпочав(-ла) дзвінок.';
   }
 
   @override
@@ -6244,11 +6293,24 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get voiceConnectionConfirmSwitch => 'Переключитися на цей пристрій';
+  String voiceConnectionConfirmLimitDescription(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other:
+          'You\'re already using all $limit allowed connections for this voice channel. Switch to this device or cancel.',
+      one:
+          'You\'re already using the one allowed connection for this voice channel. Switch to this device or cancel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceConnectionConfirmSwitch => 'Перейти на цей пристрій';
 
   @override
   String get voiceConnectionConfirmJustJoin =>
-      'Просто приєднатися (зберегти інші з\'єднання)';
+      'Просто приєднатися (зберегти інші підключення)';
 
   @override
   String get voiceConnectionConfirmDoNothing =>
@@ -6269,19 +6331,19 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceCallJoin => 'Приєднатися до дзвінка';
 
   @override
-  String get voiceChannelJoinConnect => 'Підключитися до голосу';
+  String get voiceChannelJoinConnect => 'Підключитися до голосового чату';
 
   @override
   String get voiceChannelNoConnectPermission =>
-      'У вас немає дозволу на приєднання до цього голосового каналу';
+      'У вас немає дозволу приєднатися до цього голосового каналу';
 
   @override
   String get voiceChannelE2eeEncrypted =>
-      'Мікрофон, камера та вміст спільного доступу до екрана наскрізно зашифровані.';
+      'Мікрофон, камера та вміст демонстрації екрана зашифровані наскрізно.';
 
   @override
   String get voiceCallE2eeEncrypted =>
-      'Мікрофон, камера та вміст спільного доступу до екрана наскрізно зашифровані.';
+      'Мікрофон, камера та вміст демонстрації екрана зашифровані наскрізно.';
 
   @override
   String get voiceChannelE2eeBroken =>
@@ -6306,7 +6368,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceParticipantTooltipMobileDevice => 'Мобільний пристрій';
 
   @override
-  String get voiceParticipantTooltipDesktopDevice => 'Настільний пристрій';
+  String get voiceParticipantTooltipDesktopDevice => 'Комп\'ютер';
 
   @override
   String get voiceParticipantTooltipCommunityMuted => 'Вимкнено спільнотою';
@@ -6319,11 +6381,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Вимкнено спільнотою (звук)';
 
   @override
-  String get voiceParticipantTooltipDeafened => 'Вимкнено (звук)';
+  String get voiceParticipantTooltipDeafened => 'Звук вимкнено';
 
   @override
   String voiceParticipantTooltipConnection(String connectionId) {
-    return 'З\'єднання: $connectionId';
+    return 'Підключення: $connectionId';
   }
 
   @override
@@ -6338,7 +6400,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get voiceChannelLeave => 'Залишити';
+  String get voiceChannelLeave => 'Вийти';
 
   @override
   String get voiceControlMute => 'Вимкнути мікрофон';
@@ -6380,13 +6442,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceControlFlipCamera => 'Змінити камеру';
 
   @override
-  String get voiceControlScreenShare => 'Спільний доступ до екрана';
+  String get voiceControlScreenShare => 'Демонстрація екрана';
 
   @override
   String get voiceScreenShareNotificationText => 'Демонструється ваш екран.';
 
   @override
-  String get voiceControlDisconnect => 'Відключитися';
+  String get voiceControlDisconnect => 'Від\'єднатися';
 
   @override
   String get voiceInChat => 'У голосовому чаті';
@@ -6520,7 +6582,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Let screen readers say who joins or leaves the voice call you\'re in. Connection changes and moderator actions are always announced.';
 
   @override
-  String get voiceConnectionDisconnected => 'Відключено';
+  String get voiceConnectionDisconnected => 'Від\'єднано';
 
   @override
   String voicePingMs(int currentLatency) {
@@ -6548,7 +6610,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceShowCallAvatars => 'Показувати аватари в дзвінку';
 
   @override
-  String get voiceShowConnectionId => 'Показати ідентифікатор з\'єднання';
+  String get voiceShowConnectionId => 'Показати ідентифікатор підключення';
 
   @override
   String get voiceAudioProcessing => 'Обробка аудіо';
@@ -6566,10 +6628,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceConnectionNetworkSection => 'Мережа';
 
   @override
-  String get voiceConnectionPingLabel => 'Перевірка зв\'язку';
+  String get voiceConnectionPingLabel => 'Пінг';
 
   @override
-  String get voiceConnectionJitterLabel => 'Джиттер';
+  String get voiceConnectionJitterLabel => 'Джитер';
 
   @override
   String get voiceConnectionSendLabel => 'Надіслати';
@@ -6622,7 +6684,8 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceParticipantMenuUnfocus => 'Прибрати фокус';
 
   @override
-  String get voiceParticipantMenuCommunityMute => 'Вимкнути звук у спільноті';
+  String get voiceParticipantMenuCommunityMute =>
+      'Вимкнути мікрофон у спільноті';
 
   @override
   String get voiceParticipantMenuCommunityDeafen => 'Вимкнути звук у спільноті';
@@ -6640,7 +6703,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceControlChat => 'Чат';
 
   @override
-  String get voiceCallViewModeLabel => 'Переглянути';
+  String get voiceCallViewModeLabel => 'Вигляд';
 
   @override
   String get voiceCallViewModeGrid => 'Сітка';
@@ -6729,7 +6792,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get voiceWatchStream => 'Дивитися трансляцію';
 
   @override
-  String get voiceStopWatching => 'Припинити перегляд';
+  String get voiceStopWatching => 'Зупинити перегляд';
 
   @override
   String get voiceStopWatchingCurrentStreamTooltip =>
@@ -6854,7 +6917,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Відео від заблокованого вами користувача';
 
   @override
-  String get voiceLiveBadge => 'LIVE';
+  String get voiceLiveBadge => 'Наживо';
 
   @override
   String get dmVoiceViewCall => 'Переглянути дзвінок';
@@ -6866,7 +6929,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmVoiceCallFullScreenTooltip => 'Відкрити дзвінок на весь екран';
 
   @override
-  String get dmVoiceStripStatusConnecting => 'З\'єднання...';
+  String get dmVoiceStripStatusConnecting => 'Підключення…';
 
   @override
   String get dmVoiceStripStatusInCall => 'У дзвінку';
@@ -6875,7 +6938,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmVoiceEmbeddedFallbackTitle => 'Голосовий дзвінок';
 
   @override
-  String get dmVoiceCallBarConnecting => 'З\'єднання...';
+  String get dmVoiceCallBarConnecting => 'Підключення…';
 
   @override
   String get dmVoiceCallBarDirectPrimary => 'Прямий дзвінок';
@@ -6887,7 +6950,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get dmVoiceCallBarIssueFallback => 'Проблема з голосом';
 
   @override
-  String get dmVoiceFullscreenTitle => 'Голос';
+  String get dmVoiceFullscreenTitle => 'Голосовий';
 
   @override
   String get voiceCallBarGuildConnectedFallback => 'Голос підключено';
@@ -6925,10 +6988,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get notificationsNoUnreadTitle => 'Немає непрочитаних повідомлень';
 
   @override
-  String get notificationsNoUnreadBody => 'Ви все прочитали.';
+  String get notificationsNoUnreadBody => 'Ви все переглянули.';
 
   @override
-  String get notificationsNoMentionsTitle => 'Немає останніх згадок';
+  String get notificationsNoMentionsTitle => 'Немає недавніх згадок';
 
   @override
   String get notificationsNoMentionsBody =>
@@ -7003,7 +7066,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get characterCounterTooLong => 'Повідомлення занадто довге';
+  String get characterCounterTooLong => 'Повідомлення задовге';
 
   @override
   String characterCounterTooLongToast(int maxLength) {
@@ -7037,15 +7100,15 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get chatSendFailureUnclaimedDm =>
-      'Ваше повідомлення не могло бути доставлено. Вам потрібно підтвердити свій обліковий запис, щоб надсилати прямі повідомлення.';
+      'Ваше повідомлення не вдалося доставити. Щоб надсилати особисті повідомлення, вам потрібно зареєструвати свій обліковий запис.';
 
   @override
   String get chatSendFailureUnclaimedGeneral =>
-      'Ваше повідомлення не могло бути доставлено. Вам потрібно підтвердити свій обліковий запис, щоб надсилати повідомлення.';
+      'Ваше повідомлення не вдалося доставити. Щоб надсилати повідомлення, вам потрібно зареєструвати свій обліковий запис.';
 
   @override
   String get chatSendFailureContentBlocked =>
-      'Ваше повідомлення не могло бути доставлено, оскільки воно було позначено нашими системами безпеки. Якщо ви вважаєте, що це помилка, зв\'яжіться з підтримкою.';
+      'Ваше повідомлення не вдалося доставити, оскільки його позначено нашими системами безпеки. Якщо ви вважаєте, що це помилка, зверніться до служби підтримки.';
 
   @override
   String get chatSendFailureContentBlockedSelfHosted =>
@@ -7071,14 +7134,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardFriendsAndDirectMessagesSection =>
-      'Друзі та прямі повідомлення';
+      'Друзі та особисті повідомлення';
 
   @override
   String get privacyDashboardActivitySharingSection =>
       'Поширення інформації про активність';
 
   @override
-  String get privacyDashboardSensitiveContentSection => 'Конфіденційний вміст';
+  String get privacyDashboardSensitiveContentSection => 'Чутливий вміст';
 
   @override
   String get privacyDashboardDataExportSection => 'Експорт даних';
@@ -7104,7 +7167,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardProfilePrivacySmallCommunitiesDesc =>
-      'Ваш повний профіль бачать друзі та учасники спільнот із 200 або менше учасниками';
+      'Ваш повний профіль бачать друзі та учасники ваших спільнот, у яких не більше ніж 200 учасників';
 
   @override
   String get privacyDashboardProfilePrivacyFriendsOnly => 'Лише друзі';
@@ -7128,7 +7191,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Учасники спільноти';
 
   @override
-  String get privacyDashboardDirectMessagesTitle => 'Приватні повідомлення';
+  String get privacyDashboardDirectMessagesTitle => 'Особисті повідомлення';
 
   @override
   String get privacyDashboardDirectMessagesMembers =>
@@ -7136,17 +7199,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDirectMessagesBots =>
-      'Дозволити прямі повідомлення від ботів спільноти';
+      'Дозволити особисті повідомлення від ботів спільноти';
 
   @override
   String get privacyDashboardIncomingCallsTitle => 'Вхідні дзвінки';
 
   @override
-  String get privacyDashboardAllowedCallers => 'Дозволені абоненти';
+  String get privacyDashboardAllowedCallers => 'Кому дозволено дзвонити';
 
   @override
   String get privacyDashboardIncomingCallNobodyDesc =>
-      'Блокувати всі вхідні виклики';
+      'Блокувати всі вхідні дзвінки';
 
   @override
   String get privacyDashboardIncomingCallFriendsOnlyDesc =>
@@ -7164,17 +7227,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get privacyDashboardAdditionalGroups => 'Додаткові групи';
 
   @override
-  String get privacyDashboardRingBehavior => 'Поведінка кільця';
+  String get privacyDashboardRingBehavior => 'Поведінка дзвінка';
 
   @override
-  String get privacyDashboardSilentCalls => 'Безшумні дзвінки від усіх';
+  String get privacyDashboardSilentCalls => 'Беззвучні дзвінки від усіх';
 
   @override
   String get privacyDashboardGroupDmTitle =>
-      'Хто може додавати вас до групових чатів';
+      'Хто може додавати вас у групові чати';
 
   @override
-  String get privacyDashboardAllowedInvites => 'Дозволені запрошення';
+  String get privacyDashboardAllowedInvites => 'Кому дозволено запрошувати';
 
   @override
   String get privacyDashboardGroupDmNobodyDesc =>
@@ -7210,11 +7273,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityEnableDesc =>
-      'Ви збираєтеся почати ділитися своєю голосовою активністю з усіма друзями, включно з майбутніми. Це надішле оновлення всім їм, і змінити це можна буде лише через 24 години.';
+      'Ви збираєтеся почати ділитися своєю голосовою активністю з усіма друзями, включно з майбутніми. Усі вони отримають оновлення, а змінити це можна буде лише через 24 години.';
 
   @override
   String get privacyDashboardVoiceActivityDisableDesc =>
-      'Ви збираєтеся припинити ділитися своєю голосовою активністю з усіма друзями, включно з майбутніми. Це надішле оновлення всім їм і може бути змінено знову лише через 24 години.';
+      'Ви збираєтеся припинити ділитися своєю голосовою активністю з усіма друзями, включно з майбутніми. Усі вони отримають оновлення, а змінити це можна буде лише через 24 години.';
 
   @override
   String get privacyDashboardVoiceActivityEnableConfirm =>
@@ -7222,7 +7285,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityDisableConfirm =>
-      'Так, припинити поширення';
+      'Так, припинити ділитися';
 
   @override
   String privacyDashboardVoiceActivityCooldown(String time) {
@@ -7231,22 +7294,22 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityUpdated =>
-      'Налаштування спільного доступу до голосової активності оновлено';
+      'Показ голосової активності оновлено';
 
   @override
   String get privacyDashboardVoiceActivityUpdateFailed =>
-      'Не вдалося оновити спільний доступ до голосової активності';
+      'Наразі не вдалося оновити спільний доступ до голосової активності';
 
   @override
   String get privacyDashboardDataExportDesc =>
-      'Створіть архів даних свого облікового запису для завантаження, включно з повідомленнями та URL-адресами вкладень. Більшість людей хочуть усе, але ви можете звузити обсяг нижче.';
+      'Створіть архів даних свого облікового запису для завантаження, включно з повідомленнями та URL-адресами вкладень. Більшість людей хоче отримати все, але ви можете звузити обсяг нижче.';
 
   @override
   String get privacyDashboardExportMyData => 'Експортувати мої дані';
 
   @override
   String get privacyDashboardDataDeletionDesc =>
-      'Назавжди видалити надіслані вами повідомлення в особистих чатах, групових чатах та спільнотах. Процес виконується у фоновому режимі, і ви отримаєте особисте повідомлення після його завершення.';
+      'Назавжди видалити надіслані вами повідомлення у приватних чатах, групових чатах та спільнотах. Процес виконується у фоновому режимі, і ви отримаєте особисте повідомлення після його завершення.';
 
   @override
   String get privacyDashboardDeleteMyMessages => 'Видалити мої повідомлення';
@@ -7261,23 +7324,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDmConfirmAllowBotsTitle =>
-      'Дозволити ботам надсилати вам прямі повідомлення?';
+      'Дозволити ботам надсилати вам особисті повідомлення?';
 
   @override
   String get privacyDashboardDmConfirmBlockBotsTitle =>
-      'Блокувати ботів від надсилання вам прямих повідомлень?';
+      'Заборонити ботам надсилати вам особисті повідомлення?';
 
   @override
   String get privacyDashboardDmConfirmAllowMembersDesc =>
-      'Чи бажаєте ви також дозволити прямі повідомлення від учасників ваших наявних спільнот?';
+      'Чи хочете ви також дозволити особисті повідомлення від учасників ваших наявних спільнот?';
 
   @override
   String get privacyDashboardDmConfirmBlockMembersDesc =>
-      'Ви також бажаєте блокувати особисті повідомлення від учасників ваших наявних спільнот?';
+      'Чи хочете ви також заблокувати особисті повідомлення від учасників ваших наявних спільнот?';
 
   @override
   String get privacyDashboardDmConfirmAllowBotsDesc =>
-      'Чи дозволяєте ви ботам з наявних спільнот надсилати вам особисті повідомлення?';
+      'Чи хочете ви також дозволити ботам з наявних спільнот надсилати вам особисті повідомлення?';
 
   @override
   String get privacyDashboardDmConfirmBlockBotsDesc =>
@@ -7329,7 +7392,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestExportCustomDesc =>
-      'Виберіть типи бесід, спільноти та часовий проміжок, які потрібно включити в архів.';
+      'Виберіть типи розмов, спільноти та часовий проміжок, які потрібно включити в архів.';
 
   @override
   String get privacyDashboardDataRequestDeleteSelected =>
@@ -7337,7 +7400,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestDeleteSelectedDesc =>
-      'Виберіть, які типи бесід потрібно очистити.';
+      'Виберіть, які типи розмов потрібно очистити.';
 
   @override
   String get privacyDashboardDataRequestDeleteInaccessible =>
@@ -7345,24 +7408,24 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestDeleteInaccessibleDesc =>
-      'Видалити повідомлення лише зі спільнот і групових приватних чатів, які ви покинули або з яких вас видалили.';
+      'Видалити повідомлення лише зі спільнот і групових чатів, які ви покинули або з яких вас видалили.';
 
   @override
-  String get privacyDashboardDataRequestKindsTitle => 'Які бесіди';
+  String get privacyDashboardDataRequestKindsTitle => 'Які розмови';
 
   @override
   String get privacyDashboardDataRequestKindsBody =>
-      'Увімкніть типи бесід, які ви хочете включити.';
+      'Увімкніть типи розмов, які ви хочете включити.';
 
   @override
   String get privacyDashboardDataRequestKindDms => 'Відкриті приватні чати';
 
   @override
   String get privacyDashboardDataRequestKindDmsClosed =>
-      'Закриті приватні повідомлення';
+      'Закриті приватні чати';
 
   @override
-  String get privacyDashboardDataRequestKindGroupDms => 'Групові приватні чати';
+  String get privacyDashboardDataRequestKindGroupDms => 'Групові чати';
 
   @override
   String get privacyDashboardDataRequestKindCommunities => 'Спільноти';
@@ -7404,11 +7467,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestDateHelper =>
-      'Залиште будь-яке поле пустим, щоб не обмежувати цей кінець періоду.';
+      'Залиште поле порожнім, щоб не обмежувати відповідний кінець періоду.';
 
   @override
   String get privacyDashboardDataRequestNeedInclusion =>
-      'Виберіть принаймні один тип бесід для включення.';
+      'Виберіть принаймні один тип розмов, який потрібно включити.';
 
   @override
   String get privacyDashboardDataRequestDateRangeError =>
@@ -7420,7 +7483,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestExportConfirmEverything =>
-      'Ми створимо архів усіх повідомлень, які ви коли-небудь надсилали, і надішлемо вам електронний лист, коли він буде готовий. Посилання для завантаження в цьому листі дійсне протягом 7 днів.';
+      'Ми створимо архів для завантаження з усіма повідомленнями, які ви коли-небудь надсилали, і надішлемо вам електронний лист, коли він буде готовий. Посилання для завантаження в цьому листі дійсне протягом 7 днів.';
 
   @override
   String get privacyDashboardDataRequestExportConfirmCustom =>
@@ -7435,7 +7498,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Після початку відновлення неможливе. Ми надішлемо вам особисте повідомлення, коли процес завершиться.';
 
   @override
-  String get privacyDashboardDataRequestRequestExport => 'Запит на експорт';
+  String get privacyDashboardDataRequestRequestExport => 'Запитати експорт';
 
   @override
   String get privacyDashboardDataRequestDeleteMessages =>
@@ -7445,7 +7508,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get privacyDashboardDataRequestSummaryScope => 'Область пошуку';
 
   @override
-  String get privacyDashboardDataRequestSummaryConversations => 'Бесіди';
+  String get privacyDashboardDataRequestSummaryConversations => 'Розмови';
 
   @override
   String get privacyDashboardDataRequestSummaryCommunities => 'Спільноти';
@@ -7503,15 +7566,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestSummaryDmsClosed =>
-      'Закриті приватні повідомлення';
+      'Закриті приватні чати';
 
   @override
   String get privacyDashboardDataRequestSummaryDmsBoth =>
       'Особисті повідомлення (відкриті та закриті)';
 
   @override
-  String get privacyDashboardDataRequestSummaryGroupDms =>
-      'Групові приватні чати';
+  String get privacyDashboardDataRequestSummaryGroupDms => 'Групові чати';
 
   @override
   String get privacyDashboardDataRequestSummaryCommunitiesIncluded =>
@@ -7746,7 +7808,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get forwardSearchHint => 'Шукати канали або приватні повідомлення';
 
   @override
-  String get forwardDirectMessagesSection => 'Приватні повідомлення';
+  String get forwardDirectMessagesSection => 'Особисті повідомлення';
 
   @override
   String get forwardCommentHint => 'Додати коментар (необов’язково)';
@@ -7771,7 +7833,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Очікування завершення повільного режиму в одному або кількох вибраних каналах.';
 
   @override
-  String get slowmodeRateLimitedTitle => 'Увімкнено повільний режим';
+  String get slowmodeRateLimitedTitle => 'Повільний режим активний';
 
   @override
   String slowmodeRateLimitedMessage(String duration) {
@@ -7816,7 +7878,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get forwardDestinationGuildSendDisabled =>
-      'Надсилання повідомлень вимкнено в цій спільноті';
+      'Надсилання повідомлень у цій спільноті вимкнено';
 
   @override
   String get forwardDestinationTimedOut =>
@@ -7828,7 +7890,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get chatMessageCopyText => 'Скопіювати повідомлення';
+  String get chatMessageCopyText => 'Копіювати повідомлення';
 
   @override
   String get chatMessageCopyEmbedText => 'Скопіювати текст вбудовування';
@@ -7862,7 +7924,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatMessageSpeak => 'Озвучити повідомлення';
 
   @override
-  String get chatMessageStopSpeaking => 'Припинити говорити';
+  String get chatMessageStopSpeaking => 'Зупинити озвучення';
 
   @override
   String get chatMessagePin => 'Закріпити повідомлення';
@@ -7874,17 +7936,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatMessageUnpinIt => 'Відкріпити';
 
   @override
-  String get chatMessageBookmark => 'Додати до закладок';
+  String get chatMessageBookmark => 'Додати в закладки';
 
   @override
-  String get chatMessageRemoveBookmark => 'Видалити закладку';
+  String get chatMessageRemoveBookmark => 'Видалити із закладок';
 
   @override
   String get chatMessageMarkAsUnread => 'Позначити як непрочитане';
 
   @override
   String get chatMessageCopyMessageLink =>
-      'Скопіювати посилання на повідомлення';
+      'Копіювати посилання на повідомлення';
 
   @override
   String get chatMessageOpenLink => 'Відкрити посилання';
@@ -7893,7 +7955,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatMessageCopyLink => 'Копіювати посилання';
 
   @override
-  String get chatMessageCopyMessageId => 'Скопіювати ID повідомлення';
+  String get chatMessageCopyMessageId => 'Копіювати ID повідомлення';
 
   @override
   String get chatMessageViewReactions => 'Переглянути реакції';
@@ -7933,7 +7995,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatReactionsSheetTitle => 'Реакції';
 
   @override
-  String get chatReactionsSheetEmpty => 'Ще ніхто не реагував.';
+  String get chatReactionsSheetEmpty => 'Ще ніхто не поставив цю реакцію.';
 
   @override
   String get chatReactionAddFailed => 'Не вдалося додати реакцію';
@@ -7942,7 +8004,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatReactionRemoveFailed => 'Не вдалося видалити реакцію';
 
   @override
-  String get chatMessageReport => 'Повідомити про повідомлення';
+  String get chatMessageReport => 'Поскаржитися на повідомлення';
 
   @override
   String get reportFlowTitleMessage => 'Поскаржитися на повідомлення';
@@ -8076,10 +8138,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Щоб надсилати скарги, зареєструйте свій обліковий запис і підтвердьте електронну пошту.';
 
   @override
-  String get chatMessageSuppressEmbeds => 'Приховати вбудовування';
+  String get chatMessageSuppressEmbeds => 'Приховати вбудований вміст';
 
   @override
-  String get chatMessageUnsuppressEmbeds => 'Показати вбудовування';
+  String get chatMessageUnsuppressEmbeds => 'Показати вбудований вміст';
 
   @override
   String get chatMessageDelete => 'Видалити повідомлення';
@@ -8109,12 +8171,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatEditingMessage => 'Редагування повідомлення';
 
   @override
-  String get chatReplyOriginalDeleted =>
-      'Оригінальне повідомлення було видалено';
+  String get chatReplyOriginalDeleted => 'Вихідне повідомлення видалено';
 
   @override
   String get chatReplyOriginalFailedToLoad =>
-      'Не вдалося завантажити оригінальне повідомлення';
+      'Не вдалося завантажити вихідне повідомлення';
 
   @override
   String get chatReplyAttachedMedia =>
@@ -8144,11 +8205,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get chatReplyHiddenBlockedAuthor =>
-      'Відповідь приховано, оскільки оригінального автора заблоковано.';
+      'Відповідь приховано, оскільки автора початкового повідомлення заблоковано.';
 
   @override
   String get chatReplyHiddenSpammerAuthor =>
-      'Відповідь приховано, оскільки оригінального автора позначено як спамера.';
+      'Відповідь приховано, оскільки автора початкового повідомлення позначено як спамера.';
 
   @override
   String get devMarkAsSpamLocally => 'Позначити як спам локально';
@@ -8169,16 +8230,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatMessagesFailedToLoad => 'Не вдалося завантажити повідомлення';
 
   @override
-  String get chatReplyMentionOverrideTitle => 'Ігнорувати налаштування згадок?';
+  String get chatReplyMentionOverrideTitle =>
+      'Перевизначити налаштування згадок?';
 
   @override
   String chatReplyMentionPrefersMentionBody(String authorNickname) {
-    return 'Автор $authorNickname віддає перевагу згадкам у відповідях. Надіслати без згадки все одно?';
+    return '$authorNickname надає перевагу відповідям із @згадкою. Усе одно надіслати без згадки?';
   }
 
   @override
   String chatReplyMentionPrefersNoMentionBody(String authorNickname) {
-    return '$authorNickname надає перевагу відповідям без згадки @. Надіслати зі згадкою все одно?';
+    return '$authorNickname надає перевагу відповідям без @згадки. Усе одно надіслати зі згадкою?';
   }
 
   @override
@@ -8186,11 +8248,39 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get chatReplyMentionDisableTooltip =>
-      'Натисніть, щоб вимкнути сповіщення користувача, якому ви відповідаєте.';
+      'Натисніть, щоб вимкнути згадку користувача, якому ви відповідаєте.';
 
   @override
   String get chatReplyMentionEnableTooltip =>
-      'Натисніть, щоб увімкнути сповіщення користувача, якому ви відповідаєте.';
+      'Натисніть, щоб увімкнути згадку користувача, якому ви відповідаєте.';
+
+  @override
+  String chatReplyMentionWantsMentionTooltip(String authorNickname) {
+    return '$authorNickname wants to be @mentioned on replies.';
+  }
+
+  @override
+  String chatReplyMentionWantsNoMentionTooltip(String authorNickname) {
+    return '$authorNickname doesn\'t want to be @mentioned on replies.';
+  }
+
+  @override
+  String chatReplyMentionLikesMentionTooltip(String authorNickname) {
+    return '$authorNickname prefers to be @mentioned on replies but is fine if you turn it off.';
+  }
+
+  @override
+  String chatReplyMentionLikesNoMentionTooltip(String authorNickname) {
+    return '$authorNickname prefers replies without an @mention but is fine if you turn it on.';
+  }
+
+  @override
+  String get chatReplyMentionConfirmTurnOffTooltip =>
+      'You\'ll be asked to confirm before turning it off.';
+
+  @override
+  String get chatReplyMentionConfirmTurnOnTooltip =>
+      'You\'ll be asked to confirm before turning it on.';
 
   @override
   String get chatReplyMentionAccessibilityLabel =>
@@ -8225,7 +8315,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get chatEditMessageHint => 'Редагувати повідомлення';
 
   @override
-  String get chatEditNoChanges => 'Змін для збереження немає';
+  String get chatEditNoChanges => 'Немає змін для збереження';
 
   @override
   String get chatEditFailed => 'Ваше повідомлення не оновилося';
@@ -8238,7 +8328,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Цей канал ще не готовий. Спробуйте ще раз за мить.';
 
   @override
-  String get chatMessageEdited => '(ред.)';
+  String get chatMessageEdited => '(змінено)';
 
   @override
   String get chatMessageSilent =>
@@ -8258,7 +8348,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get mediaViewerImagePreview => 'Попередній перегляд зображення';
 
   @override
-  String get mediaViewerClose => 'Закрити переглядач медіафайлів';
+  String get mediaViewerClose => 'Закрити перегляд медіа';
 
   @override
   String get mediaViewerOpenInBrowser => 'Відкрити в браузері';
@@ -8273,16 +8363,16 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get mediaViewerForward => 'Переслати';
 
   @override
-  String get mediaViewerZoomIn => 'Збільшити';
+  String get mediaViewerZoomIn => 'Збільшити масштаб';
 
   @override
-  String get mediaViewerZoomOut => 'Зменшити';
+  String get mediaViewerZoomOut => 'Зменшити масштаб';
 
   @override
-  String get mediaViewerPreviousAttachment => 'Попередній вкладений файл';
+  String get mediaViewerPreviousAttachment => 'Попереднє вкладення';
 
   @override
-  String get mediaViewerNextAttachment => 'Наступний вкладений файл';
+  String get mediaViewerNextAttachment => 'Наступне вкладення';
 
   @override
   String mediaViewerAttachmentIndex(int current, int total) {
@@ -8341,7 +8431,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get composerAutocompleteRoleMentionDescription =>
-      'Сповістити користувачів із цією роллю, які мають дозвіл переглядати цей канал.';
+      'Сповістити користувачів із цією роллю, які мають дозвіл на перегляд цього каналу.';
 
   @override
   String get composerAutocompleteSuggestions => 'Пропозиції';
@@ -8366,7 +8456,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get composerAutocompleteEmojisHeading => 'Емоджі';
 
   @override
-  String get composerAutocompleteGifsHeading => 'GIF-и';
+  String get composerAutocompleteGifsHeading => 'GIF-файли';
 
   @override
   String get composerAutocompleteNoGifs => 'GIF не знайдено';
@@ -8397,11 +8487,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get composerCommandNickDescription =>
-      'Змінити ваш нік у цій спільноті.';
+      'Змінити свій псевдонім у цій спільноті.';
 
   @override
   String get composerCommandKickDescription =>
-      'Видалити учасника зі спільноти.';
+      'Вигнати учасника з цієї спільноти.';
 
   @override
   String get composerCommandBanDescription =>
@@ -8422,7 +8512,8 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get composerCommandGifDescription => 'Знайти та надіслати GIF.';
 
   @override
-  String get composerCommandMemberOption => 'Учасник, якого потрібно вибрати.';
+  String get composerCommandMemberOption =>
+      'Учасник, до якого застосувати команду.';
 
   @override
   String get composerCommandReasonOption => 'Причина (необов\'язково).';
@@ -8435,7 +8526,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get composerCommandNicknameOption =>
-      'Ваш новий нікнейм або залиште порожнім, щоб скинути його.';
+      'Ваш новий псевдонім або залиште порожнім, щоб скинути його.';
 
   @override
   String get composerCommandDeleteMessagesOption =>
@@ -8450,11 +8541,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get composerCommandDeleteMessagesOneDay => 'Попередні 24 години';
+  String get composerCommandDeleteMessagesOneDay => 'За останні 24 години';
 
   @override
   String get composerCommandOptionRequired =>
-      'Цей параметр є обов\'язковим. Будь ласка, надайте значення.';
+      'Цей параметр обов\'язковий. Укажіть значення.';
 
   @override
   String get composerCommandClear => 'Очистити команду';
@@ -8464,7 +8555,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
     String previousNickname,
     String newNickname,
   ) {
-    return 'Ви змінили свій нікнейм у цій спільноті з **$previousNickname** на **$newNickname**.';
+    return 'Ви змінили свій псевдонім у цій спільноті з **$previousNickname** на **$newNickname**.';
   }
 
   @override
@@ -8485,7 +8576,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get addGuildModalLandingDescription =>
-      'Створіть нову спільноту або приєднайтеся до існуючої.';
+      'Створіть нову спільноту або приєднайтеся до наявної.';
 
   @override
   String get addGuildCreateCommunity => 'Створити спільноту';
@@ -8535,7 +8626,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get addGuildCreateClaimDescription =>
-      'Щоб створити спільноту, потрібно підтвердити свій обліковий запис.';
+      'Щоб створити спільноту, потрібно зареєструвати свій обліковий запис.';
 
   @override
   String get addGuildCreateVerifyTitle => 'Підтвердьте свою електронну пошту';
@@ -8630,7 +8721,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get chatMessageUnpinConfirmDescription =>
-      'Відправити це закріплення назад у минуле?';
+      'Надіслати це закріплене повідомлення назад у минуле?';
 
   @override
   String systemPinMessage(
@@ -8652,7 +8743,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelPinsEmptyDescription =>
-      'Закріплені повідомлення з\'являтимуться тут.';
+      'Закріплені повідомлення відображаються тут.';
 
   @override
   String get channelDetailsFallbackTitle => 'Деталі';
@@ -8679,8 +8770,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get channelDetailsGroupSettingsTitle => 'Налаштування групи';
 
   @override
-  String get channelDetailsDmSettingsTitle =>
-      'Налаштування приватного повідомлення';
+  String get channelDetailsDmSettingsTitle => 'Налаштування приватного чату';
 
   @override
   String get channelDetailsInvitePeople => 'Запросити людей';
@@ -8846,7 +8936,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String channelSettingsVoiceQualityKbps(int kilobits) {
-    return '$kilobits тис. біт/с';
+    return '$kilobits кбіт/с';
   }
 
   @override
@@ -8887,7 +8977,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get channelSettingsVoiceRegion => 'Регіон для голосового зв\'язку';
+  String get channelSettingsVoiceRegion => 'Голосовий регіон';
 
   @override
   String get channelSettingsVoiceRegionDescription =>
@@ -8955,7 +9045,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelSettingsContentWarningDefault =>
-      'Цей вміст може бути чутливим.';
+      'Тут міститься делікатний вміст.';
 
   @override
   String get channelSettingsUnknownRole => 'Невідома роль';
@@ -8985,11 +9075,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelSettingsPermissionsConfigureRoleOverrides =>
-      'Налаштувати перевизначення для цієї ролі';
+      'Налаштуйте перевизначення для цієї ролі';
 
   @override
   String get channelSettingsPermissionsConfigureMemberOverrides =>
-      'Налаштувати винятки для цього учасника';
+      'Налаштуйте перевизначення для цього учасника';
 
   @override
   String get channelSettingsPermissionsSearchPlaceholder => 'Пошук дозволів…';
@@ -9079,7 +9169,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksEmptyDescription =>
-      'Для цього каналу не налаштовано жодних вебхуків. Створіть вебхук, щоб дозволити зовнішнім програмам надсилати повідомлення.';
+      'Для цього каналу не налаштовано жодних вебхуків. Створіть вебхук, щоб дозволити зовнішнім застосункам надсилати повідомлення.';
 
   @override
   String get channelSettingsWebhooksUnsupported =>
@@ -9182,7 +9272,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelMenuDeleteMyMessagesDescription =>
-      'Буде назавжди видалено всі повідомлення, які ви коли-небудь надсилали в цьому каналі. Цю дію не можна скасувати.';
+      'Це назавжди видалить усі повідомлення, які ви коли-небудь надсилали в цьому каналі. Цю дію не можна скасувати.';
 
   @override
   String get channelMenuDeleteMyMessagesConfirm => 'Видалити мої повідомлення';
@@ -9307,13 +9397,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get channelDetailsSearchTitle => 'Пошук';
 
   @override
-  String get channelDetailsSearchHint => 'Шукати повідомлення';
+  String get channelDetailsSearchHint => 'Пошук повідомлень';
 
   @override
   String get channelDetailsSearchFilterFrom => 'Від';
 
   @override
-  String get channelDetailsSearchFilterHas => 'Має';
+  String get channelDetailsSearchFilterHas => 'Містить';
 
   @override
   String get channelDetailsSearchFilterIn => 'У';
@@ -9403,13 +9493,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Переслані повідомлення';
 
   @override
-  String get channelDetailsSearchFilterSort => 'Сортувати';
+  String get channelDetailsSearchFilterSort => 'Сортування';
 
   @override
   String get channelHeaderSearchFiltersTitle => 'Фільтри пошуку';
 
   @override
-  String get channelHeaderSearchRecentTitle => 'Нещодавні пошуки';
+  String get channelHeaderSearchRecentTitle => 'Останні пошуки';
 
   @override
   String get channelHeaderSearchUsersTitle => 'Користувачі';
@@ -9497,6 +9587,63 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
+  String get channelSearchOpenFailedTitle => 'Couldn\'t open search result';
+
+  @override
+  String get channelSearchOpenFailedBody =>
+      'That message is gone, or you lost access to the conversation.';
+
+  @override
+  String get channelSearchErrorTitle => 'Error';
+
+  @override
+  String get channelSearchErrorFallback => 'An error occurred while searching.';
+
+  @override
+  String get channelSearchLoadMoreFailed => 'Couldn\'t load more results.';
+
+  @override
+  String get channelSearchTryAgain => 'Try again';
+
+  @override
+  String get channelSearchNothingToSearchTitle => 'Nothing to search for';
+
+  @override
+  String channelSearchNothingToSearchBody(String query) {
+    return 'No part of $query could be applied. Fix the underlined value or add something to search for.';
+  }
+
+  @override
+  String channelSearchPageLimitNotice(int maxPages) {
+    final intl.NumberFormat maxPagesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String maxPagesString = maxPagesNumberFormat.format(maxPages);
+
+    return 'Only the first $maxPagesString pages of results can be shown. Try a more specific search.';
+  }
+
+  @override
+  String uiPaginationGoToPage(int page) {
+    return 'Go to page $page';
+  }
+
+  @override
+  String get uiPaginationJumpToPage => 'Jump to page';
+
+  @override
+  String get uiPaginationPageInputLabel => 'Go to page';
+
+  @override
+  String channelSearchScopeStatus(String label) {
+    return 'Search scope: $label';
+  }
+
+  @override
+  String channelSearchSortStatus(String label) {
+    return 'Sort mode: $label';
+  }
+
+  @override
   String get channelHeaderSearchFilterDescFrom => 'користувач';
 
   @override
@@ -9538,7 +9685,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelHeaderSearchFilterDescFileType =>
-      'розширення файлу, наприклад png';
+      'розширення файлу, наприклад, png';
 
   @override
   String get channelHeaderSearchFilterDescSort => 'за часом або релевантністю';
@@ -9546,6 +9693,63 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get channelHeaderSearchFilterDescOrder =>
       'за зростанням або спаданням';
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeUser => 'exclude a user';
+
+  @override
+  String channelHeaderSearchFilterDescExcludeHas(String values) {
+    return 'exclude $values';
+  }
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeIn => 'exclude a channel';
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeLink =>
+      'exclude a hostname, e.g. example.com';
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeFileName =>
+      'exclude part of an attachment filename';
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeFileType =>
+      'exclude a file extension, e.g. png';
+
+  @override
+  String channelHeaderSearchScopeButtonLabel(String label) {
+    return 'Search scope: $label';
+  }
+
+  @override
+  String get channelHeaderSearchSuggestionsLabel => 'Search suggestions';
+
+  @override
+  String get channelHeaderSearchShortcutsHint =>
+      'Arrow keys review suggestions. Enter selects, Escape clears, Tab moves on.';
+
+  @override
+  String channelHeaderSearchSuggestionsAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count suggestions available',
+      one: '1 suggestion available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String channelHeaderSearchSuggestionPosition(int position, int total) {
+    return 'Suggestion $position of $total';
+  }
+
+  @override
+  String get channelHeaderSearchUnnamedChannel => 'Unnamed';
+
+  @override
+  String get channelSearchDateNow => 'Now';
 
   @override
   String channelDetailsSearchResultCount(int count) {
@@ -9638,14 +9842,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get channelDetailsJumpToMessage => 'Перейти до повідомлення';
 
   @override
-  String get channelDetailsUnpinMessage => 'Скасувати закріплення повідомлення';
+  String get channelDetailsUnpinMessage => 'Відкріпити повідомлення';
 
   @override
   String get channelDetailsCopyMessageLink =>
-      'Скопіювати посилання на повідомлення';
+      'Копіювати посилання на повідомлення';
 
   @override
-  String get channelDetailsCopyMessageId => 'Скопіювати ID повідомлення';
+  String get channelDetailsCopyMessageId => 'Копіювати ID повідомлення';
 
   @override
   String get channelDetailsMessageUnpinned => 'Повідомлення відкріплено';
@@ -9661,14 +9865,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchScopeAllDmsOnlyGuild =>
-      'Усі особисті повідомлення';
+      'Лише всі приватні чати';
 
   @override
   String get channelDetailsSearchScopeAllDms => 'Усі приватні чати';
 
   @override
   String get channelDetailsSearchScopeOpenDmsOnlyGuild =>
-      'Лише відкриті особисті повідомлення';
+      'Лише відкриті приватні чати';
 
   @override
   String get channelDetailsSearchScopeOpenDms => 'Відкриті приватні чати';
@@ -9679,11 +9883,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchScopeOpenDmsAndCommunities =>
-      'Відкриті особисті чати та спільноти';
+      'Відкриті приватні чати + спільноти';
 
   @override
   String get channelDetailsSearchScopeCurrentCommunityDescription =>
-      'Шукати лише в цій спільноті';
+      'Шукати лише в поточній спільноті';
 
   @override
   String get channelDetailsSearchScopeCurrentDmDescription =>
@@ -9695,11 +9899,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchScopeAllDmsOnlyGuildDescription =>
-      'Лише в усіх особистих чатах, у яких ви коли-небудь були';
+      'Лише в усіх приватних чатах, у яких ви коли-небудь були';
 
   @override
   String get channelDetailsSearchScopeAllDmsDescription =>
-      'У всіх ваших особистих чатах';
+      'У всіх приватних чатах, у яких ви коли-небудь були';
 
   @override
   String get channelDetailsSearchScopeOpenDmsOnlyGuildDescription =>
@@ -9724,19 +9928,19 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get channelDetailsSearchSortOldest => 'Спочатку найстаріші';
 
   @override
-  String get channelDetailsSearchSortRelevance => 'Найбільш релевантні';
+  String get channelDetailsSearchSortRelevance => 'Найрелевантніші';
 
   @override
   String get channelDetailsSearchSortNewestDescription =>
-      'Показувати найновіші повідомлення спочатку';
+      'Спочатку показувати найновіші повідомлення';
 
   @override
   String get channelDetailsSearchSortOldestDescription =>
-      'Показувати найстаріші повідомлення спочатку';
+      'Спочатку показувати найстаріші повідомлення';
 
   @override
   String get channelDetailsSearchSortRelevanceDescription =>
-      'Показувати найрелевантніші повідомлення спочатку';
+      'Спочатку показувати найрелевантніші повідомлення';
 
   @override
   String get channelDetailsSearchContentImage => 'Завантаження зображення';
@@ -9745,7 +9949,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get channelDetailsSearchContentVideo => 'Завантаження відео';
 
   @override
-  String get channelDetailsSearchContentAudio => 'Аудіозапис';
+  String get channelDetailsSearchContentAudio => 'Завантаження аудіо';
 
   @override
   String get channelDetailsSearchContentFile => 'Завантаження файлу';
@@ -9755,7 +9959,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchContentEmbed =>
-      'Попередній перегляд посилання або вбудований контент';
+      'Попередній перегляд посилання або вбудований вміст';
 
   @override
   String get channelDetailsSearchContentSticker => 'Стікер';
@@ -9778,15 +9982,15 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchContentLinkDescription =>
-      'Введено URL в тексті повідомлення';
+      'URL, введений у тексті повідомлення';
 
   @override
   String get channelDetailsSearchContentEmbedDescription =>
-      'Вирішені попередні перегляди та розширені вбудовування, а не завантаження';
+      'Згенеровані попередні перегляди та розширений вбудований вміст, а не завантажені файли';
 
   @override
   String get channelDetailsSearchContentStickerDescription =>
-      'Стікер прикріплено до повідомлення';
+      'Стікер, прикріплений до повідомлення';
 
   @override
   String channelDetailsSearchContentTypesCount(int count) {
@@ -9798,7 +10002,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get personalNotesSubtitle =>
-      'Ваш приватний простір для думок і нагадувань';
+      'Ваш особистий простір для думок і нагадувань';
 
   @override
   String groupDmWelcome(String displayName) {
@@ -9855,7 +10059,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Анімовані іконки не підтримуються';
 
   @override
-  String get groupDmIconFileTooLargeTitle => 'Файл значка завеликий';
+  String get groupDmIconFileTooLargeTitle => 'Файл іконки завеликий';
 
   @override
   String groupDmIconFileTooLargeBody(String maxSize) {
@@ -9879,7 +10083,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get groupDmAddFriends => 'Додати';
 
   @override
-  String get groupDmOrSendInvite => 'або надішліть запрошення другу:';
+  String get groupDmOrSendInvite => 'або надішліть запрошення другові:';
 
   @override
   String get groupDmGenerateInviteLink => 'Згенерувати посилання-запрошення';
@@ -9938,7 +10142,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get groupDmInvitesRevokeConfirm =>
-      'Скасувати це запрошення? Це не можна буде скасувати.';
+      'Скасувати це запрошення? Цю дію не можна скасувати.';
 
   @override
   String get groupDmInviteRevoked => 'Запрошення скасовано';
@@ -9977,7 +10181,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String channelComposerHint(String channelName) {
-    return 'Message #$channelName';
+    return 'Написати в #$channelName';
   }
 
   @override
@@ -9987,11 +10191,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String groupDmNamedComposerHint(String groupName) {
-    return 'Message $groupName';
+    return 'Написати в $groupName';
   }
 
   @override
-  String get groupDmComposerHint => 'Message group';
+  String get groupDmComposerHint => 'Група повідомлень';
 
   @override
   String get composerHint => 'Повідомлення';
@@ -10091,7 +10295,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Це назавжди видалить кожне повідомлення та вкладення у ваших особистих нотатках. Це неможливо скасувати.';
 
   @override
-  String get purgePersonalNotesConfirmButton => 'Видалити';
+  String get purgePersonalNotesConfirmButton => 'Очистити';
 
   @override
   String purgePersonalNotesSuccess(int count) {
@@ -10147,7 +10351,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get userSettingsNavSecurityLogin => 'Безпека та вхід';
 
   @override
-  String get userSettingsNavFluxerPlutonium => 'echowire Reverb';
+  String get userSettingsNavFluxerPlutonium => 'Fluxer Plutonium';
 
   @override
   String get userSettingsNavGiftsAndCodes => 'Подарунки';
@@ -10158,14 +10362,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get giftSettingsClaimAccountDescription =>
-      'Активуйте свій обліковий запис, щоб отримати або керувати кодами подарунків Reverb.';
+      'Активуйте свій обліковий запис, щоб отримати або керувати кодами подарунків Plutonium.';
 
   @override
   String get giftSettingsRedeemTitle => 'Активувати подарунок';
 
   @override
   String get giftSettingsRedeemDescription =>
-      'Введіть подарунковий код, щоб активувати Reverb для свого облікового запису.';
+      'Введіть подарунковий код, щоб активувати Plutonium для свого облікового запису.';
 
   @override
   String get giftSettingsRedeemPlaceholder => 'Введіть код подарунка…';
@@ -10175,24 +10379,24 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get giftSettingsRedeemSuccess =>
-      'Подарунок успішно активовано. Насолоджуйтесь Reverb.';
+      'Подарунок успішно активовано. Насолоджуйтесь Plutonium.';
 
   @override
   String get giftSettingsPurchasedTitle => 'Придбані подарунки';
 
   @override
   String get giftSettingsPurchasedDescription =>
-      'Керуйте придбаними кодами подарунків Reverb. Поділіться посиланням на подарунок з кимось особливим або активуйте його для себе!';
+      'Керуйте придбаними кодами подарунків Plutonium. Поділіться посиланням на подарунок з кимось особливим або активуйте його для себе!';
 
   @override
   String get giftSettingsEmptyTitle => 'Подарунків ще немає';
 
   @override
   String get giftSettingsEmptyDescription =>
-      'Купуйте подарунки Reverb на вкладці Reverb, щоб поділитися з друзями.';
+      'Купуйте подарунки Plutonium на вкладці Plutonium, щоб поділитися з друзями.';
 
   @override
-  String get giftSettingsGoToPlutonium => 'Перейти до Reverb';
+  String get giftSettingsGoToPlutonium => 'Перейти до Plutonium';
 
   @override
   String get giftSettingsLoadFailedTitle =>
@@ -10692,9 +10896,6 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get giftPurchaseUnavailable => 'Gifts aren\'t available right now.';
 
   @override
-  String get premiumSixMonthGift => '6 month gift';
-
-  @override
   String giftChatSendToPerson(int count, String length, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -10750,64 +10951,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get giftCsvNever => 'Never';
 
   @override
-  String get premiumPlutoniumTagline =>
-      'Розблокуйте вищі ліміти та ексклюзивні функції, підтримуючи незалежну платформу для спілкування.';
-
-  @override
-  String get premiumPurchaseMode => 'Режим покупки';
-
-  @override
-  String get premiumForMe => 'Для мене';
-
-  @override
-  String get premiumAsAGift => 'У подарунок';
-
-  @override
   String get premiumMonthly => 'Щомісяця';
 
   @override
-  String get premiumYearly => 'Щорічно';
-
-  @override
-  String get premiumPerMonth => 'на місяць';
-
-  @override
-  String get premiumPerYear => 'на рік';
-
-  @override
-  String get premiumOneTimePurchase => 'одноразова покупка';
-
-  @override
-  String get premiumSave17 => 'Заощадьте 17%';
-
-  @override
-  String get premiumUpgradeNow => 'Оновити зараз';
+  String get premiumYearly => 'Щороку';
 
   @override
   String get premiumBuyGift => 'Купити подарунок';
 
   @override
-  String get premiumOneYearGift => 'Подарунок на 1 рік';
-
-  @override
-  String get premiumOneMonthGift => 'Подарунок на 1 місяць';
-
-  @override
   String get premiumScrollPrompt =>
-      'Прокрутіть униз, щоб переглянути всі переваги Reverb';
+      'Прокрутіть униз, щоб переглянути всі переваги Plutonium';
 
   @override
-  String get premiumFreeVsPlutonium => 'Безкоштовно чи Reverb';
+  String get premiumFreeVsPlutonium => 'Безкоштовно чи Plutonium';
 
   @override
   String get premiumFreeColumn => 'Безкоштовно';
-
-  @override
-  String get premiumGiftSectionTitle => 'Подарувати Reverb';
-
-  @override
-  String get premiumGiftSectionDescription =>
-      'Поділіться досвідом Reverb з друзями, придбавши подарункову підписку.';
 
   @override
   String get premiumGiftBannerOne => 'У вас є новий подарунковий код!';
@@ -10942,7 +11102,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get premiumCheckoutStartFailedBody =>
-      'Під час оформлення замовлення сталася помилка. Повторіть спробу пізніше.';
+      'Під час оформлення замовлення сталася помилка. Спробуйте ще раз за мить.';
 
   @override
   String get premiumPlanUnavailable =>
@@ -10962,7 +11122,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get premiumCompletePaymentBody =>
-      'Ви переходите до Stripe для завершення оплати. Поверніться до echowire після завершення.';
+      'Ви переходите до Stripe для завершення оплати. Поверніться до Fluxer після завершення.';
 
   @override
   String get premiumChoosePaymentMethodTitle => 'Виберіть спосіб оплати';
@@ -10990,21 +11150,21 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get premiumCustomerPortalOpenFailedBody =>
-      'Під час відкриття платіжного порталу сталася помилка. Повторіть спробу пізніше.';
+      'Під час відкриття платіжного порталу сталася помилка. Спробуйте ще раз за мить.';
 
   @override
   String get premiumAlreadyVisionaryTitle => 'Ви вже Visionary';
 
   @override
   String get premiumAlreadyVisionaryBody =>
-      'Visionary вже включає постійний доступ, тому регулярна підписка не потрібна. Ви все ще можете купувати подарунки для інших.';
+      'Visionary вже надає постійний доступ, тому регулярна підписка не потрібна. Ви й надалі можете купувати подарунки для інших.';
 
   @override
   String get premiumExistingSubscriptionTitle => 'Підписка вже існує';
 
   @override
   String get premiumExistingSubscriptionBody =>
-      'Ми знайшли наявну підписку Reverb для цього облікового запису. Керуйте нею в захищеному платіжному порталі, щоб оновити платіжні дані або перевірити статус поновлення. Якщо ви щойно оплатили, зачекайте хвилину та знову відкрийте цю сторінку.';
+      'Ми знайшли наявну підписку Fluxer Plutonium для цього облікового запису. Керуйте нею в захищеному платіжному порталі, щоб оновити платіжні дані або перевірити статус поновлення. Якщо ви щойно оплатили, зачекайте хвилину та знову відкрийте цю сторінку.';
 
   @override
   String get premiumPurchasesDisabledTitle => 'Покупки недоступні';
@@ -11020,11 +11180,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get premiumClaimAccountToPurchase =>
-      'Активуйте свій обліковий запис, щоб придбати Reverb.';
+      'Активуйте свій обліковий запис, щоб придбати Fluxer Plutonium.';
 
   @override
   String get premiumVerifyEmailToPurchase =>
-      'Щоб придбати Reverb, вам потрібно підтвердити свою електронну пошту.';
+      'Щоб придбати Fluxer Plutonium, вам потрібно підтвердити свою електронну пошту.';
 
   @override
   String get premiumPerkCommunities => 'Спільноти';
@@ -11064,69 +11224,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get storePlutoniumMonthSuffix => '/міс.';
-
-  @override
-  String get storePlutoniumYearSuffix => '/рік';
-
-  @override
   String get storePlutoniumPriceOr => 'або';
 
   @override
-  String get storePlutoniumEmojiTitle => 'Ваші емоджі всюди';
-
-  @override
-  String get storePlutoniumEmojiBody =>
-      'Додавайте власні емоджі та стікери з будь-яких спільнот до кожного чату та спільноти, в яких ви перебуваєте.';
-
-  @override
-  String get storePlutoniumProfileTitle => 'Профіль, що виділяється';
-
-  @override
-  String get storePlutoniumProfileBody =>
-      'Отримайте анімований аватар і банер, значок підписника, бажаний чотиризначний тег після імені користувача*, а також окремий профіль для кожної спільноти.';
-
-  @override
-  String get storePlutoniumFilesTitle => 'Надсилайте файли розміром до 500 МБ';
-
-  @override
-  String get storePlutoniumFilesBody =>
-      'Діліться повнометражними відео та великими файлами без попереднього стиснення. Безкоштовні облікові записи можуть надсилати до 25 МБ.';
-
-  @override
-  String get storePlutoniumStreamTitle => 'Транслюйте у 4K при 60 FPS';
-
-  @override
-  String get storePlutoniumStreamBody =>
-      'Транслюйте екран або камеру у якості до 4K при 60 кадрах на секунду. Безкоштовні облікові записи транслюють у якості до 720p при 30.';
-
-  @override
-  String get storePlutoniumStreamTitleIos => 'Транслюйте у вищій якості';
-
-  @override
-  String get storePlutoniumStreamBodyIos =>
-      'Транслюйте екран або камеру в якості до 1080p при 60 кадрах на секунду в застосунку та до 4K при 60 у застосунку для комп\'ютера. Безкоштовні облікові записи транслюють у якості до 720p при 30.';
-
-  @override
   String get storePlutoniumManageHeading => 'Ваша підписка';
-
-  @override
-  String get storePlutoniumCompareTitle =>
-      'Порівняйте безкоштовний план і Plutonium';
-
-  @override
-  String get storePlutoniumCompareMobileNote =>
-      'Не всі ці функції доступні в мобільному застосунку. Деякі з них доступні лише на комп’ютері.';
-
-  @override
-  String get storePlutoniumNotAvailable => 'Недоступно';
-
-  @override
-  String get storePlutoniumAvailable => 'Доступно';
-
-  @override
-  String get storePlutoniumCompareTag =>
-      'Виберіть 4-значне число після вашого імені користувача*';
 
   @override
   String get storePlutoniumCompareProfile =>
@@ -11167,50 +11268,43 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Використовуйте власні емоджі та стікери в будь-якій спільноті';
 
   @override
-  String get storePlutoniumCompareVideo =>
-      'Якість відеодзвінків і демонстрації екрана';
-
-  @override
   String get storePlutoniumCompareAvatar => 'Анімований аватар і банер профілю';
-
-  @override
-  String get storePlutoniumCompareEarlyAccess =>
-      'Ранній доступ до нових функцій';
 
   @override
   String get storePlutoniumCompareThemes => 'Власні теми для програми';
 
   @override
-  String get storePlutoniumVideoFree => 'До 720p зі швидкістю 30 кадрів/сек';
+  String get premiumPageTagFootnoteTags =>
+      'You can only pick a tag that nobody else with the same username already has. Usernames aren\'t case sensitive, so Mina#4821 and mina#4821 count as the same.';
 
   @override
-  String get storePlutoniumVideoPlutonium => 'До 4K зі швидкістю 60 кадрів/сек';
-
-  @override
-  String get storePlutoniumVideoPlutoniumIos =>
-      'До 1080p при 60 FPS у застосунку, до 4K при 60 FPS на комп\'ютері';
-
-  @override
-  String get storePlutoniumTagFootnote =>
-      'Ви можете вибрати лише той тег, якого ще не має інший користувач із таким самим ім\'ям. Імена користувачів не чутливі до регістру, тому Mina#4821 і mina#4821 вважаються однаковими. Тег #0000 зарезервовано для учасників Fluxer Visionary.';
-
-  @override
-  String get storePlutoniumTagFootnoteIos =>
-      'Ви можете вибрати лише той тег, якого ще не має інший користувач із таким самим ім\'ям. Імена користувачів не чутливі до регістру, тому Mina#4821 і mina#4821 вважаються однаковими.';
+  String premiumPageTagFootnoteVisionary(String productName) {
+    return 'The #0000 tag is reserved for $productName Visionary members.';
+  }
 
   @override
   String get storePlutoniumLearnVisionary => 'Дізнайтеся більше про Visionary.';
 
   @override
-  String get storePlutoniumDonatePrompt =>
-      'Хочете просто підтримати розробку Fluxer з відкритим кодом? ';
+  String premiumPageSummaryLead(String productName) {
+    return 'Subscribing funds $productName and unlocks';
+  }
 
   @override
-  String get storePlutoniumDonateLink => 'Зробити пожертву.';
+  String premiumPageSummaryFiles(String size) {
+    return 'Uploads up to $size';
+  }
 
   @override
-  String get storePlutoniumHighlightsLead =>
-      'Підписка фінансує Fluxer і розблоковує';
+  String premiumPageSummaryMessages(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send messages up to $countText characters',
+      one: 'Send messages up to $countText character',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get storePlutoniumHighlightEmoji =>
@@ -11219,13 +11313,6 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get storePlutoniumHighlightProfile =>
       'Анімований профіль, значок і вибраний 4-значний номер';
-
-  @override
-  String get storePlutoniumHighlightFiles => 'Завантаження до 500 МБ';
-
-  @override
-  String get storePlutoniumHighlightMessages =>
-      'Надсилайте повідомлення до 4000 символів';
 
   @override
   String get storePlutoniumHighlightCommunityProfile =>
@@ -11266,7 +11353,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get storePlutoniumOwnedByOtherAccount =>
-      'Apple Account на цьому пристрої вже оплачує Plutonium для іншого облікового запису echowire.';
+      'Apple Account на цьому пристрої вже оплачує Plutonium для іншого облікового запису Fluxer.';
 
   @override
   String get storePlutoniumClaimFailedTitle => 'Plutonium не додано';
@@ -11274,11 +11361,6 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get storePlutoniumClaimFailedBody =>
       'App Store підтвердив вашу покупку, але Plutonium не вдалося додати до цього облікового запису. Торкніться «Відновити покупки», щоб спробувати ще раз, або зверніться до служби підтримки, якщо це не допоможе.';
-
-  @override
-  String storePlutoniumSavePercent(int percent) {
-    return 'Заощадьте $percent%';
-  }
 
   @override
   String get storePlutoniumWaiting =>
@@ -11296,6 +11378,257 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get storePlutoniumRetry => 'Спробувати ще раз';
 
   @override
+  String premiumPageYearlyPrice(String price) {
+    return '$price/yr';
+  }
+
+  @override
+  String premiumPageMonthlyPrice(String price) {
+    return '$price/mo';
+  }
+
+  @override
+  String premiumPagePriceSaving(int percent) {
+    return 'Paying yearly costs $percent% less than paying monthly.';
+  }
+
+  @override
+  String premiumPagePlanSaving(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get premiumPageSubscribeYearly => 'Subscribe yearly';
+
+  @override
+  String get premiumPageSubscribeMonthly => 'Subscribe monthly';
+
+  @override
+  String get premiumPageRedeemGiftCode => 'Redeem a gift code';
+
+  @override
+  String premiumPageGift(String premiumProductName) {
+    return 'Gift $premiumProductName';
+  }
+
+  @override
+  String premiumPageHeroLead(String premiumProductName, String productName) {
+    return '$premiumProductName is the main way people support $productName. You get higher limits and a few extras on your own account in return.';
+  }
+
+  @override
+  String premiumPagePremiumInfoLink(String premiumProductName) {
+    return 'Learn more about $premiumProductName';
+  }
+
+  @override
+  String premiumPageMemberThanks(String premiumProductName) {
+    return 'You\'re a $premiumProductName member. Thanks for supporting an independent communication platform.';
+  }
+
+  @override
+  String premiumPageMember(String premiumProductName) {
+    return 'You\'re a $premiumProductName member.';
+  }
+
+  @override
+  String premiumPageGiftedThanks(String premiumProductName, String date) {
+    return 'Someone gifted you $premiumProductName. Your perks stay active until $date.';
+  }
+
+  @override
+  String premiumPageLapsed(String premiumProductName) {
+    return 'Your $premiumProductName perks have ended. Subscribe again to bring them back.';
+  }
+
+  @override
+  String get premiumPageGrace =>
+      'We could not renew your subscription. Update your payment method to keep your perks.';
+
+  @override
+  String premiumPageGiftGrace(String premiumProductName) {
+    return 'Your gift time has ended. Subscribe to keep $premiumProductName.';
+  }
+
+  @override
+  String get premiumPageAboutCompany =>
+      'Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won\'t take any. Fluxer is paid for by the people who use it and choose to support it.';
+
+  @override
+  String get premiumPageAboutFounderRole => 'Creator of Fluxer';
+
+  @override
+  String premiumPageAboutLink(String productName, String premiumProductName) {
+    return 'Why $productName has $premiumProductName';
+  }
+
+  @override
+  String premiumPageAddsTitle(String premiumProductName) {
+    return 'What $premiumProductName adds';
+  }
+
+  @override
+  String premiumPageShowcaseStream(String resolution, String fps) {
+    return 'Screen share in up to $resolution at $fps fps';
+  }
+
+  @override
+  String premiumPageShowcaseStreamIos(String resolution, String fps) {
+    return 'Screen share in up to $resolution at $fps fps in the desktop app';
+  }
+
+  @override
+  String premiumPageShowcaseUpload(String size) {
+    return 'Send files up to $size';
+  }
+
+  @override
+  String premiumPageStreamBadge(String resolution, String fps) {
+    return '$resolution $fps FPS';
+  }
+
+  @override
+  String premiumPageVideoQualityValue(String resolution, String fps) {
+    return '$resolution at $fps fps';
+  }
+
+  @override
+  String get premiumPagePerkCustomTag =>
+      'Pick the 4-digit number after your username';
+
+  @override
+  String get premiumPagePerkScreenShare => 'Screen share quality';
+
+  @override
+  String get premiumPagePerkCamera => 'Camera quality';
+
+  @override
+  String get premiumPagePerkEntranceSound =>
+      'An entrance sound that plays when you join a voice channel';
+
+  @override
+  String get premiumPageTagFootnoteMarker => 'Footnote about custom tags';
+
+  @override
+  String get premiumPageFreeTitle => 'Free for everyone';
+
+  @override
+  String get premiumPageFreeAccountTitle => 'Your account';
+
+  @override
+  String get premiumPageFreeCommunityTitle => 'Every community';
+
+  @override
+  String premiumPageFreeCommunities(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Join up to $countText communities',
+      one: 'Join up to $countText community',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeMessageLength(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Messages up to $countText characters long',
+      one: 'Messages up to $countText character long',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get premiumPageFreeCalls => 'Voice and video calls and screen sharing';
+
+  @override
+  String premiumPageFreeEmojis(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText custom emojis',
+      one: '$countText custom emoji',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeStickers(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText stickers',
+      one: '$countText sticker',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get premiumPageFreeRoleIcons => 'Role icons';
+
+  @override
+  String get premiumPageFreeAnimatedIcon => 'An animated icon and banner';
+
+  @override
+  String premiumPageFreeRoles(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText roles',
+      one: '$countText role',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeChannels(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText channels',
+      one: '$countText channel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeNoBoosts(String premiumProductName) {
+    return 'There are no boosts. $premiumProductName only changes your own account.';
+  }
+
+  @override
+  String premiumPageSupportTitle(String productName) {
+    return 'Other ways to support $productName';
+  }
+
+  @override
+  String premiumPageSupportLead(String productName) {
+    return 'If open source and self-hosting are the parts you care about most, the Operator Pass and donations are good ways to support $productName.';
+  }
+
+  @override
+  String get premiumPageOperatorPassBody =>
+      'A one-time purchase that comes with a numbered certificate.';
+
+  @override
+  String get premiumPageDonateTitle => 'Donate';
+
+  @override
+  String get premiumPageDonateBody =>
+      'Give any amount, once, every month or every year.';
+
+  @override
+  String premiumPageClosing(String productName) {
+    return 'If you choose to support $productName, thank you.';
+  }
+
+  @override
+  String get premiumPageClosingGift =>
+      'Your remaining gift time is added after your paid period.';
+
+  @override
   String get storePlutoniumVisionaryStatus =>
       'Visionary вже включає постійний доступ, тому регулярна підписка не потрібна.';
 
@@ -11303,7 +11636,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get userSettingsNavPrivacyDashboard => 'Панель конфіденційності';
 
   @override
-  String get userSettingsNavAuthorizedApps => 'Авторизовані програми';
+  String get userSettingsNavAuthorizedApps => 'Авторизовані застосунки';
 
   @override
   String get userSettingsNavBlockedUsers => 'Заблоковані користувачі';
@@ -11321,7 +11654,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get userSettingsNavAccessibility => 'Доступність';
 
   @override
-  String get userSettingsNavChat => 'Повідомлення та медіа';
+  String get userSettingsNavChat => 'Чат';
 
   @override
   String get userSettingsNavAudioAndVideo => 'Аудіо та відео';
@@ -11380,18 +11713,18 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get audioAndVideoVoiceProcessingSectionTitle => 'Обробка голосу';
 
   @override
-  String get audioAndVideoFocusedVoiceLabel => 'Фокусований голос';
+  String get audioAndVideoFocusedVoiceLabel => 'Чіткий голос';
 
   @override
   String get audioAndVideoFocusedVoiceDescription =>
-      'Рекомендовано. Очищає мікрофон для чіткої мови.';
+      'Рекомендовано. Очищає звук мікрофона для чіткої мови.';
 
   @override
-  String get audioAndVideoDirectInputLabel => 'Прямий ввід';
+  String get audioAndVideoDirectInputLabel => 'Прямий вхід';
 
   @override
   String get audioAndVideoDirectInputDescription =>
-      'Надсилає ваш звук без змін. Найкраще, якщо ви використовуєте зовнішнє аудіопрограмне забезпечення.';
+      'Надсилає ваш звук без змін. Найкраще, якщо ви використовуєте зовнішні аудіопрограми.';
 
   @override
   String get audioAndVideoCustomProfileLabel => 'Власні';
@@ -11469,7 +11802,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String audioAndVideoExternalProcessorWarning(String processor) {
-    return 'Looks like you\'re using $processor. Stacking echowire\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
+    return 'Looks like you\'re using $processor. Stacking Fluxer\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
   }
 
   @override
@@ -11479,10 +11812,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get audioAndVideoMicTestSectionTitle => 'Тест мікрофона';
 
   @override
-  String get audioAndVideoMicTestStartLabel => 'Розпочати тест мікрофона';
+  String get audioAndVideoMicTestStartLabel => 'Почати перевірку мікрофона';
 
   @override
-  String get audioAndVideoMicTestStopLabel => 'Зупинити тест мікрофона';
+  String get audioAndVideoMicTestStopLabel => 'Зупинити перевірку мікрофона';
 
   @override
   String get audioAndVideoCameraLabel => 'Камера';
@@ -11668,11 +12001,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get notificationsPushInactiveTimeoutLabel =>
-      'Таймаут неактивності push-сповіщень';
+      'Час неактивності для push-сповіщень';
 
   @override
   String notificationsPushInactiveTimeoutDescription(String productName) {
-    return '$productName не надсилає сповіщення на ваші мобільні пристрої, коли ви працюєте за комп’ютером. Оберіть, скільки часу має пройти бездіяльності на робочому столі, перш ніж ви почнете отримувати сповіщення.';
+    return '$productName не надсилає push-сповіщення на ваші мобільні пристрої, коли ви за комп’ютером. Виберіть, скільки часу ви маєте бути неактивними на комп’ютері, перш ніж почнете отримувати push-сповіщення.';
   }
 
   @override
@@ -11694,28 +12027,50 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Налаштування згадок у відповідях';
 
   @override
-  String get notificationsMentionNoPreferenceName => 'Без налаштувань';
+  String get notificationsMentionNoPreferenceName => 'Не має значення';
 
   @override
-  String get notificationsMentionNoPreferenceDescription =>
-      'Враховувати намір відправника, без попередження, коли він вмикає згадку @';
+  String get notificationsMentionNoPreferenceBody =>
+      'People choose whether to @mention you when they reply.';
 
   @override
-  String get notificationsMentionPreferMentionName => 'Бажані згадки';
+  String get notificationsMentionPreferMentionName => 'Зі згадкою @';
 
   @override
-  String get notificationsMentionPreferMentionDescription =>
-      'За замовчуванням відповідає на згадки про вас і попереджає відправника, якщо він вимкне цю функцію';
+  String get notificationsMentionPreferMentionBody =>
+      'Replies @mention you by default. People can turn it off without a warning.';
 
   @override
-  String get notificationsMentionPreferNoMentionName => 'Не згадувати мене';
+  String get notificationsMentionPreferMentionWarnName =>
+      'Prefer @mention, with a warning';
 
   @override
-  String get notificationsMentionPreferNoMentionDescription =>
-      'За замовчуванням відповіді не міститимуть згадки @, а відправник отримає попередження, якщо він її ввімкне';
+  String get notificationsMentionPreferMentionWarnBody =>
+      'Replies @mention you by default. People see a lock on the @ button and are asked to confirm before turning it off.';
 
   @override
-  String get notificationsTtsSectionTitle => 'Текстові повідомлення';
+  String get notificationsMentionPreferNoMentionName => 'Без згадки @';
+
+  @override
+  String get notificationsMentionPreferNoMentionBody =>
+      'Replies don\'t @mention you by default. People can turn it on without a warning.';
+
+  @override
+  String get notificationsMentionPreferNoMentionWarnName =>
+      'Prefer no @mention, with a warning';
+
+  @override
+  String get notificationsMentionPreferNoMentionWarnBody =>
+      'Replies don\'t @mention you by default. People see a lock on the @ button and are asked to confirm before turning it on.';
+
+  @override
+  String get notificationsMentionPreferenceSearchWarning => 'Warning';
+
+  @override
+  String get notificationsMentionPreferenceSearchLock => 'Lock';
+
+  @override
+  String get notificationsTtsSectionTitle => 'Озвучення сповіщень';
 
   @override
   String get notificationsTtsEnableCommandLabel =>
@@ -11748,7 +12103,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get notificationsTtsModeAllChannelsDescription =>
-      'Нехай кожне вхідне повідомлення буде озвучено, незалежно від того, який канал відкрито.';
+      'Озвучувати кожне вхідне повідомлення, незалежно від того, який канал відкрито.';
 
   @override
   String get notificationsTtsModeCurrentChannelName => 'Лише активний канал';
@@ -11758,11 +12113,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Озвучує лише канал, який ви переглядаєте. Озвучення слідує за вами між каналами.';
 
   @override
-  String get notificationsTtsModeNeverName => 'Ніколи автоматично';
+  String get notificationsTtsModeNeverName => 'Не озвучувати автоматично';
 
   @override
   String get notificationsTtsModeNeverDescription =>
-      'Залишатися беззвучним, доки хтось не запустить /tts вручну.';
+      'Нічого не озвучує, доки хтось не запустить /tts вручну.';
 
   @override
   String get notificationsTtsModeAriaLabel => 'Озвучувати всі повідомлення';
@@ -11775,7 +12130,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get notificationsMasterVolumeDescription =>
-      'Встановлює рівень для кожного звукового ефекту. Налаштування для окремих звуків ігнорують це.';
+      'Встановлює рівень для кожного звукового ефекту. Перевизначення для окремих звуків не враховують це.';
 
   @override
   String get notificationsResetToDefaultVolume =>
@@ -11815,7 +12170,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get notificationsPerSoundVolumeDescription =>
-      'Установіть власну гучність для окремих звуків. Звуки без перевизначення відповідають основній гучності.';
+      'Установіть власну гучність для окремих звуків. Звуки без перевизначення використовують загальну гучність.';
 
   @override
   String notificationsPerSoundVolumeOverrideDescription(int overrideCount) {
@@ -11829,11 +12184,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String notificationsResetSoundToMasterVolume(String label) {
-    return 'Скинути $label до основної гучності';
+    return 'Скинути $label до загальної гучності';
   }
 
   @override
-  String get notificationsResetAllOverrides => 'Скинути всі налаштування';
+  String get notificationsResetAllOverrides => 'Скинути всі перевизначення';
 
   @override
   String notificationsMuteSound(String label) {
@@ -11851,23 +12206,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get notificationsSoundDirectMessage =>
-      'Сповіщення про приватні повідомлення';
+      'Сповіщення про особисті повідомлення';
 
   @override
   String get notificationsSoundSameChannelMessage =>
       'Сповіщення про повідомлення поточного каналу';
 
   @override
-  String get notificationsSoundMute => 'Вимкнути звук';
+  String get notificationsSoundMute => 'Вимкнення мікрофона';
 
   @override
-  String get notificationsSoundUnmute => 'Увімкнути звук голосу';
+  String get notificationsSoundUnmute => 'Увімкнення мікрофона';
 
   @override
   String get notificationsSoundDeaf => 'Вимкнення звуку в голосовому чаті';
 
   @override
-  String get notificationsSoundUndeaf => 'Голос увімкнено';
+  String get notificationsSoundUndeaf => 'Увімкнення звуку в голосовому чаті';
 
   @override
   String get notificationsSoundUserJoin => 'Користувач приєднується до каналу';
@@ -11887,7 +12242,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get notificationsSoundVoiceDisconnect =>
-      'Голосовий зв\'язок розірвано';
+      'Голосове з\'єднання розірвано';
 
   @override
   String get notificationsSoundIncomingRing => 'Вхідний дзвінок';
@@ -11942,10 +12297,6 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get notificationsPushDeliveryGatewayLabel => 'Шлюз';
 
   @override
-  String get notificationsPushDeliveryRelayLabel =>
-      'Ретранслятор echowire Push';
-
-  @override
   String get notificationsPushDeliveryBackgroundLabel => 'Background delivery';
 
   @override
@@ -11953,7 +12304,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get notificationsPushDeliveryBackgroundAllowAccessibility =>
-      'Background delivery restricted. Allow echowire to run in the background so notifications arrive on time';
+      'Background delivery restricted. Allow Fluxer to run in the background so notifications arrive on time';
+
+  @override
+  String get notificationsPushDeliveryRelayLabel => 'Ретранслятор Fluxer Push';
 
   @override
   String get notificationsPushDeliveryRelayInUse => 'Використовується';
@@ -12029,7 +12383,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get languageAndTimeTimeFormatSectionDescription =>
-      'Виберіть, як відображатиметься час у програмі';
+      'Виберіть, як відображатиметься час у застосунку';
 
   @override
   String get languageAndTimeTimeFormatSelectionLabel => 'Вибір формату часу';
@@ -12045,17 +12399,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String languageAndTimeTimeFormatAppLanguage(String format) {
-    return 'Мова програми: $format';
+    return 'Формат часу мови застосунку: $format';
   }
 
   @override
   String languageAndTimeTimeFormatSystemLocale(String format) {
-    return 'Системна локаль: $format';
+    return 'Формат часу системи: $format';
   }
 
   @override
   String get languageAndTimeUseSystemLocaleForTimeFormat =>
-      'Використовувати системну мову для формату часу';
+      'Використовувати регіональні налаштування системи для формату часу';
 
   @override
   String get languageAndTimeTimeFormatSyncFailed =>
@@ -12100,7 +12454,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get appIconAndroidChangeDescription =>
-      'echowire перезапуститься, щоб застосувати нову іконку на головному екрані.';
+      'Fluxer перезапуститься, щоб застосувати нову іконку на головному екрані.';
 
   @override
   String get appIconAndroidChangeConfirm => 'Змінити іконку';
@@ -12144,7 +12498,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingSectionDescription =>
-      'Допоможіть echowire виправляти помилки в цьому застосунку, надсилаючи дані про збої та продуктивність. За замовчуванням це вимкнено.';
+      'Допоможіть Fluxer виправляти помилки в цьому застосунку, надсилаючи дані про збої та продуктивність. За замовчуванням це вимкнено.';
 
   @override
   String get advancedPerformanceReportingLabel =>
@@ -12152,18 +12506,18 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingDescription =>
-      'Звіти надходять до системи відстеження помилок echowire, навіть якщо ви ввійшли на іншому екземплярі. Вони не містять назв екземплярів, ID чи вмісту повідомлень.';
+      'Звіти надходять до системи відстеження помилок Fluxer, навіть якщо ви ввійшли на іншому екземплярі. Вони прив\'язані до випадкового ID цього встановлення й не містять ID вашого облікового запису, назв екземплярів чи вмісту повідомлень.';
 
   @override
   String get observabilityReportingConsentTitle => 'Допоможіть виправити збої';
 
   @override
   String get observabilityReportingConsentSubtitle =>
-      'echowire несподівано закрився. Анонімні дані про збої та помилки допомагають нам швидше виправляти проблеми.';
+      'Fluxer неочікувано закрився. Надіславши звіт про збій, ви допоможете нам швидше знайти й виправити проблему.';
 
   @override
   String get observabilityReportingConsentBody =>
-      'Звіти містять журнали збоїв, помилки, дані про продуктивність, час виконання мережевих запитів, а також екрани й дотики, що передували проблемі, і прив\'язані до випадкового ID цього встановлення. Вони ніколи не містять вмісту повідомлень і надходять лише до власної системи відстеження помилок echowire. Ви можете вимкнути це будь-коли.';
+      'Звіти містять журнали збоїв, помилки, дані про продуктивність, час виконання мережевих запитів, а також екрани й дотики, що передували проблемі, і прив\'язані до випадкового ID цього встановлення. Вони ніколи не містять вмісту повідомлень і надходять лише до власної системи відстеження помилок Fluxer. Ви можете вимкнути це будь-коли.';
 
   @override
   String observabilityReportingConsentEnableLater(String reportingToggle) {
@@ -12209,15 +12563,15 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableTextSelectionDescription =>
-      'Дозволити виділення тексту в програмі';
+      'Дозволити виділення тексту в застосунку';
 
   @override
   String get advancedSettingVideoSeekThumbnailsLabel =>
-      'Увімкнути мініатюри для навігації відео';
+      'Увімкнути мініатюри перемотування відео';
 
   @override
   String get advancedSettingVideoSeekThumbnailsDescription =>
-      'Мініатюра або поточний кадр під час перегляду відео';
+      'Мініатюра або поточний кадр під час перемотування відео';
 
   @override
   String get advancedSettingHapticFeedbackLabel => 'Тактильний відгук';
@@ -12227,15 +12581,15 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Вібрація під час натискань і дій. Не синхронізується між пристроями.';
 
   @override
-  String get advancedSettingShowNekoLabel => 'Показувати Pickles';
+  String get advancedSettingShowNekoLabel => 'Показувати Неко';
 
   @override
   String get advancedSettingShowNekoDescription =>
-      'Кіт Pickles, що ганяється за вашим курсором';
+      'Кіт Неко, що ганяється за вашим курсором';
 
   @override
   String get advancedSettingShowNekoDescriptionTouch =>
-      'Показувати Pickles у полі введення чату';
+      'Показувати Неко у полі введення чату';
 
   @override
   String get advancedSettingMobileSplashZoomAnimationLabel =>
@@ -12257,18 +12611,18 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingKeyboardHintsDescription =>
-      'Підказки щодо комбінацій клавіш у спливаючих підказках.';
+      'Показувати комбінації клавіш у спливаючих підказках';
 
   @override
   String get advancedSettingEnableFavoritesLabel => 'Увімкнути вибране';
 
   @override
   String get advancedSettingEnableFavoritesDescription =>
-      'Показувати улюблене в усьому додатку';
+      'Показувати вибране в усьому застосунку';
 
   @override
   String get advancedSettingVoiceChannelJoinBehaviorLabel =>
-      'Поведінка при приєднанні до голосового каналу';
+      'Поведінка під час приєднання до голосового каналу';
 
   @override
   String get advancedSettingVoiceChannelJoinBehaviorDescription =>
@@ -12296,22 +12650,22 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingSaveGifFavoritesDescription =>
-      'Виберіть, як зберігатимуться улюблені GIF-файли';
+      'Виберіть, як зберігатимуться вибрані GIF';
 
   @override
   String get advancedSettingMediaButtonsLabel => 'Кнопки медіа';
 
   @override
   String get advancedSettingMediaButtonsDescription =>
-      'Налаштуйте, які кнопки та індикатори відображаються на медіафайлах і вбудованих об’єктах';
+      'Налаштуйте, які кнопки та індикатори відображаються на медіафайлах і у вбудованому вмісті';
 
   @override
   String get advancedSettingPreuploadAttachmentsLabel =>
-      'Завантажуйте вкладення перед відправленням';
+      'Завантажувати вкладення перед надсиланням';
 
   @override
   String get advancedSettingPreuploadAttachmentsDescription =>
-      'Почніть завантажувати вкладення одразу після їх додавання до поля введення повідомлення';
+      'Завантажувати вкладення одразу після їх додавання до поля введення повідомлення';
 
   @override
   String get advancedSettingStripTrackingLabel =>
@@ -12330,21 +12684,22 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingSearchEnginesDescription =>
-      'Налаштуйте пошукові системи, які використовуються для пошуку за виділеним текстом';
+      'Налаштуйте пошукові системи, які використовуються для пошуку виділеного тексту';
 
   @override
   String get advancedSettingTranslatorsLabel => 'Перекладачі';
 
   @override
   String get advancedSettingTranslatorsDescription =>
-      'Налаштуйте постачальників перекладу, які використовуються для вибраного тексту';
+      'Налаштуйте постачальників перекладу, які використовуються для виділеного тексту';
 
   @override
-  String get advancedSettingReverseImageSearchLabel => 'Пошук зображень';
+  String get advancedSettingReverseImageSearchLabel =>
+      'Зворотний пошук зображень';
 
   @override
   String get advancedSettingReverseImageSearchDescription =>
-      'Пошук зворотного зображення';
+      'Постачальники зворотного пошуку зображень';
 
   @override
   String get advancedSettingMessageActionBarLabel =>
@@ -12367,7 +12722,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingInputButtonsDescription =>
-      'Оберіть, які кнопки відображатимуться в полі введення повідомлень';
+      'Виберіть, які кнопки відображатимуться в полі введення повідомлень';
 
   @override
   String get advancedSettingScrollToBottomOnSendLabel =>
@@ -12375,23 +12730,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingScrollToBottomOnSendDescription =>
-      'Оберіть, як чат переміщуватиметься після відправлення повідомлення';
+      'Оберіть, як чат прокручується після надсилання повідомлення';
 
   @override
   String get advancedSettingSkipMarkAllAsReadLabel =>
-      'Пропускати підтвердження \"Позначити все як прочитане\"';
+      'Пропускати підтвердження «Позначити всі як прочитані»';
 
   @override
   String get advancedSettingSkipMarkAllAsReadDescription =>
-      'Позначити всі непрочитані канали в папці \"Вхідні\" як прочитані негайно, без запиту підтвердження';
+      'Позначати всі непрочитані канали у вхідних як прочитані одразу, без запиту підтвердження';
 
   @override
   String get advancedSettingHideMutedChannelsLabel =>
-      'Приховувати вимкнені канали за замовчуванням';
+      'Приховувати канали з вимкненими сповіщеннями за замовчуванням';
 
   @override
   String get advancedSettingHideMutedChannelsDescription =>
-      'Приховувати вимкнені канали з бічних панелей спільнот';
+      'Не показувати канали з вимкненими сповіщеннями в бічних панелях спільнот';
 
   @override
   String get advancedSettingShowGifIndicatorLabel => 'Показувати індикатор GIF';
@@ -12410,7 +12765,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowMediaFavoriteLabel =>
-      'Показувати кнопку \"Улюблене\"';
+      'Показувати кнопку додавання до вибраного';
 
   @override
   String get advancedSettingShowSuppressEmbedsLabel =>
@@ -12446,7 +12801,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowSavedMediaAutocompleteLabel =>
-      'Показувати збережені медіа у пропозиціях автозаповнення';
+      'Показувати збережені медіа в автозаповненні виразів';
 
   @override
   String get advancedSettingShowGifsButtonLabel => 'Показувати кнопку GIF';
@@ -12471,23 +12826,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingNewDeviceAlertsDescription =>
-      'Запит на нові аудіопристрої';
+      'Запитувати про нові аудіопристрої';
 
   @override
   String get advancedSettingConnectionVolumeControlsLabel =>
-      'Керування гучністю з\'єднання';
+      'Керування гучністю підключення';
 
   @override
   String get advancedSettingConnectionVolumeControlsDescription =>
-      'Показувати повзунки гучності учасників для кожного пристрою в меню голосу';
+      'Показувати повзунки гучності учасників для кожного пристрою в голосових меню';
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorLabel =>
-      'Попередній перегляд поведінки спільного доступу до екрана';
+      'Поведінка попереднього перегляду демонстрації екрана';
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorDescription =>
-      'Попередній перегляд, відкриття у новому вікні та поведінка мініатюр потоку';
+      'Поведінка попереднього перегляду, спливаючого вікна та мініатюр трансляції';
 
   @override
   String get advancedSettingScreenShareCodecLabel =>
@@ -12495,7 +12850,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingScreenShareCodecDescription =>
-      'Відеокодек для спільного використання екрана';
+      'Відеокодек для демонстрації екрана';
 
   @override
   String get advancedSettingScreenShareCodecAuto =>
@@ -12518,11 +12873,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingPauseScreenSharePreviewLabel =>
-      'Призупинити попередній перегляд мого спільного екрана у фоновому режимі';
+      'Призупиняти попередній перегляд моєї демонстрації екрана у фоновому режимі';
 
   @override
   String get advancedSettingHideStreamPreviewLabel =>
-      'Приховати мініатюру попереднього перегляду мого потоку';
+      'Приховати мініатюру попереднього перегляду моєї трансляції';
 
   @override
   String get advancedSettingDeveloperModeLabel => 'Увімкнути режим розробника';
@@ -12545,7 +12900,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingBuiltInSearchEnginesDescription =>
-      'Увімкніть або вимкніть вбудовані пошукові системи. Увімкнені системи з\'являтимуться в контекстному меню повідомлення, коли виділено текст.';
+      'Увімкніть або вимкніть вбудовані пошукові системи. Увімкнені системи з\'являються в контекстному меню повідомлення, коли виділено текст.';
 
   @override
   String get advancedSettingCustomSearchEnginesLabel =>
@@ -12602,7 +12957,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingDefaultReverseImageSearchLabel =>
-      'Пошук зображень за замовчуванням';
+      'Зворотний пошук зображень за замовчуванням';
 
   @override
   String get advancedSettingDefaultReverseImageSearchDescription =>
@@ -12610,7 +12965,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingBuiltInReverseImageSearchLabel =>
-      'Вбудований пошук зображень';
+      'Вбудований зворотний пошук зображень';
 
   @override
   String get advancedSettingBuiltInReverseImageSearchDescription =>
@@ -12674,7 +13029,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get advancedSettingSearchProviderNameLabel => 'Назва';
 
   @override
-  String get advancedSettingSearchProviderUrlLabel => 'Шаблон URL';
+  String get advancedSettingSearchProviderUrlLabel => 'Шаблон URL-адреси';
 
   @override
   String get advancedSettingSearchProviderNameTextPlaceholder =>
@@ -12704,7 +13059,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get advancedSettingSearchProviderNameRequired => 'Введіть ім\'я.';
+  String get advancedSettingSearchProviderNameRequired => 'Введіть назву.';
 
   @override
   String get advancedSettingSearchProviderUrlRequired =>
@@ -12722,7 +13077,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get advancedSettingSearchProviderUrlMustBeValid =>
-      'Шаблон URL має бути дійсною URL-адресою.';
+      'Шаблон URL-адреси має бути дійсною URL-адресою.';
 
   @override
   String get advancedSettingAddSearchProviderAction => 'Додати';
@@ -12741,14 +13096,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get userSettingsNavApplications => 'Програми';
+  String get userSettingsNavApplications => 'Застосунки';
 
   @override
   String get userSettingsNavAppLogs => 'Журнали програми';
 
   @override
   String get userSettingsNavFluxerAppPrivacyPolicy =>
-      'Політика конфіденційності застосунку echowire';
+      'Політика конфіденційності застосунку Fluxer';
 
   @override
   String get userSettingsTitle => 'Налаштування';
@@ -12817,17 +13172,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get quickSwitcherSearchPlaceholder =>
-      'Пошук каналів, людей або спільнот';
+      'Шукати канали, людей або спільноти';
 
   @override
   String get quickSwitcherSearchFriends => 'Пошук друзів';
 
   @override
-  String get quickSwitcherNoMatchesFound => 'Збігів не знайдено';
+  String get quickSwitcherNoMatchesFound => 'Нічого не знайдено';
 
   @override
   String get quickSwitcherEmptyHint =>
-      'Спробуйте інше ім\'я або використовуйте префікси @ / # / ! / * для фільтрації результатів.';
+      'Спробуйте іншу назву або використайте префікси @ / # / ! / *, щоб відфільтрувати результати.';
 
   @override
   String get quickSwitcherTitle => 'Quick switcher';
@@ -12860,22 +13215,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get quickSwitcherSectionPeople => 'Люди';
 
   @override
-  String get quickSwitcherSectionGroupMessages => 'Групові повідомлення';
-
-  @override
   String get quickSwitcherSectionTextChannels => 'Текстові канали';
-
-  @override
-  String get quickSwitcherSectionThreads => 'Гілки';
 
   @override
   String get quickSwitcherSectionVoiceChannels => 'Голосові канали';
 
   @override
   String get quickSwitcherSectionCommunities => 'Спільноти';
-
-  @override
-  String get quickSwitcherSectionSettings => 'Налаштування';
 
   @override
   String get quickSwitcherHomeLabel => 'Головна';
@@ -12918,44 +13264,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get quickSwitcherMentionsLabel => 'Згадки';
 
   @override
-  String get quickSwitcherFriendsEmptyTitle => 'Ще немає друзів';
+  String get quickSwitcherFriendsEmptyTitle => 'Друзів ще немає';
 
   @override
   String get quickSwitcherFriendsEmptyHint => 'Додайте друга, щоб почати.';
 
   @override
   String get quickSwitcherFriendsNoMatchTitle =>
-      'Друзів, що відповідають пошуку, не знайдено';
+      'Немає друзів, які відповідають цьому пошуку';
 
   @override
   String get quickSwitcherFriendsNoMatchHint => 'Спробуйте інше ім\'я.';
-
-  @override
-  String get quickSwitcherSearchAliasUser => 'Користувач';
-
-  @override
-  String get quickSwitcherSearchAliasYou => 'Ви';
-
-  @override
-  String get quickSwitcherSearchAliasDm => 'ПП';
-
-  @override
-  String get quickSwitcherSearchAliasDms => 'ПП';
-
-  @override
-  String get quickSwitcherSearchAliasMessages => 'Повідомлення';
-
-  @override
-  String get quickSwitcherSearchAliasFav => 'Вибр.';
-
-  @override
-  String get quickSwitcherSearchAliasStarred => 'Вибрані';
-
-  @override
-  String get quickSwitcherSearchAliasInbox => 'Вхідні';
-
-  @override
-  String get quickSwitcherSearchAliasSaved => 'Збережені';
 
   @override
   String get uiClose => 'Закрити';
@@ -13009,7 +13328,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get uiSaveChanges => 'Save changes';
 
   @override
-  String get uiOpenColorPicker => 'Відкрити вибір кольору';
+  String get uiOpenColorPicker => 'Відкрити палітру кольорів';
 
   @override
   String get uiSelectPlaceholder => 'Вибрати';
@@ -13056,14 +13375,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Введіть URL екземпляра (наприклад, echowire.org)';
+      'Введіть URL екземпляра (наприклад, fluxer.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Використовуйте echowire.org для офіційного екземпляра або точну URL-адресу самостійно розміщеного екземпляра.';
+      'Використовуйте fluxer.com для офіційного екземпляра або точну URL-адресу самостійно розміщеного екземпляра.';
 
   @override
-  String get resetToDefaultInstance => 'Скинути до echowire';
+  String get resetToDefaultInstance => 'Скинути до Fluxer';
 
   @override
   String get instanceConnect => 'Підключитися';
@@ -13085,17 +13404,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String instanceOutdatedForClient(String domain) {
-    return 'Цей екземпляр застарів для цього застосунку. Попросіть того, хто керує $domain, оновити echowire.';
+    return 'Цей екземпляр застарів для цього застосунку. Попросіть того, хто керує $domain, оновити Fluxer.';
   }
 
   @override
   String instanceRequiresNewerClient(String domain) {
-    return '$domain використовує новішу версію echowire, ніж цей застосунок. Оновіть застосунок і спробуйте ще раз.';
+    return '$domain використовує новішу версію Fluxer, ніж цей застосунок. Оновіть застосунок і спробуйте ще раз.';
   }
 
   @override
   String instanceInsecureConnection(String domain) {
-    return '$domain не використовує захищене з\'єднання (https). echowire підключається через http лише до екземплярів у вашій локальній мережі.';
+    return '$domain не використовує захищене з\'єднання (https). Fluxer підключається через http лише до екземплярів у вашій локальній мережі.';
   }
 
   @override
@@ -13140,7 +13459,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildNavbarExploreDiscoverableCommunities => 'Знайти спільноти';
 
   @override
-  String get discoveryExplore => 'Дослідити';
+  String get discoveryExplore => 'Огляд';
 
   @override
   String get discoveryExplorePublicCommunities =>
@@ -13151,7 +13470,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Хочете додати свою спільноту сюди? Подайте заявку, якщо ви відповідаєте вимогам у налаштуваннях вашої спільноти > Огляд.';
 
   @override
-  String get discoverySearchCommunities => 'Пошук спільноти';
+  String get discoverySearchCommunities => 'Пошук спільнот';
 
   @override
   String get discoveryFilterByLanguage => 'Фільтрувати за мовою';
@@ -13185,22 +13504,22 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get discoveryCategoryEducation => 'Освіта';
 
   @override
-  String get discoveryCategoryScienceAndTechnology => 'Наука та технології';
+  String get discoveryCategoryScienceAndTechnology => 'Наука й технології';
 
   @override
-  String get discoveryCategoryContentCreator => 'Створювачі контенту';
+  String get discoveryCategoryContentCreator => 'Автор контенту';
 
   @override
-  String get discoveryCategoryAnimeAndManga => 'Аніме та манга';
+  String get discoveryCategoryAnimeAndManga => 'Аніме та манґа';
 
   @override
-  String get discoveryCategoryMoviesAndTv => 'Фільми та ТБ';
+  String get discoveryCategoryMoviesAndTv => 'Фільми й ТБ';
 
   @override
   String get discoveryCategoryOther => 'Інше';
 
   @override
-  String get discoveryNoCommunitiesMatch => 'Спільноти не знайдено.';
+  String get discoveryNoCommunitiesMatch => 'Спільнот не знайдено.';
 
   @override
   String get discoveryJoinCommunity => 'Приєднатися до спільноти';
@@ -13240,7 +13559,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get discoveryNoDescription => 'Немає опису.';
+  String get discoveryNoDescription => 'Без опису.';
 
   @override
   String get discoveryCommunities => 'Спільноти';
@@ -13254,7 +13573,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Щось пішло не так. Спробуйте ще раз за мить.';
 
   @override
-  String get discoveryJoinErrorFullTitle => 'Ця спільнота переповнена';
+  String get discoveryJoinErrorFullTitle => 'Ця спільнота заповнена';
 
   @override
   String get discoveryJoinErrorFullMessage =>
@@ -13265,7 +13584,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorMaxGuildsMessage =>
-      'Ви перебуваєте в максимальній кількості спільнот. Залиште одну та спробуйте ще раз.';
+      'Ви досягли максимальної кількості спільнот. Покиньте одну та спробуйте ще раз.';
 
   @override
   String get discoveryJoinErrorBannedTitle =>
@@ -13273,7 +13592,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorBannedMessage =>
-      'Вам заборонено в цій спільноті.';
+      'Вас заблоковано в цій спільноті.';
 
   @override
   String get discoveryJoinErrorNotAvailableTitle =>
@@ -13288,13 +13607,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorRateLimitMessage =>
-      'Будь ласка, зачекайте хвилину та спробуйте ще раз.';
+      'Зачекайте трохи й спробуйте ще раз.';
 
   @override
   String get guildNavbarAddCommunity => 'Додати спільноту';
 
   @override
-  String get guildNavbarHelp => 'Допомога';
+  String get guildNavbarHelp => 'Довідка';
 
   @override
   String get scrollIndicatorNew => 'Нове';
@@ -13304,7 +13623,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String guildNavbarCollapseFolder(String folderName) {
-    return 'Згорнути теку $folderName';
+    return 'Згорнути $folderName';
   }
 
   @override
@@ -13325,7 +13644,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get navigationItemMuted => 'вимкнено';
+  String get navigationItemMuted => 'сповіщення вимкнено';
 
   @override
   String get authShowPassword => 'Показати пароль';
@@ -13482,13 +13801,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildFolderIconLabel => 'Іконка папки';
 
   @override
-  String get guildFolderDelete => 'Видалити теку';
+  String get guildFolderDelete => 'Видалити папку';
 
   @override
   String get guildFolderIconFolder => 'Папка';
 
   @override
-  String get guildFolderIconStar => 'Позначити зірочкою';
+  String get guildFolderIconStar => 'Зірка';
 
   @override
   String get guildFolderIconHeart => 'Серце';
@@ -13500,13 +13819,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildFolderIconGameController => 'Ігровий контролер';
 
   @override
-  String get guildFolderIconShield => 'Захист';
+  String get guildFolderIconShield => 'Щит';
 
   @override
   String get guildFolderIconMusicNote => 'Музична нота';
 
   @override
-  String get guildFolderMarkAsRead => 'Позначити теку як прочитану';
+  String get guildFolderMarkAsRead => 'Позначити папку як прочитану';
 
   @override
   String get guildBulkMuteCommunities => 'Вимкнути сповіщення спільнот';
@@ -13536,21 +13855,21 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildBulkDisableMobilePush => 'Вимкнути мобільні push-сповіщення';
 
   @override
-  String get guildBulkAllowDirectMessages => 'Дозволити приватні повідомлення';
+  String get guildBulkAllowDirectMessages => 'Дозволити особисті повідомлення';
 
   @override
-  String get guildBulkBlockDirectMessages => 'Блокувати приватні повідомлення';
+  String get guildBulkBlockDirectMessages => 'Блокувати особисті повідомлення';
 
   @override
   String get guildBulkAllowBotDirectMessages =>
-      'Дозволити боту надсилати особисті повідомлення';
+      'Дозволити ботам надсилати особисті повідомлення';
 
   @override
   String get guildBulkBlockBotDirectMessages =>
       'Блокувати особисті повідомлення від бота';
 
   @override
-  String get guildNavbarGroupDm => 'Груповий DM';
+  String get guildNavbarGroupDm => 'Груповий чат';
 
   @override
   String get guildNavbarCreateChannel => 'Створити канал';
@@ -13628,10 +13947,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Invites are paused in this community by an admin. While this invite can be created, it cannot be accepted until invites are re-enabled.';
 
   @override
-  String get guildNavbarSearchFriends => 'Шукати друзів';
+  String get guildNavbarSearchFriends => 'Пошук друзів';
 
   @override
-  String get guildNavbarNoFriendsYet => 'Ще немає друзів';
+  String get guildNavbarNoFriendsYet => 'Друзів ще немає';
 
   @override
   String get guildNavbarNoResults => 'Немає результатів';
@@ -13641,7 +13960,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Або надішліть посилання для запрошення другові:';
 
   @override
-  String get guildNavbarInviteLink => 'Посилання для запрошення';
+  String get guildNavbarInviteLink => 'Посилання-запрошення';
 
   @override
   String get guildNavbarCopy => 'Копіювати';
@@ -13655,7 +13974,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildNavbarInviteNeverExpires =>
-      'Це посилання для запрошення ніколи не закінчується.';
+      'Це посилання-запрошення не має терміну дії.';
 
   @override
   String guildNavbarInviteExpiresIn(String duration) {
@@ -13663,14 +13982,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get guildNavbarEditInviteLink => 'Редагувати посилання для запрошення';
+  String get guildNavbarEditInviteLink => 'Редагувати посилання-запрошення';
 
   @override
   String get guildNavbarInviteLinkSettings =>
-      'Налаштування посилання для запрошення';
+      'Налаштування посилання-запрошення';
 
   @override
-  String get guildNavbarExpireAfter => 'Закінчується через';
+  String get guildNavbarExpireAfter => 'Термін дії';
 
   @override
   String get guildNavbarMaxUses => 'Максимальна кількість використань';
@@ -13692,14 +14011,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildNavbarInvite => 'Запросити';
 
   @override
-  String get guildNavbarLeaveCommunityTitle => 'Покинути спільноту';
+  String get guildNavbarLeaveCommunityTitle => 'Вийти зі спільноти';
 
   @override
   String get guildNavbarLeaveCommunityDescription =>
       'Ви впевнені, що хочете покинути цю спільноту? Ви більше не зможете бачити жодних повідомлень.';
 
   @override
-  String get guildNavbarLeaveCommunityConfirm => 'Покинути спільноту';
+  String get guildNavbarLeaveCommunityConfirm => 'Вийти зі спільноти';
 
   @override
   String get guildNavbarDeleteMyMessagesTitle =>
@@ -13737,7 +14056,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildNavbarInvitesPaused =>
-      'Запрошення наразі призупинено в цій спільноті';
+      'Запрошення в цій спільноті наразі призупинено';
 
   @override
   String get guildNavbarInvitesPausedRaid =>
@@ -13776,7 +14095,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildNavbarNoLimit => 'Без обмежень';
 
   @override
-  String get guildNavbarOneUse => '1 раз';
+  String get guildNavbarOneUse => '1 використання';
 
   @override
   String guildNavbarUses(int count) {
@@ -13796,13 +14115,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildMenuEditCommunityProfile => 'Редагувати профіль спільноти';
 
   @override
-  String get guildMenuUnmuteCommunity => 'Вимкнути сповіщення спільноти';
+  String get guildMenuUnmuteCommunity => 'Увімкнути сповіщення спільноти';
 
   @override
   String get guildMenuMuteCommunity => 'Вимкнути сповіщення спільноти';
 
   @override
-  String get guildMenuHideMutedChannels => 'Приховати вимкнені канали';
+  String get guildMenuHideMutedChannels =>
+      'Приховати канали з вимкненими сповіщеннями';
 
   @override
   String get guildMenuDebugCommunity => 'Налагодження спільноти';
@@ -13849,7 +14169,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildMenuSettingsInviteLinks => 'Запрошення';
 
   @override
-  String get guildMenuSettingsBans => 'Бани';
+  String get guildMenuSettingsBans => 'Блокування';
 
   @override
   String get guildMenuSettingsChannels => 'Канали';
@@ -13859,7 +14179,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'У вас немає дозволу переглядати цю вкладку налаштувань.';
 
   @override
-  String get guildSettingsOverviewIconTitle => 'Значок';
+  String get guildSettingsOverviewIconTitle => 'Іконка';
 
   @override
   String get guildSettingsOverviewBannerTitle => 'Банер';
@@ -13908,7 +14228,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesRoleColorHelper =>
-      'Введіть колір (шістнадцятковий код, rgb(), hsl() або назва) або скористайтеся палітрою.';
+      'Введіть колір (hex, rgb(), hsl() або назву) або скористайтеся палітрою.';
 
   @override
   String get guildSettingsRolesShowSeparately => 'Показувати цю роль окремо';
@@ -14036,7 +14356,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsRolesHoistOrder => 'Порядок відображення';
 
   @override
-  String get guildSettingsRolesResetHoistOrder => 'Скинути до типових';
+  String get guildSettingsRolesResetHoistOrder => 'Скинути до типового';
 
   @override
   String get guildSettingsRolesHoistOrderHelp =>
@@ -14044,7 +14364,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesNoHoistedRoles =>
-      'Немає піднятих ролей. Увімкніть \"Показувати цю роль окремо\" для ролі, щоб побачити її тут.';
+      'Немає піднятих ролей. Увімкніть «Показувати цю роль окремо» для ролі, щоб побачити її тут.';
 
   @override
   String guildSettingsRolesNeedManageRolesPermission(String permission) {
@@ -14053,7 +14373,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesCannotEditHigherRole =>
-      'Ви не можете редагувати роль, яка є на одному рівні або вище вашої найвищої ролі';
+      'Ви не можете редагувати роль, яка на одному рівні з вашою найвищою роллю або вище за неї';
 
   @override
   String get guildSettingsRolesCannotGrantPermission =>
@@ -14099,7 +14419,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesResetHoistFailedTitle =>
-      'Не вдалося скинути порядок підняття';
+      'Не вдалося скинути порядок відображення';
 
   @override
   String get guildSettingsRolesTryAgainInAMoment => 'Спробуйте ще раз за мить.';
@@ -14132,14 +14452,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get permissionAdministratorDescription =>
-      'Надає всі дозволи та обходить обмеження каналу. Дуже конфіденційно.';
+      'Надає всі дозволи та обходить обмеження каналів. Дуже ризиковано.';
 
   @override
-  String get permissionViewActivityLog => 'Перегляд журналу активності';
+  String get permissionViewActivityLog => 'Переглядати журнал дій';
 
   @override
   String get permissionViewActivityLogDescription =>
-      'Перегляд журналу активності спільноти зі змінами та діями модерації.';
+      'Переглядати журнал дій спільноти зі змінами та діями модерації.';
 
   @override
   String get permissionManageCommunity => 'Керувати спільнотою';
@@ -14153,7 +14473,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get permissionManageRolesDescription =>
-      'Створюйте, редагуйте або видаляйте ролі, що нижчі за вашу найвищу роль. Також дозволяє редагувати перевизначення дозволів каналу.';
+      'Створювати, редагувати або видаляти ролі, нижчі за вашу найвищу роль. Також дозволяє редагувати перевизначення дозволів каналу.';
 
   @override
   String get permissionManageChannels => 'Керувати каналами';
@@ -14170,22 +14490,22 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get permissionManagePermissionsDescription =>
-      'Редагувати дозволи для ролей і учасників у цьому каналі.';
+      'Редагувати перевизначення дозволів для ролей і учасників у цьому каналі.';
 
   @override
   String get permissionManageWebhooksChannelDescription =>
-      'Створюйте, редагуйте або видаляйте вебхуки для цього каналу.';
+      'Створювати, редагувати або видаляти вебхуки для цього каналу.';
 
   @override
   String get permissionViewChannelMembersChannelDescription =>
-      'Переглянути список учасників цього каналу.';
+      'Переглядати список учасників цього каналу.';
 
   @override
   String get permissionCreateInviteLinksChannelDescription =>
       'Керуйте посиланнями-запрошеннями для цього каналу.';
 
   @override
-  String get permissionOverwriteDeny => 'Відхилити';
+  String get permissionOverwriteDeny => 'Заборонити';
 
   @override
   String get permissionOverwriteInherit => 'Нейтрально (успадкувати)';
@@ -14199,10 +14519,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get permissionManageChannelsDescription =>
-      'Створюйте, редагуйте або видаляйте канали та категорії.';
+      'Створювати, редагувати або видаляти канали та категорії.';
 
   @override
-  String get permissionKickMembers => 'Видаляти учасників';
+  String get permissionKickMembers => 'Виганяти учасників';
 
   @override
   String get permissionBanMembers => 'Блокувати учасників';
@@ -14211,13 +14531,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get permissionCreateInviteLinks => 'Створювати посилання-запрошення';
 
   @override
-  String get permissionChangeOwnNickname => 'Змінити власний нікнейм';
+  String get permissionChangeOwnNickname => 'Змінити власний псевдонім';
 
   @override
-  String get permissionChangeOwnNicknameDescription => 'Оновити свій нікнейм.';
+  String get permissionChangeOwnNicknameDescription =>
+      'Оновлювати свій псевдонім.';
 
   @override
-  String get permissionManageNicknames => 'Керувати нікнеймами';
+  String get permissionManageNicknames => 'Керувати псевдонімами';
 
   @override
   String get permissionManageNicknamesDescription =>
@@ -14242,7 +14563,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get permissionManageWebhooksDescription =>
-      'Створюйте, редагуйте або видаляйте вебхуки.';
+      'Створювати, редагувати або видаляти вебхуки.';
 
   @override
   String get permissionSendMessages => 'Надсилати повідомлення';
@@ -14304,7 +14625,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Ігнорувати обмеження частоти повідомлень для кожного каналу.';
 
   @override
-  String get permissionTimeOutMembers => 'Тимчасово вимкнути учасників';
+  String get permissionTimeOutMembers => 'Застосовувати тайм-аут до учасників';
 
   @override
   String get permissionTimeOutMembersDescription =>
@@ -14314,11 +14635,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get permissionViewChannel => 'Переглядати канал';
 
   @override
-  String get permissionViewChannelMembers => 'Перегляд учасників каналу';
+  String get permissionViewChannelMembers => 'Переглядати учасників каналу';
 
   @override
   String get permissionViewChannelMembersDescription =>
-      'Переглянути список учасників каналів у цій спільноті.';
+      'Переглядати список учасників каналів у цій спільноті.';
 
   @override
   String get permissionConnect => 'Підключитися';
@@ -14335,16 +14656,16 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get permissionUseVoiceActivityDescription =>
-      'Без цього дозволу потрібен режим \"Натисни і говори\".';
+      'Без цього дозволу потрібен режим «Натисни і говори».';
 
   @override
-  String get permissionPrioritySpeaker => 'Пріоритетний доповідач';
+  String get permissionPrioritySpeaker => 'Пріоритетний мовець';
 
   @override
-  String get permissionMuteMembers => 'Вимкнути учасників';
+  String get permissionMuteMembers => 'Вимикати мікрофон учасникам';
 
   @override
-  String get permissionDeafenMembers => 'Вимкнути звук учасникам';
+  String get permissionDeafenMembers => 'Вимикати звук учасникам';
 
   @override
   String get permissionMoveMembers => 'Переміщувати учасників';
@@ -14354,7 +14675,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Перетягуйте учасників між каналами, до яких вони мають доступ.';
 
   @override
-  String get permissionSetVoiceRegion => 'Змінити голосовий регіон';
+  String get permissionSetVoiceRegion => 'Змінювати голосовий регіон';
 
   @override
   String get permissionManageThreads => 'Керувати гілками';
@@ -14745,11 +15066,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsModerationVerificationDescription =>
-      'Виберіть, що учасники повинні мати, перш ніж вони зможуть надсилати повідомлення або надсилати приватні повідомлення учасникам спільноти.';
+      'Виберіть, що повинні мати учасники, перш ніж вони зможуть писати в каналах або надсилати особисті повідомлення учасникам спільноти.';
 
   @override
   String get guildSettingsModerationVerificationRolesBypass =>
-      'Учасники з ролями можуть обходити ці перевірки. Для загальнодоступних просторів ми рекомендуємо ввімкнути верифікацію.';
+      'Учасники з ролями можуть обходити ці перевірки. Для публічних просторів радимо ввімкнути перевірку.';
 
   @override
   String get guildSettingsModerationVerificationDiscoveryNote =>
@@ -14757,7 +15078,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsModerationMatureTitle =>
-      'Контент для дорослих і попередження про контент';
+      'Контент для дорослих і попередження про вміст';
 
   @override
   String get guildSettingsModerationMatureSectionDescription =>
@@ -14771,18 +15092,18 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Позначте цю спільноту як таку, що містить контент для дорослих.';
 
   @override
-  String get guildSettingsVerificationNone => 'Жодного';
+  String get guildSettingsVerificationNone => 'Немає';
 
   @override
   String get guildSettingsVerificationNoneDescription =>
-      'Верифікація не потрібна.';
+      'Перевірка не потрібна.';
 
   @override
   String get guildSettingsVerificationLow => 'Низький';
 
   @override
   String get guildSettingsVerificationLowDescription =>
-      'Вимагає підтвердженої адреси електронної пошти.';
+      'Потрібна підтверджена електронна адреса.';
 
   @override
   String get guildSettingsVerificationMedium => 'Середній';
@@ -14796,18 +15117,18 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsVerificationHighDescription =>
-      'Вимагає всього з середнього рівня, плюс бути учасником спільноти щонайменше 10 хвилин.';
+      'Потрібні всі вимоги рівня «Середній», а також членство в спільноті щонайменше 10 хвилин.';
 
   @override
   String get guildSettingsAuditLogDescription =>
       'Відстежуйте дії модераторів у спільноті.';
 
   @override
-  String get guildSettingsAuditLogEmpty => 'Ще немає журналів';
+  String get guildSettingsAuditLogEmpty => 'Журнал поки порожній';
 
   @override
   String get guildSettingsAuditLogEmptyDescription =>
-      'Дії модерації та зміни спільноти з\'являтимуться тут.';
+      'Тут відображатимуться дії модерації та зміни спільноти.';
 
   @override
   String get guildSettingsAuditLogFilterAllUsers => 'Усі користувачі';
@@ -14896,7 +15217,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get auditLogActionMemberDisconnect => 'Учасника відключено';
 
   @override
-  String get auditLogActionBotAdd => 'Бота додано';
+  String get auditLogActionBotAdd => 'Додано бота';
 
   @override
   String get auditLogActionRoleCreate => 'Роль створено';
@@ -15455,7 +15776,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsWebhooksDescription =>
-      'Переглядайте та керуйте всіма вебхуками, налаштованими у вашій спільноті.';
+      'Переглядайте всі вебхуки, налаштовані у вашій спільноті, та керуйте ними.';
 
   @override
   String get guildSettingsWebhooksEmpty => 'Вебхуків немає';
@@ -15488,7 +15809,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsUnknownChannel => 'Невідомий канал';
 
   @override
-  String get guildSettingsCopiedUrl => 'URL скопійовано до буфера обміну';
+  String get guildSettingsCopiedUrl => 'URL скопійовано в буфер обміну';
 
   @override
   String get guildSettingsDiscoveryDescription =>
@@ -15512,7 +15833,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get guildSettingsDiscoveryStatusLabel => 'Стан:';
+  String get guildSettingsDiscoveryStatusLabel => 'Статус:';
 
   @override
   String get guildSettingsDiscoveryStatusPending => 'Очікує';
@@ -15652,7 +15973,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get guildMembersSort => 'Сортувати';
+  String get guildMembersSort => 'Сортування';
 
   @override
   String get guildSettingsMembersSortNewest => 'Спочатку найновіші';
@@ -15668,7 +15989,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String guildMembersColumnJoinedProduct(String productName) {
-    return 'Приєднався до $productName';
+    return 'У $productName з';
   }
 
   @override
@@ -15760,7 +16081,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get guildMembersJoinSourceVanityUrl => 'Власна URL-адреса';
+  String get guildMembersJoinSourceVanityUrl => 'Персоналізована URL-адреса';
 
   @override
   String get guildMembersJoinSourceBotInvite => 'Запрошення бота';
@@ -15868,11 +16189,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String guildSettingsInvitesPausedBecauseRaid(String productName) {
-    return 'Запрошення призупинено, оскільки $productName виявив потенційну атаку. Нові користувачі наразі не можуть приєднатися.';
+    return 'Запрошення призупинено, оскільки $productName виявив потенційний рейд. Нові користувачі наразі не можуть приєднатися.';
   }
 
   @override
-  String get guildSettingsInvitesLabelInviter => 'Запросив:';
+  String get guildSettingsInvitesLabelInviter => 'Хто запросив:';
 
   @override
   String get guildSettingsInvitesLabelChannel => 'Канал:';
@@ -15881,7 +16202,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsInvitesLabelCode => 'Код:';
 
   @override
-  String get guildSettingsInvitesLabelUses => 'Використовує:';
+  String get guildSettingsInvitesLabelUses => 'Кількість використань:';
 
   @override
   String get guildSettingsInvitesLabelCreated => 'Створено:';
@@ -15913,24 +16234,24 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesRevokeFailedDescription =>
-      'Посилання може бути активним. Спробуйте ще раз пізніше.';
+      'Посилання, можливо, досі працює. Спробуйте ще раз за мить.';
 
   @override
   String get guildSettingsBansDescription =>
-      'Переглядайте та керуйте заблокованими користувачами.';
+      'Переглядайте заблокованих користувачів та керуйте ними.';
 
   @override
-  String get guildSettingsBansSearchHint => 'Пошук блокувань';
+  String get guildSettingsBansSearchHint => 'Пошук заблокованих';
 
   @override
   String get guildSettingsBansEmpty => 'Немає заблокованих користувачів.';
 
   @override
-  String get guildSettingsBanExpiresLabel => 'Термін дії';
+  String get guildSettingsBanExpiresLabel => 'Закінчується';
 
   @override
   String get guildSettingsBansNoSearchResults =>
-      'Не знайдено блокувань, що відповідають вашому пошуку.';
+      'Не знайдено блокувань, які відповідають вашому пошуку.';
 
   @override
   String get guildSettingsBanDetailsTitle => 'Деталі блокування';
@@ -15939,10 +16260,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsBanViewDetails => 'Переглянути деталі';
 
   @override
-  String get guildSettingsBannedOn => 'Заблоковано';
+  String get guildSettingsBannedOn => 'Дата блокування';
 
   @override
-  String get guildSettingsBannedBy => 'Заблоковано';
+  String get guildSettingsBannedBy => 'Ким заблоковано';
 
   @override
   String get guildSettingsRevokeBanTitle => 'Скасувати блокування';
@@ -15987,7 +16308,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsCategoryPeople => 'Люди';
 
   @override
-  String get guildSettingsOverviewBrandingTitle => 'Брендинг';
+  String get guildSettingsOverviewBrandingTitle => 'Брендування';
 
   @override
   String get guildSettingsOverviewBrandingDescription =>
@@ -15997,7 +16318,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsOverviewBannerUpload => 'Завантажити банер';
 
   @override
-  String get guildSettingsOverviewIdleTitle => 'Налаштування бездіяльності';
+  String get guildSettingsOverviewIdleTitle => 'Налаштування неактивності';
 
   @override
   String get guildSettingsOverviewIdleDescription =>
@@ -16016,7 +16337,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewNotificationsLargeGuild =>
-      'Спільноти з понад 250 учасниками автоматично отримують налаштування \"лише згадки\". Ваше початкове налаштування зберігається і буде відновлено, якщо кількість учасників спільноти впаде нижче 250.';
+      'Спільноти з понад 250 учасниками автоматично переходять на налаштування «Лише згадки». Ваші початкові налаштування зберігаються та будуть відновлені, якщо кількість учасників спільноти стане меншою за 250.';
 
   @override
   String get guildSettingsOverviewFlexibleNames =>
@@ -16024,17 +16345,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewHideOwnerCrown =>
-      'Приховати корону власника спільноти';
+      'Сховати корону власника спільноти';
 
   @override
-  String get guildSettingsOverviewDetachedBanner => 'Відокремлений банер';
+  String get guildSettingsOverviewDetachedBanner => 'Окремий банер';
 
   @override
   String get guildSettingsOverviewDetachedBannerHint =>
-      'Відображає банер у власному розділі під заголовком спільноти.';
+      'Показує банер в окремому розділі під заголовком спільноти.';
 
   @override
-  String get guildSettingsOverviewUploadIcon => 'Завантажити значок';
+  String get guildSettingsOverviewUploadIcon => 'Завантажити іконку';
 
   @override
   String get guildSettingsOverviewRemoveImage => 'Видалити';
@@ -16043,23 +16364,23 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsOverviewSplashTitle => 'Фон запрошення';
 
   @override
-  String get guildSettingsOverviewEmbedSplashTitle => 'Фон вбудовування чату';
+  String get guildSettingsOverviewEmbedSplashTitle => 'Фон вбудованого чату';
 
   @override
   String get guildSettingsOverviewUploadBackground => 'Завантажити фон';
 
   @override
-  String get guildSettingsOverviewNoCommunityBanner => 'Немає банера спільноти';
+  String get guildSettingsOverviewNoCommunityBanner => 'Без банера спільноти';
 
   @override
-  String get guildSettingsOverviewNoInviteBackground => 'Немає фону запрошення';
+  String get guildSettingsOverviewNoInviteBackground => 'Без фону запрошення';
 
   @override
   String get guildSettingsOverviewInvitePreviewTitle => 'Попередній перегляд';
 
   @override
   String get guildSettingsOverviewInvitePreviewHint =>
-      'Перегляньте, як ваше запрошення виглядає для відвідувачів.';
+      'Подивіться, як ваше запрошення виглядає для відвідувачів.';
 
   @override
   String get guildSettingsOverviewTextChannelNamesTitle =>
@@ -16080,17 +16401,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsSplashAlignmentCenter => 'По центру';
 
   @override
-  String get guildSettingsSplashAlignmentLeft => 'Зліва';
+  String get guildSettingsSplashAlignmentLeft => 'Ліворуч';
 
   @override
-  String get guildSettingsSplashAlignmentRight => 'Справа';
+  String get guildSettingsSplashAlignmentRight => 'Праворуч';
 
   @override
   String get guildSettingsSplashAlignmentHint =>
       'Застосовується лише на широких екранах.';
 
   @override
-  String get permissionReadMessageHistory => 'Читання історії повідомлень';
+  String get permissionReadMessageHistory => 'Читати історію повідомлень';
 
   @override
   String guildSettingsOverviewMessageHistoryTitle(String permission) {
@@ -16104,7 +16425,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewMessageHistoryOpen =>
-      'Відкрити поріг історії повідомлень';
+      'Відкрити налаштування порогу історії повідомлень';
 
   @override
   String get guildSettingsMessageHistoryThresholdTitle =>
@@ -16115,7 +16436,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Увімкнути поріг історії повідомлень';
 
   @override
-  String get guildSettingsMessageHistoryThresholdDate => 'Дата порогу';
+  String get guildSettingsMessageHistoryThresholdDate => 'Порогова дата';
 
   @override
   String get guildSettingsMessageHistoryThresholdDateHint =>
@@ -16127,7 +16448,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewFlexibleNamesHint =>
-      'Дозволити великі літери та пробіли в назвах текстових каналів. Вимкнено обмежує назви нижнім регістром з дефісами та підкресленнями.';
+      'Дозволити великі літери та пробіли в назвах текстових каналів. Якщо вимкнено, у назвах дозволені лише малі літери, дефіси та підкреслення.';
 
   @override
   String get guildSettingsOverviewHideOwnerCrownHint =>
@@ -16142,7 +16463,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Анімовані банери вимагають функції спільноти «Анімований банер».';
 
   @override
-  String get guildSettingsAfkChannel => 'Канал AFK / бездіяльності';
+  String get guildSettingsAfkChannel => 'Канал AFK / неактивних';
 
   @override
   String get guildSettingsAfkChannelHint =>
@@ -16152,7 +16473,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsNoAfkChannel => 'Немає каналу AFK';
 
   @override
-  String get guildSettingsAfkTimeout => 'Тайм-аут AFK';
+  String get guildSettingsAfkTimeout => 'Час очікування неактивності';
 
   @override
   String get guildSettingsAfkTimeout1Min => '1 хвилина';
@@ -16182,10 +16503,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Привітання та системні повідомлення з\'являтимуться тут.';
 
   @override
-  String get guildSettingsNoSystemChannel => 'Немає системного каналу';
+  String get guildSettingsNoSystemChannel => 'Системного каналу немає';
 
   @override
-  String get guildSettingsHideJoinMessages => 'Приховати повідомлення про вхід';
+  String get guildSettingsHideJoinMessages =>
+      'Приховати повідомлення про приєднання';
 
   @override
   String get guildSettingsHideJoinMessagesHint =>
@@ -16218,11 +16540,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'JPEG, PNG, WebP, AVIF. Макс. 10 МБ. Мінімум: 960×540px (16:9). Відображається у вбудованих запрошеннях у чаті.';
 
   @override
-  String get guildSettingsModerationContentFilterTitle => 'Фільтрація контенту';
+  String get guildSettingsModerationContentFilterTitle => 'Фільтрування вмісту';
 
   @override
   String get guildSettingsModerationContentFilterDescription =>
-      'Автоматично перевіряти повідомлення на наявність відвертого контенту в каналах, не позначених як контент для дорослих.';
+      'Автоматично перевіряти повідомлення на наявність відвертого вмісту в каналах, не позначених як вміст для дорослих.';
 
   @override
   String get guildSettingsModerationContentFilterDiscoveryNote =>
@@ -16233,7 +16555,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentFilterOffDescription =>
-      'Дозволити спільноті самостійно модерувати';
+      'Дозволити спільноті модерувати себе';
 
   @override
   String get guildSettingsContentFilterNoRole =>
@@ -16248,11 +16570,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentFilterAllDescription =>
-      'Максимальний захист для сімейних просторів';
+      'Максимальний захист для сімейних спільнот';
 
   @override
   String get guildSettingsContentWarningToggle =>
-      'Показувати попередження про контент';
+      'Показувати попередження про вміст';
 
   @override
   String get guildSettingsContentWarningToggleDescription =>
@@ -16263,7 +16585,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsContentWarningTextPlaceholder =>
-      'Це містить чутливий контент.';
+      'Тут міститься делікатний вміст.';
 
   @override
   String get guildSettingsModeration2faTitle => 'Вимога 2FA';
@@ -16278,7 +16600,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get guildSettingsModeration2faEnableFirstTooltip =>
-      'Увімкніть 2FA у своєму обліковому записі, щоб змінити цей параметр';
+      'Увімкніть двофакторну автентифікацію в обліковому записі, щоб змінити цей параметр';
 
   @override
   String get guildSettingsEmojiSearchHint => 'Пошук емоджі';
@@ -16324,7 +16646,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsEmojiColumnName => 'Назва';
 
   @override
-  String get guildSettingsEmojiColumnUploader => 'Завантажено';
+  String get guildSettingsEmojiColumnUploader => 'Ким завантажено';
 
   @override
   String get guildSettingsEmojiDeleteTitle => 'Видалити емоджі';
@@ -16436,7 +16758,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String guildSettingsStickerUploadRequirements(String maxSize) {
-    return 'Стікери зберігаються у розмірі 320x320 пікселів і повинні бути меншими за $maxSize. Статичні зображення автоматично змінюються та стискаються. Анімовані стікери та SVG повинні вже відповідати обмеженню.';
+    return 'Стікери зберігаються у розмірі 320x320 пікселів і повинні бути меншими за $maxSize. Статичні зображення автоматично масштабуються та стискаються. Анімовані стікери та SVG мають одразу відповідати обмеженню.';
   }
 
   @override
@@ -16469,11 +16791,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsStickerTagAdd => 'Додати';
 
   @override
-  String get guildSettingsStickerNameRequired => 'Необхідно вказати ім\'я';
+  String get guildSettingsStickerNameRequired => 'Необхідно вказати назву';
 
   @override
   String get guildSettingsStickerNameTooShort =>
-      'Ім\'я має містити щонайменше 2 символи';
+      'Назва має містити щонайменше 2 символи';
 
   @override
   String get guildSettingsStickerNameTooLong =>
@@ -16512,7 +16834,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsBannedUsersTitle => 'Заблоковані користувачі';
 
   @override
-  String get guildSettingsInvitesTableInviter => 'Запросив';
+  String get guildSettingsInvitesTableInviter => 'Хто запросив';
 
   @override
   String get guildSettingsInvitesTableChannel => 'Канал';
@@ -16521,7 +16843,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get guildSettingsInvitesTableCode => 'Код';
 
   @override
-  String get guildSettingsInvitesTableUses => 'Використання';
+  String get guildSettingsInvitesTableUses => 'Використань';
 
   @override
   String get guildSettingsInvitesTableCreated => 'Створено';
@@ -16561,11 +16883,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get createDmClaimToStartDms =>
-      'Щоб почати особисті повідомлення, активуйте свій обліковий запис.';
+      'Зареєструйте свій обліковий запис, щоб писати особисті повідомлення.';
 
   @override
   String get createDmVerifyToStartDms =>
-      'Підтвердьте свою електронну пошту, щоб почати приватні повідомлення.';
+      'Підтвердьте свою електронну пошту, щоб писати особисті повідомлення.';
 
   @override
   String get createDmVerifyYourEmail => 'Підтвердьте свою електронну пошту';
@@ -16605,7 +16927,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get createDmUnaddableIntro =>
-      'Цих людей не можна додати до цієї групової переписки:';
+      'Цих людей не можна додати до цього групового чату:';
 
   @override
   String createDmUnaddableProceed(int count) {
@@ -16624,7 +16946,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Ви не можете надіслати повідомлення цьому користувачеві';
 
   @override
-  String get createDmUnaddableNotFriends => 'Немає у списку друзів';
+  String get createDmUnaddableNotFriends => 'Не у вашому списку друзів';
 
   @override
   String get createDmUnaddableGroupDisabled =>
@@ -16664,7 +16986,8 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get keybindSectionMisc => 'Різне';
 
   @override
-  String get keybindActionShowShortcutsList => 'Показати список швидких клавіш';
+  String get keybindActionShowShortcutsList =>
+      'Показати список комбінацій клавіш';
 
   @override
   String get keybindActionCopyText => 'Копіювати текст';
@@ -16687,15 +17010,15 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get keybindActionHistoryForward =>
-      'Перейти вперед по історії переглянутих каналів';
+      'Перейти до наступного переглянутого каналу';
 
   @override
   String get keybindActionJumpUnreadChannels =>
-      'Перейти між непрочитаними каналами';
+      'Переходити між непрочитаними каналами';
 
   @override
   String get keybindActionJumpMentionChannels =>
-      'Перейти до непрочитаних каналів зі згадками';
+      'Переходити між непрочитаними каналами зі згадками';
 
   @override
   String get keybindActionJumpCurrentCall => 'Перейти до поточного дзвінка';
@@ -16706,7 +17029,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get keybindActionPreviousCommunityOrDms =>
-      'Перейти до попередньої спільноти або приватних повідомлень';
+      'Перейти до попередньої спільноти або приватних чатів';
 
   @override
   String get keybindActionNextCommunityOrDms =>
@@ -16741,11 +17064,12 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get keybindActionGoToEighthCommunity => 'Перейти до восьмої спільноти';
 
   @override
-  String get keybindActionToggleQuickSwitcher => 'Перемкнути швидкий перемикач';
+  String get keybindActionToggleQuickSwitcher =>
+      'Відкрити/закрити швидкий перемикач';
 
   @override
   String get keybindActionCreateOrJoinCommunity =>
-      'Створити або приєднатися до спільноти';
+      'Створити спільноту або приєднатися до неї';
 
   @override
   String get keybindActionStartDragAndDrop => 'Почати перетягування';
@@ -16754,7 +17078,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get keybindActionMove => 'Перемістити';
 
   @override
-  String get keybindActionDropItem => 'Викинути предмет';
+  String get keybindActionDropItem => 'Відпустити елемент';
 
   @override
   String get keybindActionCancel => 'Скасувати';
@@ -16778,11 +17102,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get keybindActionMarkTopInboxRead =>
-      'Позначити верхній канал вхідних як прочитаний';
+      'Позначити верхній канал у вхідних як прочитаний';
 
   @override
   String get keybindActionMarkAllInboxRead =>
-      'Позначити всі канали вхідних як прочитані';
+      'Позначити всі канали у вхідних як прочитані';
 
   @override
   String get keybindActionToggleMemberList =>
@@ -16830,10 +17154,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get keybindActionStartDmCall =>
-      'Почати дзвінок в особистому або груповому чаті';
+      'Почати дзвінок у приватному або груповому чаті';
 
   @override
-  String get keybindActionToggleSoundboard => 'Увімкнути/вимкнути деку звуків';
+  String get keybindActionToggleSoundboard =>
+      'Увімкнути/вимкнути звукову панель';
 
   @override
   String get keybindActionToggleCompactCallView =>
@@ -16863,7 +17188,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Відкрити спливаюче вікно студії тем';
 
   @override
-  String get keybindActionZoomIn => 'Збільшити';
+  String get keybindActionZoomIn => 'Збільшити масштаб';
 
   @override
   String get keybindActionZoomOut => 'Зменшити масштаб';
@@ -16942,6 +17267,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get channelSettingsAnnouncementChannelDescription =>
       'Дозволяє іншим спільнотам підписуватися на цей канал і отримувати копії ваших публікацій.';
+
+  @override
+  String get channelSettingsModeratorsSeeAnonymousVotes =>
+      'Moderators can see anonymous votes';
+
+  @override
+  String get channelSettingsModeratorsSeeAnonymousVotesDescription =>
+      'Members with the See votes on anonymous polls permission can see who voted on anonymous polls in this channel. Polls keep the setting they had when they were posted.';
 
   @override
   String get channelSettingsStopAnnouncementTitle =>
@@ -18317,7 +18650,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get appLockSettingDescription =>
-      'echowire asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
+      'Fluxer asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
 
   @override
   String get appLockTimeoutLabel => 'Lock after';
@@ -18348,7 +18681,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get appLockTurnOffConfirmBody =>
-      'echowire will open without asking for your PIN.';
+      'Fluxer will open without asking for your PIN.';
 
   @override
   String get appLockEnterCurrentPinTitle => 'Enter your PIN';
@@ -18377,7 +18710,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Too many attempts. Wait before trying again.';
 
   @override
-  String get appLockUnlockTitle => 'Unlock echowire';
+  String get appLockUnlockTitle => 'Unlock Fluxer';
 
   @override
   String appLockUnlockSubtitlePin(int digits) {
@@ -18403,7 +18736,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Every account on this device will be signed out and app lock will be turned off.';
 
   @override
-  String get appLockBiometricReason => 'Unlock echowire';
+  String get appLockBiometricReason => 'Unlock Fluxer';
 
   @override
   String get appLockPinFieldLabel => 'PIN';
@@ -18448,7 +18781,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get appLockChangePinButton => 'Change PIN';
 
   @override
-  String get appLockRowDescription => 'Require a PIN to open echowire';
+  String get appLockRowDescription => 'Require a PIN to open Fluxer';
 
   @override
   String appLockRowDescriptionEnabled(String duration) {
@@ -18457,11 +18790,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get appLockRowDescriptionEnabledImmediately =>
-      'On. Locks as soon as you leave echowire.';
+      'On. Locks as soon as you leave Fluxer.';
 
   @override
   String appLockRowDescriptionWithBiometric(String method) {
-    return 'Require a PIN or $method to open echowire';
+    return 'Require a PIN or $method to open Fluxer';
   }
 
   @override
@@ -18715,6 +19048,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get desktopBadgeUnreadMessagesNoCount => 'Unread messages';
+
+  @override
+  String get notificationsInAppLabel => 'Show in-app notifications';
+
+  @override
+  String get notificationsInAppDescription =>
+      'Show a banner at the top of the app when a new message arrives while you\'re using it.';
+
+  @override
+  String get inAppNotificationSemanticsHint =>
+      'Double tap to open. Swipe left for the next notification.';
 
   @override
   String get notificationsUnreadMessageBadgeLabel =>
@@ -19154,7 +19498,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get operatorPassWallReleaseListDescription =>
-      'Each yearly list goes into the notes of an echowire release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
+      'Each yearly list goes into the notes of a Fluxer release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
 
   @override
   String get operatorPassLabsTitle => 'Fluxer Labs';
@@ -19180,50 +19524,6 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get operatorPassUpdateFailed =>
       'Couldn\'t update your Operator Pass settings.';
-
-  @override
-  String get advancedPerformanceReportingSectionDescription =>
-      'Help improve echowire by sharing anonymous crash and performance data.';
-
-  @override
-  String get advancedPerformanceReportingDescription =>
-      'All reported data is anonymous and is sent only to echowire\'s own monitoring service — no third-party providers are used.';
-
-  @override
-  String get captchaTitle => 'Підтвердьте, що ви людина';
-
-  @override
-  String get captchaDescription =>
-      'Нам потрібно переконатися, що ви не бот. Будь ласка, пройдіть перевірку нижче.';
-
-  @override
-  String get captchaSwitchToHcaptcha =>
-      'Виникли проблеми? Спробуйте hCaptcha замість цього';
-
-  @override
-  String get captchaSwitchToTurnstile => 'Спробуйте Turnstile замість цього';
-
-  @override
-  String get phoneCaptchaRequired =>
-      'Перед підтвердженням номера телефону потрібна перевірка в браузері. Спробуйте ще раз зі сторінки входу або зверніться до служби підтримки.';
-
-  @override
-  String get advancedSettingShowNekoKeywordCat => 'Кіт';
-
-  @override
-  String get advancedSettingShowNekoKeywordNeko => 'Neko';
-
-  @override
-  String get threadsAddMember => 'Add member';
-
-  @override
-  String get threadsAddMemberSearchLabel => 'Search members';
-
-  @override
-  String get threadsAddMemberNoResults => 'No members match that search.';
-
-  @override
-  String get threadsMemberAddedToast => 'Member added';
 
   @override
   String get macPermissionMicrophone => 'Microphone';
@@ -19528,6 +19828,59 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get searchProviderDefaultHint => 'Default';
+
+  @override
+  String get searchProviderPickerWebSearchTitle => 'Pick a web search provider';
+
+  @override
+  String get searchProviderPickerReverseImageTitle =>
+      'Pick a reverse image search provider';
+
+  @override
+  String get searchProviderPickerTranslationTitle =>
+      'Pick a translation provider';
+
+  @override
+  String get searchProviderPickerWebSearchLabel => 'Web search provider';
+
+  @override
+  String get searchProviderPickerReverseImageLabel =>
+      'Reverse image search provider';
+
+  @override
+  String get searchProviderPickerTranslationLabel => 'Translation provider';
+
+  @override
+  String searchProviderPickerWebSearchDescription(
+    String productName,
+    String settingsPath,
+  ) {
+    return 'Choose where $productName should search highlighted text. We\'ll remember your pick. You can change it or add your own provider later in $settingsPath.';
+  }
+
+  @override
+  String searchProviderPickerReverseImageDescription(
+    String productName,
+    String settingsPath,
+  ) {
+    return 'Choose where $productName should send images for reverse image search. We\'ll remember your pick. You can change it or add your own provider later in $settingsPath.';
+  }
+
+  @override
+  String searchProviderPickerTranslationDescription(
+    String productName,
+    String settingsPath,
+  ) {
+    return 'Choose where $productName should send highlighted text for translation. We\'ll remember your pick. You can change it or add your own provider later in $settingsPath.';
+  }
+
+  @override
+  String searchProviderPickerSettingsPath(String settings, String section) {
+    return '$settings > $section';
+  }
+
+  @override
+  String get searchProviderPickerSearchAction => 'Search';
 
   @override
   String get chatMessageCopySelection => 'Copy';
@@ -19972,6 +20325,57 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get quickSwitcherAccountSessionExpired => 'Session expired';
 
   @override
+  String get quickSwitcherSectionPreviousChannels => 'Previous channels';
+
+  @override
+  String get quickSwitcherSectionUnreadChannels => 'Unread channels';
+
+  @override
+  String get quickSwitcherSearchingTextChannels => 'Searching text channels';
+
+  @override
+  String get quickSwitcherSearchingVoiceChannels => 'Searching voice channels';
+
+  @override
+  String get quickSwitcherSearchingCommunities => 'Searching communities';
+
+  @override
+  String get quickSwitcherGoToMessage => 'Go to message';
+
+  @override
+  String get quickSwitcherOpenLink => 'Open link';
+
+  @override
+  String get quickSwitcherSearchingPeople => 'Searching for people...';
+
+  @override
+  String quickSwitcherSuggestionForQuery(
+    String query,
+    String label,
+    int position,
+    int count,
+  ) {
+    return 'Autocomplete suggestion for $query: $label, $position of $count';
+  }
+
+  @override
+  String quickSwitcherSuggestion(String label, int position, int count) {
+    return 'Autocomplete suggestion: $label, $position of $count';
+  }
+
+  @override
+  String quickSwitcherResultPosition(int position, int count) {
+    return '$position of $count';
+  }
+
+  @override
+  String get quickSwitcherRecentChannelsEmpty =>
+      'Your recent channels show up here';
+
+  @override
+  String get quickSwitcherNoOtherAccounts => 'No other accounts are signed in';
+
+  @override
   String get keybindsMoreOptions => 'More keybind options';
 
   @override
@@ -20280,7 +20684,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
       'Disabling previews stops future preview uploads. Existing preview images may remain visible until the stream ends or the preview refreshes.';
 
   @override
-  String get stageAudienceHeading => 'Audience';
+  String get stageAudienceHeading => 'Listening';
 
   @override
   String get stageNotStarted => 'This stage hasn\'t started yet';
@@ -20289,10 +20693,10 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get stageEnded => 'This stage has ended';
 
   @override
-  String get stageJoin => 'Join stage';
+  String get stageJoin => 'Join';
 
   @override
-  String get stageStart => 'Start stage';
+  String get stageStart => 'Go live';
 
   @override
   String get stageEnd => 'End stage';
@@ -20304,16 +20708,16 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get stageEndConfirmBody => 'Everyone in the stage is disconnected.';
 
   @override
-  String get stageEditTopic => 'Edit topic';
+  String get stageEditTopic => 'Change the topic';
 
   @override
-  String get stageTopicLabel => 'Stage topic';
+  String get stageTopicLabel => 'Topic';
 
   @override
-  String get stageTopicPlaceholder => 'What will you be talking about?';
+  String get stageTopicPlaceholder => 'Ask me anything about the next update';
 
   @override
-  String get stageTopicRequired => 'Add a topic for the stage.';
+  String get stageTopicRequired => 'The topic cannot be empty.';
 
   @override
   String stageTopicTooLong(int max) {
@@ -20321,26 +20725,26 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get stageNotifyEveryone => 'Notify @everyone';
+  String get stageNotifyEveryone => 'Mention everyone in this community';
 
   @override
   String get stageNotifyEveryoneDescription =>
-      'Mentions everyone in this community.';
+      'They get a notification when you go live.';
 
   @override
   String get stageSaveTopic => 'Save';
 
   @override
-  String get stageRequestToSpeak => 'Request to speak';
+  String get stageRequestToSpeak => 'Raise hand';
 
   @override
-  String get stageCancelRequest => 'Cancel request';
+  String get stageCancelRequest => 'Lower hand';
 
   @override
-  String get stageMoveToAudience => 'Move to audience';
+  String get stageMoveToAudience => 'Move to listeners';
 
   @override
-  String get stageInviteToSpeak => 'Invite to speak';
+  String get stageInviteToSpeak => 'Ask to go on stage';
 
   @override
   String get stageCancelInvite => 'Cancel invite';
@@ -20378,7 +20782,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get stageJoinClientUnsupported =>
-      'This stage can\'t be joined from this connection yet. Restart echowire and try again.';
+      'This stage can\'t be joined from this connection yet. Restart Fluxer and try again.';
 
   @override
   String get channelTypeStage => 'Stage';
@@ -20431,12 +20835,12 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String systemStageSpeaker(String username) {
-    return '$username is now a speaker.';
+    return '$username is now on stage.';
   }
 
   @override
   String systemStageRaiseHand(String username) {
-    return '$username requested to speak.';
+    return '$username raised a hand.';
   }
 
   @override
@@ -20454,6 +20858,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get permissionRequestToSpeakChannelDescription =>
       'Ask to speak in this stage. Stage moderators decide who becomes a speaker.';
+
+  @override
+  String get permissionModerateStage => 'Moderate stage';
+
+  @override
+  String get permissionModerateStageDescription =>
+      'Lets members invite speakers, move speakers back to the audience, change the topic and start or end the stage in stage channels. Does not let them edit or delete channels.';
+
+  @override
+  String get permissionModerateStageChannelDescription =>
+      'Lets members invite speakers, move speakers back to the audience, change the topic and start or end this stage. Does not let them edit or delete the channel.';
 
   @override
   String get permissionCategoryStage => 'Stage';
@@ -20497,8 +20912,9 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString in audience',
-      one: '$countString in audience',
+      other: '$countString listening',
+      one: '$countString listening',
+      zero: 'Nobody is listening yet',
     );
     return '$_temp0';
   }
@@ -20512,20 +20928,20 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString speaking',
-      one: '$countString speaking',
+      other: '$countString on stage',
+      one: '$countString on stage',
     );
     return '$_temp0';
   }
 
   @override
-  String get stageSpeakersHeading => 'Speakers';
+  String get stageSpeakersHeading => 'On stage';
 
   @override
-  String get stageNobodySpeaking => 'Nobody is speaking right now.';
+  String get stageNobodySpeaking => 'Nobody is on stage.';
 
   @override
-  String get stageNobodyListening => 'Nobody is listening yet.';
+  String get stageNobodyListening => 'Nobody is listening yet';
 
   @override
   String get stageWaitingToStart => 'Waiting for the stage to start.';
@@ -20559,13 +20975,13 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
-  String get stageSpeakOnStage => 'Speak on stage';
+  String get stageSpeakOnStage => 'Go on stage';
 
   @override
-  String get stageAcceptInvite => 'Accept';
+  String get stageAcceptInvite => 'Go on stage';
 
   @override
-  String get stageDeclineInvite => 'Decline';
+  String get stageDeclineInvite => 'Keep listening';
 
   @override
   String get stageMute => 'Mute stage';
@@ -20586,17 +21002,17 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get stageRoleSpeaker => 'Speaker';
 
   @override
-  String get stageRequestsToSpeak => 'Requests to speak';
+  String get stageRequestsToSpeak => 'Raised hands';
 
   @override
-  String get stageNoRequests => 'No requests';
+  String get stageNoRequests => 'No requests yet';
 
   @override
   String get stageNoRequestsDescription =>
-      'Requests to speak will show up here.';
+      'When a listener raises a hand, they show up here.';
 
   @override
-  String get stageAllowRequests => 'Allow requests from @everyone';
+  String get stageAllowRequests => 'Let anyone raise a hand';
 
   @override
   String get stageShowRequests => 'Show requests';
@@ -20618,7 +21034,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get stageEndConfirmStayBody =>
-      'Speakers move to the audience and nobody is disconnected.';
+      'Everyone on stage goes back to listening and nobody is disconnected.';
 
   @override
   String get stageEndTooTitle => 'Do you want to also end the stage?';
@@ -20633,11 +21049,11 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get stageDisconnectAndEnd => 'Disconnect and end';
 
   @override
-  String get stageInvitedNotice => 'You have been invited to speak.';
+  String get stageInvitedNotice => 'A moderator wants you on stage';
 
   @override
   String stageAudienceInvitedLabel(String name) {
-    return '$name, invited to speak';
+    return '$name, asked to go on stage';
   }
 
   @override
@@ -20663,27 +21079,26 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String stageInvitedNotification(String channel, String topic) {
-    return 'You have been invited to speak in $channel about $topic.';
+    return 'A moderator wants you on stage in $channel to talk about $topic.';
   }
 
   @override
   String stageInvitedNotificationNoTopic(String channel) {
-    return 'You have been invited to speak in $channel.';
+    return 'A moderator wants you on stage in $channel.';
   }
 
   @override
   String get stageMovedToAudienceToast =>
-      'A moderator moved you to the audience.';
+      'A moderator moved you back to listening.';
 
   @override
-  String get stageStartDescription => 'Pick a topic and go live.';
+  String get stageStartDescription => 'Everyone can listen once it is live.';
 
   @override
-  String get stageJoinWithoutStarting => 'Continue without starting';
+  String get stageJoinWithoutStarting => 'Mic check first';
 
   @override
-  String get stageJoinWithoutStartingDescription =>
-      'For mic checks. Start when you\'re ready.';
+  String get stageJoinWithoutStartingDescription => 'Join without going live.';
 
   @override
   String get stageJoinAndWait => 'You can join now and wait.';
@@ -20699,19 +21114,19 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String stageSpeakerTileLabel(String name) {
-    return '$name, speaker';
+    return '$name, on stage';
   }
 
   @override
   String stageSpeakerTileMutedLabel(String name) {
-    return '$name, speaker, muted';
+    return '$name, on stage, muted';
   }
 
   @override
   String get stageModerator => 'Stage moderator';
 
   @override
-  String get stageLiveNow => 'Live now';
+  String get stageLiveNow => 'This stage is live';
 
   @override
   String get stageListenIn => 'Listen in';
@@ -20736,7 +21151,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String stageCurrentlySpeaking(String name) {
-    return '$name is currently speaking.';
+    return '$name is on stage.';
   }
 
   @override
@@ -20748,8 +21163,8 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString people are speaking.',
-      one: '$countString person is speaking.',
+      other: '$countString people are on stage.',
+      one: '$countString person is on stage.',
     );
     return '$_temp0';
   }
@@ -20787,6 +21202,19 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   }
 
   @override
+  String stageOtherDevicesLimitPrompt(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other:
+          'You\'re already using all $limit allowed connections for this stage. Switch to this device or cancel.',
+      one:
+          'You\'re already in this stage on another device. Switch to this device or cancel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get a11yRecording => 'recording';
 
   @override
@@ -20796,6 +21224,9 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get a11yMoreOptions => 'More options';
+
+  @override
+  String get a11yOpensMenu => 'Opens a menu';
 
   @override
   String get channelA11yTextKind => 'text channel';
@@ -21262,7 +21693,7 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String stageA11yLiveCard(String topic, String channel) {
-    return 'Live now, $topic, $channel';
+    return 'This stage is live, $topic, $channel';
   }
 
   @override
@@ -21382,6 +21813,14 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   @override
   String get voiceA11yStageMediaBlocked =>
       'Not available on this stage right now';
+
+  @override
+  String get voiceControlVideoNoPermission =>
+      'You can\'t turn on your camera in this channel';
+
+  @override
+  String get voiceControlScreenShareNoPermission =>
+      'You can\'t share your screen in this channel';
 
   @override
   String settingsA11yKeybindRecordFor(String action) {
@@ -21773,6 +22212,145 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
   String get stageDeclineInviteToSpeak => 'Decline invite to speak';
 
   @override
+  String stageJoinChannelLabel(String channel) {
+    return 'Join $channel';
+  }
+
+  @override
+  String get stageStartTitle => 'Ready to go live?';
+
+  @override
+  String get stageStartSubtitle =>
+      'People see the topic in the channel list and on the stage.';
+
+  @override
+  String stageInvitedDialogBody(String channel) {
+    return 'Everyone in $channel will be able to hear you.';
+  }
+
+  @override
+  String get stageMusicTurnOff => 'Turn off music';
+
+  @override
+  String get stageMusicTurnOn => 'Turn on music';
+
+  @override
+  String get stageMusicLive => 'Music is off while the stage is live';
+
+  @override
+  String get stageMusicDeafened => 'Music is off while you are deafened';
+
+  @override
+  String get stageMusicMicOn => 'Music is off while your mic is on';
+
+  @override
+  String get stageMusicStreamer => 'Music is off in streamer mode';
+
+  @override
+  String get stageMusicMenu => 'Background music';
+
+  @override
+  String get stageShowMyOwnCamera => 'Show my own camera';
+
+  @override
+  String get stageNobodyOnStageLine => 'Nobody is on stage';
+
+  @override
+  String stageTwoSpeakers(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get stageLiveCardOpenStage => 'Open stage';
+
+  @override
+  String get stageLiveCardViewing => 'Viewing this stage';
+
+  @override
+  String get stageLiveCardListening => 'You are listening';
+
+  @override
+  String get stageLiveCardOnStage => 'You are on stage';
+
+  @override
+  String get stageLiveCardShowAgain => 'Show again';
+
+  @override
+  String stageLiveCardEndedAt(String time) {
+    return 'Ended at $time';
+  }
+
+  @override
+  String get stageLiveCardHidden => 'Hidden from the list';
+
+  @override
+  String get stageLiveCardNoTopic => 'No topic yet';
+
+  @override
+  String get stageLiveCardJoining => 'Joining…';
+
+  @override
+  String get stageWelcomeTitle => 'You joined as a listener';
+
+  @override
+  String get stageWelcomeBody =>
+      'You are here to listen for now. Raise your hand if you want to say something, and a moderator can bring you up.';
+
+  @override
+  String get stageWelcomeConfirm => 'Start listening';
+
+  @override
+  String get stageInStageStatus => 'In stage';
+
+  @override
+  String get stagePanelVideo => 'Video';
+
+  @override
+  String get stagePanelScreen => 'Screen';
+
+  @override
+  String get stageCameraSpeakersOnly =>
+      'Only people on stage can turn on the camera';
+
+  @override
+  String get stageScreenSpeakersOnly =>
+      'Only people on stage can share their screen';
+
+  @override
+  String get stageWaitingTitle => 'Waiting for the stage to start';
+
+  @override
+  String get stageWaitingModerator => 'Go live when you are ready.';
+
+  @override
+  String get stageWaitingListener => 'A moderator will start it soon.';
+
+  @override
+  String stageWaitingOne(String name) {
+    return '$name is waiting';
+  }
+
+  @override
+  String stageWaitingTwo(String first, String second) {
+    return '$first and $second are waiting';
+  }
+
+  @override
+  String stageWaitingMany(String name, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString others',
+      one: '$countString other',
+    );
+    return '$name and $_temp0 are waiting';
+  }
+
+  @override
   String get settingsAlwaysShowCallControlsLabel => 'Always show call controls';
 
   @override
@@ -21781,4 +22359,1619 @@ class FluxerLocalizationsUk extends FluxerLocalizations {
 
   @override
   String get navA11yTyping => 'typing';
+
+  @override
+  String get composerPlusCreatePoll => 'Create poll';
+
+  @override
+  String get pollCreateTitle => 'Create a poll';
+
+  @override
+  String get pollCreatePost => 'Post';
+
+  @override
+  String get pollCreateQuestionLabel => 'Question';
+
+  @override
+  String get pollCreateQuestionHint => 'What do you want to ask?';
+
+  @override
+  String get pollCreateQuestionRequired => 'Enter a question.';
+
+  @override
+  String get pollCreateAnswersLabel => 'Answers';
+
+  @override
+  String pollCreateAnswerHint(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Answer $numberString';
+  }
+
+  @override
+  String get pollCreateAnswerRequired => 'Add at least one answer.';
+
+  @override
+  String get pollCreateAddAnswer => 'Add answer';
+
+  @override
+  String pollCreateRemoveAnswer(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Remove answer $numberString';
+  }
+
+  @override
+  String get pollCreateAddEmoji => 'Add emoji';
+
+  @override
+  String get pollCreateAddEmojiToQuestion => 'Add emoji to question';
+
+  @override
+  String get pollCreateChangeEmoji => 'Change emoji';
+
+  @override
+  String get pollCreateRemoveEmoji => 'Remove emoji';
+
+  @override
+  String get pollCreateDurationLabel => 'Duration';
+
+  @override
+  String get pollCreateAllowMultiple => 'Allow multiple answers';
+
+  @override
+  String get pollCreateVotesLabel => 'Votes';
+
+  @override
+  String get pollCreateVotesPublic => 'Public';
+
+  @override
+  String get pollCreateVotesAnonymous => 'Anonymous';
+
+  @override
+  String get pollCreateMoreOptions => 'More options';
+
+  @override
+  String get pollCreateShowResultsLabel => 'Show results';
+
+  @override
+  String get pollCreateResultsAlways => 'Always';
+
+  @override
+  String get pollCreateResultsAlwaysHint =>
+      'Everyone can see the counts while the poll is open.';
+
+  @override
+  String get pollCreateResultsAfterVoting => 'After voting';
+
+  @override
+  String get pollCreateResultsAfterVotingHint =>
+      'People see the counts once they vote.';
+
+  @override
+  String get pollCreateResultsAfterEnd => 'When the poll ends';
+
+  @override
+  String get pollCreateResultsAfterEndHint =>
+      'Counts stay hidden until the poll ends.';
+
+  @override
+  String get pollCreateResultsSummaryAlways => 'Results always shown';
+
+  @override
+  String get pollCreateResultsSummaryAfterVoting =>
+      'Results shown after voting';
+
+  @override
+  String get pollCreateResultsSummaryAfterEnd =>
+      'Results shown when the poll ends';
+
+  @override
+  String pollCreateSummaryWithMultiple(String results) {
+    return '$results, multiple answers allowed';
+  }
+
+  @override
+  String get pollCreateSettingsFixed =>
+      'You can\'t change these after posting.';
+
+  @override
+  String pollDurationHours(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hours',
+      one: '$countString hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollDurationDays(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '$countString day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollDurationWeeks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString weeks',
+      one: '$countString week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollSelectOneAnswer => 'Select one answer';
+
+  @override
+  String get pollSelectMultipleAnswers => 'Select one or more answers';
+
+  @override
+  String get pollPrivacyPublic =>
+      'Public poll. Everyone in this channel can see how you vote.';
+
+  @override
+  String get pollPrivacyModerators =>
+      'Anonymous poll. Moderators can see how you vote, other members can\'t.';
+
+  @override
+  String get pollPrivacyAnonymous =>
+      'Anonymous poll. Nobody else can see how you vote.';
+
+  @override
+  String get pollPrivacyAnonymousGroup =>
+      'Anonymous poll. Other people in this group can\'t see how you vote.';
+
+  @override
+  String get pollPrivacySmallGroup =>
+      'In a small group, the count changing can give your vote away.';
+
+  @override
+  String get pollResultsAfterVoting => 'Results show after you vote.';
+
+  @override
+  String get pollResultsAfterEnd => 'Results show when the poll ends.';
+
+  @override
+  String get pollClosed => 'Poll closed';
+
+  @override
+  String get pollVote => 'Vote';
+
+  @override
+  String get pollRemoveVote => 'Remove vote';
+
+  @override
+  String get pollShowResults => 'Show results';
+
+  @override
+  String get pollGoBack => 'Go back';
+
+  @override
+  String pollShowVoters(String answer) {
+    return 'Show voters for $answer';
+  }
+
+  @override
+  String get pollYourVote => 'Your vote';
+
+  @override
+  String get pollWinningAnswer => 'Winning answer';
+
+  @override
+  String get pollTiedForMostVotes => 'Tied for most votes';
+
+  @override
+  String pollVoteCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString votes',
+      one: '$countString vote',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollNoVotesYet => 'No votes yet';
+
+  @override
+  String pollAnswerVotes(String answer, String votes) {
+    return '$answer, $votes';
+  }
+
+  @override
+  String get pollLessThanAMinuteLeft => 'Less than a minute left';
+
+  @override
+  String pollMinutesLeft(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString minutes left',
+      one: '$countString minute left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollHoursLeft(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hours left',
+      one: '$countString hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollDaysLeft(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days left',
+      one: '$countString day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollEnd => 'End poll now';
+
+  @override
+  String get pollEndTitle => 'End poll now?';
+
+  @override
+  String get pollEndBody =>
+      'Voting stops right away and everyone sees the final results.';
+
+  @override
+  String get pollEndConfirm => 'End poll';
+
+  @override
+  String get pollEndFailed => 'The poll couldn\'t be ended. Try again.';
+
+  @override
+  String get pollVoteTimedOut =>
+      'You can\'t vote in polls while you\'re timed out.';
+
+  @override
+  String get pollVoteEnded => 'This poll has ended.';
+
+  @override
+  String get pollVoteUnknownAnswer => 'That answer isn\'t part of this poll.';
+
+  @override
+  String get pollVoteSingleAnswer => 'This poll only allows one answer.';
+
+  @override
+  String get pollVoteLimitReached =>
+      'That answer already has the most votes it can get.';
+
+  @override
+  String get pollVoteFailed => 'Your vote didn\'t go through. Try again.';
+
+  @override
+  String get pollVoteAddEmail => 'Add an email to vote in polls.';
+
+  @override
+  String get pollVoteConfirmEmail => 'Confirm your email to vote in polls.';
+
+  @override
+  String get pollsUnavailable => 'Polls aren\'t available for your account.';
+
+  @override
+  String get pollResultTied => 'The results were tied';
+
+  @override
+  String get pollResultTiedAnswers => 'Tied answers';
+
+  @override
+  String pollResultTiedPercent(String percent) {
+    return '$percent each';
+  }
+
+  @override
+  String get pollResultNoVotes => 'There were no votes';
+
+  @override
+  String get pollResultViewPoll => 'View poll';
+
+  @override
+  String systemPollClosed(String username, String question) {
+    return '$username\'s poll $question has closed.';
+  }
+
+  @override
+  String notificationPollPreview(String question) {
+    return 'Poll: $question';
+  }
+
+  @override
+  String notificationPollClosedPreview(String question) {
+    return 'Poll closed: $question';
+  }
+
+  @override
+  String get permissionCreatePolls => 'Create polls';
+
+  @override
+  String get permissionCreatePollsDescription =>
+      'Post polls that members can vote on.';
+
+  @override
+  String get permissionCreatePollsChannelDescription =>
+      'Post polls in this channel.';
+
+  @override
+  String get permissionSeeVotesOnAnonymousPolls =>
+      'See votes on anonymous polls';
+
+  @override
+  String get permissionSeeVotesOnAnonymousPollsDescription =>
+      'See who voted for each answer on anonymous polls, in channels where \"Moderators can see anonymous votes\" is on.';
+
+  @override
+  String get permissionSeeVotesOnAnonymousPollsChannelDescription =>
+      'See who voted for each answer on anonymous polls in this channel, if \"Moderators can see anonymous votes\" is on.';
+
+  @override
+  String get selfAssignableRolesPageTitle => 'Roles';
+
+  @override
+  String get selfAssignableRolesNotAvailableTitle =>
+      'There\'s nothing to pick here';
+
+  @override
+  String get selfAssignableRolesNotAvailableBody =>
+      'This community doesn\'t have any roles you can pick.';
+
+  @override
+  String get selfAssignableRolesIntro =>
+      'Pick roles for yourself. You can change them at any time.';
+
+  @override
+  String get selfAssignableRolesEmptySectionHint =>
+      'Members can\'t see this section until it has a role.';
+
+  @override
+  String get selfAssignableRolesPickOne => 'Pick one';
+
+  @override
+  String selfAssignableRolesPickUpTo(int count) {
+    return 'Pick up to $count';
+  }
+
+  @override
+  String get selfAssignableRolesLockedSectionHint =>
+      'Only members with a required role can see this section.';
+
+  @override
+  String get selfAssignableRolesNoSectionsForEditors =>
+      'Add a section with some text and roles, and members can pick those roles here.';
+
+  @override
+  String get selfAssignableRolesNoRolesToPick =>
+      'There are no roles to pick right now.';
+
+  @override
+  String get selfAssignableRolesAddSection => 'Add section';
+
+  @override
+  String get selfAssignableRolesEditSections => 'Edit sections';
+
+  @override
+  String get selfAssignableRolesCantPickYetTitle => 'You can\'t pick roles yet';
+
+  @override
+  String get selfAssignableRolesAccountTooNew =>
+      'Your account is too new to pick roles in this community.';
+
+  @override
+  String get selfAssignableRolesNotMemberLongEnough =>
+      'You haven\'t been a member of this community long enough to pick roles.';
+
+  @override
+  String get selfAssignableRolesTimedOut =>
+      'You can\'t pick roles while you\'re timed out.';
+
+  @override
+  String get selfAssignableRolesFinishAccount =>
+      'Finish setting up your account to pick roles in this community.';
+
+  @override
+  String get selfAssignableRolesRoleElevated =>
+      'Roles with moderation or admin permissions can\'t be self-assignable.';
+
+  @override
+  String get selfAssignableRolesRoleAboveModerators =>
+      'Self-assignable roles must be below every role with moderation permissions.';
+
+  @override
+  String selfAssignableRolesSectionNumber(int sectionNumber) {
+    return 'Section $sectionNumber';
+  }
+
+  @override
+  String selfAssignableRolesMoveSectionUp(int sectionNumber) {
+    return 'Move section $sectionNumber up';
+  }
+
+  @override
+  String selfAssignableRolesMoveSectionDown(int sectionNumber) {
+    return 'Move section $sectionNumber down';
+  }
+
+  @override
+  String selfAssignableRolesDeleteSection(int sectionNumber) {
+    return 'Delete section $sectionNumber';
+  }
+
+  @override
+  String selfAssignableRolesAddRoleToSection(int sectionNumber) {
+    return 'Add role to section $sectionNumber';
+  }
+
+  @override
+  String selfAssignableRolesAddRequiredRoleToSection(int sectionNumber) {
+    return 'Add role to the required roles of section $sectionNumber';
+  }
+
+  @override
+  String get selfAssignableRolesCantOpenSection =>
+      'Some roles in this section are above your highest role. You can\'t open it to more members.';
+
+  @override
+  String get selfAssignableRolesSectionTextPlaceholder =>
+      'Tell members what these roles are for';
+
+  @override
+  String selfAssignableRolesRemoveRoleFromSection(String roleName) {
+    return 'Remove $roleName from this section';
+  }
+
+  @override
+  String selfAssignableRolesMoveRole(String roleName) {
+    return 'Move $roleName';
+  }
+
+  @override
+  String selfAssignableRolesRoleDescriptionLabel(String roleName) {
+    return 'Description for $roleName';
+  }
+
+  @override
+  String get selfAssignableRolesRoleDescriptionPlaceholder =>
+      'Description (optional)';
+
+  @override
+  String get selfAssignableRolesAddAtLeastOneRole => 'Add at least one role.';
+
+  @override
+  String get selfAssignableRolesRoleLimitLabel => 'Members can pick';
+
+  @override
+  String get selfAssignableRolesRoleLimitAny => 'Any number of roles';
+
+  @override
+  String get selfAssignableRolesRoleLimitOne => 'Only one role';
+
+  @override
+  String selfAssignableRolesRoleLimitUpTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count roles',
+      one: '$count role',
+    );
+    return 'Up to $_temp0';
+  }
+
+  @override
+  String get selfAssignableRolesRequiredRolesLabel =>
+      'Only show to members with';
+
+  @override
+  String get selfAssignableRolesEveryoneCanSee =>
+      'Everyone can see this section.';
+
+  @override
+  String selfAssignableRolesStopRequiringRole(String roleName) {
+    return 'Stop requiring $roleName';
+  }
+
+  @override
+  String get selfAssignableRolesNoSectionsYet =>
+      'No sections yet. Add one to let members pick roles for themselves.';
+
+  @override
+  String get selfAssignableRolesNoRolesToAdd => 'No roles to add';
+
+  @override
+  String get selfAssignableRolesSwitchLabel => 'Self-assignable roles';
+
+  @override
+  String get selfAssignableRolesSwitchDescription =>
+      'Members can pick roles for themselves on the Roles page.';
+
+  @override
+  String get selfAssignableRolesRoleIsSelfAssignable =>
+      'Members can pick this role on the Roles page.';
+
+  @override
+  String get selfAssignableRolesRoleBlockedElevated =>
+      'This role is on the Roles page, but members can\'t pick it while it has moderation permissions.';
+
+  @override
+  String get selfAssignableRolesRoleBlockedAboveModerators =>
+      'This role is on the Roles page, but members can\'t pick it until it\'s below every role with moderation permissions.';
+
+  @override
+  String get selfAssignableRolesPageLinkHint => 'Opens the Roles page';
+
+  @override
+  String get auditLogGuildSelfAssignableRolesTurnedOn =>
+      'Turned on self-assignable roles';
+
+  @override
+  String get auditLogGuildSelfAssignableRolesTurnedOff =>
+      'Turned off self-assignable roles';
+
+  @override
+  String get auditLogGuildSelfAssignableRoleSectionsChanged =>
+      'Changed the self-assignable role sections';
+
+  @override
+  String get selfAssignableRolesSectionDescriptionLabel => 'Description';
+
+  @override
+  String get selfAssignableRolesAddRole => 'Add role';
+
+  @override
+  String get selfAssignableRolesRolesLabel => 'Roles';
+
+  @override
+  String auditLogSummaryMemberOwnRolesUpdate(String actor) {
+    return '$actor updated their roles.';
+  }
+
+  @override
+  String auditLogSummaryMemberSelfAssignedRolesUpdate(String actor) {
+    return '$actor updated their self-assigned roles.';
+  }
+
+  @override
+  String selfAssignableRolesSectionOptions(int sectionNumber) {
+    return 'Options for section $sectionNumber';
+  }
+
+  @override
+  String get selfAssignableRolesEditRoleHint => 'Edit description or remove';
+
+  @override
+  String favoriteItemsAutoNameImageFrom(String name) {
+    return 'Image from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameGifFrom(String name) {
+    return 'GIF from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameVideoFrom(String name) {
+    return 'Video from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameAudioFrom(String name) {
+    return 'Audio from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameStickerFrom(String name) {
+    return 'Sticker from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameLinkFrom(String name) {
+    return 'Link from $name';
+  }
+
+  @override
+  String get favoriteItemsKindImage => 'Image';
+
+  @override
+  String get favoriteItemsKindGif => 'GIF';
+
+  @override
+  String get favoriteItemsKindVideo => 'Video';
+
+  @override
+  String get favoriteItemsKindAudio => 'Audio';
+
+  @override
+  String get favoriteItemsKindSticker => 'Sticker';
+
+  @override
+  String get favoriteItemsKindLink => 'Link';
+
+  @override
+  String get favoriteItemsAddedToast => 'Added to Favorites';
+
+  @override
+  String get favoriteItemsOpenAction => 'Open';
+
+  @override
+  String get favoriteItemsRemovedToast => 'Removed from Favorites';
+
+  @override
+  String favoriteItemsRemovedManyToast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Removed $count favorites',
+      one: 'Removed $count favorite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsUndo => 'Undo';
+
+  @override
+  String get favoriteItemsCouldNotAdd =>
+      'Couldn\'t add that to Favorites. Try again.';
+
+  @override
+  String get favoriteItemsCouldNotRemove =>
+      'Couldn\'t remove that from Favorites. Try again.';
+
+  @override
+  String favoriteItemsCouldNotRemoveMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Couldn\'t remove $count favorites. Try again.',
+      one: 'Couldn\'t remove $count favorite. Try again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsCouldNotSave =>
+      'Couldn\'t save your changes. Try again.';
+
+  @override
+  String favoriteItemsRestoredToast(String name) {
+    return 'Restored $name';
+  }
+
+  @override
+  String favoriteItemsRestoreMismatch(String name) {
+    return 'Couldn\'t restore $name. The copy on this computer is a different file.';
+  }
+
+  @override
+  String favoriteItemsRestoreTooLarge(String name, String limit) {
+    return '$name is too large to restore. The limit is $limit.';
+  }
+
+  @override
+  String favoriteItemsRestoreFailed(String name) {
+    return 'Couldn\'t restore $name. Try again.';
+  }
+
+  @override
+  String get favoriteItemsSizeUnitByte => 'B';
+
+  @override
+  String get favoriteItemsSizeUnitKilobyte => 'kB';
+
+  @override
+  String get favoriteItemsSizeUnitMegabyte => 'MB';
+
+  @override
+  String get favoriteItemsSizeUnitGigabyte => 'GB';
+
+  @override
+  String get favoriteItemsSizeUnitTerabyte => 'TB';
+
+  @override
+  String get favoriteItemsAddToFavorites => 'Add to Favorites';
+
+  @override
+  String get favoriteItemsRemoveFromFavorites => 'Remove from Favorites';
+
+  @override
+  String get favoritesChannelsTitle => 'Favorite channels';
+
+  @override
+  String get favoritesAddToFavoriteChannels => 'Add to Favorite channels';
+
+  @override
+  String get favoritesRemoveFromFavoriteChannels =>
+      'Remove from Favorite channels';
+
+  @override
+  String get emojiMenuPinToTop => 'Pin to top';
+
+  @override
+  String get emojiMenuUnpinFromTop => 'Unpin from top';
+
+  @override
+  String get stickerMenuPinToTop => 'Pin to top';
+
+  @override
+  String get stickerMenuUnpinFromTop => 'Unpin from top';
+
+  @override
+  String get bookmarksSearchPlaceholder => 'Search bookmarks';
+
+  @override
+  String get bookmarksOnlyWithFiles => 'Only with files';
+
+  @override
+  String get bookmarksNoLongerAvailable => 'No longer available';
+
+  @override
+  String get bookmarksEditedAfterSave => 'Edited after you saved it';
+
+  @override
+  String bookmarksSavedOn(String date) {
+    return 'Saved $date';
+  }
+
+  @override
+  String bookmarksCopyTakenOn(String date) {
+    return 'Copy taken $date';
+  }
+
+  @override
+  String get bookmarksPoll => 'Poll';
+
+  @override
+  String get bookmarksFromAdultChannel => 'From an 18+ channel';
+
+  @override
+  String get bookmarksEditLabel => 'Edit label';
+
+  @override
+  String get bookmarksAddALabel => 'Add a label';
+
+  @override
+  String get bookmarksPartialSearch =>
+      'Only your newest bookmarks were searched.';
+
+  @override
+  String get bookmarksLoadFailed => 'Couldn\'t load bookmarks';
+
+  @override
+  String get bookmarksCouldNotChange =>
+      'Couldn\'t change the bookmark. Try again.';
+
+  @override
+  String get bookmarksEmptyTitle => 'No bookmarks yet';
+
+  @override
+  String get bookmarksEndTitle => 'You\'re at the end';
+
+  @override
+  String get bookmarksEndText => 'That\'s all of them.';
+
+  @override
+  String get bookmarksCopyText => 'Copy text';
+
+  @override
+  String get bookmarksLostAccess =>
+      'You lost access to this saved message. Remove?';
+
+  @override
+  String get bookmarksRemove => 'Remove';
+
+  @override
+  String bookmarksJumpTo(String name) {
+    return 'Jump to $name';
+  }
+
+  @override
+  String bookmarksGroupMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '$count member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookmarksDirectMessage => 'Direct message';
+
+  @override
+  String bookmarksLabel(String label) {
+    return 'Label: $label';
+  }
+
+  @override
+  String get favoriteItemsTab => 'Favorites';
+
+  @override
+  String get favoriteItemsSearchPlaceholder => 'Search favorites';
+
+  @override
+  String get favoriteItemsOptions => 'Favorites options';
+
+  @override
+  String get favoriteItemsSend => 'Send';
+
+  @override
+  String get favoriteItemsRename => 'Rename';
+
+  @override
+  String get favoriteItemsEditTags => 'Edit tags';
+
+  @override
+  String get favoriteItemsCopyLink => 'Copy link';
+
+  @override
+  String get favoriteItemsJumpToMessage => 'Jump to message';
+
+  @override
+  String get favoriteItemsShowInFolder => 'Show in folder';
+
+  @override
+  String get favoriteItemsDownload => 'Download';
+
+  @override
+  String get favoriteItemsDownloadFailed =>
+      'Couldn\'t download that. Try again.';
+
+  @override
+  String get favoriteItemsRestore => 'Restore';
+
+  @override
+  String get favoriteItemsUploadAgain => 'Upload again';
+
+  @override
+  String get favoriteItemsFileMissing => 'File missing';
+
+  @override
+  String favoriteItemsNamedFileMissing(String name) {
+    return '$name, file missing';
+  }
+
+  @override
+  String favoriteItemsMeta(String kind, String detail) {
+    return '$kind, $detail';
+  }
+
+  @override
+  String favoriteItemsAddedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String favoriteItemsRestoreItem(String name) {
+    return 'Restore $name';
+  }
+
+  @override
+  String favoriteItemsSendItem(String name) {
+    return 'Send $name';
+  }
+
+  @override
+  String get favoriteItemsName => 'Name';
+
+  @override
+  String get favoriteItemsTags => 'Tags';
+
+  @override
+  String get favoriteItemsAltText => 'Alt text';
+
+  @override
+  String get favoriteItemsAltTextPlaceholder =>
+      'Describe it for people using screen readers';
+
+  @override
+  String get favoriteItemsTagsPlaceholder => 'Separate tags with commas';
+
+  @override
+  String get favoriteItemsSortBy => 'Sort by';
+
+  @override
+  String get favoriteItemsType => 'Type';
+
+  @override
+  String get favoriteItemsExport => 'Export favorites';
+
+  @override
+  String get favoriteItemsImport => 'Import favorites';
+
+  @override
+  String get favoriteItemsSettings => 'Favorites settings';
+
+  @override
+  String get favoriteItemsOpenFavorites => 'Open Favorites';
+
+  @override
+  String get favoriteItemsEmptyTitle => 'No favorites yet';
+
+  @override
+  String get favoriteItemsEmptyHintDesktop =>
+      'Hover any media and select the star, or right-click it';
+
+  @override
+  String get favoriteItemsEmptyHintTouch =>
+      'Press and hold any media, then tap Add to Favorites';
+
+  @override
+  String get favoriteItemsNoResults => 'No results';
+
+  @override
+  String get favoriteItemsTryAnotherSearch =>
+      'Try another word or show all types.';
+
+  @override
+  String get favoriteItemsTryAnotherWord => 'Try another word.';
+
+  @override
+  String get favoriteItemsCheckConnection =>
+      'Check your connection and try again.';
+
+  @override
+  String get favoriteItemsLoadFailed => 'Couldn\'t load favorites';
+
+  @override
+  String get favoriteItemsLoadStale =>
+      'Couldn\'t refresh favorites. What you see may be out of date.';
+
+  @override
+  String get favoriteItemsTryAgain => 'Try again';
+
+  @override
+  String get favoriteItemsDone => 'Done';
+
+  @override
+  String favoriteItemsResultsFor(int count, String query) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results for \"$query\" in names and tags',
+      one: '$count result for \"$query\" in names and tags',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsFirstTitle => 'Your first favorite is here';
+
+  @override
+  String get favoriteItemsFirstText =>
+      'Everything you add shows up in this tab. Select one to send it, or rename and tag it from its menu.';
+
+  @override
+  String get favoriteItemsFirstTextTouch =>
+      'Everything you add shows up in this tab. Tap one to send it, or press and hold it to rename or tag it.';
+
+  @override
+  String get favoriteItemsUploadFile => 'Upload file';
+
+  @override
+  String get favoriteItemsDropToAdd => 'Drop files to add them to Favorites';
+
+  @override
+  String favoriteItemsUploadingOne(String name, double percent) {
+    final intl.NumberFormat percentNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String percentString = percentNumberFormat.format(percent);
+
+    return 'Uploading $name ($percentString)';
+  }
+
+  @override
+  String favoriteItemsUploadingMany(int done, int total, double percent) {
+    final intl.NumberFormat percentNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String percentString = percentNumberFormat.format(percent);
+
+    return 'Uploading $done of $total ($percentString)';
+  }
+
+  @override
+  String get favoriteItemsUploadingSpoken => 'Uploading files to Favorites';
+
+  @override
+  String favoriteItemsUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count files to Favorites',
+      one: 'Added $count file to Favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsUploadAlreadyFavorite(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files were already in your Favorites',
+      one: '$count file was already in your Favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsUploadTooLarge(String name, String limit) {
+    return '$name is too large to add to Favorites. The limit is $limit.';
+  }
+
+  @override
+  String favoriteItemsUploadUnsupported(String name) {
+    return '$name can\'t be added to Favorites. Choose an image, GIF, video or audio file.';
+  }
+
+  @override
+  String favoriteItemsUploadFailed(String name) {
+    return 'Couldn\'t add $name to Favorites. Try again.';
+  }
+
+  @override
+  String get favoriteItemsUploadCancelled => 'Upload cancelled';
+
+  @override
+  String get favoriteItemsAddFromLink => 'Add from link';
+
+  @override
+  String get favoriteItemsLinkLabel => 'Link';
+
+  @override
+  String get favoriteItemsLinkAdd => 'Add';
+
+  @override
+  String get favoriteItemsLinkInvalid =>
+      'Enter a link that starts with http:// or https://.';
+
+  @override
+  String favoriteItemsOpenPreview(String title) {
+    return 'Open $title';
+  }
+
+  @override
+  String get favoriteItemsGotIt => 'Got it';
+
+  @override
+  String favoriteItemsShowingNewest(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Showing results from your newest $countString favorites';
+  }
+
+  @override
+  String get favoriteItemsFilterAll => 'All favorites';
+
+  @override
+  String get favoriteItemsFilterImages => 'Images';
+
+  @override
+  String get favoriteItemsFilterGifs => 'GIFs';
+
+  @override
+  String get favoriteItemsFilterVideos => 'Videos';
+
+  @override
+  String get favoriteItemsFilterStickers => 'Stickers';
+
+  @override
+  String get favoriteItemsFilterLinks => 'Links';
+
+  @override
+  String get favoriteItemsFilterAudio => 'Audio';
+
+  @override
+  String get favoriteItemsRecentlyUsed => 'Recently used';
+
+  @override
+  String get favoriteItemsSortAdded => 'Recently added';
+
+  @override
+  String get favoriteItemsSortName => 'Name';
+
+  @override
+  String get favoriteItemsSortSize => 'Size';
+
+  @override
+  String get favoriteItemsToggleShortcut => 'Toggle Favorites';
+
+  @override
+  String get favoriteItemsShowButton => 'Show Favorites button';
+
+  @override
+  String get favoriteItemsPinned => 'Pinned';
+
+  @override
+  String get favoriteItemsCopiesOnThisComputer => 'Copies on this computer';
+
+  @override
+  String get favoriteItemsCopiesOffTitle => 'Copies on this computer are off';
+
+  @override
+  String get favoriteItemsCopiesOffDetail =>
+      'Keep a copy of each favorite in a folder you choose.';
+
+  @override
+  String favoriteItemsCopiesCopying(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Copying $doneString of $totalString';
+  }
+
+  @override
+  String get favoriteItemsCopiesUpToDateTitle =>
+      'Copies on this computer are up to date';
+
+  @override
+  String get favoriteItemsCopiesUpToDate => 'Up to date';
+
+  @override
+  String favoriteItemsCopiesCountAndSize(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files, $size',
+      one: '$count file, $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsCopiesUpToDateCopied(String when) {
+    return 'Up to date, last copied $when';
+  }
+
+  @override
+  String get favoriteItemsCopiesPausedTitle => 'Copies paused';
+
+  @override
+  String get favoriteItemsCopiesPausedDetail =>
+      'Resume from Favorites settings';
+
+  @override
+  String get favoriteItemsCopiesOfflineTitle => 'Waiting for a connection';
+
+  @override
+  String get favoriteItemsCopiesOfflineDetail =>
+      'Copying resumes when you\'re back online';
+
+  @override
+  String get favoriteItemsCopiesDiskFull =>
+      'Your disk is full. Free up some space and try again.';
+
+  @override
+  String get favoriteItemsCopiesMissingFolder =>
+      'Fluxer can\'t find the folder. Reconnect the drive or choose another folder.';
+
+  @override
+  String get favoriteItemsCopiesNoPermission =>
+      'Fluxer isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
+
+  @override
+  String get favoriteItemsCopiesOtherAccount =>
+      'This folder has another account\'s favorites. Choose another folder.';
+
+  @override
+  String get favoriteItemsOpenFolder => 'Open folder';
+
+  @override
+  String get favoriteItemsChooseFolder => 'Choose folder';
+
+  @override
+  String get favoriteItemsCopiesPause => 'Pause';
+
+  @override
+  String get favoriteItemsCopiesResume => 'Resume';
+
+  @override
+  String get favoriteItemsCopiesOnThisPhone => 'Copies on this phone';
+
+  @override
+  String get favoriteItemsCopiesOffTitlePhone => 'Copies on this phone are off';
+
+  @override
+  String get favoriteItemsCopiesOffDetailPhone =>
+      'Keep a copy of each favorite on this phone.';
+
+  @override
+  String get favoriteItemsCopiesUpToDateTitlePhone =>
+      'Copies on this phone are up to date';
+
+  @override
+  String get favoriteItemsKeepCopiesPhone => 'Keep copies on this phone';
+
+  @override
+  String get favoriteItemsKeepCopiesTextPhone =>
+      'Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+
+  @override
+  String get favoriteItemsCopiesTurnedOffPhone =>
+      'Copying is off. The copies already on this phone are still there.';
+
+  @override
+  String get favoriteItemsCopiesRemovedNotePhone =>
+      'When you remove a favorite, its copy on this phone is kept for 30 days and then deleted.';
+
+  @override
+  String get favoriteItemsCopiesDiskFullPhone =>
+      'This phone is out of storage. Free up some space and try again.';
+
+  @override
+  String get favoriteItemsCopiesSaveFailedPhone =>
+      'Fluxer couldn\'t save copies on this phone. Try again.';
+
+  @override
+  String favoriteItemsRestoreMismatchPhone(String name) {
+    return 'Couldn\'t restore $name. The copy on this phone is a different file.';
+  }
+
+  @override
+  String favoriteItemsRestoreBannerPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The original files of $count favorites are no longer available. You can restore them from the copies on this phone.',
+      one:
+          'The original file of $count favorite is no longer available. You can restore it from the copy on this phone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsCopiesStorageUsed => 'Storage used';
+
+  @override
+  String get favoriteItemsKeepCopies => 'Keep copies on this computer';
+
+  @override
+  String get favoriteItemsKeepCopiesText =>
+      'Fluxer saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+
+  @override
+  String get favoriteItemsCopiesTurnedOff =>
+      'Copying is off. Your folder and the files in it are still there.';
+
+  @override
+  String get favoriteItemsCopiesRemovedNote =>
+      'When you remove a favorite, its copy moves to the Removed folder in this folder and is deleted after 30 days.';
+
+  @override
+  String get favoriteItemsCopiesStatus => 'Status';
+
+  @override
+  String get favoriteItemsCopiesFiles => 'Files';
+
+  @override
+  String get favoriteItemsCopiesOnDisk => 'On disk';
+
+  @override
+  String get favoriteItemsCopiesLastCopied => 'Last copied';
+
+  @override
+  String get favoriteItemsCopiesNever => 'Not yet';
+
+  @override
+  String get favoriteItemsRestoreBannerTitle => 'Missing files';
+
+  @override
+  String favoriteItemsRestoreBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The original files of $count favorites are no longer available. You can restore them from the copies on this computer.',
+      one:
+          'The original file of $count favorite is no longer available. You can restore it from the copy on this computer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsRestoreAll => 'Restore all';
+
+  @override
+  String favoriteItemsRestoring(int done, int total) {
+    return 'Restoring $done of $total';
+  }
+
+  @override
+  String favoriteItemsRestoredFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restored $count files',
+      one: 'Restored $count file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsRestoredFilesSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restored $count files.',
+      one: 'Restored $count file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsTransferTitle => 'Export and import';
+
+  @override
+  String get favoriteItemsTransferText =>
+      'An export is a single .zip with every file and a list of names, tags and where each one came from. Importing it doesn\'t need the original messages or links and skips anything you already have.';
+
+  @override
+  String get favoriteItemsShowInSuggestions => 'Show favorites in suggestions';
+
+  @override
+  String get favoriteItemsShowInSuggestionsText =>
+      'When you type a colon and a word in the message box, matching favorites show up next to emojis.';
+
+  @override
+  String get favoriteItemsShowButtonText =>
+      'Shows a star button next to the message box. Select it to open Favorites.';
+
+  @override
+  String get favoriteItemsHowItWorks => 'How Favorites works';
+
+  @override
+  String get favoriteItemsLearnMore => 'Learn more';
+
+  @override
+  String get favoriteItemsYourFavorites => 'Your favorites';
+
+  @override
+  String get favoriteItemsExportPreparing => 'Getting your favorites ready';
+
+  @override
+  String get favoriteItemsImportPreparing => 'Reading the file';
+
+  @override
+  String get favoriteItemsExportRunning => 'Exporting favorites';
+
+  @override
+  String get favoriteItemsImportRunning => 'Importing favorites';
+
+  @override
+  String favoriteItemsExportProgress(int done, int total) {
+    return 'Exporting $done of $total';
+  }
+
+  @override
+  String favoriteItemsImportProgress(int done, int total) {
+    return 'Importing $done of $total';
+  }
+
+  @override
+  String get favoriteItemsAllTypes => 'All types';
+
+  @override
+  String get favoriteItemsSelect => 'Select';
+
+  @override
+  String get favoriteItemsListView => 'List';
+
+  @override
+  String get favoriteItemsGridView => 'Grid';
+
+  @override
+  String get favoriteItemsLayout => 'Layout';
+
+  @override
+  String favoriteItemsSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '$count selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsExportSelected => 'Export';
+
+  @override
+  String get favoriteItemsMore => 'More';
+
+  @override
+  String get favoriteItemsSelectAll => 'Select all';
+
+  @override
+  String favoriteItemsExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count favorites',
+      one: 'Exported $count favorite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsExportedSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count favorites.',
+      one: 'Exported $count favorite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsMissingFilesSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files were no longer available.',
+      one: '$count file was no longer available.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsExportFailed =>
+      'Couldn\'t export your favorites. Try again.';
+
+  @override
+  String get favoriteItemsNothingToExport =>
+      'There are no favorites to export yet';
+
+  @override
+  String favoriteItemsImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count favorites',
+      one: 'Imported $count favorite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsImportedSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count favorites.',
+      one: 'Imported $count favorite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsAlreadyHereSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count were already in your favorites.',
+      one: '$count was already in your favorites.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsNothingNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nothing new to import. All $count are already in your favorites.',
+      one: 'Nothing new to import. It is already in your favorites.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsImportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items couldn\'t be added',
+      one: '$count item couldn\'t be added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsImportUnreadable =>
+      'That file can\'t be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt).';
+
+  @override
+  String get favoriteItemsImportNewer =>
+      'This archive was made by a newer version of Fluxer. Update the app and try again.';
+
+  @override
+  String get favoriteItemsExportCancelled => 'Export cancelled';
+
+  @override
+  String get favoriteItemsImportCancelled => 'Import cancelled';
+
+  @override
+  String get favoriteItemsImportCancelledSentence => 'Import cancelled.';
+
+  @override
+  String favoriteItemsSentenceJoin(String first, String second) {
+    return '$first $second';
+  }
+
+  @override
+  String get favoriteItemsTransferBusy =>
+      'An export or import is still running. Try again when it finishes.';
+
+  @override
+  String get favoriteItemsKeywordExport => 'Export';
+
+  @override
+  String get favoriteItemsKeywordImport => 'Import';
+
+  @override
+  String get favoriteItemsKeywordFolder => 'Folder';
+
+  @override
+  String get favoriteItemsKeywordRestore => 'Restore';
 }

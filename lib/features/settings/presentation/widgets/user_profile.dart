@@ -2,12 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluxer_app/core/limits/instance_limit_provider.dart';
-import 'package:fluxer_app/core/limits/limit_key.dart';
 import 'package:fluxer_app/core/premium/should_show_premium_commerce_provider.dart';
-import 'package:fluxer_app/core/providers/instance/instance_runtime_config_provider.dart';
+import 'package:fluxer_app/core/providers/instance/runtime_config_provider.dart';
 import 'package:fluxer_app/core/theme/fluxer_layout_theme.dart';
 import 'package:fluxer_app/core/theme/fluxer_theme_extension.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/composer/composer_autocomplete_field.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/composer/autocomplete_field.dart';
 import 'package:fluxer_app/features/chat/presentation/widgets/pickers/expression_picker.dart';
 import 'package:fluxer_app/features/chat/services/composer_autocomplete_trigger.dart';
 import 'package:fluxer_app/features/guilds/providers/guild_list_view_model.dart';
@@ -22,6 +21,7 @@ import 'package:fluxer_app/features/settings/providers/view_models/user_settings
 import 'package:fluxer_app/features/settings/utils/commerce/open_user_billing_settings.dart';
 import 'package:fluxer_app/features/shell/presentation/responsive_layout.dart';
 import 'package:fluxer_app/features/ui/icons/plutonium_product_icon.dart';
+import 'package:fluxer_app/features/ui/input/emoji_inline_token.dart';
 import 'package:fluxer_app/features/ui/input/emoji_text_editing_controller.dart';
 import 'package:fluxer_app/features/ui/input/inline_token_text_editing_controller.dart';
 import 'package:fluxer_app/features/ui/ui.dart';
@@ -30,6 +30,7 @@ import 'package:fluxer_app/material_ui.dart';
 import 'package:fluxer_app/shared/icons/phosphor.dart';
 import 'package:fluxer_app/shared/utils/api_error_presentation.dart';
 import 'package:fluxer_app/shared/utils/image_utils.dart';
+import 'package:fluxer_dart/constants.dart';
 
 const int _kMaxDisplayNameLength = 32;
 const int _kMaxPronounsLength = 40;
@@ -539,13 +540,6 @@ class _UserProfileState extends ConsumerState<UserProfile> {
                             disabled: state.needsKnownEmailVerification,
                           ),
                         ],
-                        if (state.isPerGuildProfile &&
-                            !hasPerGuildProfiles &&
-                            shouldShowPremiumCommerce &&
-                            !state.isLoadingGuildProfile) ...[
-                          SizedBox(height: layout.s6),
-                          _buildPerGuildPremiumUpsell(l10n),
-                        ],
                         if (!state.isPerGuildProfile) ...[
                           SizedBox(height: layout.s6),
                           _buildAvatarSection(state, vm, layout, l10n),
@@ -553,18 +547,12 @@ class _UserProfileState extends ConsumerState<UserProfile> {
                           _buildBannerSection(state, vm, layout, l10n),
                         ] else if (!state.isLoadingGuildProfile) ...[
                           SizedBox(height: layout.s6),
-                          Opacity(
-                            opacity: hasPerGuildProfiles ? 1.0 : 0.5,
-                            child: IgnorePointer(
-                              ignoring: !hasPerGuildProfiles,
-                              child: _buildGuildAvatarSection(
-                                state,
-                                vm,
-                                layout,
-                                l10n,
-                              ),
-                            ),
-                          ),
+                          _buildGuildAvatarSection(state, vm, layout, l10n),
+                          if (!hasPerGuildProfiles &&
+                              shouldShowPremiumCommerce) ...[
+                            SizedBox(height: layout.s6),
+                            _buildPerGuildPremiumUpsell(l10n),
+                          ],
                           SizedBox(height: layout.s6),
                           Opacity(
                             opacity: hasPerGuildProfiles ? 1.0 : 0.5,
@@ -707,6 +695,7 @@ class _UserProfileState extends ConsumerState<UserProfile> {
     required GuildAssetMode value,
     required ValueChanged<GuildAssetMode> onChanged,
     required FluxerLocalizations l10n,
+    bool customEnabled = true,
   }) {
     return FluxerRadioGroup<GuildAssetMode>(
       value: value,
@@ -719,6 +708,7 @@ class _UserProfileState extends ConsumerState<UserProfile> {
         FluxerRadioItem(
           value: GuildAssetMode.custom,
           label: l10n.avatarModeCustom,
+          enabled: customEnabled,
         ),
         FluxerRadioItem(
           value: GuildAssetMode.unset,
@@ -734,6 +724,7 @@ class _UserProfileState extends ConsumerState<UserProfile> {
     FluxerLayoutTheme layout,
     FluxerLocalizations l10n,
   ) {
+    final bool uploadLocked = state.needsKnownEmailVerification;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -748,6 +739,7 @@ class _UserProfileState extends ConsumerState<UserProfile> {
           value: state.guildAvatarMode,
           onChanged: vm.setGuildAvatarMode,
           l10n: l10n,
+          customEnabled: !uploadLocked,
         ),
         if (state.guildAvatarMode == GuildAssetMode.custom) ...[
           SizedBox(height: layout.s3),
@@ -755,7 +747,9 @@ class _UserProfileState extends ConsumerState<UserProfile> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               FluxerButton.primary(
-                onPressed: () => _handleImageUpload(isAvatar: true),
+                onPressed: uploadLocked
+                    ? null
+                    : () => _handleImageUpload(isAvatar: true),
                 label: l10n.changeAvatar,
               ),
               if (state.guildAvatar != null ||
@@ -818,6 +812,22 @@ class _UserProfileState extends ConsumerState<UserProfile> {
     );
   }
 
+  String _bioPlaceholder(
+    UserSettingsViewState state,
+    FluxerLocalizations l10n,
+  ) {
+    final String? bio = state.bio;
+    if (state.isPerGuildProfile && bio != null && bio.isNotEmpty) {
+      return substituteEmojiTokens(
+        bio,
+        (token) => token.wireText.startsWith('<')
+            ? ':${token.displayName}:'
+            : token.wireText,
+      );
+    }
+    return l10n.aboutMePlaceholder;
+  }
+
   Widget _buildBioSection(
     UserSettingsViewState state,
     UserSettingsViewModel vm,
@@ -850,6 +860,7 @@ class _UserProfileState extends ConsumerState<UserProfile> {
           textCapitalization: TextCapitalization.sentences,
           focusNode: _bioFocusNode,
           label: l10n.aboutMeLabel,
+          hint: _bioPlaceholder(state, l10n),
           maxLines: 8,
           showCounter: true,
           counterLength: () => controller.actualTextLength,

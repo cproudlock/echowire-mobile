@@ -90,14 +90,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get instanceUnavailableBody =>
-      'echowire keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
+      'Fluxer keeps trying to reconnect. In the meantime, you can switch to an account on another instance.';
 
   @override
   String get instanceMaintenanceTitle => 'Down for maintenance';
 
   @override
   String instanceMaintenanceBody(String domain) {
-    return '$domain is undergoing maintenance. echowire reconnects on its own once it\'s back.';
+    return '$domain is undergoing maintenance. Fluxer reconnects on its own once it\'s back.';
   }
 
   @override
@@ -119,7 +119,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get gatewayOfflineToast =>
-      'Niste povezani s internetom. echowire će se ponovno povezati kada se vratite na mrežu.';
+      'Niste povezani s internetom. Fluxer će se ponovno povezati kada se vratite na mrežu.';
 
   @override
   String get sessionExpiredToast =>
@@ -181,7 +181,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String nagbarMaintenanceInProgress(String duration) {
-    return 'Održavanje je u tijeku. Predviđeno trajanje: $duration.';
+    return 'Održavanje je u tijeku. Očekivano trajanje: $duration.';
   }
 
   @override
@@ -189,7 +189,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String nagbarUnclaimedAccountMessage(String displayName) {
-    return 'Hej $displayName, preuzmi svoj račun kako ne bi izgubio pristup.';
+    return 'Hej $displayName, preuzmite svoj račun kako ne biste izgubili pristup.';
   }
 
   @override
@@ -286,7 +286,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get nagbarViewGiftInventory => 'Prikaži inventar darova';
+  String get nagbarViewGiftInventory => 'Prikaži inventar poklona';
 
   @override
   String get nagbarVisionaryMfa =>
@@ -296,18 +296,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get nagbarEnableMfa => 'Omogući 2FA';
 
   @override
-  String nagbarGuildMembershipCta(String communityName) {
-    return 'Pridružite se zajednici $communityName kako biste razgovarali s timom i bili u tijeku.';
-  }
-
-  @override
   String nagbarGuildMfaRequirement(String communityName) {
     return 'Moderation actions in $communityName require two-factor authentication. Enable 2FA to kick, ban, time out, or delete messages here.';
-  }
-
-  @override
-  String nagbarJoinCommunity(String communityName) {
-    return 'Pridružite se $communityName';
   }
 
   @override
@@ -347,6 +337,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Couldn\'t sign in with your browser. Try again.';
 
   @override
+  String get signInFinishInBrowser =>
+      'Finish signing in in your browser. This window closes when you\'re done.';
+
+  @override
+  String get signInBrowserOpenFailed =>
+      'Couldn\'t open your browser. Set a default browser and try again.';
+
+  @override
   String loginLegalAgreement(String links) {
     String _temp0 = intl.Intl.selectLogic(links, {
       'both':
@@ -378,7 +376,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get needAccountPrompt => 'Trebaš račun? ';
+  String get needAccountPrompt => 'Trebate račun? ';
 
   @override
   String get register => 'Registracija';
@@ -445,7 +443,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get create => 'Stvori';
 
   @override
-  String get mfaTitle => 'Autentifikacija u dva koraka';
+  String get mfaTitle => 'Dvostruka provjera autentičnosti';
 
   @override
   String get mfaChooseMethod => 'Odaberite metodu provjere';
@@ -454,7 +452,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get mfaMethodTotp => 'Aplikacija za provjeru autentičnosti';
 
   @override
-  String get mfaMethodWebauthn => 'Sigurnosni ključ / Passkey';
+  String get mfaMethodWebauthn => 'Sigurnosni ključ / pristupni ključ';
 
   @override
   String get mfaTotpDescription =>
@@ -513,14 +511,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get accountManageTitle => 'Upravljanje računima';
+  String get accountManageTitle => 'Upravljaj računima';
 
   @override
   String get accountSwitchFailed =>
-      'Nije uspjelo prebacivanje računa. Pokušajte ponovno.';
+      'Nije moguće promijeniti račun. Pokušajte ponovno.';
 
   @override
   String get profileTabMenuSwitchAccounts => 'Promijeni račun';
+
+  @override
+  String get profileTabMenuFriends => 'Friends';
 
   @override
   String get statusChangeSheetTitle => 'Postavi status';
@@ -529,7 +530,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get statusOnlineStatusSection => 'Status na mreži';
 
   @override
-  String get statusOnline => 'Dostupan';
+  String get statusOnline => 'Na mreži';
 
   @override
   String get statusIdle => 'Neaktivan';
@@ -586,7 +587,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get statusInvisibleDescription => 'Prikazivat ćete se izvan mreže';
 
   @override
-  String get customStatusSetTitle => 'Postavi status';
+  String get customStatusSetTitle => 'Postavi prilagođeni status';
 
   @override
   String get customStatusCurrentHint => 'Prilagođeni status';
@@ -885,10 +886,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get registerTitle => 'Izradi račun';
 
   @override
-  String get registerDisplayName => 'Prikazano ime (neobavezno)';
+  String get registerDisplayName => 'Ime za prikaz (neobavezno)';
 
   @override
-  String get registerDisplayNameHint => 'Kako te ljudi trebaju zvati?';
+  String get registerDisplayNameHint => 'Kako da vas ljudi zovu?';
 
   @override
   String get registerUsername => 'Korisničko ime (neobavezno)';
@@ -935,17 +936,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Prihvaćam da ova instanca ne tolerira neprimjeren sadržaj ni korisnike koji zlostavljaju druge te da njezini administratori mogu ukloniti sadržaj i račune koji krše ta pravila.';
 
   @override
-  String get registerConfirmPassword => 'Potvrdi lozinku';
+  String get registerConfirmPassword => 'Potvrdite lozinku';
 
   @override
   String get registerSubmit => 'Izradi račun';
 
   @override
-  String get registerHaveAccount => 'Već imaš račun? ';
+  String get registerHaveAccount => 'Već imate račun? ';
 
   @override
   String get registerPendingApproval =>
-      'Tvoj zahtjev za račun čeka odobrenje. Možeš se prijaviti nakon što ga administrator odobri.';
+      'Vaš zahtjev za račun čeka odobrenje. Možete se prijaviti nakon što ga administrator odobri.';
 
   @override
   String get registerClosed =>
@@ -1006,7 +1007,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get embedInviteJoin => 'Pridruži se zajednici';
 
   @override
-  String get embedInviteGoTo => 'Idi u zajednicu';
+  String get embedInviteGoTo => 'Idi na zajednicu';
 
   @override
   String embedInviteOnline(String count) {
@@ -1026,7 +1027,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get embedInviteUnknownTitle => 'Nepoznat poziv';
+  String get embedInviteUnknownTitle => 'Nepoznata pozivnica';
 
   @override
   String get embedInviteUnknownSubtitle =>
@@ -1068,10 +1069,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get inviteAcceptJoinButton => 'Pridruži se zajednici';
 
   @override
-  String get inviteAcceptGoToButton => 'Idi u zajednicu';
+  String get inviteAcceptGoToButton => 'Idi na zajednicu';
 
   @override
-  String get inviteAcceptInvitesPaused => 'Pozivnice su pauzirane';
+  String get inviteAcceptInvitesPaused => 'Pozivnice pauzirane';
 
   @override
   String get inviteAcceptNotFoundTitle => 'Neispravan poziv';
@@ -1109,7 +1110,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelAccessDeniedDescription =>
-      'Nemate pristup kanalu na koji je poslana ova poruka.';
+      'Nemate pristup kanalu u kojem je poslana ova poruka.';
 
   @override
   String get messageJumpLinkNoAccess => 'Nema pristupa';
@@ -1179,17 +1180,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get embedGiftClaimHelp => 'Dodirnite za preuzimanje poklona!';
+  String get embedGiftClaimHelp => 'Kliknite za preuzimanje poklona!';
 
   @override
   String get embedGiftAlreadyRedeemed => 'Već iskorišteno';
 
   @override
   String get embedGiftClaimAccountHelp =>
-      'Preuzmite svoj račun kako biste iskoristili ovaj dar.';
+      'Preuzmite svoj račun kako biste iskoristili ovaj poklon.';
 
   @override
-  String get embedGiftClaim => 'Preuzmi dar';
+  String get embedGiftClaim => 'Preuzmi poklon';
 
   @override
   String get embedGiftClaimAccount => 'Preuzmite račun za iskorištavanje';
@@ -1199,7 +1200,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get embedGiftUnknownSubtitle =>
-      'Ovaj poklon-kod nije važeći ili je već iskorišten.';
+      'Ovaj kôd poklona nije važeći ili je već iskorišten.';
 
   @override
   String giftAcceptClaimSubscription(String productName) {
@@ -1207,7 +1208,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get giftAcceptAlreadyClaimed => 'Ovaj je dar već preuzet.';
+  String get giftAcceptAlreadyClaimed => 'Ovaj je poklon već preuzet.';
 
   @override
   String get giftAcceptLifetimeNotInApp =>
@@ -1243,7 +1244,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get giftRedeemFailedMessage =>
-      'Nismo uspjeli iskoristiti ovaj dar. Pokušajte ponovno.';
+      'Nije moguće iskoristiti ovaj poklon. Pokušajte ponovno.';
 
   @override
   String get giftVisionaryCannotRedeemTitle =>
@@ -1251,10 +1252,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get giftVisionaryCannotRedeemMessage =>
-      'Visionary računi ne mogu iskoristiti Reverb poklone. Umjesto toga, kopirajte poveznicu kako biste je podijelili s prijateljem.';
+      'Visionary računi ne mogu iskoristiti Plutonium poklone. Umjesto toga, kopirajte poveznicu kako biste je podijelili s prijateljem.';
 
   @override
-  String get giftCopyLink => 'Kopiraj poveznicu za dar';
+  String get giftCopyLink => 'Kopiraj poveznicu za poklon';
 
   @override
   String get privacySettings => 'Postavke privatnosti';
@@ -1267,7 +1268,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Dopusti izravne poruke od drugih članova u ovoj zajednici';
 
   @override
-  String get privacyBotDirectMessages => 'Izravne poruke od bota';
+  String get privacyBotDirectMessages => 'Izravne poruke botova';
 
   @override
   String get privacyBotDirectMessagesDescription =>
@@ -1278,7 +1279,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Administratori zajednice onemogućili su primanje izravnih poruka isključivo od zajedničkih članova u ovoj zajednici.';
 
   @override
-  String get communityDebug => 'Debug zajednice';
+  String get communityDebug => 'Otklanjanje pogrešaka zajednice';
 
   @override
   String get copiedToClipboard => 'Kopirano u međuspremnik';
@@ -1288,7 +1289,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String notificationMuteGuild(String guildName) {
-    return 'Isključi zvuk za $guildName';
+    return 'Isključi obavijesti za $guildName';
   }
 
   @override
@@ -1317,7 +1318,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get notificationMobilePush => 'Mobilne push obavijesti';
 
   @override
-  String get notificationOverrides => 'Prilagođene obavijesti';
+  String get notificationOverrides => 'Prilagodba obavijesti';
 
   @override
   String get notificationSelectChannel => 'Odaberite kanal ili kategoriju';
@@ -1326,14 +1327,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get notificationOnlyAtMentions => 'Samo @spominjanja';
 
   @override
-  String get notificationMuteChannel => 'Utišaj kanal';
+  String get notificationMuteChannel => 'Isključi obavijesti za kanal';
 
   @override
-  String get notificationUnmuteChannel => 'Odglumi kanal';
+  String get notificationUnmuteChannel => 'Uključi obavijesti za kanal';
 
   @override
-  String get notificationUseCategoryDefault =>
-      'Upotrijebi zadano za kategoriju';
+  String get notificationUseCategoryDefault => 'Koristi zadano za kategoriju';
 
   @override
   String get notificationUseCommunityDefault => 'Koristi zadano za zajednicu';
@@ -1345,16 +1345,16 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get dmMarkAsRead => 'Označi kao pročitano';
 
   @override
-  String get dmMuteConversation => 'Isključi obavijesti za DM';
+  String get dmMuteConversation => 'Isključi obavijesti za izravnu poruku';
 
   @override
-  String get dmUnmuteConversation => 'Uključi zvuk izravne poruke';
+  String get dmUnmuteConversation => 'Uključi obavijesti za izravnu poruku';
 
   @override
   String get dmPinDm => 'Prikvači izravnu poruku';
 
   @override
-  String get dmUnpinDm => 'Ukloni DM iz prikvačenih';
+  String get dmUnpinDm => 'Otkvači izravnu poruku';
 
   @override
   String get dmAlwaysShowInSidebar => 'Uvijek prikaži u bočnoj traci';
@@ -1388,13 +1388,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get dmChannelIdCopied => 'ID kanala kopiran';
 
   @override
-  String get dmCopyUserId => 'Kopiraj ID korisnika';
+  String get dmCopyUserId => 'Kopiraj korisnički ID';
 
   @override
   String get dmUserIdCopied => 'Korisnički ID kopiran';
 
   @override
-  String get dmViewProfile => 'Pogledaj profil';
+  String get dmViewProfile => 'Prikaži profil';
 
   @override
   String get dmVoiceCall => 'Započni glasovni poziv';
@@ -1503,10 +1503,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get dmMuteForever => 'Dok ga ponovno ne uključim';
 
   @override
-  String get dmPinGroupDm => 'Prikvači grupni DM';
+  String get dmPinGroupDm => 'Prikvači grupnu izravnu poruku';
 
   @override
-  String get dmUnpinGroupDm => 'Odstrani grupni DM s vrha';
+  String get dmUnpinGroupDm => 'Otkvači grupnu izravnu poruku';
 
   @override
   String get dmUnnamedGroup => 'Neimenovana grupa';
@@ -1517,16 +1517,16 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get dmFavoriteDm => 'Omiljeni izravni chat';
+  String get dmFavoriteDm => 'Dodaj izravnu poruku u favorite';
 
   @override
-  String get dmUnfavoriteDm => 'Ukloni iz favorita';
+  String get dmUnfavoriteDm => 'Ukloni izravnu poruku iz favorita';
 
   @override
-  String get dmFavoriteGroupDm => 'Označi grupni DM kao omiljeni';
+  String get dmFavoriteGroupDm => 'Dodaj grupnu izravnu poruku u favorite';
 
   @override
-  String get dmUnfavoriteGroupDm => 'Ukloni iz omiljenih grupnog DM-a';
+  String get dmUnfavoriteGroupDm => 'Ukloni grupnu izravnu poruku iz favorita';
 
   @override
   String get dmChangeFriendNickname => 'Promijeni nadimak prijatelja';
@@ -1541,19 +1541,19 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get dmAcceptFriendRequest => 'Prihvati zahtjev za prijateljstvo';
 
   @override
-  String get dmIgnoreFriendRequest => 'Ignoriraj zahtjev za prijateljstvo';
+  String get dmIgnoreFriendRequest => 'Zanemari zahtjev za prijateljstvo';
 
   @override
-  String get dmFriendRequestSent => 'Poslan zahtjev za prijateljstvo';
+  String get dmFriendRequestSent => 'Zahtjev za prijateljstvo poslan';
 
   @override
   String get dmUnblock => 'Deblokiraj';
 
   @override
-  String get dmDebugUser => 'Debugiraj korisnika';
+  String get dmDebugUser => 'Otklanjanje pogrešaka korisnika';
 
   @override
-  String get dmDebugChannel => 'Debugiraj kanal';
+  String get dmDebugChannel => 'Otklanjanje pogrešaka kanala';
 
   @override
   String get dmDebugCategory => 'Debugiraj kategoriju';
@@ -1562,7 +1562,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get dmPinned => 'Prikvačena izravna poruka';
 
   @override
-  String get dmUnpinned => 'DM je otkvačen';
+  String get dmUnpinned => 'Izravna poruka je otkvačena';
 
   @override
   String get dmMuted => 'Nečujni DM';
@@ -1617,14 +1617,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get addFriendClaimDescription =>
-      'Potvrdite svoj račun za slanje zahtjeva za prijateljstvo.';
+      'Preuzmite svoj račun za slanje zahtjeva za prijateljstvo.';
 
   @override
   String get addFriendVerifyTitle => 'Potvrdite svoju e-poštu';
 
   @override
   String get addFriendVerifyDescription =>
-      'Morate potvrditi svoju e-adresu prije nego što možete slati zahtjeve za prijateljstvo.';
+      'Morate potvrditi svoju adresu e-pošte prije nego što možete slati zahtjeve za prijateljstvo.';
 
   @override
   String get addFriendVerifyEmail => 'Potvrdite e-poštu';
@@ -1679,11 +1679,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get addFriendNotAcceptingRequests =>
-      'Trenutno ne prihvaćaju zahtjeve za prijateljstvo.';
+      'Trenutačno ne prihvaćaju zahtjeve za prijateljstvo.';
 
   @override
   String get addFriendUnblockFirst =>
-      'Prvo ih odblokirajte da biste poslali zahtjev za prijateljstvo.';
+      'Prvo ih deblokirajte da biste poslali zahtjev za prijateljstvo.';
 
   @override
   String get addFriendCannotSendToSelf =>
@@ -1702,7 +1702,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get addFriendFriendsListFull =>
-      'Vaš popis prijatelja je pun, ili je njihov. Uklonite nekoga i pokušajte ponovno.';
+      'Vaš ili njihov popis prijatelja je pun. Uklonite nekoga i pokušajte ponovno.';
 
   @override
   String get addFriendSendFailedTitle =>
@@ -1729,6 +1729,9 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get emojiAutocompleteDefaultLabel => 'Zadani emoji';
+
+  @override
+  String get messageEmojiTooltipHint => 'Click to learn more';
 
   @override
   String emojiInfoDefaultDescription(String productName) {
@@ -1766,7 +1769,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get emojiInfoRemoveFromFavorites => 'Ukloni iz favorita';
 
   @override
-  String get emojiFrequentlyUsed => 'Često korišteni';
+  String get emojiFrequentlyUsed => 'Često korišteno';
 
   @override
   String get emojiTabGifs => 'GIF-ovi';
@@ -1778,7 +1781,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get emojiTabStickers => 'Naljepnice';
 
   @override
-  String get emojiTabEmojis => 'Emotikoni';
+  String get emojiTabEmojis => 'Emojiji';
 
   @override
   String get gifPickerSearch => 'Pretraži GIF-ove';
@@ -1841,7 +1844,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String emojiPlutoniumUpsellText(String emojiCount, String communityCount) {
-    return 'Otključaj $emojiCount iz $communityCount uz Reverb.';
+    return 'Otključaj $emojiCount iz $communityCount uz Plutonium.';
   }
 
   @override
@@ -1915,7 +1918,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get externalLinkWarningTitle => 'Upozorenje na vanjsku poveznicu';
+  String get externalLinkWarningTitle => 'Upozorenje za vanjsku poveznicu';
 
   @override
   String externalLinkWarningLeaving(String productName) {
@@ -1944,7 +1947,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       ' — preskoči ovo upozorenje sljedeći put';
 
   @override
-  String get externalLinkVisitSite => 'Posjeti web-mjesto';
+  String get externalLinkVisitSite => 'Posjeti stranicu';
 
   @override
   String get externalLinkTrustAllLabel => 'Vjeruj svim vanjskim poveznicama';
@@ -1955,7 +1958,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get externalLinkStripTrackingDescription =>
-      'Automatski ukloni parametre za praćenje (kao što su utm_source, fbclid, gclid) iz URL-ova u porukama koje šalješ. Očisti vezu prije nego što dođe do bilo koga drugog.';
+      'Automatski uklanja parametre za praćenje (poput utm_source, fbclid, gclid) iz URL-ova u porukama koje šaljete. Poveznica se čisti prije nego što dođe do bilo koga drugog.';
 
   @override
   String get externalLinkTrustAllConfirmTitle =>
@@ -1963,10 +1966,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get externalLinkTrustAllConfirmDescription =>
-      'Ovo će vjerovati svim vanjskim poveznicama i preskočiti upozorenje za svaku domenu. Vaše postojeće pouzdane domene bit će zamijenjene. Ovo je manje sigurno.';
+      'Time ćete vjerovati svim vanjskim poveznicama i preskočiti upozorenje za svaku domenu. Vaše postojeće pouzdane domene bit će zamijenjene. Ovo je manje sigurno.';
 
   @override
-  String get externalLinkTrustAllConfirmAction => 'Dopusti sve';
+  String get externalLinkTrustAllConfirmAction => 'Vjeruj svima';
 
   @override
   String get externalLinkStopTrustingAllTitle =>
@@ -1977,7 +1980,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Upozorenja za vanjske poveznice ponovno će se prikazati. Pouzdane domene morat ćete dodati pojedinačno.';
 
   @override
-  String get externalLinkStopTrustingAllAction => 'Onemogući povjerenje u sve';
+  String get externalLinkStopTrustingAllAction => 'Prestani vjerovati svima';
 
   @override
   String get externalLinkTrustedAllDescription =>
@@ -1998,11 +2001,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get animatedAvatarsRequirePlutonium =>
-      'Animirani avatari zahtijevaju Reverb';
+      'Animirani avatari zahtijevaju Plutonium';
 
   @override
   String get animatedBannersRequirePlutonium =>
-      'Animirani natpisi zahtijevaju Reverb';
+      'Animirani natpisi zahtijevaju Plutonium';
 
   @override
   String get animatedAvifNotSupported => 'Animirani AVIF nije podržan';
@@ -2022,7 +2025,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get cropAvatar => 'Obreži avatar';
 
   @override
-  String get cropBanner => 'Obreži banner';
+  String get cropBanner => 'Obreži naslovnu sliku';
 
   @override
   String get skip => 'Preskoči';
@@ -2075,23 +2078,23 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String customTagTemporaryBodyWithDate(String date) {
-    return 'Vaša prilagođena 4-znamenkasta oznaka dostupna je samo dok je vaša Reverb pretplata aktivna. Kada vaša pretplata istekne $date, vaša će se oznaka nakon 3-dnevnog razdoblja odgode vratiti na slučajno dodijeljeni broj.';
+    return 'Vaša prilagođena 4-znamenkasta oznaka dostupna je samo dok je vaša Plutonium pretplata aktivna. Kada vaša pretplata istekne $date, vaša će se oznaka nakon 3-dnevnog razdoblja odgode vratiti na slučajno dodijeljeni broj.';
   }
 
   @override
   String get customTagTemporaryBody =>
-      'Vaš prilagođeni 4-znamenkasti tag dostupan je samo dok je vaša Reverb pretplata aktivna. Kada pretplata istekne, vaš će se tag nakon 3 dana prijelaznog razdoblja vratiti na slučajno dodijeljeni broj.';
+      'Vaš prilagođeni 4-znamenkasti tag dostupan je samo dok je vaša Plutonium pretplata aktivna. Kada pretplata istekne, vaš će se tag nakon 3 dana prijelaznog razdoblja vratiti na slučajno dodijeljeni broj.';
 
   @override
   String get iUnderstandContinue => 'Razumijem, nastavi';
 
   @override
   String get premiumWarningPendingDiscriminator =>
-      'Ako spremite ovaj korisnički naziv, vaš prilagođeni 4-znamenkasti tag vratit će se na nasumični broj kada vaša Reverb pretplata završi. Ako se vaša pretplata ne obnovi, imat ćete 3 dana prijelaznog roka prije nego što se tag promijeni.';
+      'Ako spremite ovaj korisnički naziv, vaš prilagođeni 4-znamenkasti tag vratit će se na nasumični broj kada vaša Plutonium pretplata završi. Ako se vaša pretplata ne obnovi, imat ćete 3 dana prijelaznog roka prije nego što se tag promijeni.';
 
   @override
   String premiumWarningActiveDiscriminator(String discriminator) {
-    return 'Vaša prilagođena 4-znamenkasta oznaka (#$discriminator) aktivna je dok je vaša Reverb pretplata aktivna. Ako vaša pretplata završi ili ne uspije obnoviti nakon 3-dnevnog razdoblja počeka, vaša će se oznaka vratiti na nasumični broj.';
+    return 'Vaša prilagođena 4-znamenkasta oznaka (#$discriminator) aktivna je dok je vaša Plutonium pretplata aktivna. Ako vaša pretplata završi ili ne uspije obnoviti nakon 3-dnevnog razdoblja počeka, vaša će se oznaka vratiti na nasumični broj.';
   }
 
   @override
@@ -2127,7 +2130,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String customizeTagWithPlutoniumTooltip(String discriminator) {
-    return 'Prilagodi svoju četveroznamenkastu oznaku (#$discriminator) po želji uz Reverb';
+    return 'Prilagodi svoju četveroznamenkastu oznaku (#$discriminator) po želji uz Plutonium';
   }
 
   @override
@@ -2136,7 +2139,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String customTagSubscriptionWarning(String discriminator) {
-    return 'Vaša prilagođena oznaka (#$discriminator) povezana je s vašom Reverb pretplatom i vratit će se na nasumičnu oznaku ako istekne.';
+    return 'Vaša prilagođena oznaka (#$discriminator) povezana je s vašom Plutonium pretplatom i vratit će se na nasumičnu oznaku ako istekne.';
   }
 
   @override
@@ -2146,7 +2149,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get pronounsLabel => 'Zamjenice';
 
   @override
-  String get avatarLabel => 'Profilna slika';
+  String get avatarLabel => 'Avatar';
 
   @override
   String get changeAvatar => 'Promijeni avatar';
@@ -2159,13 +2162,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'PNG, JPEG, WebP, GIF. Maksimalno 10 MB. Preporučeno: 512×512 px';
 
   @override
-  String get bannerLabel => 'Natpis';
+  String get bannerLabel => 'Naslovna slika';
 
   @override
   String get changeBanner => 'Promijeni naslovnu sliku';
 
   @override
-  String get removeBanner => 'Ukloni natpis';
+  String get removeBanner => 'Ukloni naslovnu sliku';
 
   @override
   String get bannerDescription =>
@@ -2176,14 +2179,18 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get accentColorDescription =>
-      'Prilagođava boju obruba i natpisa na vašem profilu';
+      'Prilagođava boju obruba i naslovne slike na vašem profilu';
 
   @override
   String get aboutMeLabel => 'O meni';
 
   @override
   String get aboutMeHelperText =>
-      'Možeš koristiti poveznice, emotikone i Markdown.';
+      'Možete koristiti poveznice, emojije i Markdown.';
+
+  @override
+  String get aboutMePlaceholder =>
+      'Doc, I\'m from the future. I came here in a time machine that you invented. Now, I need your help to get back to the year 1985.';
 
   @override
   String get emojiPickerTitle => 'Emojii';
@@ -2232,37 +2239,37 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Prikazuje se samo kada je vaša značka Visionary vidljiva i nije maskirana kao pretplata.';
 
   @override
-  String get plutoniumBadgePrivacyTitle => 'Privatnost Reverb značke';
+  String get plutoniumBadgePrivacyTitle => 'Privatnost Plutonium značke';
 
   @override
   String get plutoniumBadgePrivacyDescription =>
-      'Upravljajte prikazom svoje Reverb značke drugima';
+      'Upravljajte prikazom svoje Plutonium značke drugima';
 
   @override
-  String get hidePlutoniumBadgeLabel => 'Potpuno sakrij Reverb bedž';
+  String get hidePlutoniumBadgeLabel => 'Potpuno sakrij Plutonium bedž';
 
   @override
   String get hidePlutoniumBadgeDescription =>
-      'Potpuno sakrij svoju Reverb značku od drugih korisnika';
+      'Potpuno sakrij svoju Plutonium značku od drugih korisnika';
 
   @override
-  String get hidePlutoniumPurchaseDate => 'Sakrij datum kupnje Reverba';
+  String get hidePlutoniumPurchaseDate => 'Sakrij datum kupnje Plutoniuma';
 
   @override
   String hidePlutoniumPurchaseDateWithDate(String date) {
-    return 'Sakrij datum kupnje Reverba ($date)';
+    return 'Sakrij datum kupnje Plutoniuma ($date)';
   }
 
   @override
   String get hidePurchaseDateDescription =>
-      'Uklonite datum prve kupnje Reverba s vaše značke';
+      'Uklonite datum prve kupnje Plutoniuma s vaše značke';
 
   @override
-  String get maskVisionaryAsSubscription => 'Maskiraj Vizionara kao pretplatu';
+  String get maskVisionaryAsSubscription => 'Maskiraj Visionary kao pretplatu';
 
   @override
   String get maskVisionaryDescription =>
-      'Prikaži svoju Vizionarsku pretplatu kao običnu';
+      'Prikaži svoj Visionary kao običnu pretplatu';
 
   @override
   String get hideVisionaryIdBadge => 'Sakrij značku Visionary ID';
@@ -2296,35 +2303,35 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get avatarDescriptionNonPremium =>
-      'JPEG, PNG, WebP. Maksimalno 10 MB. Preporučeno: 512×512 px. Animiranih avatara (GIF) zahtijeva Reverb.';
+      'JPEG, PNG, WebP. Maksimalno 10 MB. Preporučeno: 512×512 px. Animiranih avatara (GIF) zahtijeva Plutonium.';
 
   @override
   String get bannerPlutoniumUpsell =>
       'Prilagodite svoj profil statičnom ili animiranom slikom natpisa kako biste ga istaknuli.';
 
   @override
-  String get getPlutonium => 'Nabavi Reverb';
+  String get getPlutonium => 'Nabavi Plutonium';
 
   @override
-  String get plutoniumNotAvailableTitle => 'Reverb';
+  String get plutoniumNotAvailableTitle => 'Plutonium';
 
   @override
   String get plutoniumNotSoldHere =>
       'Plutonium nije moguće kupiti u ovoj verziji aplikacije.';
 
   @override
-  String get profilePreviewLabel => 'Pregled';
+  String get profilePreviewLabel => 'Pretpregled';
 
   @override
   String get profilePreviewMessage => 'Poruka';
 
   @override
   String profilePreviewMemberSince(String productName) {
-    return 'Član od $productName';
+    return 'Član ${productName}a od';
   }
 
   @override
-  String get unclaimedAccountTitle => 'Račun koji nije preuzet';
+  String get unclaimedAccountTitle => 'Nepreuzet račun';
 
   @override
   String get unclaimedAccountDescription =>
@@ -2337,24 +2344,24 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get profileTypeLabel => 'Vrsta profila';
 
   @override
-  String get profileTypeGlobal => 'Opći profil';
+  String get profileTypeGlobal => 'Globalni profil';
 
   @override
   String get profileTypeGuildDescription =>
       'Uređujete svoj profil za ovu zajednicu. Ovaj će profil biti vidljiv samo u ovoj zajednici i nadjačat će vaš globalni profil.';
 
   @override
-  String get communityNicknameLabel => 'Nadimak zajednice';
+  String get communityNicknameLabel => 'Nadimak u zajednici';
 
   @override
   String get perGuildPremiumUpsellText =>
-      'Prilagođavanje vašeg avatara, banera, naglasne boje i biografije za pojedinačne zajednice zahtijeva Reverb. Nadimak i zamjenice zajednice besplatni su za sve.';
+      'Prilagodba vaše naslovne slike, boje naglaska i biografije za pojedine zajednice zahtijeva Plutonium. Nadimci, avatari i zamjenice u zajednici besplatni su za sve. Animirani avatari zahtijevaju Plutonium.';
 
   @override
-  String get avatarModeInherit => 'Upotrijebi globalni profil';
+  String get avatarModeInherit => 'Koristi globalni profil';
 
   @override
-  String get avatarModeCustom => 'Upotrijebi prilagođenu sliku';
+  String get avatarModeCustom => 'Koristi prilagođenu sliku';
 
   @override
   String get avatarModeUnset => 'Ne prikazuj';
@@ -2370,7 +2377,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Ova radnja zahtijeva provjeru da biste nastavili.';
 
   @override
-  String get sudoAuthenticatorCode => 'Kod za provjeru autentičnosti';
+  String get sudoAuthenticatorCode => 'Kôd za autentifikaciju';
 
   @override
   String get sudoMethodPassword => 'Lozinka';
@@ -2452,7 +2459,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get securityLoginEmailAddressLabel => 'Adresa e-pošte';
 
   @override
-  String get securityLoginNoEmailSet => 'E-adresa nije postavljena';
+  String get securityLoginNoEmailSet => 'Adresa e-pošte nije postavljena';
 
   @override
   String get securityLoginChangeEmail => 'Promijeni e-poštu';
@@ -2504,7 +2511,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get passwordChangeStart => 'Pokreni';
 
   @override
-  String get passwordChangeVerifyTitle => 'Potvrdi svoju e-poštu';
+  String get passwordChangeVerifyTitle => 'Potvrdite svoju e-poštu';
 
   @override
   String get passwordChangeVerifyDescription =>
@@ -2517,17 +2524,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get passwordChangeVerify => 'Potvrdi';
 
   @override
-  String get passwordChangeNewPasswordTitle => 'Postavi novu zaporku';
+  String get passwordChangeNewPasswordTitle => 'Postavi novu lozinku';
 
   @override
   String get passwordChangeNewPasswordDescription =>
       'Unesite svoju novu zaporku u nastavku.';
 
   @override
-  String get passwordChangeNewPassword => 'Nova zaporka';
+  String get passwordChangeNewPassword => 'Nova lozinka';
 
   @override
-  String get passwordChangeConfirmPassword => 'Potvrdi novu zaporku';
+  String get passwordChangeConfirmPassword => 'Potvrdite novu lozinku';
 
   @override
   String get passwordChangeSubmit => 'Promijeni lozinku';
@@ -2559,7 +2566,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Unesite verifikacijski kod poslan na vašu trenutnu e-adresu.';
 
   @override
-  String get emailChangeNewEmailTitle => 'Unesite novu e-poštu';
+  String get emailChangeNewEmailTitle => 'Unesite novu e-adresu';
 
   @override
   String get emailChangeNewEmailDescription =>
@@ -2611,11 +2618,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get save => 'Spremi';
 
   @override
-  String get securityTfaSectionTitle => 'Dvostupanjska provjera autentičnosti';
+  String get securityTfaSectionTitle => 'Dvostruka provjera autentičnosti';
 
   @override
   String get securityTfaSectionDescription =>
-      'Dodajte dodatni sloj sigurnosti svom računu';
+      'Dodajte još jedan sloj sigurnosti svom računu';
 
   @override
   String get securityTfaAuthenticatorApp =>
@@ -2623,18 +2630,18 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get securityTfaAuthenticatorEnabled =>
-      'Dostupna je dvostruka provjera autentičnosti';
+      'Dvostruka provjera autentičnosti je omogućena';
 
   @override
   String get securityTfaAuthenticatorDisabled =>
-      'Upotrijebite aplikaciju za autentifikaciju za generiranje kodova za dvostruku provjeru autentičnosti';
+      'Upotrijebite aplikaciju za autentifikaciju koja generira kodove za dvostruku provjeru autentičnosti';
 
   @override
-  String get securityTfaBackupCodes => 'Sigurnosni kodovi';
+  String get securityTfaBackupCodes => 'Rezervni kodovi';
 
   @override
   String get securityTfaBackupCodesDescription =>
-      'Pregledajte i upravljajte kodovima za sigurnosno kopiranje za oporavak računa';
+      'Pregledajte svoje rezervne kodove za oporavak računa i upravljajte njima';
 
   @override
   String get securityTfaViewCodes => 'Prikaži kodove';
@@ -2647,7 +2654,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Koristite pristupne ključeve za prijavu bez lozinke i dvostruku provjeru autentičnosti';
 
   @override
-  String get securityPasskeysRegistered => 'Registrirani sigurnosni ključevi';
+  String get securityPasskeysRegistered => 'Registrirani pristupni ključevi';
 
   @override
   String get securityPasskeysNone => 'Nema registriranih prolaznih ključeva';
@@ -2688,20 +2695,21 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get securityPasskeyNameTitle => 'Naziv sigurnosnog ključa';
+  String get securityPasskeyNameTitle => 'Imenujte pristupni ključ';
 
   @override
   String get securityPasskeyNameLabel => 'Naziv pristupnog ključa';
 
   @override
-  String get securityPasskeyNameHint => 'npr. YubiKey, iPhone, Radno računalo';
+  String get securityPasskeyNameHint =>
+      'npr. YubiKey, iPhone, poslovno računalo';
 
   @override
   String get securityClaimTitle => 'Sigurnosne značajke';
 
   @override
   String get securityClaimDescription =>
-      'Zatražite svoj račun za pristup sigurnosnim značajkama kao što su dvostruka provjera autentičnosti i pristupni ključevi.';
+      'Preuzmite svoj račun za pristup sigurnosnim značajkama kao što su dvostruka provjera autentičnosti i pristupni ključevi.';
 
   @override
   String get securityVerifyEmailRequired =>
@@ -2737,7 +2745,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Dvostruka provjera autentičnosti onemogućena';
 
   @override
-  String get backupCodesTitle => 'Sigurnosni kodovi';
+  String get backupCodesTitle => 'Rezervni kodovi';
 
   @override
   String get backupCodesWarning =>
@@ -2763,11 +2771,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get dangerZoneSectionDescription => 'Nepovratne i destruktivne radnje';
 
   @override
-  String get dangerZoneDisableTitle => 'Onemogući račun';
+  String get dangerZoneDisableTitle => 'Deaktiviraj račun';
 
   @override
   String get dangerZoneDisableDescription =>
-      'Privremeno deaktivirajte svoj račun. Možete ga ponovno aktivirati kasnije prijavom.';
+      'Privremeno deaktivirajte svoj račun. Možete ga kasnije ponovno aktivirati prijavom.';
 
   @override
   String get dangerZoneDeleteEntryDescription =>
@@ -2841,11 +2849,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Dodirnite zajednicu kako biste otvorili njezine postavke. „Izbriši zajednicu“ nalazi se na dnu. Da biste je predali, otvorite „Članovi“, dodirnite člana, dodirnite tri točke na njegovu profilu i odaberite „Prijenos vlasništva“.';
 
   @override
-  String get claimAccountTitle => 'Preuzmi svoj račun';
+  String get claimAccountTitle => 'Preuzmite svoj račun';
 
   @override
   String get claimAccountDescription =>
-      'Preuzmite svoj račun dodavanjem e-pošte i lozinke. Poslat ćemo vam kontrolni kôd za potvrdu e-pošte prije dovršetka.';
+      'Preuzmite svoj račun dodavanjem e-pošte i lozinke. Poslat ćemo vam kod za provjeru kako bismo potvrdili vašu e-poštu prije dovršetka.';
 
   @override
   String get claimAccountEmailLabel => 'E-pošta';
@@ -3017,15 +3025,15 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get authorizedAppsEmptyTitle => 'Nijedna ovlaštena aplikacija';
+  String get authorizedAppsEmptyTitle => 'Nema autoriziranih aplikacija';
 
   @override
   String get authorizedAppsEmptyDescription =>
-      'Niste ovlastili nijednu aplikaciju za pristup vašem računu.';
+      'Niste ovlastili nijednu aplikaciju za pristup svojem računu.';
 
   @override
   String get authorizedAppsLoadError =>
-      'Nije uspjelo učitavanje ovlaštenih aplikacija';
+      'Učitavanje autoriziranih aplikacija nije uspjelo';
 
   @override
   String authorizedAppsAuthorizedOn(String date) {
@@ -3362,7 +3370,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Blokirani korisnici ne mogu vam slati zahtjeve za prijateljstvo niti vam izravno slati poruke.';
 
   @override
-  String get blockedUsersEmptyTitle => 'Nitko nije blokiran';
+  String get blockedUsersEmptyTitle => 'Nema blokiranih korisnika';
 
   @override
   String get blockedUsersEmptyDescription => 'Još nikoga niste blokirali.';
@@ -3375,7 +3383,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get blockedUsersUnblock => 'Deblokiraj';
 
   @override
-  String get blockedUsersUnblockTitle => 'Odblokiraj korisnika';
+  String get blockedUsersUnblockTitle => 'Deblokiraj korisnika';
 
   @override
   String blockedUsersUnblockDescription(String username) {
@@ -3386,7 +3394,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get blockedUsersCopyTag => 'Kopiraj korisničko ime';
 
   @override
-  String get blockedUsersCopyId => 'Kopiraj ID korisnika';
+  String get blockedUsersCopyId => 'Kopiraj korisnički ID';
 
   @override
   String get userProfileLoadError => 'Nije moguće učitati profil';
@@ -3404,14 +3412,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userProfileVoiceCall => 'Glasovni poziv';
 
   @override
-  String get userProfileVideoCall => 'Video poziv';
+  String get userProfileVideoCall => 'Videopoziv';
 
   @override
   String get userProfileEditProfile => 'Uredi profil';
 
   @override
   String userProfileStaffBadgeTooltip(String productName) {
-    return 'Osoblje $productName';
+    return 'Osoblje ${productName}a';
   }
 
   @override
@@ -3421,12 +3429,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String userProfilePartnerBadgeTooltip(String productName) {
-    return 'Partner $productName';
+    return 'Partner ${productName}a';
   }
 
   @override
   String userProfileBugHunterBadgeTooltip(String productName) {
-    return 'Lovac na bugove $productName';
+    return 'Lovac na bugove ${productName}a';
   }
 
   @override
@@ -3439,7 +3447,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String userProfileVisionaryBadgeTooltip(String productName) {
-    return '$productName vizionar';
+    return '$productName Visionary';
   }
 
   @override
@@ -3609,7 +3617,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Dopusti članovima zajednica u kojima ste da vide vaše lokalno vrijeme';
 
   @override
-  String get userProfileSameTimeAsYou => 'Isto vrijeme kao i vaše';
+  String get userProfileSameTimeAsYou => 'Isto vrijeme kao i vi';
 
   @override
   String userProfileTimeAheadOfYou(String duration) {
@@ -3664,7 +3672,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userProfileCopyUsername => 'Kopiraj korisničko ime';
 
   @override
-  String get userProfileCopyUserId => 'Kopiraj ID korisnika';
+  String get userProfileCopyUserId => 'Kopiraj korisnički ID';
 
   @override
   String get userProfileViewMainProfile => 'Prikaži glavni profil';
@@ -3676,7 +3684,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userProfileBlockUser => 'Blokiraj korisnika';
 
   @override
-  String get userProfileUnblockUser => 'Odblokiraj korisnika';
+  String get userProfileUnblockUser => 'Deblokiraj korisnika';
 
   @override
   String get userProfileRemoveFriend => 'Ukloni prijatelja';
@@ -3690,7 +3698,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileUnblockConfirmTitle => 'Odblokiraj korisnika';
+  String get userProfileUnblockConfirmTitle => 'Deblokiraj korisnika';
 
   @override
   String userProfileUnblockConfirmDescription(String username) {
@@ -3718,10 +3726,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userProfileBan => 'Zabrani';
 
   @override
-  String get userProfileTimeout => 'Istek vremena';
+  String get userProfileTimeout => 'Vremensko ograničenje';
 
   @override
-  String get userProfileRemoveTimeout => 'Ukloni privremenu zabranu';
+  String get userProfileRemoveTimeout => 'Ukloni vremensko ograničenje';
 
   @override
   String get userProfileTransferOwnership => 'Prijenos vlasništva';
@@ -3780,7 +3788,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userProfileBanDeleteHistoryLabel => 'Izbriši povijest poruka';
 
   @override
-  String get userProfileBanDeleteNone => 'Nemoj izbrisati nijednu';
+  String get userProfileBanDeleteNone => 'Ne briši ništa';
 
   @override
   String get userProfileBanDelete24h => 'Prethodna 24 sata';
@@ -3795,7 +3803,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userProfileBanReasonHint => 'Unesite razlog zabrane';
 
   @override
-  String get userProfileBanSubmit => 'Zabrani članu';
+  String get userProfileBanSubmit => 'Zabrani pristup članu';
 
   @override
   String userProfileTimeoutSheetTitle(String username) {
@@ -3803,7 +3811,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get userProfileTimeoutDurationLabel => 'Trajanje isključenja';
+  String get userProfileTimeoutDurationLabel =>
+      'Trajanje vremenskog ograničenja';
 
   @override
   String get userProfileTimeoutSubmit => 'Ograniči člana';
@@ -3901,6 +3910,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get typingIndicatorMultiple => 'Nekoliko ljudi piše...';
 
   @override
+  String typingIndicatorPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are typing...',
+      one: '$count person is typing...',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get typingIndicatorHandful => 'Nekoliko tipkača se okuplja...';
 
   @override
@@ -3919,12 +3939,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeMakeYourselfAtHome(String username) {
-    return 'Dobrodošli, $username! Udomaćite se.';
+    return 'Dobro došli, $username! Osjećajte se kao kod kuće.';
   }
 
   @override
   String systemJoinHelloNiceToHaveYouHere(String username) {
-    return 'Pozdrav, $username! Drago nam je što ste ovdje.';
+    return 'Pozdrav, $username! Lijepo je što ste s nama.';
   }
 
   @override
@@ -3949,12 +3969,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String systemJoinGladYouMadeIt(String username) {
-    return 'Drago nam je što si ovdje, $username!';
+    return 'Super što si tu, $username!';
   }
 
   @override
   String systemJoinWelcomeIn(String username) {
-    return 'Dobro došli, $username!';
+    return 'Dobro nam došli, $username!';
   }
 
   @override
@@ -3974,22 +3994,22 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String systemJoinWelcomeYourNextConversationStartsHere(String username) {
-    return 'Dobrodošli, $username! Vaš sljedeći razgovor počinje ovdje.';
+    return 'Dobro došli, $username! Vaš sljedeći razgovor počinje ovdje.';
   }
 
   @override
   String systemJoinWelcomeWereHappyToHaveYouHere(String username) {
-    return 'Dobrodošli, $username. Drago nam je što ste ovdje.';
+    return 'Dobro došli, $username. Drago nam je što ste nam se pridružili.';
   }
 
   @override
   String systemJoinGreatToSeeYouWelcomeIn(String username) {
-    return 'Drago nam je što te vidimo, $username! Dobrodošao/la.';
+    return 'Lijepo te vidjeti, $username! Slobodno uđi.';
   }
 
   @override
   String systemJoinYoureHereGoodToHaveYouWithUs(String username) {
-    return 'Tu si, $username! Drago nam je što si s nama.';
+    return 'Tu ste, $username! Drago nam je što ste s nama.';
   }
 
   @override
@@ -4066,7 +4086,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get linkedDevicesCurrentDevice => 'Trenutni uređaj';
 
   @override
-  String get linkedDevicesOtherDevices => 'Drugi uređaji';
+  String get linkedDevicesOtherDevices => 'Ostali uređaji';
 
   @override
   String get linkedDevicesEnterSelection => 'Uđi u način odabira';
@@ -4084,7 +4104,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get linkedDevicesRevokeTooltip => 'Opozovi uređaj';
 
   @override
-  String get linkedDevicesSignOutAll => 'Odjavi se sa svih ostalih uređaja';
+  String get linkedDevicesSignOutAll => 'Odjavi sve ostale uređaje';
 
   @override
   String linkedDevicesSignOutN(int count) {
@@ -4109,8 +4129,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get linkedDevicesSignOutAllSheetTitle =>
-      'Odjavi se sa svih ostalih uređaja';
+  String get linkedDevicesSignOutAllSheetTitle => 'Odjavi sve ostale uređaje';
 
   @override
   String linkedDevicesSignOutSheetDescription(int count) {
@@ -4192,19 +4211,6 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get linkedDevicesUnknown => 'Nepoznato';
 
   @override
-  String slowmodeLabel(String duration) {
-    return '$duration spora poruka';
-  }
-
-  @override
-  String get slowmodeTooltipActive =>
-      'Usporen je način rada. Pričekajte prije slanja nove poruke.';
-
-  @override
-  String get slowmodeTooltipImmune =>
-      'Usporeni način rada je omogućen, ali ste imuni.';
-
-  @override
   String get slowmodeStatusEnabled => 'Usporeni način rada je omogućen';
 
   @override
@@ -4228,12 +4234,38 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
+  String slowmodeDurationSeconds(int count) {
+    return '$count sec';
+  }
+
+  @override
+  String slowmodeDurationMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String slowmodeDurationHours(int count) {
+    return '$count hr';
+  }
+
+  @override
+  String slowmodeDurationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get channelNoSendPermissionHint =>
       'Ne možete slati poruke u ovom kanalu.';
 
   @override
   String systemDmComposerBarrier(String productName) {
-    return 'Sistemske obavijesti osoblja $productName. Ovdje ne možete odgovoriti.';
+    return 'Sustavne obavijesti osoblja ${productName}a. Ovdje ne možete odgovoriti.';
   }
 
   @override
@@ -4242,11 +4274,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelComposerBarrierTimedOut =>
-      'Isteklo vam je vrijeme. Slanje poruka, reakcije i glasovne poruke pauzirani su dok ne istekne vrijeme.';
+      'Imate vremensko ograničenje. Slanje poruka, reagiranje i pridruživanje glasovnim kanalima pauzirani su dok vremensko ograničenje ne istekne.';
 
   @override
   String get channelComposerBarrierUnclaimedAccount =>
-      'Morate potvrditi svoj račun da biste slali poruke u ovoj zajednici.';
+      'Morate preuzeti svoj račun da biste slali poruke u ovoj zajednici.';
 
   @override
   String get channelComposerBarrierUnverifiedEmail =>
@@ -4566,7 +4598,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get matureLinkChannelBody =>
-      'Ovaj kanal s poveznicama označen je kao sadržaj za odrasle i može sadržavati materijal koji možda nije prikladan za neke korisnike.';
+      'Ovaj kanal s poveznicama označen je kao sadržaj za odrasle i može otvoriti materijal koji možda nije prikladan za neke korisnike.';
 
   @override
   String get matureCommunityUnavailableBody =>
@@ -4587,56 +4619,70 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get matureContentAppLockedBody =>
-      'Sadržaj 18+ isključen je na iPhoneu i iPadu. Da biste ovdje gledali zajednice i kanale označene kao 18+, otvorite echowire na webu ili na računalu, idite na „Privatnost“ u postavkama i uključite „Dopusti sadržaj 18+ na iPhoneu i iPadu“.';
-
-  @override
-  String get matureContentRegionLockedBody =>
-      'Zbog zakona o sadržaju za odrasle na vašem području sadržaj za odrasle nije dostupan s vaše lokacije.';
+      'Sadržaj 18+ isključen je na iPhoneu i iPadu. Da biste ovdje gledali zajednice i kanale označene kao 18+, otvorite Fluxer na webu ili na računalu, idite na „Privatnost“ u postavkama i uključite „Dopusti sadržaj 18+ na iPhoneu i iPadu“.';
 
   @override
   String get matureMessageHiddenPreview => 'Poruka u kanalu 18+';
 
   @override
-  String get ageRangeUnderMinimumTitle =>
-      'echowire nije dostupan na ovom računu';
+  String get ageRangeUnderMinimumTitle => 'Fluxer nije dostupan na ovom računu';
 
   @override
   String get ageRangeUnderMinimumBody =>
-      'Dobni raspon koji dijeli vaš Apple Account je ispod 13 godina. echowire je namijenjen samo osobama od 13 i više godina.';
+      'Dobni raspon koji dijeli vaš Apple Account je ispod 13 godina. Fluxer je namijenjen samo osobama od 13 i više godina.';
 
   @override
   String get ageRangeUnderMinimumBodyGoogle =>
-      'The age range shared by your Google Account is under 13. echowire is only for people aged 13 and over.';
-
-  @override
-  String get ageRangeUnlockBody =>
-      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Apple Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
-
-  @override
-  String get ageRangeUnlockBodyGoogle =>
-      'Where you are, the law says a date of birth you type in isn\'t enough for mature content, and you can use the age range on your Google Account to unlock it. echowire only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
-
-  @override
-  String get ageRangeUnlockHelpLink => 'How unlocking mature content works';
-
-  @override
-  String get ageRangeUnlockButton => 'Unlock mature content';
+      'The age range shared by your Google Account is under 13. Fluxer is only for people aged 13 and over.';
 
   @override
   String get ageRangeUnlockUnderAdult =>
-      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
+      'Mature content stays off because the age range on your Apple Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
 
   @override
   String get ageRangeUnlockUnderAdultGoogle =>
-      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to echowire.';
+      'Mature content stays off because the age range on your Google Account is under 18. The age range stays on this device and isn\'t sent to Fluxer.';
 
   @override
-  String get ageRangeUnlockFailed =>
-      'echowire couldn\'t unlock mature content. Please try again later.';
+  String get matureMediaBlurSkipTitle =>
+      'Show images and videos in 18+ channels without the blur';
+
+  @override
+  String get matureMediaBlurSkipBody =>
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Apple Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+
+  @override
+  String get matureMediaBlurSkipBodyGoogle =>
+      'In some countries, images and videos in 18+ channels start blurred and you tap each one to show it. To skip the tapping, you can share the age range on your Google Account. Fluxer only gets the age range if it\'s 18 or over. An age range under 18 stays on this device.';
+
+  @override
+  String get matureMediaBlurSkipHelpLink => 'Learn more about 18+ content';
+
+  @override
+  String get matureMediaBlurSkipButton => 'Share age range';
+
+  @override
+  String get matureMediaBlurSkipFailed =>
+      'Fluxer couldn\'t use your age range. Please try again later.';
+
+  @override
+  String get matureMediaBlurSkipSourceNotVerified =>
+      'Google hasn\'t verified the age on your Google Account, so Fluxer can\'t use it to skip the blur. You can still tap each image or video to show it.';
+
+  @override
+  String get matureMediaBlurSkipInstallFromPlayHint =>
+      'Sharing the age range on your Google Account needs the copy of Fluxer from Google Play.';
+
+  @override
+  String get matureMediaBlurSkipFinishInPlayHint =>
+      'Google Play needs one more step before it can share an age range. Open the Play Store to finish it, then come back and press \"Share age range\" again.';
+
+  @override
+  String get communityAdultsOnlyMessage => 'This community is for adults only.';
 
   @override
   String get ageRangeUnlockDateOfBirthRequired =>
-      'Your account needs a date of birth before echowire can use your age range.';
+      'Your account needs a date of birth before Fluxer can use your age range.';
 
   @override
   String get matureContentProceedButton => 'Nastavi';
@@ -4673,15 +4719,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get sensitiveContentAppLockedHint =>
-      'Da biste ovdje odabrali „Prikaži“, otvorite echowire na webu ili na računalu, idite na „Privatnost“ u postavkama i uključite „Dopusti sadržaj 18+ na iPhoneu i iPadu“.';
-
-  @override
-  String get sensitiveContentInstallFromPlayHint =>
-      'Unlocking mature content with your Google Account needs the copy of echowire from Google Play.';
-
-  @override
-  String get sensitiveContentFinishInPlayHint =>
-      'Google Play needs one more step before it can share an age range. Open the Play Store to finish it, then come back and press \"Unlock mature content\" again.';
+      'Da biste ovdje odabrali „Prikaži“, otvorite Fluxer na webu ili na računalu, idite na „Privatnost“ u postavkama i uključite „Dopusti sadržaj 18+ na iPhoneu i iPadu“.';
 
   @override
   String chatUploadingAttachmentsSummary(int count) {
@@ -4705,7 +4743,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get connectionsTitle => 'Povezivanja';
+  String get connectionsTitle => 'Povezani računi';
 
   @override
   String connectionsDescription(String productName) {
@@ -4713,7 +4751,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get connectionsEmptyTitle => 'Još nema veza';
+  String get connectionsEmptyTitle => 'Još nema povezanih računa';
 
   @override
   String get connectionsEmptyDescriptionBluesky =>
@@ -4754,7 +4792,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get connectionTypeLabel => 'Vrsta veze';
 
   @override
-  String get connectionHandleLabel => 'Ručica';
+  String get connectionHandleLabel => 'Korisničko ime';
 
   @override
   String get connectionDomainLabel => 'Domena';
@@ -4785,13 +4823,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get connectionDnsRecordTitle => 'DNS TXT zapis';
 
   @override
-  String get connectionDnsHostLabel => 'Domaćin';
+  String get connectionDnsHostLabel => 'Host';
 
   @override
   String get connectionDnsValueLabel => 'Vrijednost';
 
   @override
-  String get connectionCopyHost => 'Kopiraj hosta';
+  String get connectionCopyHost => 'Kopiraj host';
 
   @override
   String get connectionCopyValue => 'Kopiraj vrijednost';
@@ -4807,7 +4845,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Preuzmite **fluxer-verification** i stavite ga u svoju mapu **.well-known** kako bismo mogli potvrditi domenu.';
 
   @override
-  String get connectionTokenFileDownload => 'Preuzmi fluxer-verifikaciju';
+  String get connectionTokenFileDownload => 'Preuzmi fluxer-verification';
 
   @override
   String connectionTokenFileMeta(String dnsUrl) {
@@ -4835,7 +4873,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get connectionVisibilityEveryoneDesc =>
-      'Dopusti svima da vide ovu vezu na tvom profilu';
+      'Dopusti svima da vide ovu vezu na vašem profilu';
 
   @override
   String get connectionVisibilityFriends => 'Prijatelji';
@@ -4849,7 +4887,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get connectionVisibilityCommunityMembersDesc =>
-      'Dopusti članovima zajednica u kojima si da vide ovu vezu';
+      'Dopusti članovima zajednica u kojima ste da vide ovu vezu';
 
   @override
   String get connectionRemoveTitle => 'Ukloni vezu';
@@ -4964,13 +5002,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get lookAndFeelThemeDarkLegacy => 'Tamna (naslijeđena) tema';
 
   @override
-  String get lookAndFeelThemeCoal => 'Tema ugljena';
+  String get lookAndFeelThemeCoal => 'Ugljena tema';
 
   @override
   String get lookAndFeelThemeLight => 'Svijetla tema';
 
   @override
-  String get lookAndFeelThemeSystem => 'Sistemska tema';
+  String get lookAndFeelThemeSystem => 'Tema sustava';
 
   @override
   String get lookAndFeelSyncThemeAcrossDevicesLabel =>
@@ -5090,7 +5128,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Prilagodite veličinu fonta u području chata.';
 
   @override
-  String get lookAndFeelChatFontSizeLabel => 'Veličina fonta čavrljanja';
+  String get lookAndFeelChatFontSizeLabel => 'Veličina fonta za chat';
 
   @override
   String get lookAndFeelAppZoomTitle => 'Razina zumiranja aplikacije';
@@ -5198,7 +5236,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsName =>
-      'Pokazatelj tipkanja + avatari';
+      'Indikator tipkanja + avatari';
 
   @override
   String get lookAndFeelChannelTypingIndicatorAvatarsDescription =>
@@ -5231,7 +5269,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get lookAndFeelTypingIndicatorPreviewChannelName => 'općenito';
 
   @override
-  String get lookAndFeelKeyboardHintsTitle => 'Kratice na tipkovnici';
+  String get lookAndFeelKeyboardHintsTitle => 'Savjeti za tipkovnicu';
 
   @override
   String get lookAndFeelKeyboardHintsDescription =>
@@ -5312,18 +5350,18 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get lookAndFeelChannelListSectionDescription =>
-      'Kontrolirajte ponašanje indikatora nepročitanih poruka za isključene kanale na popisima kanala.';
+      'Kontrolirajte ponašanje indikatora nepročitanih poruka za utišane kanale na popisima kanala.';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsLabel =>
-      'Prikaži indikator nepročitanih poruka na isključenim kanalima';
+      'Prikaži indikator nepročitanih poruka na utišanim kanalima';
 
   @override
   String get lookAndFeelShowFadedUnreadOnMutedChannelsDescription =>
       'Kad je omogućeno, utišani kanali prikazuju blijedu indikaciju nepročitanih poruka s lijeve strane. Spominjanja se i dalje prikazuju bez obzira na ovu postavku.';
 
   @override
-  String get lookAndFeelActiveNowSectionTitle => 'Aktivni sada';
+  String get lookAndFeelActiveNowSectionTitle => 'Aktivno sada';
 
   @override
   String get lookAndFeelActiveNowSectionDescription =>
@@ -5331,11 +5369,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get lookAndFeelShowActiveNowLabel =>
-      'Prikaži aktivne korisnike na početnom zaslonu';
+      'Prikaži \"Aktivno sada\" na početnom zaslonu';
 
   @override
   String get lookAndFeelShowActiveNowDescription =>
-      'Prikaži aktivne sada na početnom zaslonu kako bi se istaknuli prijatelji aktivni u glasovnim kanalima. Vidjet ćete pregled, kontekst kanala, tko je već tamo i brz način za pridruživanje.';
+      'Prikažite \"Aktivno sada\" na početnom zaslonu kako biste vidjeli prijatelje koji su aktivni u glasovnom chatu. Vidjet ćete pretpregled, kontekst kanala, tko je već tamo i brz način za pridruživanje.';
 
   @override
   String get lookAndFeelFavoritesSectionTitle => 'Favoriti';
@@ -5362,14 +5400,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Zvijezdama označi kanale iz zaglavlja chata kako bi ih zadržao ovdje.';
 
   @override
-  String get favoritesWelcomeTitle => 'Dobrodošli u favorite';
+  String get favoritesWelcomeTitle => 'Dobro došli u favorite';
 
   @override
   String get favoritesWelcomeDescription =>
       'Vaš osobni prostor za brzi pristup omiljenim kanalima, izravnim porukama i grupama. Pritisnite zvjezdicu na bilo kojem kanalu da biste ga dodali ovdje.';
 
   @override
-  String get favoritesWelcomeTip => 'Nije za vas? Isključite bilo kada.';
+  String get favoritesWelcomeTip => 'Nije za vas? Isključite ih bilo kada.';
 
   @override
   String get favoritesDisableButton => 'Onemogući favorite';
@@ -5384,10 +5422,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get favoritesHiddenToast => 'Omiljene su skrivene';
 
   @override
-  String get favoritesMute => 'Utišaj favorite';
+  String get favoritesMute => 'Isključi obavijesti za favorite';
 
   @override
-  String get favoritesUnmute => 'Odblokiraj favorite';
+  String get favoritesUnmute => 'Uključi obavijesti za favorite';
 
   @override
   String get favoritesHeaderMenu => 'Meni favorita';
@@ -5399,10 +5437,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get favoritesCategoryNameLabel => 'Naziv kategorije';
 
   @override
-  String get favoritesHideMutedChannels => 'Sakrij isključene kanale';
+  String get favoritesHideMutedChannels => 'Sakrij utišane kanale';
 
   @override
-  String get favoritesShowMutedChannels => 'Prikaži isključene kanale';
+  String get favoritesShowMutedChannels => 'Prikaži utišane kanale';
 
   @override
   String get favoritesSetNickname => 'Postavi nadimak';
@@ -5436,7 +5474,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get favoritesAddToUrlOnlyGifFavorites =>
-      'Dodaj u URL-only GIF favorite';
+      'Dodaj u favorite GIF-ova pohranjenih putem URL-a';
 
   @override
   String get favoritesRemoveFromUrlOnlyGifFavorites =>
@@ -5455,7 +5493,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get savedMediaFormAltTextLabel => 'Alternativni tekst';
 
   @override
-  String get savedMediaFormAltTextHint => 'Opis medija';
+  String get savedMediaFormAltTextHint => 'Opišite medij';
 
   @override
   String get savedMediaFormTagsLabel => 'Oznake';
@@ -5467,7 +5505,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get savedMediaSaveError => 'Nije moguće ažurirati spremljene medije.';
 
   @override
-  String get savedMediaNameRequired => 'Ime je obavezno.';
+  String get savedMediaNameRequired => 'Naziv je obavezan.';
 
   @override
   String get savedMediaEdit => 'Uredi';
@@ -5595,7 +5633,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsLabel =>
-      'Sakrij isključene kanale po zadanim postavkama';
+      'Sakrij utišane kanale po zadanim postavkama';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDescription =>
@@ -5603,19 +5641,19 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableTitle =>
-      'Sakriti isključene kanale po zadanim postavkama?';
+      'Sakriti utišane kanale po zadanim postavkama?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsEnableDescription =>
-      'Nove zajednice kojima se pridružite automatski će imati skrivene isključene kanale. Želite li primijeniti ovu postavku i na sve postojeće zajednice?';
+      'U novim zajednicama kojima se pridružite utišani kanali bit će automatski skriveni. Želite li primijeniti ovu postavku i na sve postojeće zajednice?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableTitle =>
-      'Prestati skrivati isključene kanale po zadanim postavkama?';
+      'Prestati skrivati utišane kanale po zadanim postavkama?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsDisableDescription =>
-      'Nove zajednice kojima se pridružite više neće automatski skrivati isključene kanale. Želite li prikazati isključene kanale i u svim postojećim zajednicama?';
+      'U novim zajednicama kojima se pridružite utišani kanali više neće biti automatski skriveni. Želite li prikazati utišane kanale i u svim postojećim zajednicama?';
 
   @override
   String get messagesMediaDefaultHideMutedChannelsApplyAllAction =>
@@ -5630,7 +5668,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Samo nove zajednice';
 
   @override
-  String get messagesMediaDisplaySectionTitle => 'Medijski prikaz';
+  String get messagesMediaDisplaySectionTitle => 'Prikaz medija';
 
   @override
   String get messagesMediaDisplaySectionDescription =>
@@ -5646,7 +5684,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get messagesMediaLinkPreviewsSectionTitle => 'Pretpregledi veza';
+  String get messagesMediaLinkPreviewsSectionTitle => 'Pregledi poveznica';
 
   @override
   String get messagesMediaLinkPreviewsSectionDescription =>
@@ -5654,7 +5692,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get messagesMediaLinkPreviewsToggleLabel =>
-      'Prikaži ugrađene i pretpregledaj poveznice web-mjesta';
+      'Prikaži ugrađeni sadržaj i pretpreglede poveznica na web-stranice';
 
   @override
   String get messagesMediaReactionsSectionTitle => 'Reakcije';
@@ -5668,7 +5706,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Prikaži reakcije emojijima na porukama';
 
   @override
-  String get messagesMediaSpoilersSectionTitle => 'Sadržaj sa spojlerom';
+  String get messagesMediaSpoilersSectionTitle => 'Sadržaj spojlera';
 
   @override
   String get messagesMediaSpoilersSectionDescription =>
@@ -5697,7 +5735,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get messagesMediaSpoilersAlwaysDescription =>
-      'Uvijek prikaži sadržaj sa spojlerima';
+      'Uvijek prikaži sadržaj spojlera';
 
   @override
   String get messagesMediaSizeSectionTitle => 'Postavke veličine medija';
@@ -5756,7 +5794,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get messagesMediaAutocompleteDefaultEmojisLabel =>
-      'Prikaži zadane emotikone u automatskom dovršavanju izraza';
+      'Prikaži zadane emojije u automatskom dovršavanju izraza';
 
   @override
   String get messagesMediaAutocompleteCustomEmojisLabel =>
@@ -5790,22 +5828,22 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get accessibilityDimStrikethroughTextLabel =>
-      'Zatamni precrtani tekst';
+      'Priguši precrtani tekst';
 
   @override
   String get accessibilityDmMessagePreviewGroupTitle =>
-      'Pretpregledi poruka u izravnim porukama';
+      'Pretpregledi izravnih poruka';
 
   @override
   String get accessibilityDmMessagePreviewModeLabel =>
-      'Način pregleda DM poruka';
+      'Način pretpregleda izravnih poruka';
 
   @override
   String get accessibilityDmMessagePreviewAllName => 'Sve poruke';
 
   @override
   String get accessibilityDmMessagePreviewAllDescription =>
-      'Prikaži pretpreglede poruka za sve DM razgovore';
+      'Prikaži pretpreglede poruka za sve razgovore u izravnim porukama';
 
   @override
   String get accessibilityDmMessagePreviewUnreadOnlyName =>
@@ -5853,14 +5891,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get accessibilityTtsPlaySampleLabel => 'Reproduciraj uzorak';
 
   @override
-  String get accessibilityTtsSilenceSampleLabel => 'Uzorak tišine';
+  String get accessibilityTtsSilenceSampleLabel => 'Zaustavi uzorak';
 
   @override
   String get accessibilityPreviewButtonLabel => 'Gumb za pretpregled';
 
   @override
   String accessibilityPreviewLinksMessage(String linkPreviewExampleUrl) {
-    return 'Ovako izgledaju pretpregledi poveznica: $linkPreviewExampleUrl';
+    return 'Ovako izgledaju poveznice: $linkPreviewExampleUrl';
   }
 
   @override
@@ -5933,7 +5971,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get accessibilityStickerAnimateOnInteractionName =>
-      'Animacija pri interakciji';
+      'Animiraj pri interakciji';
 
   @override
   String get accessibilityStickerAnimateOnPressDescription =>
@@ -5977,6 +6015,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get accessibilityReducedMotionOverrideLabel => 'Smanji kretanje';
 
   @override
+  String get accessibilityStayInteractiveWhenUnfocusedLabel =>
+      'Stay fully interactive when unfocused';
+
+  @override
+  String get accessibilityStayInteractiveWhenUnfocusedDescription =>
+      'Keep hover effects and message action buttons working while the window is unfocused.';
+
+  @override
   String get accessibilityReducedMotionOverrideSyncedDescription =>
       'Onemogućite animacije i prijelaze. Trenutačno kontrolirano postavkama sustava.';
 
@@ -6004,7 +6050,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get accessibilityTtsSampleText =>
-      'Doktore, ja sam iz budućnosti. Došao sam ovdje u vremenskom stroju koji ste vi izumili. Sada mi treba vaša pomoć da se vratim u 1985. godinu.';
+      'Doktore, ja sam iz budućnosti. Došao sam ovamo vremenskim strojem koji ste vi izumili. Sada mi treba vaša pomoć da se vratim u 1985. godinu.';
 
   @override
   String get accessibilityTtsUnsupportedDescription =>
@@ -6041,7 +6087,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String ttsAuthorSaid(String authorName, String formatted) {
-    return '$authorName je rekao/rekla: $formatted';
+    return '$authorName kaže: $formatted';
   }
 
   @override
@@ -6050,7 +6096,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
     String authorName,
     String formatted,
   ) {
-    return 'Odgovor na poruku korisnika $replyAuthorName, $authorName je rekao: $formatted';
+    return 'Odgovarajući korisniku $replyAuthorName, $authorName kaže: $formatted';
   }
 
   @override
@@ -6082,17 +6128,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String systemPreviewPinnedMessage(String username) {
-    return '$username je prikvačio poruku na ovaj kanal.';
+    return '$username je prikvačio/la poruku na ovaj kanal.';
   }
 
   @override
   String systemPreviewAddedToGroup(String username, String userName) {
-    return '$username je dodao/dodala $userName u grupu.';
+    return '$username je dodao/la $userName u grupu.';
   }
 
   @override
   String systemPreviewAddedSomeoneToGroup(String username) {
-    return '$username je dodao/dodala nekoga u grupu.';
+    return '$username je dodao/la nekoga u grupu.';
   }
 
   @override
@@ -6102,12 +6148,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String systemPreviewRemovedFromGroup(String username, String userName) {
-    return '$username je uklonio/uklonila $userName iz grupe.';
+    return '$username je uklonio/la $userName iz grupe.';
   }
 
   @override
   String systemPreviewRemovedSomeoneFromGroup(String username) {
-    return '$username je uklonio/uklonila nekoga iz grupe.';
+    return '$username je uklonio/la nekoga iz grupe.';
   }
 
   @override
@@ -6117,17 +6163,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String systemPreviewChangedChannelName(String username) {
-    return '$username je promijenio naziv kanala.';
+    return '$username je promijenio/la naziv kanala.';
   }
 
   @override
   String systemPreviewChangedChannelIcon(String username) {
-    return '$username je promijenio ikonu kanala.';
+    return '$username je promijenio/la ikonu kanala.';
   }
 
   @override
   String systemPreviewStartedCall(String username) {
-    return '$username je započeo poziv.';
+    return '$username je započeo/la poziv.';
   }
 
   @override
@@ -6149,13 +6195,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get systemCallDurationFewSeconds => 'prije nekoliko sekundi';
+  String get systemCallDurationFewSeconds => 'nekoliko sekundi';
 
   @override
   String get systemCallDurationMinute => 'minutu';
 
   @override
-  String get systemCallDurationOneYear => '1 godina';
+  String get systemCallDurationOneYear => '1 godinu';
 
   @override
   String get systemCallDurationOneMonth => '1 mjesec';
@@ -6221,14 +6267,28 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get voiceConnectionConfirmSwitch => 'Prebaci na ovaj uređaj';
+  String voiceConnectionConfirmLimitDescription(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other:
+          'You\'re already using all $limit allowed connections for this voice channel. Switch to this device or cancel.',
+      one:
+          'You\'re already using the one allowed connection for this voice channel. Switch to this device or cancel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceConnectionConfirmSwitch => 'Prebaci se na ovaj uređaj';
 
   @override
   String get voiceConnectionConfirmJustJoin =>
-      'Pridruži se (zadrži ostale veze)';
+      'Samo se pridruži (zadrži ostale veze)';
 
   @override
-  String get voiceConnectionConfirmDoNothing => 'Ne želim se pridružiti';
+  String get voiceConnectionConfirmDoNothing =>
+      'Ne radi ništa, ne želim se pridružiti';
 
   @override
   String get voiceJoinFailedTitle => 'Nismo se mogli pridružiti pozivu';
@@ -6244,7 +6304,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voiceCallJoin => 'Pridruži se pozivu';
 
   @override
-  String get voiceChannelJoinConnect => 'Poveži se na glas';
+  String get voiceChannelJoinConnect => 'Povezivanje na glasovni kanal';
 
   @override
   String get voiceChannelNoConnectPermission =>
@@ -6252,19 +6312,19 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get voiceChannelE2eeEncrypted =>
-      'Mikrofon, kamera i sadržaj dijeljenja zaslona su šifrirani od kraja do kraja.';
+      'Mikrofon, kamera i sadržaj dijeljenja zaslona šifrirani su od kraja do kraja.';
 
   @override
   String get voiceCallE2eeEncrypted =>
-      'Mikrofon, kamera i sadržaj dijeljenja zaslona su šifrirani od kraja do kraja.';
+      'Mikrofon, kamera i sadržaj dijeljenja zaslona šifrirani su od kraja do kraja.';
 
   @override
   String get voiceChannelE2eeBroken =>
-      'End-to-end enkripcija nije dostupna jer se u ovom glasovnom kanalu nalazi sudionik koji nije podržan.';
+      'Šifriranje od kraja do kraja nije dostupno jer se u ovom glasovnom kanalu nalazi sudionik koji nije podržan.';
 
   @override
   String get voiceCallE2eeBroken =>
-      'End-to-end enkripcija nije dostupna jer je u pozivu sudionik koji nije podržan.';
+      'Šifriranje od kraja do kraja nije dostupno jer je u pozivu sudionik koji nije podržan.';
 
   @override
   String get voiceE2eeUpdateRequired =>
@@ -6281,7 +6341,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voiceParticipantTooltipMobileDevice => 'Mobilni uređaj';
 
   @override
-  String get voiceParticipantTooltipDesktopDevice => 'Stolni uređaj';
+  String get voiceParticipantTooltipDesktopDevice => 'Stolno računalo';
 
   @override
   String get voiceParticipantTooltipCommunityMuted => 'Zajednica je utišala';
@@ -6363,7 +6423,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voiceControlDisconnect => 'Prekini vezu';
 
   @override
-  String get voiceInChat => 'U glasovnom chatu';
+  String get voiceInChat => 'U glasovnom razgovoru';
 
   @override
   String get voiceConnectionFailed => 'Veza nije uspjela';
@@ -6519,7 +6579,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voiceConnectionAdvancedStats => 'Napredno';
 
   @override
-  String get voiceShowCallAvatars => 'Prikaži avatare poziva';
+  String get voiceShowCallAvatars => 'Prikaži avatare u pozivu';
 
   @override
   String get voiceShowConnectionId => 'Prikaži ID veze';
@@ -6596,10 +6656,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voiceParticipantMenuUnfocus => 'Ukloni fokus';
 
   @override
-  String get voiceParticipantMenuCommunityMute => 'Isključi zvuk u zajednici';
+  String get voiceParticipantMenuCommunityMute =>
+      'Isključi mikrofon u zajednici';
 
   @override
-  String get voiceParticipantMenuCommunityDeafen => 'Zajednica utišava';
+  String get voiceParticipantMenuCommunityDeafen => 'Isključi zvuk u zajednici';
 
   @override
   String get voiceParticipantMenuUserVolume => 'Glasnoća korisnika';
@@ -6614,7 +6675,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voiceControlChat => 'Čavrljanje';
 
   @override
-  String get voiceCallViewModeLabel => 'Prikaži';
+  String get voiceCallViewModeLabel => 'Prikaz';
 
   @override
   String get voiceCallViewModeGrid => 'Rešetka';
@@ -6663,7 +6724,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voicePanelShowOwnCameraLabel => 'Prikaži moju kameru';
 
   @override
-  String get voicePrioritizeSpeakersLabel => 'Prioritiziraj govornike';
+  String get voicePrioritizeSpeakersLabel => 'Daj prednost govornicima';
 
   @override
   String get voiceTextChatShow => 'Prikaži chat';
@@ -6703,7 +6764,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get voiceWatchStream => 'Gledaj prijenos';
 
   @override
-  String get voiceStopWatching => 'Prekini gledanje';
+  String get voiceStopWatching => 'Zaustavi gledanje';
 
   @override
   String get voiceStopWatchingCurrentStreamTooltip =>
@@ -6861,7 +6922,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get dmVoiceCallBarIssueFallback => 'Problem s pozivom';
 
   @override
-  String get dmVoiceFullscreenTitle => 'Glasovno';
+  String get dmVoiceFullscreenTitle => 'Glas';
 
   @override
   String get voiceCallBarGuildConnectedFallback => 'Glas povezan';
@@ -6876,7 +6937,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get notificationsFilterMentions => 'Spominjanja';
 
   @override
-  String get notificationsBookmarksTooltip => 'Spremljene poruke';
+  String get notificationsBookmarksTooltip => 'Oznake';
 
   @override
   String get notificationsMentionFilterTooltip => 'Filtriraj spominjanja';
@@ -6896,7 +6957,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Uključi sva spominjanja zajednice';
 
   @override
-  String get notificationsNoUnreadTitle => 'Nema neproučenih poruka';
+  String get notificationsNoUnreadTitle => 'Nema nepročitanih poruka';
 
   @override
   String get notificationsNoUnreadBody => 'Sve ste pročitali.';
@@ -7011,15 +7072,15 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get chatSendFailureUnclaimedDm =>
-      'Vaša poruka nije mogla biti isporučena. Morate potvrditi svoj račun da biste slali izravne poruke.';
+      'Vaša poruka nije mogla biti isporučena. Morate preuzeti svoj račun da biste slali izravne poruke.';
 
   @override
   String get chatSendFailureUnclaimedGeneral =>
-      'Vaša poruka nije mogla biti isporučena. Morate potvrditi svoj račun da biste slali poruke.';
+      'Vaša poruka nije mogla biti isporučena. Morate preuzeti svoj račun da biste slali poruke.';
 
   @override
   String get chatSendFailureContentBlocked =>
-      'Vaša poruka nije mogla biti isporučena jer ju je naš sustav sigurnosti označio. Ako mislite da je ovo pogreška, obratite se podršci.';
+      'Vaša poruka nije mogla biti isporučena jer ju je naš sigurnosni sustav označio. Ako mislite da je ovo pogreška, obratite se podršci.';
 
   @override
   String get chatSendFailureContentBlockedSelfHosted =>
@@ -7050,7 +7111,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get privacyDashboardActivitySharingSection => 'Dijeljenje aktivnosti';
 
   @override
-  String get privacyDashboardSensitiveContentSection => 'Osjetljiv sadržaj';
+  String get privacyDashboardSensitiveContentSection => 'Osjetljivi sadržaj';
 
   @override
   String get privacyDashboardDataExportSection => 'Izvoz podataka';
@@ -7114,7 +7175,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get privacyDashboardIncomingCallsTitle => 'Dolazni pozivi';
 
   @override
-  String get privacyDashboardAllowedCallers => 'Dozvoljeni pozivatelji';
+  String get privacyDashboardAllowedCallers => 'Dopušteni pozivatelji';
 
   @override
   String get privacyDashboardIncomingCallNobodyDesc =>
@@ -7136,7 +7197,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get privacyDashboardAdditionalGroups => 'Dodatne grupe';
 
   @override
-  String get privacyDashboardRingBehavior => 'Ponašanje prstena';
+  String get privacyDashboardRingBehavior => 'Ponašanje zvona';
 
   @override
   String get privacyDashboardSilentCalls => 'Tihi pozivi od svih';
@@ -7146,7 +7207,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Tko vas može dodati u grupne razgovore';
 
   @override
-  String get privacyDashboardAllowedInvites => 'Dozvoljena pozivanja';
+  String get privacyDashboardAllowedInvites => 'Dopuštena pozivanja';
 
   @override
   String get privacyDashboardGroupDmNobodyDesc =>
@@ -7166,11 +7227,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityTitle =>
-      'Glasovna aktivnost u odjeljku „Aktivno sada\"';
+      'Glasovna aktivnost u odjeljku „Aktivno sada”';
 
   @override
   String get privacyDashboardShareVoiceActivity =>
-      'Podijelite svoju glasovnu aktivnost s prijateljima';
+      'Dijelite svoju glasovnu aktivnost s prijateljima';
 
   @override
   String get privacyDashboardVoiceActivityEnableTitle =>
@@ -7186,7 +7247,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityDisableDesc =>
-      'Prestat ćeš dijeliti svoju glasovnu aktivnost sa svim svojim prijateljima, uključujući i buduće. Ovo šalje obavijest svima njima i može se ponovno promijeniti tek za 24 sata.';
+      'Prestat ćete dijeliti svoju glasovnu aktivnost sa svim svojim prijateljima, uključujući i buduće. Ovo šalje obavijest svima njima i može se ponovno promijeniti tek za 24 sata.';
 
   @override
   String get privacyDashboardVoiceActivityEnableConfirm =>
@@ -7198,7 +7259,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String privacyDashboardVoiceActivityCooldown(String time) {
-    return 'Dostupno ponovno za $time';
+    return 'Ponovno dostupno za $time';
   }
 
   @override
@@ -7207,7 +7268,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardVoiceActivityUpdateFailed =>
-      'Trenutno nije moguće ažurirati dijeljenje glasovne aktivnosti';
+      'Trenutačno nije moguće ažurirati dijeljenje glasovne aktivnosti';
 
   @override
   String get privacyDashboardDataExportDesc =>
@@ -7218,7 +7279,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataDeletionDesc =>
-      'Trajno uklonite poruke koje ste poslali u izravnim porukama, grupnim izravnim porukama i zajednicama. Rad se odvija u pozadini, a izravnu poruku primit ćete kada završi.';
+      'Trajno uklonite poruke koje ste poslali u izravnim porukama, grupnim izravnim porukama i zajednicama. Postupak se odvija u pozadini, a kada završi primit ćete izravnu poruku.';
 
   @override
   String get privacyDashboardDeleteMyMessages => 'Izbriši moje poruke';
@@ -7233,7 +7294,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDmConfirmAllowBotsTitle =>
-      'Dopustiti botovima slanje izravnih poruka?';
+      'Dopustiti botovima da vam šalju izravne poruke?';
 
   @override
   String get privacyDashboardDmConfirmBlockBotsTitle =>
@@ -7241,7 +7302,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDmConfirmAllowMembersDesc =>
-      'Želite li dopustiti izravne poruke od članova postojećih zajednica?';
+      'Želite li dopustiti i izravne poruke od članova postojećih zajednica?';
 
   @override
   String get privacyDashboardDmConfirmBlockMembersDesc =>
@@ -7249,7 +7310,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDmConfirmAllowBotsDesc =>
-      'Želite li dopustiti botovima iz postojećih zajednica da vam šalju izravne poruke?';
+      'Želite li dopustiti i botovima iz postojećih zajednica da vam šalju izravne poruke?';
 
   @override
   String get privacyDashboardDmConfirmBlockBotsDesc =>
@@ -7293,7 +7354,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestExportEverythingDesc =>
-      'Izvezite svaku poruku koju ste ikada poslali, plus sve postavke računa, članstva i metapodatke.';
+      'Izvezite svaku poruku koju ste ikada poslali te sve postavke računa, članstva i metapodatke.';
 
   @override
   String get privacyDashboardDataRequestExportCustom => 'Prilagođeni odabir';
@@ -7326,7 +7387,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Odaberite vrste razgovora koje želite uključiti.';
 
   @override
-  String get privacyDashboardDataRequestKindDms => 'Otvoreni izravni razgovori';
+  String get privacyDashboardDataRequestKindDms => 'Otvorene izravne poruke';
 
   @override
   String get privacyDashboardDataRequestKindDmsClosed =>
@@ -7346,7 +7407,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestGuildFilterExclude =>
-      'Uključi sve osim odabranog';
+      'Uključi sve osim odabranih';
 
   @override
   String get privacyDashboardDataRequestGuildFilterInclude => 'Samo odabrane';
@@ -7362,7 +7423,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get privacyDashboardDataRequestDateMode => 'Vremenski raspon';
 
   @override
-  String get privacyDashboardDataRequestAllTime => 'Sve vrijeme';
+  String get privacyDashboardDataRequestAllTime => 'Cijelo razdoblje';
 
   @override
   String get privacyDashboardDataRequestCustomRange => 'Prilagođeni raspon';
@@ -7375,7 +7436,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestDateHelper =>
-      'Ostavite bilo koje polje prazno kako biste ostavili taj kraj vremenskog okvira neograničenim.';
+      'Ostavite bilo koje polje prazno da taj kraj vremenskog okvira ostane neograničen.';
 
   @override
   String get privacyDashboardDataRequestNeedInclusion =>
@@ -7403,7 +7464,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get privacyDashboardDataRequestDeleteDanger =>
-      'Nema oporavka nakon što ovo započne. Poslat ćemo vam izravnu poruku kada završi.';
+      'Nakon što ovo započne, povratka nema. Poslat ćemo vam izravnu poruku kada završi.';
 
   @override
   String get privacyDashboardDataRequestRequestExport => 'Zatraži izvoz';
@@ -7412,7 +7473,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get privacyDashboardDataRequestDeleteMessages => 'Izbriši poruke';
 
   @override
-  String get privacyDashboardDataRequestSummaryScope => 'Opseg pretraživanja';
+  String get privacyDashboardDataRequestSummaryScope => 'Opseg';
 
   @override
   String get privacyDashboardDataRequestSummaryConversations => 'Razgovori';
@@ -7725,7 +7786,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get forwardSendSlowmodeBlocked =>
-      'Čeka se istek sporog načina rada u jednom ili više odabranih kanala.';
+      'Čeka se istek usporenog načina rada u jednom ili više odabranih kanala.';
 
   @override
   String get slowmodeRateLimitedTitle => 'Usporeni način rada aktivan';
@@ -7817,7 +7878,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get chatMessageSpeak => 'Pročitaj poruku';
 
   @override
-  String get chatMessageStopSpeaking => 'Prestani govoriti';
+  String get chatMessageStopSpeaking => 'Zaustavi čitanje';
 
   @override
   String get chatMessagePin => 'Prikvači poruku';
@@ -7838,7 +7899,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get chatMessageMarkAsUnread => 'Označi kao nepročitano';
 
   @override
-  String get chatMessageCopyMessageLink => 'Kopiraj poveznicu na poruku';
+  String get chatMessageCopyMessageLink => 'Kopiraj poveznicu poruke';
 
   @override
   String get chatMessageOpenLink => 'Otvori poveznicu';
@@ -7856,7 +7917,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get chatMessageRemoveAllReactions => 'Ukloni sve reakcije';
 
   @override
-  String get chatMessageDebug => 'Debug poruka';
+  String get chatMessageDebug => 'Otklanjanje pogrešaka poruke';
 
   @override
   String get messageAlertNote => 'Bilješka';
@@ -7887,7 +7948,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get chatReactionsSheetTitle => 'Reakcije';
 
   @override
-  String get chatReactionsSheetEmpty => 'Nitko još nije reagirao na ovo.';
+  String get chatReactionsSheetEmpty =>
+      'Nitko još nije reagirao ovim emojijem.';
 
   @override
   String get chatReactionAddFailed => 'Neuspješno dodavanje reakcije';
@@ -8030,10 +8092,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Preuzmite svoj račun i potvrdite e-poštu kako biste mogli slati prijave.';
 
   @override
-  String get chatMessageSuppressEmbeds => 'Sakrij pretpreglede';
+  String get chatMessageSuppressEmbeds => 'Sakrij ugrađeni sadržaj';
 
   @override
-  String get chatMessageUnsuppressEmbeds => 'Prikaži poveznice';
+  String get chatMessageUnsuppressEmbeds => 'Prikaži pretpreglede';
 
   @override
   String get chatMessageDelete => 'Izbriši poruku';
@@ -8053,7 +8115,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Jeste li sigurni da želite izbrisati ovaj privitak?';
 
   @override
-  String get chatMessageEditAttachmentAltText => 'Uredi alternativni tekst';
+  String get chatMessageEditAttachmentAltText => 'Uredi zamjenski tekst';
 
   @override
   String get chatMessageMore => 'Više';
@@ -8066,7 +8128,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get chatReplyOriginalFailedToLoad =>
-      'Učitavanje originalne poruke nije uspjelo';
+      'Učitavanje izvorne poruke nije uspjelo';
 
   @override
   String get chatReplyAttachedMedia => 'Poruka sadrži priložene medije';
@@ -8102,7 +8164,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Odgovor je skriven jer je izvorni autor označen kao spamer.';
 
   @override
-  String get devMarkAsSpamLocally => 'Označi kao neželjeno lokalno';
+  String get devMarkAsSpamLocally => 'Lokalno označi kao neželjeno';
 
   @override
   String get devIgnoreSpamFlag => 'Zanemari oznaku neželjene pošte';
@@ -8125,12 +8187,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String chatReplyMentionPrefersMentionBody(String authorNickname) {
-    return '$authorNickname želi da ga se spominje u odgovorima. Želite li svejedno poslati bez spominjanja?';
+    return '$authorNickname želi @spominjanje u odgovorima. Želite li svejedno poslati bez spominjanja?';
   }
 
   @override
   String chatReplyMentionPrefersNoMentionBody(String authorNickname) {
-    return '$authorNickname preferira odgovore bez spominjanja. Želite li svejedno poslati sa spominjanjem?';
+    return '$authorNickname ne želi @spominjanje u odgovorima. Želite li svejedno poslati sa spominjanjem?';
   }
 
   @override
@@ -8143,6 +8205,34 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   @override
   String get chatReplyMentionEnableTooltip =>
       'Kliknite za omogućavanje obavijesti korisniku kojem odgovarate.';
+
+  @override
+  String chatReplyMentionWantsMentionTooltip(String authorNickname) {
+    return '$authorNickname wants to be @mentioned on replies.';
+  }
+
+  @override
+  String chatReplyMentionWantsNoMentionTooltip(String authorNickname) {
+    return '$authorNickname doesn\'t want to be @mentioned on replies.';
+  }
+
+  @override
+  String chatReplyMentionLikesMentionTooltip(String authorNickname) {
+    return '$authorNickname prefers to be @mentioned on replies but is fine if you turn it off.';
+  }
+
+  @override
+  String chatReplyMentionLikesNoMentionTooltip(String authorNickname) {
+    return '$authorNickname prefers replies without an @mention but is fine if you turn it on.';
+  }
+
+  @override
+  String get chatReplyMentionConfirmTurnOffTooltip =>
+      'You\'ll be asked to confirm before turning it off.';
+
+  @override
+  String get chatReplyMentionConfirmTurnOnTooltip =>
+      'You\'ll be asked to confirm before turning it on.';
 
   @override
   String get chatReplyMentionAccessibilityLabel =>
@@ -8190,7 +8280,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Ovaj kanal još nije spreman. Pokušajte ponovno za trenutak.';
 
   @override
-  String get chatMessageEdited => '(uredio)';
+  String get chatMessageEdited => '(uređeno)';
 
   @override
   String get chatMessageSilent => 'Ovo je bila @silent poruka.';
@@ -8224,7 +8314,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get mediaViewerForward => 'Proslijedi';
 
   @override
-  String get mediaViewerZoomIn => 'Povećaj';
+  String get mediaViewerZoomIn => 'Povećaj prikaz';
 
   @override
   String get mediaViewerZoomOut => 'Smanji prikaz';
@@ -8341,7 +8431,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get composerCommandSpoilerDescription =>
-      'Pošalji poruku sa spojlerom (omotava u spojler oznake).';
+      'Pošalji poruku sa spojlerom (omata je u oznake za spojler).';
 
   @override
   String get composerCommandTtsDescription =>
@@ -8373,7 +8463,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get composerCommandGifDescription => 'Pretražite i pošaljite GIF.';
 
   @override
-  String get composerCommandMemberOption => 'Član kojeg treba ciljati.';
+  String get composerCommandMemberOption => 'Član na kojeg se radnja odnosi.';
 
   @override
   String get composerCommandReasonOption => 'Razlog (neobavezno).';
@@ -8390,10 +8480,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get composerCommandDeleteMessagesOption =>
-      'Koliko nedavnih poruka člana želite izbrisati.';
+      'Koji dio nedavne povijesti poruka člana izbrisati.';
 
   @override
-  String get composerCommandDeleteMessagesNone => 'Nemoj izbrisati nijednu';
+  String get composerCommandDeleteMessagesNone => 'Ne briši ništa';
 
   @override
   String composerCommandDeleteMessagesDays(int count) {
@@ -8485,7 +8575,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get addGuildCreateClaimDescription =>
-      'Morate potvrditi svoj račun prije nego što možete stvoriti zajednicu.';
+      'Morate preuzeti svoj račun prije nego što možete stvoriti zajednicu.';
 
   @override
   String get addGuildCreateVerifyTitle => 'Potvrdite svoju e-poštu';
@@ -8579,7 +8669,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get chatMessageUnpinConfirmDescription =>
-      'Vratiti ovu pribadaču u prošlost?';
+      'Vratiti ovu prikvačenu poruku u prošlost?';
 
   @override
   String systemPinMessage(
@@ -8662,7 +8752,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelSettingsTabOverview => 'Pregled';
 
   @override
-  String get channelSettingsTabPermissions => 'Dozvole';
+  String get channelSettingsTabPermissions => 'Dopuštenja';
 
   @override
   String get channelSettingsTabInvites => 'Pozivnice';
@@ -8714,7 +8804,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get categoryMuteCategory => 'Isključi obavijesti za kategoriju';
 
   @override
-  String get categoryUnmuteCategory => 'Uključi zvuk kategorije';
+  String get categoryUnmuteCategory => 'Uključi obavijesti za kategoriju';
 
   @override
   String get categoryCopyCategoryId => 'Kopiraj ID kategorije';
@@ -8732,7 +8822,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelSettingsUrlPlaceholder => 'https://primjer.com';
 
   @override
-  String get channelSettingsTopic => 'Tema';
+  String get channelSettingsTopic => 'Tema kanala';
 
   @override
   String get channelSettingsTopicPlaceholder => 'Dodajte temu ovom kanalu';
@@ -8748,7 +8838,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Skratite temu i pokušajte ponovno.';
 
   @override
-  String get channelSettingsSlowmode => 'Usporeni način';
+  String get channelSettingsSlowmode => 'Usporeni način rada';
 
   @override
   String channelSettingsSlowmodeDescription(
@@ -8817,7 +8907,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get channelSettingsConnectionLimit => 'Ograničenje veze';
+  String get channelSettingsConnectionLimit => 'Ograničenje broja veza';
 
   @override
   String get channelSettingsConnectionLimitDescription =>
@@ -8835,7 +8925,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get channelSettingsVoiceRegion => 'Regija glasa';
+  String get channelSettingsVoiceRegion => 'Glasovna regija';
 
   @override
   String get channelSettingsVoiceRegionDescription =>
@@ -8850,7 +8940,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelSettingsVoiceRegionsLoadFailedDescription =>
-      'Pokušajte ponovo za trenutak.';
+      'Pokušajte ponovno za trenutak.';
 
   @override
   String channelSettingsMatureContentSectionDescription(String scopeLevel) {
@@ -8916,7 +9006,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelSettingsEveryoneRole => '@everyone';
 
   @override
-  String get channelSettingsPermissionsAccessOverrides => 'Izmjene pristupa';
+  String get channelSettingsPermissionsAccessOverrides =>
+      'Nadjačavanja pristupa';
 
   @override
   String channelSettingsPermissionsEditAccessFor(String name) {
@@ -8933,7 +9024,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelSettingsPermissionsConfigureRoleOverrides =>
-      'Konfigurirajte izmjene za ovu ulogu';
+      'Konfigurirajte iznimke za ovu ulogu';
 
   @override
   String get channelSettingsPermissionsConfigureMemberOverrides =>
@@ -8973,7 +9064,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Kanal sinkroniziran s nadređenom kategorijom';
 
   @override
-  String get channelSettingsPermissionsAddOverride => 'Dodaj iznimku';
+  String get channelSettingsPermissionsAddOverride => 'Dodaj nadjačavanje';
 
   @override
   String get channelSettingsPermissionsSearchRolesOrMembers =>
@@ -8987,7 +9078,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Izbrisati ovu pozivnicu? Ne može se poništiti.';
 
   @override
-  String get channelSettingsCopyInviteCode => 'Kopiraj pozivni kôd';
+  String get channelSettingsCopyInviteCode => 'Kopiraj kod pozivnice';
 
   @override
   String get channelSettingsCopyInviteUrl => 'Kopiraj URL pozivnice';
@@ -8997,24 +9088,24 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhookCreateFailed =>
-      'Stvaranje web-kuke nije uspjelo';
+      'Stvaranje webhooka nije uspjelo';
 
   @override
   String get channelSettingsCreateWebhook => 'Stvori webhook';
 
   @override
   String get channelSettingsInvitesDescription =>
-      'Upravljajte poveznicama za pozivanje za ovaj kanal.';
+      'Upravljajte poveznicama za pozivnice na ovom kanalu.';
 
   @override
   String get channelSettingsInvitesCreate => 'Stvori pozivnicu';
 
   @override
-  String get channelSettingsInvitesEmpty => 'Nema pozivnih poveznica';
+  String get channelSettingsInvitesEmpty => 'Nema poveznica za pozivnice';
 
   @override
   String get channelSettingsInvitesEmptyDescription =>
-      'Ovaj kanal još nema poveznice za pozivnice. Stvorite jednu kako biste pozvali ljude na ovaj kanal.';
+      'Ovaj kanal još nema poveznica za pozivnice. Stvorite jednu kako biste pozvali ljude u ovaj kanal.';
 
   @override
   String get channelSettingsInvitesLoadFailedDescription =>
@@ -9022,18 +9113,18 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksDescription =>
-      'Upravljajte dolaznim webhookovima koji mogu objavljivati poruke na ovom kanalu.';
+      'Upravljajte dolaznim webhookovima koji mogu objavljivati poruke u ovom kanalu.';
 
   @override
-  String get channelSettingsWebhooksEmpty => 'Nema web-dojavnika';
+  String get channelSettingsWebhooksEmpty => 'Nema webhookova';
 
   @override
   String get channelSettingsWebhooksEmptyDescription =>
-      'Nema konfiguriranih web-dojavnika za ovaj kanal. Stvorite web-dojavnik kako biste vanjskim aplikacijama omogućili objavljivanje poruka.';
+      'Nema konfiguriranih webhookova za ovaj kanal. Stvorite webhook kako biste vanjskim aplikacijama omogućili objavljivanje poruka.';
 
   @override
   String get channelSettingsWebhooksUnsupported =>
-      'Ovaj kanal ne podržava web-dojavnike.';
+      'Ovaj kanal ne podržava webhookove.';
 
   @override
   String channelSettingsWebhooksPermissionRequired(String permission) {
@@ -9042,11 +9133,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhooksLoadFailedTitle =>
-      'Učitavanje web-dojavnika nije uspjelo';
+      'Učitavanje webhookova nije uspjelo';
 
   @override
   String get channelSettingsWebhooksLoadFailedDescription =>
-      'Došlo je do pogreške prilikom učitavanja web-dojavnika za ovaj kanal. Pokušajte ponovno.';
+      'Došlo je do pogreške prilikom učitavanja webhookova za ovaj kanal. Pokušajte ponovno.';
 
   @override
   String channelSettingsWebhooksCreatedBy(String creator, String date) {
@@ -9054,7 +9145,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get channelSettingsWebhooksAvatar => 'Profilna slika';
+  String get channelSettingsWebhooksAvatar => 'Avatar';
 
   @override
   String get channelSettingsWebhooksUploadImage => 'Učitaj sliku';
@@ -9066,23 +9157,23 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelSettingsWebhooksName => 'Naziv';
 
   @override
-  String get channelSettingsWebhooksNamePlaceholder => 'Naziv web-kuke';
+  String get channelSettingsWebhooksNamePlaceholder => 'Naziv webhooka';
 
   @override
   String get channelSettingsWebhooksChannel => 'Kanal';
 
   @override
-  String get channelSettingsWebhooksUrl => 'URL web-dojavnika';
+  String get channelSettingsWebhooksUrl => 'URL webhooka';
 
   @override
-  String get channelSettingsWebhooksCopyUrl => 'Kopiraj URL web-dojavnika';
+  String get channelSettingsWebhooksCopyUrl => 'Kopiraj URL webhooka';
 
   @override
   String get channelSettingsWebhooksDelete => 'Izbriši webhook';
 
   @override
   String get channelSettingsWebhooksDeleteFailed =>
-      'Brisanje web-dojavnika nije uspjelo';
+      'Nije moguće izbrisati ovaj webhook';
 
   @override
   String get channelSettingsWebhooksDeleteConfirm =>
@@ -9090,7 +9181,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelSettingsWebhookTryAgainInAMoment =>
-      'Pokušajte ponovo za trenutak.';
+      'Pokušajte ponovno za trenutak.';
 
   @override
   String get channelMenuOpenChat => 'Otvori čavrljanje';
@@ -9244,7 +9335,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelHeaderMemberList => 'Popis članova';
 
   @override
-  String get channelHeaderInbox => 'Ulazna pošta';
+  String get channelHeaderInbox => 'Pristigla pošta';
 
   @override
   String get channelHeaderNotificationSettingsMuted =>
@@ -9263,7 +9354,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelDetailsSearchFilterFrom => 'Od';
 
   @override
-  String get channelDetailsSearchFilterHas => 'Ima';
+  String get channelDetailsSearchFilterHas => 'Sadrži';
 
   @override
   String get channelDetailsSearchFilterIn => 'U';
@@ -9352,13 +9443,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Proslijeđene poruke';
 
   @override
-  String get channelDetailsSearchFilterSort => 'Sortiraj';
+  String get channelDetailsSearchFilterSort => 'Sortiranje';
 
   @override
   String get channelHeaderSearchFiltersTitle => 'Filtri pretraživanja';
 
   @override
-  String get channelHeaderSearchRecentTitle => 'Nedavne pretrage';
+  String get channelHeaderSearchRecentTitle => 'Nedavna pretraživanja';
 
   @override
   String get channelHeaderSearchUsersTitle => 'Korisnici';
@@ -9446,6 +9537,63 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
+  String get channelSearchOpenFailedTitle => 'Couldn\'t open search result';
+
+  @override
+  String get channelSearchOpenFailedBody =>
+      'That message is gone, or you lost access to the conversation.';
+
+  @override
+  String get channelSearchErrorTitle => 'Error';
+
+  @override
+  String get channelSearchErrorFallback => 'An error occurred while searching.';
+
+  @override
+  String get channelSearchLoadMoreFailed => 'Couldn\'t load more results.';
+
+  @override
+  String get channelSearchTryAgain => 'Try again';
+
+  @override
+  String get channelSearchNothingToSearchTitle => 'Nothing to search for';
+
+  @override
+  String channelSearchNothingToSearchBody(String query) {
+    return 'No part of $query could be applied. Fix the underlined value or add something to search for.';
+  }
+
+  @override
+  String channelSearchPageLimitNotice(int maxPages) {
+    final intl.NumberFormat maxPagesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String maxPagesString = maxPagesNumberFormat.format(maxPages);
+
+    return 'Only the first $maxPagesString pages of results can be shown. Try a more specific search.';
+  }
+
+  @override
+  String uiPaginationGoToPage(int page) {
+    return 'Go to page $page';
+  }
+
+  @override
+  String get uiPaginationJumpToPage => 'Jump to page';
+
+  @override
+  String get uiPaginationPageInputLabel => 'Go to page';
+
+  @override
+  String channelSearchScopeStatus(String label) {
+    return 'Search scope: $label';
+  }
+
+  @override
+  String channelSearchSortStatus(String label) {
+    return 'Sort mode: $label';
+  }
+
+  @override
   String get channelHeaderSearchFilterDescFrom => 'korisnik';
 
   @override
@@ -9495,6 +9643,63 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelHeaderSearchFilterDescOrder => 'uzlazno ili silazno';
 
   @override
+  String get channelHeaderSearchFilterDescExcludeUser => 'exclude a user';
+
+  @override
+  String channelHeaderSearchFilterDescExcludeHas(String values) {
+    return 'exclude $values';
+  }
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeIn => 'exclude a channel';
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeLink =>
+      'exclude a hostname, e.g. example.com';
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeFileName =>
+      'exclude part of an attachment filename';
+
+  @override
+  String get channelHeaderSearchFilterDescExcludeFileType =>
+      'exclude a file extension, e.g. png';
+
+  @override
+  String channelHeaderSearchScopeButtonLabel(String label) {
+    return 'Search scope: $label';
+  }
+
+  @override
+  String get channelHeaderSearchSuggestionsLabel => 'Search suggestions';
+
+  @override
+  String get channelHeaderSearchShortcutsHint =>
+      'Arrow keys review suggestions. Enter selects, Escape clears, Tab moves on.';
+
+  @override
+  String channelHeaderSearchSuggestionsAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count suggestions available',
+      one: '1 suggestion available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String channelHeaderSearchSuggestionPosition(int position, int total) {
+    return 'Suggestion $position of $total';
+  }
+
+  @override
+  String get channelHeaderSearchUnnamedChannel => 'Unnamed';
+
+  @override
+  String get channelSearchDateNow => 'Now';
+
+  @override
   String channelDetailsSearchResultCount(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -9516,7 +9721,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelDetailsSearchFilterByContent => 'Filtriraj po sadržaju';
 
   @override
-  String get channelDetailsSearchSortBy => 'Poredaj rezultate po';
+  String get channelDetailsSearchSortBy => 'Sortiraj rezultate po';
 
   @override
   String get channelDetailsSearchIn => 'Pretraži u';
@@ -9543,7 +9748,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Isprobajte drugačije pojmove za pretraživanje ili filtre.';
 
   @override
-  String get channelDetailsMembersOnline => 'Online';
+  String get channelDetailsMembersOnline => 'Na mreži';
 
   @override
   String get channelDetailsMembersOffline => 'Izvan mreže';
@@ -9583,10 +9788,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelDetailsJumpToMessage => 'Skoči na poruku';
 
   @override
-  String get channelDetailsUnpinMessage => 'Odstrani iz pribadače';
+  String get channelDetailsUnpinMessage => 'Otkvači poruku';
 
   @override
-  String get channelDetailsCopyMessageLink => 'Kopiraj poveznicu na poruku';
+  String get channelDetailsCopyMessageLink => 'Kopiraj poveznicu poruke';
 
   @override
   String get channelDetailsCopyMessageId => 'Kopiraj ID poruke';
@@ -9598,36 +9803,36 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelDetailsSearchScopeCurrentCommunity => 'Trenutna zajednica';
 
   @override
-  String get channelDetailsSearchScopeCurrentDm => 'Trenutni DM';
+  String get channelDetailsSearchScopeCurrentDm => 'Trenutačna izravna poruka';
 
   @override
   String get channelDetailsSearchScopeAllCommunities => 'Sve zajednice';
 
   @override
   String get channelDetailsSearchScopeAllDmsOnlyGuild =>
-      'Samo svi izravni razgovori';
+      'Samo sve izravne poruke';
 
   @override
-  String get channelDetailsSearchScopeAllDms => 'Svi izravni razgovori';
+  String get channelDetailsSearchScopeAllDms => 'Sve izravne poruke';
 
   @override
   String get channelDetailsSearchScopeOpenDmsOnlyGuild =>
-      'Samo izravni razgovori';
+      'Samo otvorene izravne poruke';
 
   @override
-  String get channelDetailsSearchScopeOpenDms => 'Otvoreni izravni razgovori';
+  String get channelDetailsSearchScopeOpenDms => 'Otvorene izravne poruke';
 
   @override
   String get channelDetailsSearchScopeAllDmsAndCommunities =>
-      'Svi DM-ovi + zajednice';
+      'Sve izravne poruke + zajednice';
 
   @override
   String get channelDetailsSearchScopeOpenDmsAndCommunities =>
-      'Otvoreni izravni i zajednice';
+      'Otvorene izravne poruke + zajednice';
 
   @override
   String get channelDetailsSearchScopeCurrentCommunityDescription =>
-      'Pretraži samo u ovoj zajednici';
+      'Pretraživanje samo u trenutačnoj zajednici';
 
   @override
   String get channelDetailsSearchScopeCurrentDmDescription =>
@@ -9662,10 +9867,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'U svim izravnim porukama koje trenutno imate otvorene + svim zajednicama u kojima ste trenutno član';
 
   @override
-  String get channelDetailsSearchSortNewest => 'Najnovije prvo';
+  String get channelDetailsSearchSortNewest => 'Prvo najnovije';
 
   @override
-  String get channelDetailsSearchSortOldest => 'Najstarije prvo';
+  String get channelDetailsSearchSortOldest => 'Prvo najstarije';
 
   @override
   String get channelDetailsSearchSortRelevance => 'Najrelevantnije';
@@ -9689,7 +9894,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get channelDetailsSearchContentVideo => 'Prijenos videozapisa';
 
   @override
-  String get channelDetailsSearchContentAudio => 'Audiozapis';
+  String get channelDetailsSearchContentAudio => 'Prijenos zvuka';
 
   @override
   String get channelDetailsSearchContentFile => 'Prijenos datoteke';
@@ -9699,7 +9904,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchContentEmbed =>
-      'Pretpregled veze ili ugrađeni sadržaj';
+      'Pregled poveznice ili ugrađeni sadržaj';
 
   @override
   String get channelDetailsSearchContentSticker => 'Naljepnica';
@@ -9718,15 +9923,15 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get channelDetailsSearchContentFileDescription =>
-      'Bilo koji učitani privitak';
+      'Bilo koji preneseni privitak';
 
   @override
   String get channelDetailsSearchContentLinkDescription =>
-      'Upišite URL u tekst poruke';
+      'Upisani URL u tekstu poruke';
 
   @override
   String get channelDetailsSearchContentEmbedDescription =>
-      'Riješeni pregledi i obogaćeni ugrađeni sadržaji, ne prijenosi';
+      'Dohvaćeni pretpregledi i obogaćeni ugrađeni sadržaj, ne prijenosi';
 
   @override
   String get channelDetailsSearchContentStickerDescription =>
@@ -9810,7 +10015,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get groupDmUnsupportedIconFormat => 'Nepodržan format ikone';
 
   @override
-  String get groupDmUnsupportedIconFormatBody => 'Nepodržani tip datoteke.';
+  String get groupDmUnsupportedIconFormatBody => 'Nepodržana vrsta datoteke.';
 
   @override
   String get groupDmInvalidImage => 'Nevažeća slika';
@@ -9836,7 +10041,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get groupDmAddFriendFailed =>
-      'Nije bilo moguće dodati ovog prijatelja u grupu. Pokušajte ponovno.';
+      'Nije moguće dodati ovog prijatelja u grupu. Pokušajte ponovno.';
 
   @override
   String get groupDmGroupFull =>
@@ -9844,11 +10049,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get groupDmRateLimited =>
-      'Prebrzo idete. Pričekajte trenutak pa pokušajte ponovno.';
+      'Usporite malo. Pričekajte trenutak pa pokušajte ponovno.';
 
   @override
   String get groupDmCreateInviteFailedBody =>
-      'Nije bilo moguće generirati poveznicu za pozivnicu. Pokušajte ponovno.';
+      'Nije moguće generirati poveznicu za pozivnicu. Pokušajte ponovno.';
 
   @override
   String get guildNavbarCreateInviteFailed =>
@@ -9863,7 +10068,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Ova zajednica je dosegla svoje ograničenje pozivnica.';
 
   @override
-  String get groupDmCopyInviteFailed => 'Kopiranje pozivnice nije uspjelo';
+  String get groupDmCopyInviteFailed =>
+      'Kopiranje poveznice za pozivnicu nije uspjelo';
 
   @override
   String get groupDmInvitesOwnerOnly =>
@@ -9877,7 +10083,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get groupDmInvitesLoadFailed =>
-      'Pozivnice nije moguće učitati. Pokušajte ponovno.';
+      'Učitavanje pozivnica nije uspjelo. Pokušajte ponovno.';
 
   @override
   String get groupDmInvitesRevokeConfirm =>
@@ -9920,7 +10126,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String channelComposerHint(String channelName) {
-    return 'Poruka #$channelName';
+    return 'Poruka u #$channelName';
   }
 
   @override
@@ -9930,7 +10136,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String groupDmNamedComposerHint(String groupName) {
-    return 'Poruka $groupName';
+    return 'Poruka za $groupName';
   }
 
   @override
@@ -10034,7 +10240,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Ovo će trajno izbrisati svaku poruku i privitak u vašim osobnim bilješkama. Ovo se ne može poništiti.';
 
   @override
-  String get purgePersonalNotesConfirmButton => 'Očisti';
+  String get purgePersonalNotesConfirmButton => 'Izbriši';
 
   @override
   String purgePersonalNotesSuccess(int count) {
@@ -10090,7 +10296,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userSettingsNavSecurityLogin => 'Sigurnost i prijava';
 
   @override
-  String get userSettingsNavFluxerPlutonium => 'echowire Reverb';
+  String get userSettingsNavFluxerPlutonium => 'Fluxer Plutonium';
 
   @override
   String get userSettingsNavGiftsAndCodes => 'Pokloni';
@@ -10100,14 +10306,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get giftSettingsClaimAccountDescription =>
-      'Preuzmite svoj račun za iskorištavanje ili upravljanje Reverb kodovima za poklone.';
+      'Preuzmite svoj račun za iskorištavanje ili upravljanje Plutonium kodovima za poklone.';
 
   @override
-  String get giftSettingsRedeemTitle => 'Iskoristi dar';
+  String get giftSettingsRedeemTitle => 'Iskoristi poklon';
 
   @override
   String get giftSettingsRedeemDescription =>
-      'Unesite poklon-kod za iskorištavanje Reverba za svoj račun.';
+      'Unesite poklon-kod za iskorištavanje Plutoniuma za svoj račun.';
 
   @override
   String get giftSettingsRedeemPlaceholder => 'Unesite kod poklona…';
@@ -10117,31 +10323,31 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get giftSettingsRedeemSuccess =>
-      'Poklon uspješno iskorišten. Uživajte u Reverbu.';
+      'Poklon uspješno iskorišten. Uživajte u Plutoniumu.';
 
   @override
-  String get giftSettingsPurchasedTitle => 'Kupljeni darovi';
+  String get giftSettingsPurchasedTitle => 'Kupljeni pokloni';
 
   @override
   String get giftSettingsPurchasedDescription =>
-      'Upravljajte svojim kupljenim Reverb kodovima za poklone. Podijelite URL poklona s nekim posebnim ili ga iskoristite za sebe!';
+      'Upravljajte svojim kupljenim Plutonium kodovima za poklone. Podijelite URL poklona s nekim posebnim ili ga iskoristite za sebe!';
 
   @override
   String get giftSettingsEmptyTitle => 'Još nema poklona';
 
   @override
   String get giftSettingsEmptyDescription =>
-      'Kupite Reverb poklon s kartice Reverb i podijelite ga s prijateljima.';
+      'Kupite Plutonium poklon s kartice Plutonium i podijelite ga s prijateljima.';
 
   @override
-  String get giftSettingsGoToPlutonium => 'Idi na Reverb';
+  String get giftSettingsGoToPlutonium => 'Idi na Plutonium';
 
   @override
   String get giftSettingsLoadFailedTitle =>
       'Učitavanje inventara poklona nije uspjelo';
 
   @override
-  String get giftSettingsLoadFailedDescription => 'Pokušajte ponovo kasnije.';
+  String get giftSettingsLoadFailedDescription => 'Pokušajte ponovno kasnije.';
 
   @override
   String get giftSettingsTryAgain => 'Pokušaj ponovno';
@@ -10171,7 +10377,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get giftSettingsAlreadyRedeemed => 'Ovaj je dar iskorišten';
+  String get giftSettingsAlreadyRedeemed => 'Ovaj je poklon iskorišten';
 
   @override
   String get giftSettingsRedeemForYourself => 'Iskoristi za sebe';
@@ -10634,9 +10840,6 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get giftPurchaseUnavailable => 'Gifts aren\'t available right now.';
 
   @override
-  String get premiumSixMonthGift => '6 month gift';
-
-  @override
   String giftChatSendToPerson(int count, String length, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -10692,64 +10895,23 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get giftCsvNever => 'Never';
 
   @override
-  String get premiumPlutoniumTagline =>
-      'Otključajte veća ograničenja i ekskluzivne značajke, a istovremeno podržite neovisnu komunikacijsku platformu.';
-
-  @override
-  String get premiumPurchaseMode => 'Način kupnje';
-
-  @override
-  String get premiumForMe => 'Za mene';
-
-  @override
-  String get premiumAsAGift => 'Kao poklon';
-
-  @override
   String get premiumMonthly => 'Mjesečno';
 
   @override
   String get premiumYearly => 'Godišnje';
 
   @override
-  String get premiumPerMonth => 'mjesečno';
-
-  @override
-  String get premiumPerYear => 'godišnje';
-
-  @override
-  String get premiumOneTimePurchase => 'jednokratna kupnja';
-
-  @override
-  String get premiumSave17 => 'Uštedite 17 %';
-
-  @override
-  String get premiumUpgradeNow => 'Nadogradi sada';
-
-  @override
   String get premiumBuyGift => 'Kupi poklon';
 
   @override
-  String get premiumOneYearGift => 'Poklon za 1 godinu';
-
-  @override
-  String get premiumOneMonthGift => 'Poklon za 1 mjesec';
-
-  @override
   String get premiumScrollPrompt =>
-      'Pomaknite se prema dolje da biste vidjeli sve pogodnosti uključene u Reverb';
+      'Pomaknite se prema dolje da biste vidjeli sve pogodnosti uključene u Plutonium';
 
   @override
-  String get premiumFreeVsPlutonium => 'Besplatno ili Reverb';
+  String get premiumFreeVsPlutonium => 'Besplatno ili Plutonium';
 
   @override
   String get premiumFreeColumn => 'Besplatno';
-
-  @override
-  String get premiumGiftSectionTitle => 'Poklonite Reverb';
-
-  @override
-  String get premiumGiftSectionDescription =>
-      'Podijelite Reverb iskustvo s prijateljima kupnjom poklon pretplate.';
 
   @override
   String get premiumGiftBannerOne => 'Čeka te novi kod za poklon!';
@@ -10760,7 +10922,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get premiumViewGifts => 'Prikaži darove';
+  String get premiumViewGifts => 'Prikaži poklone';
 
   @override
   String get premiumReadyToUpgrade => 'Spremni za nadogradnju?';
@@ -10772,7 +10934,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get premiumManageSubscription => 'Upravljanje pretplatom';
 
   @override
-  String get premiumRedeemGiftCode => 'Iskoristi poklon-bon';
+  String get premiumRedeemGiftCode => 'Iskoristi kôd poklona';
 
   @override
   String get premiumGiftBadge => 'Poklon';
@@ -10870,7 +11032,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Samoposlužni povrat novca dostupan je unutar 3 dana od plaćanja, jednom svakih 30 dana. Povratom novca za pretplatu, pretplata se otkazuje. Kupci iz EU/EGP-a odriču se prava na odustajanje od kupnje u roku od 14 dana prilikom naplate kako bi odmah pristupili sadržaju. Koristite gumb za povrat novca u aplikaciji umjesto povrata putem banke. Povrati putem banke mogu trajno ograničiti vaš račun. Stripe sigurno obrađuje plaćanje. Nikada ne vidimo cijeli broj vaše kartice.';
 
   @override
-  String get premiumTermsOfService => 'Uvjeti korištenja';
+  String get premiumTermsOfService => 'Uvjeti pružanja usluge';
 
   @override
   String get premiumPrivacyPolicy => 'Pravila privatnosti';
@@ -10900,7 +11062,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get premiumCompletePaymentBody =>
-      'Sada prelazite na Stripe kako biste dovršili plaćanje. Vratite se u echowire nakon što završite.';
+      'Sada prelazite na Stripe kako biste dovršili plaćanje. Vratite se u Fluxer nakon što završite.';
 
   @override
   String get premiumChoosePaymentMethodTitle => 'Odaberite način plaćanja';
@@ -10931,21 +11093,21 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Nešto je pošlo po zlu prilikom otvaranja portala za naplatu. Pokušajte ponovno za nekoliko trenutaka.';
 
   @override
-  String get premiumAlreadyVisionaryTitle => 'Već ste Vizionar';
+  String get premiumAlreadyVisionaryTitle => 'Već ste Visionary';
 
   @override
   String get premiumAlreadyVisionaryBody =>
-      'Visionary već uključuje trajni pristup, tako da pretplata nije potrebna. I dalje možete kupovati darove za druge.';
+      'Visionary već uključuje trajni pristup, pa ponavljajuća pretplata nije potrebna. I dalje možete kupovati poklone za druge.';
 
   @override
   String get premiumExistingSubscriptionTitle => 'Pretplata već postoji';
 
   @override
   String get premiumExistingSubscriptionBody =>
-      'Pronašli smo postojeću pretplatu na Reverb za ovaj račun. Upravljajte njome u sigurnosnom portalu za naplatu kako biste ažurirali podatke o plaćanju ili provjerili status obnove. Ako ste upravo platili, pričekajte minutu i ponovno otvorite ovu stranicu.';
+      'Pronašli smo postojeću pretplatu na Fluxer Plutonium za ovaj račun. Upravljajte njome u sigurnosnom portalu za naplatu kako biste ažurirali podatke o plaćanju ili provjerili status obnove. Ako ste upravo platili, pričekajte minutu i ponovno otvorite ovu stranicu.';
 
   @override
-  String get premiumPurchasesDisabledTitle => 'Kupnje nedostupne';
+  String get premiumPurchasesDisabledTitle => 'Kupnja nije dostupna';
 
   @override
   String premiumPurchasesDisabledBody(String supportEmail) {
@@ -10958,11 +11120,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get premiumClaimAccountToPurchase =>
-      'Preuzmite svoj račun za kupnju Reverb.';
+      'Preuzmite svoj račun za kupnju Fluxer Plutonium.';
 
   @override
   String get premiumVerifyEmailToPurchase =>
-      'Potrebno je potvrditi svoju e-poštu prije nego što možete kupiti Reverb.';
+      'Potrebno je potvrditi svoju e-poštu prije nego što možete kupiti Fluxer Plutonium.';
 
   @override
   String get premiumPerkCommunities => 'Zajednice';
@@ -10972,20 +11134,20 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Ograničenje broja znakova u poruci';
 
   @override
-  String get premiumPerkBookmarkedMessages => 'Spremljene poruke';
+  String get premiumPerkBookmarkedMessages => 'Označene poruke';
 
   @override
   String get premiumPerkFileUploadSize => 'Veličina datoteke za prijenos';
 
   @override
-  String get premiumPerkUseAnimatedEmojis => 'Koristite animirane emojije';
+  String get premiumPerkUseAnimatedEmojis => 'Korištenje animiranih emojija';
 
   @override
-  String get premiumPerkVideoQuality => 'Kvaliteta videozapisa';
+  String get premiumPerkVideoQuality => 'Kvaliteta videa';
 
   @override
   String get premiumPerkAnimatedAvatarsBanners =>
-      'Animirani avatari i natpisi profila';
+      'Animirani avatari i naslovne slike profila';
 
   @override
   String get premiumPerkEarlyAccess => 'Rani pristup novim značajkama';
@@ -11002,69 +11164,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get storePlutoniumMonthSuffix => '/mj.';
-
-  @override
-  String get storePlutoniumYearSuffix => '/god.';
-
-  @override
   String get storePlutoniumPriceOr => 'ili';
 
   @override
-  String get storePlutoniumEmojiTitle => 'Vaši emojiji posvuda';
-
-  @override
-  String get storePlutoniumEmojiBody =>
-      'Koristite prilagođene emojije i naljepnice iz bilo koje svoje zajednice u svakom chatu i zajednici u kojoj se nalazite.';
-
-  @override
-  String get storePlutoniumProfileTitle => 'Profil koji se ističe';
-
-  @override
-  String get storePlutoniumProfileBody =>
-      'Nabavite animirani avatar i naslovnu sliku, značku pretplatnika, željenu četveroznamenkastu oznaku nakon korisničkog imena* i zaseban profil za svaku zajednicu.';
-
-  @override
-  String get storePlutoniumFilesTitle => 'Šaljite datoteke do 500 MB';
-
-  @override
-  String get storePlutoniumFilesBody =>
-      'Dijelite videozapise pune duljine i velike datoteke bez prethodnog smanjivanja. Besplatni računi mogu slati do 25 MB.';
-
-  @override
-  String get storePlutoniumStreamTitle => 'Strimaj u 4K pri 60 FPS';
-
-  @override
-  String get storePlutoniumStreamBody =>
-      'Dijelite svoj zaslon ili kameru u 4K pri 60 sličica u sekundi. Besplatni računi dijele u 720p pri 30.';
-
-  @override
-  String get storePlutoniumStreamTitleIos => 'Strimajte u višoj kvaliteti';
-
-  @override
-  String get storePlutoniumStreamBodyIos =>
-      'Dijelite svoj zaslon ili kameru u do 1080p pri 60 sličica u sekundi u aplikaciji te u do 4K pri 60 u desktop aplikaciji. Besplatni računi strimaju u do 720p pri 30.';
-
-  @override
   String get storePlutoniumManageHeading => 'Vaša pretplata';
-
-  @override
-  String get storePlutoniumCompareTitle =>
-      'Usporedite besplatni plan i Plutonium';
-
-  @override
-  String get storePlutoniumCompareMobileNote =>
-      'Nisu sve ove značajke dostupne u mobilnoj aplikaciji. Neke su dostupne samo na stolnom računalu.';
-
-  @override
-  String get storePlutoniumNotAvailable => 'Nije dostupno';
-
-  @override
-  String get storePlutoniumAvailable => 'Dostupno';
-
-  @override
-  String get storePlutoniumCompareTag =>
-      'Odaberite četveroznamenkasti broj nakon vašeg korisničkog imena*';
 
   @override
   String get storePlutoniumCompareProfile =>
@@ -11105,52 +11208,45 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Koristite prilagođene emojije i naljepnice u bilo kojoj zajednici';
 
   @override
-  String get storePlutoniumCompareVideo =>
-      'Kvaliteta videopoziva i dijeljenja zaslona';
-
-  @override
   String get storePlutoniumCompareAvatar =>
       'Animirani avatar i naslovna slika profila';
-
-  @override
-  String get storePlutoniumCompareEarlyAccess =>
-      'Rani pristup novim značajkama';
 
   @override
   String get storePlutoniumCompareThemes => 'Prilagođene teme za aplikaciju';
 
   @override
-  String get storePlutoniumVideoFree => 'Do 720p pri 30 FPS';
+  String get premiumPageTagFootnoteTags =>
+      'You can only pick a tag that nobody else with the same username already has. Usernames aren\'t case sensitive, so Mina#4821 and mina#4821 count as the same.';
 
   @override
-  String get storePlutoniumVideoPlutonium => 'Do 4K pri 60 FPS';
-
-  @override
-  String get storePlutoniumVideoPlutoniumIos =>
-      'Do 1080p pri 60 FPS u aplikaciji, do 4K pri 60 FPS na računalu';
-
-  @override
-  String get storePlutoniumTagFootnote =>
-      'Možete odabrati samo oznaku koju nitko drugi s istim korisničkim imenom već nema. Korisnička imena ne razlikuju velika i mala slova, tako da se Mina#4821 i mina#4821 smatraju istima. Oznaka #0000 rezervirana je za članove Fluxer Visionary.';
-
-  @override
-  String get storePlutoniumTagFootnoteIos =>
-      'Možete odabrati samo oznaku koju nitko drugi s istim korisničkim imenom već nema. Korisnička imena ne razlikuju velika i mala slova, pa se Mina#4821 i mina#4821 smatraju istima.';
+  String premiumPageTagFootnoteVisionary(String productName) {
+    return 'The #0000 tag is reserved for $productName Visionary members.';
+  }
 
   @override
   String get storePlutoniumLearnVisionary =>
       'Saznajte više o programu Visionary.';
 
   @override
-  String get storePlutoniumDonatePrompt =>
-      'Želite li samo podržati razvoj Fluxera otvorenog koda? ';
+  String premiumPageSummaryLead(String productName) {
+    return 'Subscribing funds $productName and unlocks';
+  }
 
   @override
-  String get storePlutoniumDonateLink => 'Donirajte umjesto toga.';
+  String premiumPageSummaryFiles(String size) {
+    return 'Uploads up to $size';
+  }
 
   @override
-  String get storePlutoniumHighlightsLead =>
-      'Pretplatom financirate Fluxer i otključavate';
+  String premiumPageSummaryMessages(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send messages up to $countText characters',
+      one: 'Send messages up to $countText character',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get storePlutoniumHighlightEmoji =>
@@ -11159,13 +11255,6 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   @override
   String get storePlutoniumHighlightProfile =>
       'Animirani profil, značka i odabrani četveroznamenkasti broj';
-
-  @override
-  String get storePlutoniumHighlightFiles => 'Prijenosi do 500 MB';
-
-  @override
-  String get storePlutoniumHighlightMessages =>
-      'Šaljite poruke do 4000 znakova';
 
   @override
   String get storePlutoniumHighlightCommunityProfile =>
@@ -11207,7 +11296,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get storePlutoniumOwnedByOtherAccount =>
-      'Apple Account na ovom uređaju već plaća Plutonium za drugi echowire račun.';
+      'Apple Account na ovom uređaju već plaća Plutonium za drugi Fluxer račun.';
 
   @override
   String get storePlutoniumClaimFailedTitle => 'Plutonium nije dodan';
@@ -11215,11 +11304,6 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   @override
   String get storePlutoniumClaimFailedBody =>
       'App Store je potvrdio vašu kupnju, ali Plutonium nije bilo moguće dodati ovom računu. Dodirnite „Vrati kupnje“ kako biste pokušali ponovno ili se obratite podršci ako i dalje ne radi.';
-
-  @override
-  String storePlutoniumSavePercent(int percent) {
-    return 'Uštedite $percent%';
-  }
 
   @override
   String get storePlutoniumWaiting =>
@@ -11235,6 +11319,257 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get storePlutoniumRetry => 'Pokušaj ponovno';
+
+  @override
+  String premiumPageYearlyPrice(String price) {
+    return '$price/yr';
+  }
+
+  @override
+  String premiumPageMonthlyPrice(String price) {
+    return '$price/mo';
+  }
+
+  @override
+  String premiumPagePriceSaving(int percent) {
+    return 'Paying yearly costs $percent% less than paying monthly.';
+  }
+
+  @override
+  String premiumPagePlanSaving(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get premiumPageSubscribeYearly => 'Subscribe yearly';
+
+  @override
+  String get premiumPageSubscribeMonthly => 'Subscribe monthly';
+
+  @override
+  String get premiumPageRedeemGiftCode => 'Redeem a gift code';
+
+  @override
+  String premiumPageGift(String premiumProductName) {
+    return 'Gift $premiumProductName';
+  }
+
+  @override
+  String premiumPageHeroLead(String premiumProductName, String productName) {
+    return '$premiumProductName is the main way people support $productName. You get higher limits and a few extras on your own account in return.';
+  }
+
+  @override
+  String premiumPagePremiumInfoLink(String premiumProductName) {
+    return 'Learn more about $premiumProductName';
+  }
+
+  @override
+  String premiumPageMemberThanks(String premiumProductName) {
+    return 'You\'re a $premiumProductName member. Thanks for supporting an independent communication platform.';
+  }
+
+  @override
+  String premiumPageMember(String premiumProductName) {
+    return 'You\'re a $premiumProductName member.';
+  }
+
+  @override
+  String premiumPageGiftedThanks(String premiumProductName, String date) {
+    return 'Someone gifted you $premiumProductName. Your perks stay active until $date.';
+  }
+
+  @override
+  String premiumPageLapsed(String premiumProductName) {
+    return 'Your $premiumProductName perks have ended. Subscribe again to bring them back.';
+  }
+
+  @override
+  String get premiumPageGrace =>
+      'We could not renew your subscription. Update your payment method to keep your perks.';
+
+  @override
+  String premiumPageGiftGrace(String premiumProductName) {
+    return 'Your gift time has ended. Subscribe to keep $premiumProductName.';
+  }
+
+  @override
+  String get premiumPageAboutCompany =>
+      'Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won\'t take any. Fluxer is paid for by the people who use it and choose to support it.';
+
+  @override
+  String get premiumPageAboutFounderRole => 'Creator of Fluxer';
+
+  @override
+  String premiumPageAboutLink(String productName, String premiumProductName) {
+    return 'Why $productName has $premiumProductName';
+  }
+
+  @override
+  String premiumPageAddsTitle(String premiumProductName) {
+    return 'What $premiumProductName adds';
+  }
+
+  @override
+  String premiumPageShowcaseStream(String resolution, String fps) {
+    return 'Screen share in up to $resolution at $fps fps';
+  }
+
+  @override
+  String premiumPageShowcaseStreamIos(String resolution, String fps) {
+    return 'Screen share in up to $resolution at $fps fps in the desktop app';
+  }
+
+  @override
+  String premiumPageShowcaseUpload(String size) {
+    return 'Send files up to $size';
+  }
+
+  @override
+  String premiumPageStreamBadge(String resolution, String fps) {
+    return '$resolution $fps FPS';
+  }
+
+  @override
+  String premiumPageVideoQualityValue(String resolution, String fps) {
+    return '$resolution at $fps fps';
+  }
+
+  @override
+  String get premiumPagePerkCustomTag =>
+      'Pick the 4-digit number after your username';
+
+  @override
+  String get premiumPagePerkScreenShare => 'Screen share quality';
+
+  @override
+  String get premiumPagePerkCamera => 'Camera quality';
+
+  @override
+  String get premiumPagePerkEntranceSound =>
+      'An entrance sound that plays when you join a voice channel';
+
+  @override
+  String get premiumPageTagFootnoteMarker => 'Footnote about custom tags';
+
+  @override
+  String get premiumPageFreeTitle => 'Free for everyone';
+
+  @override
+  String get premiumPageFreeAccountTitle => 'Your account';
+
+  @override
+  String get premiumPageFreeCommunityTitle => 'Every community';
+
+  @override
+  String premiumPageFreeCommunities(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Join up to $countText communities',
+      one: 'Join up to $countText community',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeMessageLength(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Messages up to $countText characters long',
+      one: 'Messages up to $countText character long',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get premiumPageFreeCalls => 'Voice and video calls and screen sharing';
+
+  @override
+  String premiumPageFreeEmojis(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText custom emojis',
+      one: '$countText custom emoji',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeStickers(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText stickers',
+      one: '$countText sticker',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get premiumPageFreeRoleIcons => 'Role icons';
+
+  @override
+  String get premiumPageFreeAnimatedIcon => 'An animated icon and banner';
+
+  @override
+  String premiumPageFreeRoles(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText roles',
+      one: '$countText role',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeChannels(int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText channels',
+      one: '$countText channel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPageFreeNoBoosts(String premiumProductName) {
+    return 'There are no boosts. $premiumProductName only changes your own account.';
+  }
+
+  @override
+  String premiumPageSupportTitle(String productName) {
+    return 'Other ways to support $productName';
+  }
+
+  @override
+  String premiumPageSupportLead(String productName) {
+    return 'If open source and self-hosting are the parts you care about most, the Operator Pass and donations are good ways to support $productName.';
+  }
+
+  @override
+  String get premiumPageOperatorPassBody =>
+      'A one-time purchase that comes with a numbered certificate.';
+
+  @override
+  String get premiumPageDonateTitle => 'Donate';
+
+  @override
+  String get premiumPageDonateBody =>
+      'Give any amount, once, every month or every year.';
+
+  @override
+  String premiumPageClosing(String productName) {
+    return 'If you choose to support $productName, thank you.';
+  }
+
+  @override
+  String get premiumPageClosingGift =>
+      'Your remaining gift time is added after your paid period.';
 
   @override
   String get storePlutoniumVisionaryStatus =>
@@ -11253,7 +11588,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userSettingsNavLinkedDevices => 'Povezani uređaji';
 
   @override
-  String get userSettingsNavConnections => 'Povezane aplikacije';
+  String get userSettingsNavConnections => 'Povezani računi';
 
   @override
   String get userSettingsNavLookAndFeel => 'Izgled i dojam';
@@ -11410,7 +11745,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String audioAndVideoExternalProcessorWarning(String processor) {
-    return 'Looks like you\'re using $processor. Stacking echowire\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
+    return 'Looks like you\'re using $processor. Stacking Fluxer\'s processing on top can cause pumping or distortion. Direct input passes your audio through untouched.';
   }
 
   @override
@@ -11596,12 +11931,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String notificationsEnableNotificationsDescription(String productName) {
-    return 'Primajte obavijesti kada primate poruke. Možda ćete morati dopustiti obavijesti za $productName u postavkama uređaja. Za kontrole po kanalu/zajednici otvorite postavke obavijesti iz izbornika zajednice.';
+    return 'Primajte obavijesti kada dobijete poruke. Možda ćete morati dopustiti obavijesti za $productName u postavkama uređaja. Za kontrole po kanalu/zajednici otvorite postavke obavijesti iz izbornika zajednice.';
   }
 
   @override
   String get notificationsEnableDesktopNotificationsLabel =>
-      'Omogući obavijesti na računalu';
+      'Omogući obavijesti na radnoj površini';
 
   @override
   String get notificationsEnableDesktopNotificationsDescription =>
@@ -11613,7 +11948,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String notificationsPushInactiveTimeoutDescription(String productName) {
-    return '$productName sprječava slanje obavijesti na vaš mobilni uređaj kada ste za računalom. Odaberite koliko dugo trebate biti neaktivan/na računalu prije nego što počnete primati obavijesti.';
+    return '$productName izbjegava slanje push obavijesti na vaše mobilne uređaje dok ste za računalom. Odaberite koliko dugo morate biti neaktivni na računalu prije nego što počnete primati push obavijesti.';
   }
 
   @override
@@ -11638,22 +11973,44 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get notificationsMentionNoPreferenceName => 'Bez preferencija';
 
   @override
-  String get notificationsMentionNoPreferenceDescription =>
-      'Poštujte namjeru pošiljatelja, bez upozorenja kada uključi/isključi spominjanje s @';
+  String get notificationsMentionNoPreferenceBody =>
+      'People choose whether to @mention you when they reply.';
 
   @override
-  String get notificationsMentionPreferMentionName => 'Preferiraj spominjanje';
+  String get notificationsMentionPreferMentionName => 'Uz @spominjanje';
 
   @override
-  String get notificationsMentionPreferMentionDescription =>
-      'Zadano odgovara na spominjanje vas i upozorava pošiljatelja ako ga isključi';
+  String get notificationsMentionPreferMentionBody =>
+      'Replies @mention you by default. People can turn it off without a warning.';
 
   @override
-  String get notificationsMentionPreferNoMentionName => 'Bez spominjanja (@)';
+  String get notificationsMentionPreferMentionWarnName =>
+      'Prefer @mention, with a warning';
 
   @override
-  String get notificationsMentionPreferNoMentionDescription =>
-      'Zadani odgovori izostavljaju spominjanje s @, a pošiljatelja se upozorava ako ga omogući';
+  String get notificationsMentionPreferMentionWarnBody =>
+      'Replies @mention you by default. People see a lock on the @ button and are asked to confirm before turning it off.';
+
+  @override
+  String get notificationsMentionPreferNoMentionName => 'Bez @spominjanja';
+
+  @override
+  String get notificationsMentionPreferNoMentionBody =>
+      'Replies don\'t @mention you by default. People can turn it on without a warning.';
+
+  @override
+  String get notificationsMentionPreferNoMentionWarnName =>
+      'Prefer no @mention, with a warning';
+
+  @override
+  String get notificationsMentionPreferNoMentionWarnBody =>
+      'Replies don\'t @mention you by default. People see a lock on the @ button and are asked to confirm before turning it on.';
+
+  @override
+  String get notificationsMentionPreferenceSearchWarning => 'Warning';
+
+  @override
+  String get notificationsMentionPreferenceSearchLock => 'Lock';
 
   @override
   String get notificationsTtsSectionTitle => 'Obavijesti putem govora';
@@ -11695,14 +12052,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get notificationsTtsModeCurrentChannelDescription =>
-      'Pripovijeda samo kanal koji gledate. Pripovijedanje vas prati između kanala.';
+      'Čita samo kanal koji gledate. Naracija vas prati između kanala.';
 
   @override
   String get notificationsTtsModeNeverName => 'Nikad automatski';
 
   @override
   String get notificationsTtsModeNeverDescription =>
-      'Ostanite tihi osim ako netko ručno ne pokrene /tts.';
+      'Ne čita ništa naglas osim ako netko ručno ne pokrene /tts.';
 
   @override
   String get notificationsTtsModeAriaLabel => 'Čitaj sve poruke naglas';
@@ -11715,7 +12072,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get notificationsMasterVolumeDescription =>
-      'Postavlja razinu za svaki zvučni efekt. Pojedinačne postavke zvuka zanemaruju ovu postavku.';
+      'Postavlja razinu za svaki zvučni efekt. Nadjačavanja za pojedine zvukove zanemaruju ovu postavku.';
 
   @override
   String get notificationsResetToDefaultVolume => 'Vrati na zadanu glasnoću';
@@ -11739,10 +12096,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get notificationsSoundCooldownDurationLabel => 'Stay quiet for';
 
   @override
-  String get notificationsShowMoreSoundEffects => 'Pokaži više zvučnih efekata';
+  String get notificationsShowMoreSoundEffects =>
+      'Prikaži više zvučnih efekata';
 
   @override
-  String get notificationsShowFewerSoundEffects => 'Pokaži manje zvučne efekte';
+  String get notificationsShowFewerSoundEffects =>
+      'Prikaži manje zvučnih efekata';
 
   @override
   String get notificationsPreviewSound => 'Pretpregled zvuka';
@@ -11766,24 +12125,25 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String notificationsResetSoundToMasterVolume(String label) {
-    return 'Poništi $label na glavnu glasnoću';
+    return 'Vrati $label na glavnu glasnoću';
   }
 
   @override
-  String get notificationsResetAllOverrides => 'Poništi sva premošćenja';
+  String get notificationsResetAllOverrides =>
+      'Poništi sve prilagodbe glasnoće';
 
   @override
   String notificationsMuteSound(String label) {
-    return 'Isključi zvuk $label.';
+    return 'Isključi zvuk za $label';
   }
 
   @override
   String notificationsUnmuteSound(String label) {
-    return 'Uključi zvuk $label.';
+    return 'Uključi zvuk za $label';
   }
 
   @override
-  String get notificationsSoundMessage => 'Obavijesti o porukama zajednice';
+  String get notificationsSoundMessage => 'Obavijesti o porukama u zajednici';
 
   @override
   String get notificationsSoundDirectMessage =>
@@ -11794,19 +12154,19 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Obavijesti o porukama trenutačnog kanala';
 
   @override
-  String get notificationsSoundMute => 'Glas isključen';
+  String get notificationsSoundMute => 'Isključivanje mikrofona';
 
   @override
   String get notificationsSoundUnmute => 'Uključivanje mikrofona';
 
   @override
-  String get notificationsSoundDeaf => 'Glas je isključen';
+  String get notificationsSoundDeaf => 'Isključivanje zvuka';
 
   @override
-  String get notificationsSoundUndeaf => 'Uklanjanje prigušivanja glasa';
+  String get notificationsSoundUndeaf => 'Uključivanje zvuka';
 
   @override
-  String get notificationsSoundUserJoin => 'Korisnik se pridružio kanalu';
+  String get notificationsSoundUserJoin => 'Korisnik se pridružuje kanalu';
 
   @override
   String get notificationsSoundUserLeave => 'Korisnik napušta kanal';
@@ -11837,7 +12197,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get notificationsSoundScreenShareStart => 'Početak dijeljenja zaslona';
 
   @override
-  String get notificationsSoundScreenShareStop => 'Zaustavi dijeljenje zaslona';
+  String get notificationsSoundScreenShareStop =>
+      'Završetak dijeljenja zaslona';
 
   @override
   String get notificationsAfkTimeoutSyncFailed =>
@@ -11876,9 +12237,6 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get notificationsPushDeliveryGatewayLabel => 'Pristupnik';
 
   @override
-  String get notificationsPushDeliveryRelayLabel => 'echowire Push prijenosnik';
-
-  @override
   String get notificationsPushDeliveryBackgroundLabel => 'Background delivery';
 
   @override
@@ -11886,7 +12244,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get notificationsPushDeliveryBackgroundAllowAccessibility =>
-      'Background delivery restricted. Allow echowire to run in the background so notifications arrive on time';
+      'Background delivery restricted. Allow Fluxer to run in the background so notifications arrive on time';
+
+  @override
+  String get notificationsPushDeliveryRelayLabel => 'Fluxer Push prijenosnik';
 
   @override
   String get notificationsPushDeliveryRelayInUse => 'U upotrebi';
@@ -11979,12 +12340,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String languageAndTimeTimeFormatAppLanguage(String format) {
-    return 'Jezik aplikacije: $format';
+    return 'Format vremena prema jeziku aplikacije: $format';
   }
 
   @override
   String languageAndTimeTimeFormatSystemLocale(String format) {
-    return 'Jezik sustava: $format';
+    return 'Format vremena sustava: $format';
   }
 
   @override
@@ -12034,7 +12395,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get appIconAndroidChangeDescription =>
-      'echowire će se ponovno pokrenuti kako bi primijenio novu ikonu na početnom zaslonu.';
+      'Fluxer će se ponovno pokrenuti kako bi primijenio novu ikonu na početnom zaslonu.';
 
   @override
   String get appIconAndroidChangeConfirm => 'Promijeni ikonu';
@@ -12080,7 +12441,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingSectionDescription =>
-      'Pomozite echowireu ispraviti pogreške u ovoj aplikaciji dijeljenjem podataka o rušenjima i performansama. Ovo je prema zadanim postavkama isključeno.';
+      'Pomozite Fluxeru ispraviti pogreške u ovoj aplikaciji dijeljenjem podataka o rušenjima i performansama. Ovo je prema zadanim postavkama isključeno.';
 
   @override
   String get advancedPerformanceReportingLabel =>
@@ -12088,18 +12449,18 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedCrashReportingDescription =>
-      'Izvješća idu u echowireov sustav za praćenje pogrešaka, čak i kada ste prijavljeni na drugu instancu. Ne sadrže nazive instanci, ID-ove ni sadržaj poruka.';
+      'Izvješća idu u Fluxerov sustav za praćenje pogrešaka, čak i kada ste prijavljeni na drugu instancu. Povezana su s nasumičnim ID-om ove instalacije i ne sadrže ID vašeg računa, nazive instanci ni sadržaj poruka.';
 
   @override
   String get observabilityReportingConsentTitle => 'Pomozite ispraviti rušenja';
 
   @override
   String get observabilityReportingConsentSubtitle =>
-      'echowire se neočekivano zatvorio. Dijeljenje anonimnih podataka o rušenjima i pogreškama pomaže nam brže ispraviti probleme.';
+      'Fluxer se neočekivano zatvorio. Slanjem izvješća o rušenju pomažete nam brže pronaći i ispraviti problem.';
 
   @override
   String get observabilityReportingConsentBody =>
-      'Izvješća sadrže zapise o rušenju, pogreške, podatke o performansama, trajanje mrežnih zahtjeva te zaslone i dodire koji su doveli do problema, povezane s nasumičnim ID-om ove instalacije. Nikada ne sadrže sadržaj poruka i šalju se samo echowireovu vlastitom sustavu za praćenje pogrešaka. Ovo možete isključiti u bilo kojem trenutku.';
+      'Izvješća sadrže zapise o rušenju, pogreške, podatke o performansama, trajanje mrežnih zahtjeva te zaslone i dodire koji su doveli do problema, povezane s nasumičnim ID-om ove instalacije. Nikada ne sadrže sadržaj poruka i šalju se samo Fluxerovu vlastitom sustavu za praćenje pogrešaka. Ovo možete isključiti u bilo kojem trenutku.';
 
   @override
   String observabilityReportingConsentEnableLater(String reportingToggle) {
@@ -12134,25 +12495,25 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get advancedSettingsCategoryMedia => 'Mediji';
 
   @override
-  String get advancedSettingsCategoryVoice => 'Glasovno';
+  String get advancedSettingsCategoryVoice => 'Glas';
 
   @override
-  String get advancedSettingsCategoryDeveloper => 'Razvojni programer';
+  String get advancedSettingsCategoryDeveloper => 'Za programere';
 
   @override
   String get advancedSettingEnableTextSelectionLabel => 'Omogući odabir teksta';
 
   @override
   String get advancedSettingEnableTextSelectionDescription =>
-      'Omogućuje odabir teksta u aplikaciji.';
+      'Dopusti odabir teksta u aplikaciji';
 
   @override
   String get advancedSettingVideoSeekThumbnailsLabel =>
-      'Omogućite sličice za brzu navigaciju kroz videozapis';
+      'Omogući sličice za brzu navigaciju kroz videozapis';
 
   @override
   String get advancedSettingVideoSeekThumbnailsDescription =>
-      'Sličica ili živi okvir tijekom pregledavanja videa';
+      'Sličica ili kadar uživo tijekom pomicanja videozapisa';
 
   @override
   String get advancedSettingHapticFeedbackLabel => 'Haptička povratna veza';
@@ -12162,15 +12523,15 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Povratne vibracije za dodire i radnje. Neće se sinkronizirati na drugim uređajima.';
 
   @override
-  String get advancedSettingShowNekoLabel => 'Prikaži Pickles';
+  String get advancedSettingShowNekoLabel => 'Prikaži Neko';
 
   @override
   String get advancedSettingShowNekoDescription =>
-      'Mačka Pickles koja juri vaš pokazivač';
+      'Mačka Neko koja juri za vašim pokazivačem';
 
   @override
   String get advancedSettingShowNekoDescriptionTouch =>
-      'Prikaži Pickles u polju za unos chata';
+      'Prikaži Neko u polju za unos chata';
 
   @override
   String get advancedSettingMobileSplashZoomAnimationLabel =>
@@ -12192,7 +12553,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingKeyboardHintsDescription =>
-      'Prikaz savjeta za prečace na tipkovnici u alatnim trakama.';
+      'Savjeti za tipkovne prečace u opisima alata';
 
   @override
   String get advancedSettingEnableFavoritesLabel => 'Omogući favorite';
@@ -12207,7 +12568,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingVoiceChannelJoinBehaviorDescription =>
-      'Potvrda ili dvostruki klik za pridruživanje glasovnom kanalu zajednice.';
+      'Potvrda ili dvostruki klik za pridruživanje glasovnim kanalima zajednice';
 
   @override
   String get advancedSettingRequireDoubleClickJoinLabel =>
@@ -12234,7 +12595,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Odaberite kako se pohranjuju omiljeni GIF-ovi sa zvjezdicom';
 
   @override
-  String get advancedSettingMediaButtonsLabel => 'Medijske tipke';
+  String get advancedSettingMediaButtonsLabel => 'Gumbi za medije';
 
   @override
   String get advancedSettingMediaButtonsDescription =>
@@ -12242,11 +12603,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingPreuploadAttachmentsLabel =>
-      'Učitajte priloge prije slanja';
+      'Prenesi privitke prije slanja';
 
   @override
   String get advancedSettingPreuploadAttachmentsDescription =>
-      'Počnite s prijenosom priloga čim se dodaju u polje za unos poruke';
+      'Počnite s prijenosom privitaka čim se dodaju u polje za unos poruke';
 
   @override
   String get advancedSettingStripTrackingLabel =>
@@ -12254,7 +12615,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingStripTrackingDescription =>
-      'Automatski ukloni parametre za praćenje iz URL-ova u porukama koje šalješ';
+      'Automatski uklanja parametre za praćenje iz URL-ova u porukama koje šaljete';
 
   @override
   String get advancedSettingTrustAllLinksLabel =>
@@ -12265,7 +12626,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingSearchEnginesDescription =>
-      'Konfigurirajte pretraživače koji se koriste za odabran tekst';
+      'Konfigurirajte pretraživače koji se koriste za odabrani tekst';
 
   @override
   String get advancedSettingTranslatorsLabel => 'Prevoditelji';
@@ -12280,7 +12641,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingReverseImageSearchDescription =>
-      'Davatelji usluga pretraživanja slika';
+      'Davatelji usluga obrnutog pretraživanja slika';
 
   @override
   String get advancedSettingMessageActionBarLabel => 'Traka radnji poruke';
@@ -12322,14 +12683,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingHideMutedChannelsLabel =>
-      'Sakrij isključene kanale po zadanim postavkama';
+      'Sakrij utišane kanale po zadanim postavkama';
 
   @override
   String get advancedSettingHideMutedChannelsDescription =>
-      'Sakrij kanale koje ste isključili iz bočnih traka zajednice';
+      'Sakrij kanale koje ste utišali iz bočnih traka zajednica';
 
   @override
-  String get advancedSettingShowGifIndicatorLabel => 'Prikaži GIF indikator';
+  String get advancedSettingShowGifIndicatorLabel => 'Prikaži indikator GIF-a';
 
   @override
   String get advancedSettingShowAttachmentExpiryLabel =>
@@ -12348,7 +12709,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowSuppressEmbedsLabel =>
-      'Prikaži gumb za suzbijanje ugrađenih sadržaja';
+      'Prikaži gumb za skrivanje ugrađenog sadržaja';
 
   @override
   String get advancedSettingShowMessageActionBarLabel =>
@@ -12366,7 +12727,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingShowDefaultEmojisAutocompleteLabel =>
-      'Prikaži zadane emotikone u automatskom dovršavanju izraza';
+      'Prikaži zadane emojije u automatskom dovršavanju izraza';
 
   @override
   String get advancedSettingShowCustomEmojisAutocompleteLabel =>
@@ -12391,7 +12752,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Prikaži gumb za naljepnice';
 
   @override
-  String get advancedSettingShowEmojiButtonLabel => 'Prikaži gumb za emotikone';
+  String get advancedSettingShowEmojiButtonLabel => 'Prikaži gumb za emoji';
 
   @override
   String get advancedSettingShowSendButtonLabel => 'Prikaži gumb za slanje';
@@ -12402,7 +12763,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingNewDeviceAlertsDescription =>
-      'Prikazivanje obavijesti za nove audio uređaje';
+      'Upit pri povezivanju novih audio uređaja';
 
   @override
   String get advancedSettingConnectionVolumeControlsLabel =>
@@ -12410,7 +12771,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingConnectionVolumeControlsDescription =>
-      'Prikaži klizače glasnoće sudionika za svaki uređaj u izbornicima za glasnoću';
+      'Prikaži klizače glasnoće sudionika za svaki uređaj u glasovnim izbornicima';
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorLabel =>
@@ -12418,7 +12779,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingScreenSharePreviewBehaviorDescription =>
-      'Pregled, ponašanje u odvojenom prozoru i sličica za prijenos uživo';
+      'Ponašanje pretpregleda, skočnog prozora i sličice streama';
 
   @override
   String get advancedSettingScreenShareCodecLabel =>
@@ -12448,7 +12809,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingPauseScreenSharePreviewLabel =>
-      'Pauziraj pregled dijeljenja zaslona u pozadini';
+      'Pauziraj pretpregled mog dijeljenja zaslona u pozadini';
 
   @override
   String get advancedSettingHideStreamPreviewLabel =>
@@ -12467,7 +12828,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingDefaultSearchEngineDescription =>
-      'Odaberite koju će tražilicu koristiti zadano prilikom pretraživanja odabranog teksta.';
+      'Odaberite koja će se tražilica koristiti prema zadanim postavkama prilikom pretraživanja odabranog teksta.';
 
   @override
   String get advancedSettingBuiltInSearchEnginesLabel => 'Ugrađene tražilice';
@@ -12522,14 +12883,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableAtLeastOneTranslatorLabel =>
-      'Omogućite barem jedan prevoditelj u nastavku.';
+      'Omogućite barem jednog prevoditelja u nastavku.';
 
   @override
   String get advancedSettingRemoveTranslatorLabel => 'Ukloni prevoditelja';
 
   @override
   String get advancedSettingDefaultReverseImageSearchLabel =>
-      'Zadano pretraživanje obrnutom slikom';
+      'Zadana obrnuta pretraga slika';
 
   @override
   String get advancedSettingDefaultReverseImageSearchDescription =>
@@ -12568,7 +12929,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingEnableAtLeastOneReverseImageSearchLabel =>
-      'Omogućite barem jednog pružatelja pretraživanja slika u nastavku.';
+      'Omogućite barem jednog pružatelja obrnutog pretraživanja slika u nastavku.';
 
   @override
   String get advancedSettingRemoveReverseImageSearchLabel =>
@@ -12628,11 +12989,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get advancedSettingSearchProviderNameRequired => 'Ime je obavezno.';
+  String get advancedSettingSearchProviderNameRequired => 'Naziv je obavezan.';
 
   @override
   String get advancedSettingSearchProviderUrlRequired =>
-      'Obrazac URL-a je obavezan.';
+      'Uzorak URL-a je obavezan.';
 
   @override
   String advancedSettingSearchProviderUrlMustContainQuery(Object query) {
@@ -12646,7 +13007,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get advancedSettingSearchProviderUrlMustBeValid =>
-      'URL obrazac mora biti važeći URL.';
+      'Uzorak URL-a mora biti važeći URL.';
 
   @override
   String get advancedSettingAddSearchProviderAction => 'Dodaj';
@@ -12672,7 +13033,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get userSettingsNavFluxerAppPrivacyPolicy =>
-      'Pravila privatnosti aplikacije echowire';
+      'Pravila privatnosti aplikacije Fluxer';
 
   @override
   String get userSettingsTitle => 'Postavke';
@@ -12681,7 +13042,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get userSettingsCopyAppInfo => 'Kopiraj podatke o aplikaciji';
 
   @override
-  String get userSettingsNavDeveloperTools => 'Alati za razvojne inženjere';
+  String get userSettingsNavDeveloperTools => 'Alati za razvojne programere';
 
   @override
   String get userSettingsNavLimitsConfig => 'Konfiguracija ograničenja';
@@ -12784,22 +13145,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get quickSwitcherSectionPeople => 'Osobe';
 
   @override
-  String get quickSwitcherSectionGroupMessages => 'Grupne poruke';
-
-  @override
   String get quickSwitcherSectionTextChannels => 'Tekstualni kanali';
-
-  @override
-  String get quickSwitcherSectionThreads => 'Niti';
 
   @override
   String get quickSwitcherSectionVoiceChannels => 'Glasovni kanali';
 
   @override
   String get quickSwitcherSectionCommunities => 'Zajednice';
-
-  @override
-  String get quickSwitcherSectionSettings => 'Postavke';
 
   @override
   String get quickSwitcherHomeLabel => 'Početna';
@@ -12817,7 +13169,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get quickSwitcherNotificationsLabel => 'Obavijesti';
 
   @override
-  String get quickSwitcherBookmarksLabel => 'Spremljene poruke';
+  String get quickSwitcherBookmarksLabel => 'Oznake';
 
   @override
   String get savedMessagesEmptyTitle => 'Nema oznaka';
@@ -12853,33 +13205,6 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get quickSwitcherFriendsNoMatchHint => 'Pokušajte s drugim imenom.';
-
-  @override
-  String get quickSwitcherSearchAliasUser => 'Korisnik';
-
-  @override
-  String get quickSwitcherSearchAliasYou => 'Vi';
-
-  @override
-  String get quickSwitcherSearchAliasDm => 'DM';
-
-  @override
-  String get quickSwitcherSearchAliasDms => 'Privatne poruke';
-
-  @override
-  String get quickSwitcherSearchAliasMessages => 'Poruke';
-
-  @override
-  String get quickSwitcherSearchAliasFav => 'Omiljeni';
-
-  @override
-  String get quickSwitcherSearchAliasStarred => 'Označenim';
-
-  @override
-  String get quickSwitcherSearchAliasInbox => 'Ulazna pošta';
-
-  @override
-  String get quickSwitcherSearchAliasSaved => 'Spremljeno';
 
   @override
   String get uiClose => 'Zatvori';
@@ -12978,15 +13303,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get instanceUrlLabel => 'URL instancea';
 
   @override
-  String get instanceUrlPlaceholder =>
-      'Unesite URL instance (npr. echowire.org)';
+  String get instanceUrlPlaceholder => 'Unesite URL instance (npr. fluxer.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Koristite echowire.org za službenu instancu ili točan URL samostalno hostirane instance.';
+      'Koristite fluxer.com za službenu instancu ili točan URL samostalno hostirane instance.';
 
   @override
-  String get resetToDefaultInstance => 'Vrati na echowire';
+  String get resetToDefaultInstance => 'Vrati na Fluxer';
 
   @override
   String get instanceConnect => 'Poveži';
@@ -13008,17 +13332,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String instanceOutdatedForClient(String domain) {
-    return 'Ova je instanca zastarjela za ovu aplikaciju. Zamolite onoga tko vodi $domain da ažurira echowire.';
+    return 'Ova je instanca zastarjela za ovu aplikaciju. Zamolite onoga tko vodi $domain da ažurira Fluxer.';
   }
 
   @override
   String instanceRequiresNewerClient(String domain) {
-    return '$domain koristi noviju verziju echowirea od ove aplikacije. Ažurirajte aplikaciju pa pokušajte ponovno.';
+    return '$domain koristi noviju verziju Fluxera od ove aplikacije. Ažurirajte aplikaciju pa pokušajte ponovno.';
   }
 
   @override
   String instanceInsecureConnection(String domain) {
-    return '$domain ne koristi sigurnu vezu (https). echowire se putem http povezuje samo s instancama u vašoj lokalnoj mreži.';
+    return '$domain ne koristi sigurnu vezu (https). Fluxer se putem http povezuje samo s instancama u vašoj lokalnoj mreži.';
   }
 
   @override
@@ -13061,7 +13385,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildNavbarExploreDiscoverableCommunities => 'Istraži zajednice';
 
   @override
-  String get discoveryExplore => 'Istražite';
+  String get discoveryExplore => 'Istraži';
 
   @override
   String get discoveryExplorePublicCommunities => 'Istraži javne zajednice';
@@ -13182,11 +13506,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorMaxGuildsTitle =>
-      'Dosegnuli ste ograničenje zajednica';
+      'Dosegli ste ograničenje broja zajednica';
 
   @override
   String get discoveryJoinErrorMaxGuildsMessage =>
-      'U maksimalnom ste broju zajednica. Napustite jednu i pokušajte ponovno.';
+      'Dosegli ste najveći dopušteni broj zajednica. Napustite jednu i pokušajte ponovno.';
 
   @override
   String get discoveryJoinErrorBannedTitle =>
@@ -13194,7 +13518,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get discoveryJoinErrorBannedMessage =>
-      'Izbačeni ste iz ove zajednice.';
+      'Zabranjen vam je pristup ovoj zajednici.';
 
   @override
   String get discoveryJoinErrorNotAvailableTitle =>
@@ -13205,7 +13529,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Moguće je da je napustila odjeljak „Istraži” ili isključila nova pridruživanja. Osvježite stranicu i više je nećete vidjeti.';
 
   @override
-  String get discoveryJoinErrorRateLimitTitle => 'Prebrzo idete';
+  String get discoveryJoinErrorRateLimitTitle => 'Usporite malo';
 
   @override
   String get discoveryJoinErrorRateLimitMessage =>
@@ -13246,7 +13570,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get navigationItemMuted => 'isključeno';
+  String get navigationItemMuted => 'utišano';
 
   @override
   String get authShowPassword => 'Prikaži lozinku';
@@ -13280,7 +13604,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get friendsCancelRequest => 'Poništi zahtjev za prijateljstvo';
 
   @override
-  String get friendsOpenInbox => 'Ulazna pošta';
+  String get friendsOpenInbox => 'Pristigla pošta';
 
   @override
   String get friendsPageTitle => 'Moji prijatelji';
@@ -13412,7 +13736,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildFolderIconHeart => 'Srce';
 
   @override
-  String get guildFolderIconBookmark => 'Zabilježi';
+  String get guildFolderIconBookmark => 'Oznaka';
 
   @override
   String get guildFolderIconGameController => 'Kontroler za igre';
@@ -13424,13 +13748,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildFolderIconMusicNote => 'Glazbena nota';
 
   @override
-  String get guildFolderMarkAsRead => 'Označi mapu pročitanom';
+  String get guildFolderMarkAsRead => 'Označi mapu kao pročitanu';
 
   @override
-  String get guildBulkMuteCommunities => 'Isključi zvuk zajednicama';
+  String get guildBulkMuteCommunities => 'Isključi obavijesti za zajednice';
 
   @override
-  String get guildBulkUnmuteCommunities => 'Uključi zvuk zajednicama';
+  String get guildBulkUnmuteCommunities => 'Uključi obavijesti za zajednice';
 
   @override
   String get guildBulkCommunityNotificationSettings =>
@@ -13459,10 +13783,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildBulkBlockDirectMessages => 'Blokiraj izravne poruke';
 
   @override
-  String get guildBulkAllowBotDirectMessages => 'Dopusti izravne poruke bota';
+  String get guildBulkAllowBotDirectMessages => 'Dopusti izravne poruke botova';
 
   @override
-  String get guildBulkBlockBotDirectMessages => 'Blokiraj izravne poruke bota';
+  String get guildBulkBlockBotDirectMessages =>
+      'Blokiraj izravne poruke botova';
 
   @override
   String get guildNavbarGroupDm => 'Grupna izravna poruka';
@@ -13570,7 +13895,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildNavbarInviteNeverExpires =>
-      'Ova pozivna veza nikad ne istječe.';
+      'Ova poveznica za pozivnicu nikad ne istječe.';
 
   @override
   String guildNavbarInviteExpiresIn(String duration) {
@@ -13581,7 +13906,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildNavbarEditInviteLink => 'Uredi poveznicu za pozivnicu';
 
   @override
-  String get guildNavbarInviteLinkSettings => 'Postavke veze za pozivnicu';
+  String get guildNavbarInviteLinkSettings => 'Postavke poveznice za pozivnicu';
 
   @override
   String get guildNavbarExpireAfter => 'Istječe nakon';
@@ -13691,7 +14016,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildNavbarNoLimit => 'Bez ograničenja';
 
   @override
-  String get guildNavbarOneUse => '1 upotreba';
+  String get guildNavbarOneUse => '1 korištenje';
 
   @override
   String guildNavbarUses(int count) {
@@ -13711,16 +14036,16 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildMenuEditCommunityProfile => 'Uredi profil zajednice';
 
   @override
-  String get guildMenuUnmuteCommunity => 'Odglumi zajednicu';
+  String get guildMenuUnmuteCommunity => 'Uključi obavijesti za zajednicu';
 
   @override
-  String get guildMenuMuteCommunity => 'Utišaj zajednicu';
+  String get guildMenuMuteCommunity => 'Isključi obavijesti za zajednicu';
 
   @override
-  String get guildMenuHideMutedChannels => 'Sakrij prigušene kanale';
+  String get guildMenuHideMutedChannels => 'Sakrij utišane kanale';
 
   @override
-  String get guildMenuDebugCommunity => 'Debugiraj zajednicu';
+  String get guildMenuDebugCommunity => 'Otklanjanje pogrešaka zajednice';
 
   @override
   String get guildMenuCopyCommunityId => 'Kopiraj ID zajednice';
@@ -13777,7 +14102,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsOverviewIconTitle => 'Ikona';
 
   @override
-  String get guildSettingsOverviewBannerTitle => 'Natpis';
+  String get guildSettingsOverviewBannerTitle => 'Naslovna slika';
 
   @override
   String get guildSettingsOverviewNameTitle => 'Naziv';
@@ -13921,13 +14246,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesClearPermissionsHelp =>
-      'Ovim gumbom brzo obrišite sva dopuštenja.';
+      'Koristite ovaj gumb za brzo brisanje svih dopuštenja.';
 
   @override
   String get guildSettingsRolesClearPermissions => 'Obriši dopuštenja';
 
   @override
-  String get guildSettingsRolesPermissionsSection => 'Dozvole';
+  String get guildSettingsRolesPermissionsSection => 'Dopuštenja';
 
   @override
   String get guildSettingsRolesSearchPermissions => 'Pretražite dopuštenja';
@@ -13983,7 +14308,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsRolesUpdatedSuccess => 'Uloge su uspješno ažurirane';
 
   @override
-  String get guildSettingsRolesCreatedSuccess => 'Uloga uspješno izrađena';
+  String get guildSettingsRolesCreatedSuccess => 'Uloga je uspješno stvorena';
 
   @override
   String get guildSettingsRolesDeletedSuccess => 'Uloga je uspješno izbrisana';
@@ -14001,7 +14326,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesCreateFailedTitle =>
-      'Nije bilo moguće stvoriti ulogu';
+      'Nije moguće stvoriti ulogu';
 
   @override
   String get guildSettingsRolesUpdateFailedTitle =>
@@ -14018,11 +14343,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsRolesResetHoistFailedTitle =>
-      'Nije bilo moguće poništiti redoslijed isticanja';
+      'Nije moguće poništiti redoslijed isticanja';
 
   @override
   String get guildSettingsRolesTryAgainInAMoment =>
-      'Pokušajte ponovo za trenutak.';
+      'Pokušajte ponovno za trenutak.';
 
   @override
   String guildSettingsRolesDeleteConfirm(String name) {
@@ -14036,7 +14361,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get permissionCategoryMessagesMedia => 'Poruke i mediji';
 
   @override
-  String get permissionCategoryModeration => 'Moderacija';
+  String get permissionCategoryModeration => 'Moderiranje';
 
   @override
   String get permissionCategoryChannelAccess => 'Pristup kanalu';
@@ -14055,11 +14380,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Daje sva dopuštenja i zaobilazi ograničenja kanala. Vrlo osjetljivo.';
 
   @override
-  String get permissionViewActivityLog => 'Prikaz dnevnika aktivnosti';
+  String get permissionViewActivityLog => 'Prikaz evidencije aktivnosti';
 
   @override
   String get permissionViewActivityLogDescription =>
-      'Čitanje zapisnika aktivnosti zajednice o promjenama i radnjama moderiranja.';
+      'Čitanje evidencije aktivnosti zajednice o promjenama i radnjama moderiranja.';
 
   @override
   String get permissionManageCommunity => 'Upravljanje zajednicom';
@@ -14094,7 +14419,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get permissionManageWebhooksChannelDescription =>
-      'Stvaranje, uređivanje ili brisanje web-dojavnika za ovaj kanal.';
+      'Stvaranje, uređivanje ili brisanje webhookova za ovaj kanal.';
 
   @override
   String get permissionViewChannelMembersChannelDescription =>
@@ -14102,7 +14427,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get permissionCreateInviteLinksChannelDescription =>
-      'Upravljajte poveznicama za pozivanje za ovaj kanal.';
+      'Upravljajte poveznicama za pozivnice na ovom kanalu.';
 
   @override
   String get permissionOverwriteDeny => 'Odbij';
@@ -14115,7 +14440,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get permissionOverwriteSetAllHelp =>
-      'Koristite ove gumbe za brzo postavljanje svih dozvola.';
+      'Koristite ove gumbe za brzo postavljanje svih dopuštenja.';
 
   @override
   String get permissionManageChannelsDescription =>
@@ -14125,7 +14450,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get permissionKickMembers => 'Izbaci članove';
 
   @override
-  String get permissionBanMembers => 'Zabrani članovima';
+  String get permissionBanMembers => 'Zabrani pristup članovima';
 
   @override
   String get permissionCreateInviteLinks => 'Stvaranje poveznica za pozivnice';
@@ -14164,7 +14489,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get permissionManageWebhooksDescription =>
-      'Stvaranje, uređivanje ili brisanje web-dojavnika.';
+      'Stvaranje, uređivanje ili brisanje webhookova.';
 
   @override
   String get permissionSendMessages => 'Slanje poruka';
@@ -14187,7 +14512,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get permissionPinMessages => 'Prikvači poruke';
 
   @override
-  String get permissionEmbedLinks => 'Ugradi poveznice';
+  String get permissionEmbedLinks => 'Ugrađivanje poveznica';
 
   @override
   String get permissionAttachFiles => 'Priloži datoteke';
@@ -14197,14 +14522,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get permissionMentionEveryoneDescription =>
-      'Spomenite sve ili bilo koju ulogu (čak i ako uloga nije postavljena kao spomenjiva).';
+      'Spomeni sve ili bilo koju ulogu (čak i ako za ulogu nije dopušteno spominjanje).';
 
   @override
-  String get permissionUseExternalEmoji => 'Koristi vanjske emotikone';
+  String get permissionUseExternalEmoji => 'Koristi vanjske emojije';
 
   @override
   String get permissionUseExternalEmojiDescription =>
-      'Koristite emojije iz drugih zajednica.';
+      'Upotrebljavaj emojije iz drugih zajednica.';
 
   @override
   String get permissionUseExternalStickers => 'Koristi vanjske naljepnice';
@@ -14214,7 +14539,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get permissionAddReactionsDescription =>
-      'Dodajte nove reakcije na poruke.';
+      'Dodaj nove reakcije na poruke.';
 
   @override
   String get permissionBypassSlowmode => 'Zaobiđi usporeni način rada';
@@ -14224,11 +14549,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Zanemari ograničenja broja poruka po kanalu.';
 
   @override
-  String get permissionTimeOutMembers => 'Privremeno isključi članove';
+  String get permissionTimeOutMembers =>
+      'Postavi vremensko ograničenje članovima';
 
   @override
   String get permissionTimeOutMembersDescription =>
-      'Spriječite članove da šalju poruke, reagiraju i pridružuju se glasovnim pozivima na određeno vrijeme.';
+      'Spriječite članove da šalju poruke, reagiraju i pridružuju se glasovnim kanalima na određeno vrijeme.';
 
   @override
   String get permissionViewChannel => 'Prikaz kanala';
@@ -14244,23 +14570,23 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get permissionConnect => 'Poveži';
 
   @override
-  String get permissionSpeak => 'Govoriti';
+  String get permissionSpeak => 'Govor';
 
   @override
-  String get permissionStreamVideo => 'Streamanje videozapisa';
+  String get permissionStreamVideo => 'Prijenos videozapisa';
 
   @override
   String get permissionUseVoiceActivity => 'Koristi glasovnu aktivnost';
 
   @override
   String get permissionUseVoiceActivityDescription =>
-      'Bez ove dozvole, potrebno je pritisnuti za razgovor.';
+      'Bez ovog dopuštenja obavezna je značajka pritisni za govor.';
 
   @override
   String get permissionPrioritySpeaker => 'Prioritetni govornik';
 
   @override
-  String get permissionMuteMembers => 'Isključi zvuk članovima';
+  String get permissionMuteMembers => 'Utišaj članove';
 
   @override
   String get permissionDeafenMembers => 'Isključi zvuk članovima';
@@ -14707,11 +15033,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Zahtijeva potvrđenu adresu e-pošte i račun star najmanje 5 minuta.';
 
   @override
-  String get guildSettingsVerificationHigh => 'Visoko';
+  String get guildSettingsVerificationHigh => 'Visoka';
 
   @override
   String get guildSettingsVerificationHighDescription =>
-      'Zahtijeva sve iz srednje razine, plus članstvo u zajednici najmanje 10 minuta.';
+      'Zahtijeva sve što i srednja razina te članstvo u zajednici od najmanje 10 minuta.';
 
   @override
   String get guildSettingsAuditLogDescription =>
@@ -14793,7 +15119,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get auditLogActionMemberPrune => 'Članovi uklonjeni';
 
   @override
-  String get auditLogActionMemberBanAdd => 'Član zabranjen';
+  String get auditLogActionMemberBanAdd => 'Članu zabranjen pristup';
 
   @override
   String get auditLogActionMemberBanRemove => 'Članu ukinuta zabrana';
@@ -14808,7 +15134,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get auditLogActionMemberMove => 'Član premješten';
 
   @override
-  String get auditLogActionMemberDisconnect => 'Član je prekinuo vezu';
+  String get auditLogActionMemberDisconnect => 'Član odspojen';
 
   @override
   String get auditLogActionBotAdd => 'Bot dodan';
@@ -14838,7 +15164,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get auditLogActionWebhookUpdate => 'Webhook ažuriran';
 
   @override
-  String get auditLogActionWebhookDelete => 'Web-dojavnik izbrisan';
+  String get auditLogActionWebhookDelete => 'Webhook izbrisan';
 
   @override
   String get auditLogActionEmojiCreate => 'Emoji izrađen';
@@ -14865,7 +15191,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get auditLogActionMessageBulkDelete => 'Poruke izbrisane';
 
   @override
-  String get auditLogActionMessagePin => 'Poruka je prikvačena';
+  String get auditLogActionMessagePin => 'Poruka prikvačena';
 
   @override
   String get auditLogActionMessageUnpin => 'Poruka otkvačena';
@@ -15377,10 +15703,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsWebhooksDescription =>
-      'Pregledajte i upravljajte svim web-dojavnicima konfiguriranima u vašoj zajednici.';
+      'Pregledajte sve webhookove konfigurirane u vašoj zajednici i upravljajte njima.';
 
   @override
-  String get guildSettingsWebhooksEmpty => 'Nema web-dojavnika';
+  String get guildSettingsWebhooksEmpty => 'Nema webhookova';
 
   @override
   String guildSettingsWebhooksEmptyDescription(String channelSettingsPath) {
@@ -15394,18 +15720,18 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsWebhooksLoadFailedTitle =>
-      'Učitavanje web-dojavnika nije uspjelo';
+      'Učitavanje webhookova nije uspjelo';
 
   @override
   String get guildSettingsWebhooksLoadFailedDescription =>
-      'Došlo je do pogreške prilikom učitavanja web-dojavnika. Pokušajte ponovno.';
+      'Došlo je do pogreške prilikom učitavanja webhookova. Pokušajte ponovno.';
 
   @override
-  String get guildSettingsWebhooksUpdated => 'Webhooks ažurirani';
+  String get guildSettingsWebhooksUpdated => 'Webhookovi ažurirani';
 
   @override
   String get guildSettingsWebhooksUpdateFailed =>
-      'Ažuriranje web-dojavnika nije uspjelo';
+      'Ažuriranje webhookova nije uspjelo';
 
   @override
   String get guildSettingsUnknownChannel => 'Nepoznat kanal';
@@ -15459,7 +15785,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsDiscoveryPendingInfo =>
-      'Vaša je prijava na čekanju. I dalje možete ažurirati pojedinosti oglasa ili povući prijavu.';
+      'Vaša prijava čeka pregled. I dalje možete ažurirati pojedinosti unosa ili povući prijavu.';
 
   @override
   String get guildSettingsDiscoveryCategory => 'Kategorija';
@@ -15520,7 +15846,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String guildSettingsDiscoveryTagRequirements(int maxLength) {
-    return 'Oznake moraju imati 2 do $maxLength alfanumeričkih znakova.';
+    return 'Oznake moraju imati od 2 do $maxLength alfanumeričkih znakova.';
   }
 
   @override
@@ -15555,11 +15881,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsDiscoveryWithdrawErrorDescription =>
-      'Pokušajte ponovo za trenutak.';
+      'Pokušajte ponovno za trenutak.';
 
   @override
   String get guildSettingsMembersSearchHint =>
-      'Pretraživanje po korisničkom imenu ili ID-u';
+      'Pretražite po korisničkom imenu ili ID-u';
 
   @override
   String guildSettingsMembersResultsTitle(int count) {
@@ -15575,7 +15901,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get guildMembersSort => 'Sortiraj';
+  String get guildMembersSort => 'Sortiranje';
 
   @override
   String get guildSettingsMembersSortNewest => 'Prvo najnovije';
@@ -15591,7 +15917,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String guildMembersColumnJoinedProduct(String productName) {
-    return 'Pridružio/la se $productName';
+    return 'Pridružio/la se ${productName}u';
   }
 
   @override
@@ -15605,7 +15931,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildMembersFilterJoinedProduct =>
-      'Filtriraj po datumu kreiranja računa';
+      'Filtriraj po datumu stvaranja računa';
 
   @override
   String get guildMembersFilterJoinMethod =>
@@ -15630,13 +15956,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildMembersFilterPast2Weeks => 'Zadnja 2 tjedna';
 
   @override
-  String get guildMembersFilterPast3Weeks => 'Posljednja 3 tjedna';
+  String get guildMembersFilterPast3Weeks => 'Zadnja 3 tjedna';
 
   @override
   String get guildMembersFilterPast4Weeks => 'Zadnja 4 tjedna';
 
   @override
-  String get guildMembersFilterPast3Months => 'Posljednja 3 mjeseca';
+  String get guildMembersFilterPast3Months => 'Zadnja 3 mjeseca';
 
   @override
   String get guildMembersFilterCustomRange => 'Prilagođeni raspon...';
@@ -15667,7 +15993,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildMembersIndexing => 'Indeksiranje članova…';
 
   @override
-  String get guildMembersJoinSourceCreator => 'Autor zajednice';
+  String get guildMembersJoinSourceCreator => 'Osnivač zajednice';
 
   @override
   String get guildMembersJoinSourceInvite => 'Pozovi';
@@ -15683,7 +16009,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get guildMembersJoinSourceVanityUrl => 'URL po želji';
+  String get guildMembersJoinSourceVanityUrl => 'Prilagođeni URL';
 
   @override
   String get guildMembersJoinSourceBotInvite => 'Pozivnica za bota';
@@ -15739,11 +16065,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Pregledajte sve pozivnice za ovu zajednicu. Za stvaranje nove pozivnice idite na kanal i upotrijebite gumb za pozivanje.';
 
   @override
-  String get guildSettingsInvitesEmpty => 'Nema pozivnih poveznica';
+  String get guildSettingsInvitesEmpty => 'Nema poveznica za pozivnice';
 
   @override
   String get guildSettingsInvitesEmptyDescription =>
-      'Ova zajednica još nema poveznice za pozivnice. Idite na kanal i izradite pozivnicu kako biste pozvali ljude.';
+      'Ova zajednica još nema poveznica za pozivnice. Idite na kanal i izradite pozivnicu kako biste pozvali ljude.';
 
   @override
   String get guildSettingsInvitesLoadFailedTitle =>
@@ -15758,7 +16084,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesShowCreatedDate =>
-      'Prikaži datum kreiranja umjesto datuma isteka';
+      'Prikaži datum stvaranja umjesto datuma isteka';
 
   @override
   String get guildSettingsInvitesPauseInvites => 'Pauziraj pozivnice';
@@ -15776,7 +16102,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesPauseConfirmDescription =>
-      'Pauzirati pozivnice? Novi se korisnici neće moći pridružiti putem poveznica za poziv dok ih ponovno ne omogućite. To neće utjecati na postojeće članove.';
+      'Pauzirati pozivnice? Novi se korisnici neće moći pridružiti putem poveznica za pozivnice dok ih ponovno ne omogućite. To neće utjecati na postojeće članove.';
 
   @override
   String get guildSettingsInvitesEnableConfirmDescription =>
@@ -15804,7 +16130,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsInvitesLabelCode => 'Kod:';
 
   @override
-  String get guildSettingsInvitesLabelUses => 'Koristi:';
+  String get guildSettingsInvitesLabelUses => 'Broj korištenja:';
 
   @override
   String get guildSettingsInvitesLabelCreated => 'Stvoreno:';
@@ -15836,14 +16162,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsInvitesRevokeFailedDescription =>
-      'Veza možda i dalje radi. Pokušajte ponovno za trenutak.';
+      'Poveznica možda i dalje radi. Pokušajte ponovno za trenutak.';
 
   @override
   String get guildSettingsBansDescription =>
-      'Pregledajte i upravljajte blokiranim korisnicima.';
+      'Pregledajte zabranjene korisnike i upravljajte njima.';
 
   @override
-  String get guildSettingsBansSearchHint => 'Pretraži zabrane';
+  String get guildSettingsBansSearchHint => 'Pretražite zabrane';
 
   @override
   String get guildSettingsBansEmpty => 'Nema zabranjenih korisnika.';
@@ -15862,13 +16188,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsBanViewDetails => 'Prikaži detalje';
 
   @override
-  String get guildSettingsBannedOn => 'Zabranjeno';
+  String get guildSettingsBannedOn => 'Datum zabrane';
 
   @override
-  String get guildSettingsBannedBy => 'Zabranio/la';
+  String get guildSettingsBannedBy => 'Zabranu izdao';
 
   @override
-  String get guildSettingsRevokeBanTitle => 'Poništi zabranu';
+  String get guildSettingsRevokeBanTitle => 'Opozovi zabranu';
 
   @override
   String guildSettingsRevokeBanDescription(String displayName) {
@@ -15938,7 +16264,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewNotificationsLargeGuild =>
-      'Zajednice s više od 250 ljudi prisilno se prebacuju na postavku \"samo spominjanja\". Vaša izvorna postavka je sačuvana i bit će vraćena ako zajednica padne ispod 250 članova.';
+      'Zajednice s više od 250 ljudi prisilno se prebacuju na postavku \"samo spominjanja\". Vaša je izvorna postavka sačuvana i bit će vraćena ako zajednica padne ispod 250 članova.';
 
   @override
   String get guildSettingsOverviewFlexibleNames =>
@@ -15953,7 +16279,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsOverviewDetachedBannerHint =>
-      'Prikazuje natpis u vlastitom odjeljku ispod zaglavlja zajednice.';
+      'Prikazuje naslovnu sliku u vlastitom odjeljku ispod zaglavlja zajednice.';
 
   @override
   String get guildSettingsOverviewUploadIcon => 'Učitaj ikonu';
@@ -15980,7 +16306,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Nema pozadine pozivnice';
 
   @override
-  String get guildSettingsOverviewInvitePreviewTitle => 'Pregled';
+  String get guildSettingsOverviewInvitePreviewTitle => 'Pretpregled';
 
   @override
   String get guildSettingsOverviewInvitePreviewHint =>
@@ -16001,7 +16327,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsSplashCardAlignment => 'Poravnanje kartice';
 
   @override
-  String get guildSettingsSplashAlignmentCenter => 'Centriraj';
+  String get guildSettingsSplashAlignmentCenter => 'Sredina';
 
   @override
   String get guildSettingsSplashAlignmentLeft => 'Lijevo';
@@ -16039,7 +16365,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Omogući prag povijesti poruka';
 
   @override
-  String get guildSettingsMessageHistoryThresholdDate => 'Datum praga';
+  String get guildSettingsMessageHistoryThresholdDate => 'Granični datum';
 
   @override
   String get guildSettingsMessageHistoryThresholdDateHint =>
@@ -16066,7 +16392,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Animirani baneri zahtijevaju zajednicu s značajkom animiranih banera.';
 
   @override
-  String get guildSettingsAfkChannel => 'AFK / kanal neaktivnosti';
+  String get guildSettingsAfkChannel => 'AFK / kanal za neaktivne';
 
   @override
   String get guildSettingsAfkChannelHint =>
@@ -16076,7 +16402,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsNoAfkChannel => 'Nema AFK kanala';
 
   @override
-  String get guildSettingsAfkTimeout => 'AFK istek vremena';
+  String get guildSettingsAfkTimeout => 'Vrijeme neaktivnosti';
 
   @override
   String get guildSettingsAfkTimeout1Min => '1 minuta';
@@ -16146,7 +16472,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsModerationContentFilterDescription =>
-      'Automatski provjeravajte poruke na eksplicitan sadržaj u kanalima koji nisu označeni kao sadržaj za odrasle.';
+      'Poruke se automatski provjeravaju radi otkrivanja eksplicitnog sadržaja u kanalima koji nisu označeni za sadržaj za odrasle.';
 
   @override
   String get guildSettingsModerationContentFilterDiscoveryNote =>
@@ -16167,7 +16493,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Preporučeno za većinu zajednica';
 
   @override
-  String get guildSettingsContentFilterAll => 'Filtriraj sve';
+  String get guildSettingsContentFilterAll => 'Filtriraj sve članove';
 
   @override
   String get guildSettingsContentFilterAllDescription =>
@@ -16189,7 +16515,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Ovo sadrži osjetljiv sadržaj.';
 
   @override
-  String get guildSettingsModeration2faTitle => 'Zahtjev za 2F-autentifikaciju';
+  String get guildSettingsModeration2faTitle => 'Obvezna 2FA';
 
   @override
   String get guildSettingsModeration2faDescription =>
@@ -16197,7 +16523,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsModeration2faSwitchLabel =>
-      'Za radnje moderiranja potrebna je dvostruka autentifikacija';
+      'Zahtijevaj 2FA za radnje moderiranja';
 
   @override
   String get guildSettingsModeration2faEnableFirstTooltip =>
@@ -16218,7 +16544,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsEmojiLoadFailed =>
-      'Učitavanje emotikona nije uspjelo. Pokušajte ponovno kasnije.';
+      'Učitavanje emojija nije uspjelo. Pokušajte ponovno kasnije.';
 
   @override
   String get guildSettingsEmojiSearchEmpty =>
@@ -16226,11 +16552,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsEmojiSlotsFull =>
-      'Dosegnuli ste maksimalan broj emojija. Izbrišite neke postojeće emojije kako biste oslobodili prostor.';
+      'Dosegli ste maksimalan broj emojija. Izbrišite neke postojeće emojije kako biste oslobodili prostor.';
 
   @override
   String guildSettingsEmojiUploadRequirements(String maxSize) {
-    return 'Nazivi emotikona moraju imati najmanje 2 znaka i mogu sadržavati slova, brojeve i podvlake. Emotikoni moraju biti manji od $maxSize. Statične slike se automatski mijenjaju veličine na 128x128 piksela i komprimiraju. Animirani emotikoni i SVG-ovi već trebaju odgovarati limitu.';
+    return 'Nazivi emojija moraju imati najmanje 2 znaka i mogu sadržavati slova, brojeve i podvlake. Emojiji moraju biti manji od $maxSize. Statične slike automatski se smanjuju na 128x128 piksela i komprimiraju. Animirani emojiji i SVG-ovi moraju već zadovoljavati ograničenje.';
   }
 
   @override
@@ -16248,7 +16574,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsEmojiColumnName => 'Naziv';
 
   @override
-  String get guildSettingsEmojiColumnUploader => 'Poslao/la';
+  String get guildSettingsEmojiColumnUploader => 'Učitao/la';
 
   @override
   String get guildSettingsEmojiDeleteTitle => 'Izbriši emoji';
@@ -16344,7 +16670,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsStickersLoadFailedTitle =>
-      'Naljepnice se nisu uspjele učitati';
+      'Učitavanje naljepnica nije uspjelo';
 
   @override
   String get guildSettingsStickersLoadFailedBody =>
@@ -16356,11 +16682,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsStickerSlotsFull =>
-      'Dosegnuli ste maksimalan broj naljepnica. Izbrišite neke postojeće naljepnice kako biste oslobodili prostor.';
+      'Dosegli ste maksimalan broj naljepnica. Izbrišite neke postojeće naljepnice kako biste oslobodili prostor.';
 
   @override
   String guildSettingsStickerUploadRequirements(String maxSize) {
-    return 'Naljepnice se spremaju u veličini 320x320 piksela i moraju biti manje od $maxSize. Statične slike se automatski mijenjaju veličine i komprimiraju. Animirane naljepnice i SVG-ovi već trebaju odgovarati limitu.';
+    return 'Naljepnice se spremaju u veličini 320x320 piksela i moraju biti manje od $maxSize. Statične slike automatski se smanjuju i komprimiraju. Animirane naljepnice i SVG-ovi već moraju biti unutar ograničenja.';
   }
 
   @override
@@ -16393,7 +16719,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsStickerTagAdd => 'Dodaj';
 
   @override
-  String get guildSettingsStickerNameRequired => 'Ime je obavezno';
+  String get guildSettingsStickerNameRequired => 'Naziv je obavezan';
 
   @override
   String get guildSettingsStickerNameTooShort =>
@@ -16409,7 +16735,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get guildSettingsStickerCreateFailedTitle =>
-      'Nije bilo moguće izraditi ovu naljepnicu';
+      'Nije moguće stvoriti ovu naljepnicu';
 
   @override
   String get guildSettingsStickerDeleteTitle => 'Izbriši naljepnicu';
@@ -16433,7 +16759,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get guildSettingsBannedUsersTitle => 'Blokirani korisnici';
+  String get guildSettingsBannedUsersTitle => 'Zabranjeni korisnici';
 
   @override
   String get guildSettingsInvitesTableInviter => 'Pozivatelj';
@@ -16445,10 +16771,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsInvitesTableCode => 'Kod';
 
   @override
-  String get guildSettingsInvitesTableUses => 'Koristi';
+  String get guildSettingsInvitesTableUses => 'Broj korištenja';
 
   @override
-  String get guildSettingsInvitesTableCreated => 'Kreirano';
+  String get guildSettingsInvitesTableCreated => 'Stvoreno';
 
   @override
   String get guildSettingsInvitesTableExpires => 'Istječe';
@@ -16460,7 +16786,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get guildSettingsAuditLogFilterAction => 'Filtriraj po radnji';
 
   @override
-  String get createDm => 'Kreiraj izravnu poruku';
+  String get createDm => 'Stvori izravnu poruku';
 
   @override
   String get createGroupDm => 'Stvori grupnu izravnu poruku';
@@ -16482,7 +16808,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get createDmNoFriendsFound => 'Nema pronađenih prijatelja';
 
   @override
-  String get createDmNoFriendsYet => 'Još nemaš prijatelja';
+  String get createDmNoFriendsYet => 'Još nemate prijatelja';
 
   @override
   String get createDmClaimToStartDms =>
@@ -16530,7 +16856,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get createDmUnaddableIntro =>
-      'Sljedeće osobe nije moguće dodati u ovaj grupni DM:';
+      'Sljedeće osobe nije moguće dodati u ovu grupnu izravnu poruku:';
 
   @override
   String createDmUnaddableProceed(int count) {
@@ -16613,7 +16939,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get keybindActionHistoryForward =>
-      'Pomicanje naprijed kroz povijest pregledanih kanala';
+      'Kretanje naprijed kroz povijest pregledanih kanala';
 
   @override
   String get keybindActionJumpUnreadChannels => 'Skoči na nepročitane kanale';
@@ -16627,7 +16953,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get keybindActionToggleLastGuildDms =>
-      'Prebacivanje između zadnje zajednice i izravnih poruka';
+      'Prebaci se između posljednje zajednice i izravnih poruka';
 
   @override
   String get keybindActionPreviousCommunityOrDms =>
@@ -16670,7 +16996,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get keybindActionCreateOrJoinCommunity =>
-      'Stvori ili se pridruži zajednici';
+      'Stvori zajednicu ili joj se pridruži';
 
   @override
   String get keybindActionStartDragAndDrop => 'Pokreni povlačenje i ispuštanje';
@@ -16685,20 +17011,20 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get keybindActionCancel => 'Odustani';
 
   @override
-  String get keybindActionMarkCommunityRead => 'Označi zajednicu pročitanom';
+  String get keybindActionMarkCommunityRead => 'Označi zajednicu kao pročitanu';
 
   @override
-  String get keybindActionMarkChannelRead => 'Označi kanal pročitanim';
+  String get keybindActionMarkChannelRead => 'Označi kanal kao pročitan';
 
   @override
-  String get keybindActionStartGroupDm => 'Započnite grupnu izravnu poruku';
+  String get keybindActionStartGroupDm => 'Započni grupnu izravnu poruku';
 
   @override
   String get keybindActionTogglePinnedMessages =>
       'Uključi/isključi prikvačene poruke';
 
   @override
-  String get keybindActionToggleInbox => 'Prebaci na pristiglu poštu';
+  String get keybindActionToggleInbox => 'Uključi/isključi pristiglu poštu';
 
   @override
   String get keybindActionMarkTopInboxRead =>
@@ -16710,7 +17036,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get keybindActionToggleMemberList =>
-      'Uključi/isključi popis članova ili glasovni chat';
+      'Uključi/isključi popis članova ili glasovni razgovor';
 
   @override
   String get keybindActionToggleEmojiPicker => 'Uključi/isključi birač emojija';
@@ -16723,10 +17049,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Uključi/isključi birač naljepnica';
 
   @override
-  String get keybindActionScrollChatUp => 'Pomakni chat gore';
+  String get keybindActionScrollChatUp => 'Pomakni chat prema gore';
 
   @override
-  String get keybindActionScrollChatDown => 'Pomaknite chat prema dolje';
+  String get keybindActionScrollChatDown => 'Pomakni chat prema dolje';
 
   @override
   String get keybindActionJumpOldestUnread =>
@@ -16742,7 +17068,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get keybindActionCopyChannelLink => 'Kopiraj poveznicu kanala';
 
   @override
-  String get keybindActionToggleSavedMedia => 'Prebaci spremljene medije';
+  String get keybindActionToggleSavedMedia =>
+      'Uključi/isključi spremljene medije';
 
   @override
   String get keybindActionSendVoiceMessage => 'Pošalji glasovnu poruku';
@@ -16755,7 +17082,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get keybindActionStartDmCall =>
-      'Započnite poziv u izravnoj poruci ili grupi';
+      'Započni poziv u izravnoj poruci ili grupi';
 
   @override
   String get keybindActionToggleSoundboard => 'Uključi/isključi zvučnu ploču';
@@ -16789,7 +17116,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Otvori skočni prozor studija tema';
 
   @override
-  String get keybindActionZoomIn => 'Povećaj';
+  String get keybindActionZoomIn => 'Povećaj prikaz';
 
   @override
   String get keybindActionZoomOut => 'Smanji prikaz';
@@ -16868,6 +17195,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   @override
   String get channelSettingsAnnouncementChannelDescription =>
       'Omogućuje drugim zajednicama da prate ovaj kanal i primaju kopije onoga što objavite.';
+
+  @override
+  String get channelSettingsModeratorsSeeAnonymousVotes =>
+      'Moderators can see anonymous votes';
+
+  @override
+  String get channelSettingsModeratorsSeeAnonymousVotesDescription =>
+      'Members with the See votes on anonymous polls permission can see who voted on anonymous polls in this channel. Polls keep the setting they had when they were posted.';
 
   @override
   String get channelSettingsStopAnnouncementTitle =>
@@ -18226,7 +18561,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get appLockSettingDescription =>
-      'echowire asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
+      'Fluxer asks for your PIN after it has been in the background for the time you choose. App lock applies to every account on this device.';
 
   @override
   String get appLockTimeoutLabel => 'Lock after';
@@ -18257,7 +18592,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get appLockTurnOffConfirmBody =>
-      'echowire will open without asking for your PIN.';
+      'Fluxer will open without asking for your PIN.';
 
   @override
   String get appLockEnterCurrentPinTitle => 'Enter your PIN';
@@ -18286,7 +18621,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Too many attempts. Wait before trying again.';
 
   @override
-  String get appLockUnlockTitle => 'Unlock echowire';
+  String get appLockUnlockTitle => 'Unlock Fluxer';
 
   @override
   String appLockUnlockSubtitlePin(int digits) {
@@ -18312,7 +18647,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Every account on this device will be signed out and app lock will be turned off.';
 
   @override
-  String get appLockBiometricReason => 'Unlock echowire';
+  String get appLockBiometricReason => 'Unlock Fluxer';
 
   @override
   String get appLockPinFieldLabel => 'PIN';
@@ -18357,7 +18692,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get appLockChangePinButton => 'Change PIN';
 
   @override
-  String get appLockRowDescription => 'Require a PIN to open echowire';
+  String get appLockRowDescription => 'Require a PIN to open Fluxer';
 
   @override
   String appLockRowDescriptionEnabled(String duration) {
@@ -18366,11 +18701,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get appLockRowDescriptionEnabledImmediately =>
-      'On. Locks as soon as you leave echowire.';
+      'On. Locks as soon as you leave Fluxer.';
 
   @override
   String appLockRowDescriptionWithBiometric(String method) {
-    return 'Require a PIN or $method to open echowire';
+    return 'Require a PIN or $method to open Fluxer';
   }
 
   @override
@@ -18624,6 +18959,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get desktopBadgeUnreadMessagesNoCount => 'Unread messages';
+
+  @override
+  String get notificationsInAppLabel => 'Show in-app notifications';
+
+  @override
+  String get notificationsInAppDescription =>
+      'Show a banner at the top of the app when a new message arrives while you\'re using it.';
+
+  @override
+  String get inAppNotificationSemanticsHint =>
+      'Double tap to open. Swipe left for the next notification.';
 
   @override
   String get notificationsUnreadMessageBadgeLabel =>
@@ -19063,7 +19409,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get operatorPassWallReleaseListDescription =>
-      'Each yearly list goes into the notes of an echowire release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
+      'Each yearly list goes into the notes of a Fluxer release and a file in its source code. Earlier versions and copies others made can\'t be recalled.';
 
   @override
   String get operatorPassLabsTitle => 'Fluxer Labs';
@@ -19089,50 +19435,6 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   @override
   String get operatorPassUpdateFailed =>
       'Couldn\'t update your Operator Pass settings.';
-
-  @override
-  String get advancedPerformanceReportingSectionDescription =>
-      'Help improve echowire by sharing anonymous crash and performance data.';
-
-  @override
-  String get advancedPerformanceReportingDescription =>
-      'All reported data is anonymous and is sent only to echowire\'s own monitoring service — no third-party providers are used.';
-
-  @override
-  String get captchaTitle => 'Potvrdite da ste čovjek';
-
-  @override
-  String get captchaDescription =>
-      'Moramo provjeriti niste li bot. Molimo dovršite provjeru u nastavku.';
-
-  @override
-  String get captchaSwitchToHcaptcha =>
-      'Imate poteškoća? Pokušajte s hCaptchom';
-
-  @override
-  String get captchaSwitchToTurnstile => 'Pokušajte s Turnstileom';
-
-  @override
-  String get phoneCaptchaRequired =>
-      'Potrebna je provjera preglednika prije provjere telefona. Pokušajte ponovno sa stranice za prijavu ili se obratite podršci.';
-
-  @override
-  String get advancedSettingShowNekoKeywordCat => 'Mačka';
-
-  @override
-  String get advancedSettingShowNekoKeywordNeko => 'Neko';
-
-  @override
-  String get threadsAddMember => 'Add member';
-
-  @override
-  String get threadsAddMemberSearchLabel => 'Search members';
-
-  @override
-  String get threadsAddMemberNoResults => 'No members match that search.';
-
-  @override
-  String get threadsMemberAddedToast => 'Member added';
 
   @override
   String get macPermissionMicrophone => 'Microphone';
@@ -19437,6 +19739,59 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get searchProviderDefaultHint => 'Default';
+
+  @override
+  String get searchProviderPickerWebSearchTitle => 'Pick a web search provider';
+
+  @override
+  String get searchProviderPickerReverseImageTitle =>
+      'Pick a reverse image search provider';
+
+  @override
+  String get searchProviderPickerTranslationTitle =>
+      'Pick a translation provider';
+
+  @override
+  String get searchProviderPickerWebSearchLabel => 'Web search provider';
+
+  @override
+  String get searchProviderPickerReverseImageLabel =>
+      'Reverse image search provider';
+
+  @override
+  String get searchProviderPickerTranslationLabel => 'Translation provider';
+
+  @override
+  String searchProviderPickerWebSearchDescription(
+    String productName,
+    String settingsPath,
+  ) {
+    return 'Choose where $productName should search highlighted text. We\'ll remember your pick. You can change it or add your own provider later in $settingsPath.';
+  }
+
+  @override
+  String searchProviderPickerReverseImageDescription(
+    String productName,
+    String settingsPath,
+  ) {
+    return 'Choose where $productName should send images for reverse image search. We\'ll remember your pick. You can change it or add your own provider later in $settingsPath.';
+  }
+
+  @override
+  String searchProviderPickerTranslationDescription(
+    String productName,
+    String settingsPath,
+  ) {
+    return 'Choose where $productName should send highlighted text for translation. We\'ll remember your pick. You can change it or add your own provider later in $settingsPath.';
+  }
+
+  @override
+  String searchProviderPickerSettingsPath(String settings, String section) {
+    return '$settings > $section';
+  }
+
+  @override
+  String get searchProviderPickerSearchAction => 'Search';
 
   @override
   String get chatMessageCopySelection => 'Copy';
@@ -19881,6 +20236,57 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get quickSwitcherAccountSessionExpired => 'Session expired';
 
   @override
+  String get quickSwitcherSectionPreviousChannels => 'Previous channels';
+
+  @override
+  String get quickSwitcherSectionUnreadChannels => 'Unread channels';
+
+  @override
+  String get quickSwitcherSearchingTextChannels => 'Searching text channels';
+
+  @override
+  String get quickSwitcherSearchingVoiceChannels => 'Searching voice channels';
+
+  @override
+  String get quickSwitcherSearchingCommunities => 'Searching communities';
+
+  @override
+  String get quickSwitcherGoToMessage => 'Go to message';
+
+  @override
+  String get quickSwitcherOpenLink => 'Open link';
+
+  @override
+  String get quickSwitcherSearchingPeople => 'Searching for people...';
+
+  @override
+  String quickSwitcherSuggestionForQuery(
+    String query,
+    String label,
+    int position,
+    int count,
+  ) {
+    return 'Autocomplete suggestion for $query: $label, $position of $count';
+  }
+
+  @override
+  String quickSwitcherSuggestion(String label, int position, int count) {
+    return 'Autocomplete suggestion: $label, $position of $count';
+  }
+
+  @override
+  String quickSwitcherResultPosition(int position, int count) {
+    return '$position of $count';
+  }
+
+  @override
+  String get quickSwitcherRecentChannelsEmpty =>
+      'Your recent channels show up here';
+
+  @override
+  String get quickSwitcherNoOtherAccounts => 'No other accounts are signed in';
+
+  @override
   String get keybindsMoreOptions => 'More keybind options';
 
   @override
@@ -20189,7 +20595,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
       'Disabling previews stops future preview uploads. Existing preview images may remain visible until the stream ends or the preview refreshes.';
 
   @override
-  String get stageAudienceHeading => 'Audience';
+  String get stageAudienceHeading => 'Listening';
 
   @override
   String get stageNotStarted => 'This stage hasn\'t started yet';
@@ -20198,10 +20604,10 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get stageEnded => 'This stage has ended';
 
   @override
-  String get stageJoin => 'Join stage';
+  String get stageJoin => 'Join';
 
   @override
-  String get stageStart => 'Start stage';
+  String get stageStart => 'Go live';
 
   @override
   String get stageEnd => 'End stage';
@@ -20213,16 +20619,16 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get stageEndConfirmBody => 'Everyone in the stage is disconnected.';
 
   @override
-  String get stageEditTopic => 'Edit topic';
+  String get stageEditTopic => 'Change the topic';
 
   @override
-  String get stageTopicLabel => 'Stage topic';
+  String get stageTopicLabel => 'Topic';
 
   @override
-  String get stageTopicPlaceholder => 'What will you be talking about?';
+  String get stageTopicPlaceholder => 'Ask me anything about the next update';
 
   @override
-  String get stageTopicRequired => 'Add a topic for the stage.';
+  String get stageTopicRequired => 'The topic cannot be empty.';
 
   @override
   String stageTopicTooLong(int max) {
@@ -20230,26 +20636,26 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get stageNotifyEveryone => 'Notify @everyone';
+  String get stageNotifyEveryone => 'Mention everyone in this community';
 
   @override
   String get stageNotifyEveryoneDescription =>
-      'Mentions everyone in this community.';
+      'They get a notification when you go live.';
 
   @override
   String get stageSaveTopic => 'Save';
 
   @override
-  String get stageRequestToSpeak => 'Request to speak';
+  String get stageRequestToSpeak => 'Raise hand';
 
   @override
-  String get stageCancelRequest => 'Cancel request';
+  String get stageCancelRequest => 'Lower hand';
 
   @override
-  String get stageMoveToAudience => 'Move to audience';
+  String get stageMoveToAudience => 'Move to listeners';
 
   @override
-  String get stageInviteToSpeak => 'Invite to speak';
+  String get stageInviteToSpeak => 'Ask to go on stage';
 
   @override
   String get stageCancelInvite => 'Cancel invite';
@@ -20287,7 +20693,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get stageJoinClientUnsupported =>
-      'This stage can\'t be joined from this connection yet. Restart echowire and try again.';
+      'This stage can\'t be joined from this connection yet. Restart Fluxer and try again.';
 
   @override
   String get channelTypeStage => 'Stage';
@@ -20340,12 +20746,12 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String systemStageSpeaker(String username) {
-    return '$username is now a speaker.';
+    return '$username is now on stage.';
   }
 
   @override
   String systemStageRaiseHand(String username) {
-    return '$username requested to speak.';
+    return '$username raised a hand.';
   }
 
   @override
@@ -20363,6 +20769,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   @override
   String get permissionRequestToSpeakChannelDescription =>
       'Ask to speak in this stage. Stage moderators decide who becomes a speaker.';
+
+  @override
+  String get permissionModerateStage => 'Moderate stage';
+
+  @override
+  String get permissionModerateStageDescription =>
+      'Lets members invite speakers, move speakers back to the audience, change the topic and start or end the stage in stage channels. Does not let them edit or delete channels.';
+
+  @override
+  String get permissionModerateStageChannelDescription =>
+      'Lets members invite speakers, move speakers back to the audience, change the topic and start or end this stage. Does not let them edit or delete the channel.';
 
   @override
   String get permissionCategoryStage => 'Stage';
@@ -20406,8 +20823,9 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString in audience',
-      one: '$countString in audience',
+      other: '$countString listening',
+      one: '$countString listening',
+      zero: 'Nobody is listening yet',
     );
     return '$_temp0';
   }
@@ -20421,20 +20839,20 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString speaking',
-      one: '$countString speaking',
+      other: '$countString on stage',
+      one: '$countString on stage',
     );
     return '$_temp0';
   }
 
   @override
-  String get stageSpeakersHeading => 'Speakers';
+  String get stageSpeakersHeading => 'On stage';
 
   @override
-  String get stageNobodySpeaking => 'Nobody is speaking right now.';
+  String get stageNobodySpeaking => 'Nobody is on stage.';
 
   @override
-  String get stageNobodyListening => 'Nobody is listening yet.';
+  String get stageNobodyListening => 'Nobody is listening yet';
 
   @override
   String get stageWaitingToStart => 'Waiting for the stage to start.';
@@ -20468,13 +20886,13 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
-  String get stageSpeakOnStage => 'Speak on stage';
+  String get stageSpeakOnStage => 'Go on stage';
 
   @override
-  String get stageAcceptInvite => 'Accept';
+  String get stageAcceptInvite => 'Go on stage';
 
   @override
-  String get stageDeclineInvite => 'Decline';
+  String get stageDeclineInvite => 'Keep listening';
 
   @override
   String get stageMute => 'Mute stage';
@@ -20495,17 +20913,17 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get stageRoleSpeaker => 'Speaker';
 
   @override
-  String get stageRequestsToSpeak => 'Requests to speak';
+  String get stageRequestsToSpeak => 'Raised hands';
 
   @override
-  String get stageNoRequests => 'No requests';
+  String get stageNoRequests => 'No requests yet';
 
   @override
   String get stageNoRequestsDescription =>
-      'Requests to speak will show up here.';
+      'When a listener raises a hand, they show up here.';
 
   @override
-  String get stageAllowRequests => 'Allow requests from @everyone';
+  String get stageAllowRequests => 'Let anyone raise a hand';
 
   @override
   String get stageShowRequests => 'Show requests';
@@ -20527,7 +20945,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get stageEndConfirmStayBody =>
-      'Speakers move to the audience and nobody is disconnected.';
+      'Everyone on stage goes back to listening and nobody is disconnected.';
 
   @override
   String get stageEndTooTitle => 'Do you want to also end the stage?';
@@ -20542,11 +20960,11 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get stageDisconnectAndEnd => 'Disconnect and end';
 
   @override
-  String get stageInvitedNotice => 'You have been invited to speak.';
+  String get stageInvitedNotice => 'A moderator wants you on stage';
 
   @override
   String stageAudienceInvitedLabel(String name) {
-    return '$name, invited to speak';
+    return '$name, asked to go on stage';
   }
 
   @override
@@ -20572,27 +20990,26 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String stageInvitedNotification(String channel, String topic) {
-    return 'You have been invited to speak in $channel about $topic.';
+    return 'A moderator wants you on stage in $channel to talk about $topic.';
   }
 
   @override
   String stageInvitedNotificationNoTopic(String channel) {
-    return 'You have been invited to speak in $channel.';
+    return 'A moderator wants you on stage in $channel.';
   }
 
   @override
   String get stageMovedToAudienceToast =>
-      'A moderator moved you to the audience.';
+      'A moderator moved you back to listening.';
 
   @override
-  String get stageStartDescription => 'Pick a topic and go live.';
+  String get stageStartDescription => 'Everyone can listen once it is live.';
 
   @override
-  String get stageJoinWithoutStarting => 'Continue without starting';
+  String get stageJoinWithoutStarting => 'Mic check first';
 
   @override
-  String get stageJoinWithoutStartingDescription =>
-      'For mic checks. Start when you\'re ready.';
+  String get stageJoinWithoutStartingDescription => 'Join without going live.';
 
   @override
   String get stageJoinAndWait => 'You can join now and wait.';
@@ -20608,19 +21025,19 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String stageSpeakerTileLabel(String name) {
-    return '$name, speaker';
+    return '$name, on stage';
   }
 
   @override
   String stageSpeakerTileMutedLabel(String name) {
-    return '$name, speaker, muted';
+    return '$name, on stage, muted';
   }
 
   @override
   String get stageModerator => 'Stage moderator';
 
   @override
-  String get stageLiveNow => 'Live now';
+  String get stageLiveNow => 'This stage is live';
 
   @override
   String get stageListenIn => 'Listen in';
@@ -20645,7 +21062,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String stageCurrentlySpeaking(String name) {
-    return '$name is currently speaking.';
+    return '$name is on stage.';
   }
 
   @override
@@ -20657,8 +21074,8 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString people are speaking.',
-      one: '$countString person is speaking.',
+      other: '$countString people are on stage.',
+      one: '$countString person is on stage.',
     );
     return '$_temp0';
   }
@@ -20696,6 +21113,19 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   }
 
   @override
+  String stageOtherDevicesLimitPrompt(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other:
+          'You\'re already using all $limit allowed connections for this stage. Switch to this device or cancel.',
+      one:
+          'You\'re already in this stage on another device. Switch to this device or cancel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get a11yRecording => 'recording';
 
   @override
@@ -20705,6 +21135,9 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get a11yMoreOptions => 'More options';
+
+  @override
+  String get a11yOpensMenu => 'Opens a menu';
 
   @override
   String get channelA11yTextKind => 'text channel';
@@ -21171,7 +21604,7 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String stageA11yLiveCard(String topic, String channel) {
-    return 'Live now, $topic, $channel';
+    return 'This stage is live, $topic, $channel';
   }
 
   @override
@@ -21291,6 +21724,14 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   @override
   String get voiceA11yStageMediaBlocked =>
       'Not available on this stage right now';
+
+  @override
+  String get voiceControlVideoNoPermission =>
+      'You can\'t turn on your camera in this channel';
+
+  @override
+  String get voiceControlScreenShareNoPermission =>
+      'You can\'t share your screen in this channel';
 
   @override
   String settingsA11yKeybindRecordFor(String action) {
@@ -21682,6 +22123,145 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
   String get stageDeclineInviteToSpeak => 'Decline invite to speak';
 
   @override
+  String stageJoinChannelLabel(String channel) {
+    return 'Join $channel';
+  }
+
+  @override
+  String get stageStartTitle => 'Ready to go live?';
+
+  @override
+  String get stageStartSubtitle =>
+      'People see the topic in the channel list and on the stage.';
+
+  @override
+  String stageInvitedDialogBody(String channel) {
+    return 'Everyone in $channel will be able to hear you.';
+  }
+
+  @override
+  String get stageMusicTurnOff => 'Turn off music';
+
+  @override
+  String get stageMusicTurnOn => 'Turn on music';
+
+  @override
+  String get stageMusicLive => 'Music is off while the stage is live';
+
+  @override
+  String get stageMusicDeafened => 'Music is off while you are deafened';
+
+  @override
+  String get stageMusicMicOn => 'Music is off while your mic is on';
+
+  @override
+  String get stageMusicStreamer => 'Music is off in streamer mode';
+
+  @override
+  String get stageMusicMenu => 'Background music';
+
+  @override
+  String get stageShowMyOwnCamera => 'Show my own camera';
+
+  @override
+  String get stageNobodyOnStageLine => 'Nobody is on stage';
+
+  @override
+  String stageTwoSpeakers(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get stageLiveCardOpenStage => 'Open stage';
+
+  @override
+  String get stageLiveCardViewing => 'Viewing this stage';
+
+  @override
+  String get stageLiveCardListening => 'You are listening';
+
+  @override
+  String get stageLiveCardOnStage => 'You are on stage';
+
+  @override
+  String get stageLiveCardShowAgain => 'Show again';
+
+  @override
+  String stageLiveCardEndedAt(String time) {
+    return 'Ended at $time';
+  }
+
+  @override
+  String get stageLiveCardHidden => 'Hidden from the list';
+
+  @override
+  String get stageLiveCardNoTopic => 'No topic yet';
+
+  @override
+  String get stageLiveCardJoining => 'Joining…';
+
+  @override
+  String get stageWelcomeTitle => 'You joined as a listener';
+
+  @override
+  String get stageWelcomeBody =>
+      'You are here to listen for now. Raise your hand if you want to say something, and a moderator can bring you up.';
+
+  @override
+  String get stageWelcomeConfirm => 'Start listening';
+
+  @override
+  String get stageInStageStatus => 'In stage';
+
+  @override
+  String get stagePanelVideo => 'Video';
+
+  @override
+  String get stagePanelScreen => 'Screen';
+
+  @override
+  String get stageCameraSpeakersOnly =>
+      'Only people on stage can turn on the camera';
+
+  @override
+  String get stageScreenSpeakersOnly =>
+      'Only people on stage can share their screen';
+
+  @override
+  String get stageWaitingTitle => 'Waiting for the stage to start';
+
+  @override
+  String get stageWaitingModerator => 'Go live when you are ready.';
+
+  @override
+  String get stageWaitingListener => 'A moderator will start it soon.';
+
+  @override
+  String stageWaitingOne(String name) {
+    return '$name is waiting';
+  }
+
+  @override
+  String stageWaitingTwo(String first, String second) {
+    return '$first and $second are waiting';
+  }
+
+  @override
+  String stageWaitingMany(String name, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString others',
+      one: '$countString other',
+    );
+    return '$name and $_temp0 are waiting';
+  }
+
+  @override
   String get settingsAlwaysShowCallControlsLabel => 'Always show call controls';
 
   @override
@@ -21690,4 +22270,1619 @@ class FluxerLocalizationsHr extends FluxerLocalizations {
 
   @override
   String get navA11yTyping => 'typing';
+
+  @override
+  String get composerPlusCreatePoll => 'Create poll';
+
+  @override
+  String get pollCreateTitle => 'Create a poll';
+
+  @override
+  String get pollCreatePost => 'Post';
+
+  @override
+  String get pollCreateQuestionLabel => 'Question';
+
+  @override
+  String get pollCreateQuestionHint => 'What do you want to ask?';
+
+  @override
+  String get pollCreateQuestionRequired => 'Enter a question.';
+
+  @override
+  String get pollCreateAnswersLabel => 'Answers';
+
+  @override
+  String pollCreateAnswerHint(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Answer $numberString';
+  }
+
+  @override
+  String get pollCreateAnswerRequired => 'Add at least one answer.';
+
+  @override
+  String get pollCreateAddAnswer => 'Add answer';
+
+  @override
+  String pollCreateRemoveAnswer(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Remove answer $numberString';
+  }
+
+  @override
+  String get pollCreateAddEmoji => 'Add emoji';
+
+  @override
+  String get pollCreateAddEmojiToQuestion => 'Add emoji to question';
+
+  @override
+  String get pollCreateChangeEmoji => 'Change emoji';
+
+  @override
+  String get pollCreateRemoveEmoji => 'Remove emoji';
+
+  @override
+  String get pollCreateDurationLabel => 'Duration';
+
+  @override
+  String get pollCreateAllowMultiple => 'Allow multiple answers';
+
+  @override
+  String get pollCreateVotesLabel => 'Votes';
+
+  @override
+  String get pollCreateVotesPublic => 'Public';
+
+  @override
+  String get pollCreateVotesAnonymous => 'Anonymous';
+
+  @override
+  String get pollCreateMoreOptions => 'More options';
+
+  @override
+  String get pollCreateShowResultsLabel => 'Show results';
+
+  @override
+  String get pollCreateResultsAlways => 'Always';
+
+  @override
+  String get pollCreateResultsAlwaysHint =>
+      'Everyone can see the counts while the poll is open.';
+
+  @override
+  String get pollCreateResultsAfterVoting => 'After voting';
+
+  @override
+  String get pollCreateResultsAfterVotingHint =>
+      'People see the counts once they vote.';
+
+  @override
+  String get pollCreateResultsAfterEnd => 'When the poll ends';
+
+  @override
+  String get pollCreateResultsAfterEndHint =>
+      'Counts stay hidden until the poll ends.';
+
+  @override
+  String get pollCreateResultsSummaryAlways => 'Results always shown';
+
+  @override
+  String get pollCreateResultsSummaryAfterVoting =>
+      'Results shown after voting';
+
+  @override
+  String get pollCreateResultsSummaryAfterEnd =>
+      'Results shown when the poll ends';
+
+  @override
+  String pollCreateSummaryWithMultiple(String results) {
+    return '$results, multiple answers allowed';
+  }
+
+  @override
+  String get pollCreateSettingsFixed =>
+      'You can\'t change these after posting.';
+
+  @override
+  String pollDurationHours(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hours',
+      one: '$countString hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollDurationDays(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '$countString day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollDurationWeeks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString weeks',
+      one: '$countString week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollSelectOneAnswer => 'Select one answer';
+
+  @override
+  String get pollSelectMultipleAnswers => 'Select one or more answers';
+
+  @override
+  String get pollPrivacyPublic =>
+      'Public poll. Everyone in this channel can see how you vote.';
+
+  @override
+  String get pollPrivacyModerators =>
+      'Anonymous poll. Moderators can see how you vote, other members can\'t.';
+
+  @override
+  String get pollPrivacyAnonymous =>
+      'Anonymous poll. Nobody else can see how you vote.';
+
+  @override
+  String get pollPrivacyAnonymousGroup =>
+      'Anonymous poll. Other people in this group can\'t see how you vote.';
+
+  @override
+  String get pollPrivacySmallGroup =>
+      'In a small group, the count changing can give your vote away.';
+
+  @override
+  String get pollResultsAfterVoting => 'Results show after you vote.';
+
+  @override
+  String get pollResultsAfterEnd => 'Results show when the poll ends.';
+
+  @override
+  String get pollClosed => 'Poll closed';
+
+  @override
+  String get pollVote => 'Vote';
+
+  @override
+  String get pollRemoveVote => 'Remove vote';
+
+  @override
+  String get pollShowResults => 'Show results';
+
+  @override
+  String get pollGoBack => 'Go back';
+
+  @override
+  String pollShowVoters(String answer) {
+    return 'Show voters for $answer';
+  }
+
+  @override
+  String get pollYourVote => 'Your vote';
+
+  @override
+  String get pollWinningAnswer => 'Winning answer';
+
+  @override
+  String get pollTiedForMostVotes => 'Tied for most votes';
+
+  @override
+  String pollVoteCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString votes',
+      one: '$countString vote',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollNoVotesYet => 'No votes yet';
+
+  @override
+  String pollAnswerVotes(String answer, String votes) {
+    return '$answer, $votes';
+  }
+
+  @override
+  String get pollLessThanAMinuteLeft => 'Less than a minute left';
+
+  @override
+  String pollMinutesLeft(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString minutes left',
+      one: '$countString minute left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollHoursLeft(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hours left',
+      one: '$countString hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollDaysLeft(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days left',
+      one: '$countString day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollEnd => 'End poll now';
+
+  @override
+  String get pollEndTitle => 'End poll now?';
+
+  @override
+  String get pollEndBody =>
+      'Voting stops right away and everyone sees the final results.';
+
+  @override
+  String get pollEndConfirm => 'End poll';
+
+  @override
+  String get pollEndFailed => 'The poll couldn\'t be ended. Try again.';
+
+  @override
+  String get pollVoteTimedOut =>
+      'You can\'t vote in polls while you\'re timed out.';
+
+  @override
+  String get pollVoteEnded => 'This poll has ended.';
+
+  @override
+  String get pollVoteUnknownAnswer => 'That answer isn\'t part of this poll.';
+
+  @override
+  String get pollVoteSingleAnswer => 'This poll only allows one answer.';
+
+  @override
+  String get pollVoteLimitReached =>
+      'That answer already has the most votes it can get.';
+
+  @override
+  String get pollVoteFailed => 'Your vote didn\'t go through. Try again.';
+
+  @override
+  String get pollVoteAddEmail => 'Add an email to vote in polls.';
+
+  @override
+  String get pollVoteConfirmEmail => 'Confirm your email to vote in polls.';
+
+  @override
+  String get pollsUnavailable => 'Polls aren\'t available for your account.';
+
+  @override
+  String get pollResultTied => 'The results were tied';
+
+  @override
+  String get pollResultTiedAnswers => 'Tied answers';
+
+  @override
+  String pollResultTiedPercent(String percent) {
+    return '$percent each';
+  }
+
+  @override
+  String get pollResultNoVotes => 'There were no votes';
+
+  @override
+  String get pollResultViewPoll => 'View poll';
+
+  @override
+  String systemPollClosed(String username, String question) {
+    return '$username\'s poll $question has closed.';
+  }
+
+  @override
+  String notificationPollPreview(String question) {
+    return 'Poll: $question';
+  }
+
+  @override
+  String notificationPollClosedPreview(String question) {
+    return 'Poll closed: $question';
+  }
+
+  @override
+  String get permissionCreatePolls => 'Create polls';
+
+  @override
+  String get permissionCreatePollsDescription =>
+      'Post polls that members can vote on.';
+
+  @override
+  String get permissionCreatePollsChannelDescription =>
+      'Post polls in this channel.';
+
+  @override
+  String get permissionSeeVotesOnAnonymousPolls =>
+      'See votes on anonymous polls';
+
+  @override
+  String get permissionSeeVotesOnAnonymousPollsDescription =>
+      'See who voted for each answer on anonymous polls, in channels where \"Moderators can see anonymous votes\" is on.';
+
+  @override
+  String get permissionSeeVotesOnAnonymousPollsChannelDescription =>
+      'See who voted for each answer on anonymous polls in this channel, if \"Moderators can see anonymous votes\" is on.';
+
+  @override
+  String get selfAssignableRolesPageTitle => 'Roles';
+
+  @override
+  String get selfAssignableRolesNotAvailableTitle =>
+      'There\'s nothing to pick here';
+
+  @override
+  String get selfAssignableRolesNotAvailableBody =>
+      'This community doesn\'t have any roles you can pick.';
+
+  @override
+  String get selfAssignableRolesIntro =>
+      'Pick roles for yourself. You can change them at any time.';
+
+  @override
+  String get selfAssignableRolesEmptySectionHint =>
+      'Members can\'t see this section until it has a role.';
+
+  @override
+  String get selfAssignableRolesPickOne => 'Pick one';
+
+  @override
+  String selfAssignableRolesPickUpTo(int count) {
+    return 'Pick up to $count';
+  }
+
+  @override
+  String get selfAssignableRolesLockedSectionHint =>
+      'Only members with a required role can see this section.';
+
+  @override
+  String get selfAssignableRolesNoSectionsForEditors =>
+      'Add a section with some text and roles, and members can pick those roles here.';
+
+  @override
+  String get selfAssignableRolesNoRolesToPick =>
+      'There are no roles to pick right now.';
+
+  @override
+  String get selfAssignableRolesAddSection => 'Add section';
+
+  @override
+  String get selfAssignableRolesEditSections => 'Edit sections';
+
+  @override
+  String get selfAssignableRolesCantPickYetTitle => 'You can\'t pick roles yet';
+
+  @override
+  String get selfAssignableRolesAccountTooNew =>
+      'Your account is too new to pick roles in this community.';
+
+  @override
+  String get selfAssignableRolesNotMemberLongEnough =>
+      'You haven\'t been a member of this community long enough to pick roles.';
+
+  @override
+  String get selfAssignableRolesTimedOut =>
+      'You can\'t pick roles while you\'re timed out.';
+
+  @override
+  String get selfAssignableRolesFinishAccount =>
+      'Finish setting up your account to pick roles in this community.';
+
+  @override
+  String get selfAssignableRolesRoleElevated =>
+      'Roles with moderation or admin permissions can\'t be self-assignable.';
+
+  @override
+  String get selfAssignableRolesRoleAboveModerators =>
+      'Self-assignable roles must be below every role with moderation permissions.';
+
+  @override
+  String selfAssignableRolesSectionNumber(int sectionNumber) {
+    return 'Section $sectionNumber';
+  }
+
+  @override
+  String selfAssignableRolesMoveSectionUp(int sectionNumber) {
+    return 'Move section $sectionNumber up';
+  }
+
+  @override
+  String selfAssignableRolesMoveSectionDown(int sectionNumber) {
+    return 'Move section $sectionNumber down';
+  }
+
+  @override
+  String selfAssignableRolesDeleteSection(int sectionNumber) {
+    return 'Delete section $sectionNumber';
+  }
+
+  @override
+  String selfAssignableRolesAddRoleToSection(int sectionNumber) {
+    return 'Add role to section $sectionNumber';
+  }
+
+  @override
+  String selfAssignableRolesAddRequiredRoleToSection(int sectionNumber) {
+    return 'Add role to the required roles of section $sectionNumber';
+  }
+
+  @override
+  String get selfAssignableRolesCantOpenSection =>
+      'Some roles in this section are above your highest role. You can\'t open it to more members.';
+
+  @override
+  String get selfAssignableRolesSectionTextPlaceholder =>
+      'Tell members what these roles are for';
+
+  @override
+  String selfAssignableRolesRemoveRoleFromSection(String roleName) {
+    return 'Remove $roleName from this section';
+  }
+
+  @override
+  String selfAssignableRolesMoveRole(String roleName) {
+    return 'Move $roleName';
+  }
+
+  @override
+  String selfAssignableRolesRoleDescriptionLabel(String roleName) {
+    return 'Description for $roleName';
+  }
+
+  @override
+  String get selfAssignableRolesRoleDescriptionPlaceholder =>
+      'Description (optional)';
+
+  @override
+  String get selfAssignableRolesAddAtLeastOneRole => 'Add at least one role.';
+
+  @override
+  String get selfAssignableRolesRoleLimitLabel => 'Members can pick';
+
+  @override
+  String get selfAssignableRolesRoleLimitAny => 'Any number of roles';
+
+  @override
+  String get selfAssignableRolesRoleLimitOne => 'Only one role';
+
+  @override
+  String selfAssignableRolesRoleLimitUpTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count roles',
+      one: '$count role',
+    );
+    return 'Up to $_temp0';
+  }
+
+  @override
+  String get selfAssignableRolesRequiredRolesLabel =>
+      'Only show to members with';
+
+  @override
+  String get selfAssignableRolesEveryoneCanSee =>
+      'Everyone can see this section.';
+
+  @override
+  String selfAssignableRolesStopRequiringRole(String roleName) {
+    return 'Stop requiring $roleName';
+  }
+
+  @override
+  String get selfAssignableRolesNoSectionsYet =>
+      'No sections yet. Add one to let members pick roles for themselves.';
+
+  @override
+  String get selfAssignableRolesNoRolesToAdd => 'No roles to add';
+
+  @override
+  String get selfAssignableRolesSwitchLabel => 'Self-assignable roles';
+
+  @override
+  String get selfAssignableRolesSwitchDescription =>
+      'Members can pick roles for themselves on the Roles page.';
+
+  @override
+  String get selfAssignableRolesRoleIsSelfAssignable =>
+      'Members can pick this role on the Roles page.';
+
+  @override
+  String get selfAssignableRolesRoleBlockedElevated =>
+      'This role is on the Roles page, but members can\'t pick it while it has moderation permissions.';
+
+  @override
+  String get selfAssignableRolesRoleBlockedAboveModerators =>
+      'This role is on the Roles page, but members can\'t pick it until it\'s below every role with moderation permissions.';
+
+  @override
+  String get selfAssignableRolesPageLinkHint => 'Opens the Roles page';
+
+  @override
+  String get auditLogGuildSelfAssignableRolesTurnedOn =>
+      'Turned on self-assignable roles';
+
+  @override
+  String get auditLogGuildSelfAssignableRolesTurnedOff =>
+      'Turned off self-assignable roles';
+
+  @override
+  String get auditLogGuildSelfAssignableRoleSectionsChanged =>
+      'Changed the self-assignable role sections';
+
+  @override
+  String get selfAssignableRolesSectionDescriptionLabel => 'Description';
+
+  @override
+  String get selfAssignableRolesAddRole => 'Add role';
+
+  @override
+  String get selfAssignableRolesRolesLabel => 'Roles';
+
+  @override
+  String auditLogSummaryMemberOwnRolesUpdate(String actor) {
+    return '$actor updated their roles.';
+  }
+
+  @override
+  String auditLogSummaryMemberSelfAssignedRolesUpdate(String actor) {
+    return '$actor updated their self-assigned roles.';
+  }
+
+  @override
+  String selfAssignableRolesSectionOptions(int sectionNumber) {
+    return 'Options for section $sectionNumber';
+  }
+
+  @override
+  String get selfAssignableRolesEditRoleHint => 'Edit description or remove';
+
+  @override
+  String favoriteItemsAutoNameImageFrom(String name) {
+    return 'Image from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameGifFrom(String name) {
+    return 'GIF from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameVideoFrom(String name) {
+    return 'Video from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameAudioFrom(String name) {
+    return 'Audio from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameStickerFrom(String name) {
+    return 'Sticker from $name';
+  }
+
+  @override
+  String favoriteItemsAutoNameLinkFrom(String name) {
+    return 'Link from $name';
+  }
+
+  @override
+  String get favoriteItemsKindImage => 'Image';
+
+  @override
+  String get favoriteItemsKindGif => 'GIF';
+
+  @override
+  String get favoriteItemsKindVideo => 'Video';
+
+  @override
+  String get favoriteItemsKindAudio => 'Audio';
+
+  @override
+  String get favoriteItemsKindSticker => 'Sticker';
+
+  @override
+  String get favoriteItemsKindLink => 'Link';
+
+  @override
+  String get favoriteItemsAddedToast => 'Added to Favorites';
+
+  @override
+  String get favoriteItemsOpenAction => 'Open';
+
+  @override
+  String get favoriteItemsRemovedToast => 'Removed from Favorites';
+
+  @override
+  String favoriteItemsRemovedManyToast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Removed $count favorites',
+      one: 'Removed $count favorite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsUndo => 'Undo';
+
+  @override
+  String get favoriteItemsCouldNotAdd =>
+      'Couldn\'t add that to Favorites. Try again.';
+
+  @override
+  String get favoriteItemsCouldNotRemove =>
+      'Couldn\'t remove that from Favorites. Try again.';
+
+  @override
+  String favoriteItemsCouldNotRemoveMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Couldn\'t remove $count favorites. Try again.',
+      one: 'Couldn\'t remove $count favorite. Try again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsCouldNotSave =>
+      'Couldn\'t save your changes. Try again.';
+
+  @override
+  String favoriteItemsRestoredToast(String name) {
+    return 'Restored $name';
+  }
+
+  @override
+  String favoriteItemsRestoreMismatch(String name) {
+    return 'Couldn\'t restore $name. The copy on this computer is a different file.';
+  }
+
+  @override
+  String favoriteItemsRestoreTooLarge(String name, String limit) {
+    return '$name is too large to restore. The limit is $limit.';
+  }
+
+  @override
+  String favoriteItemsRestoreFailed(String name) {
+    return 'Couldn\'t restore $name. Try again.';
+  }
+
+  @override
+  String get favoriteItemsSizeUnitByte => 'B';
+
+  @override
+  String get favoriteItemsSizeUnitKilobyte => 'kB';
+
+  @override
+  String get favoriteItemsSizeUnitMegabyte => 'MB';
+
+  @override
+  String get favoriteItemsSizeUnitGigabyte => 'GB';
+
+  @override
+  String get favoriteItemsSizeUnitTerabyte => 'TB';
+
+  @override
+  String get favoriteItemsAddToFavorites => 'Add to Favorites';
+
+  @override
+  String get favoriteItemsRemoveFromFavorites => 'Remove from Favorites';
+
+  @override
+  String get favoritesChannelsTitle => 'Favorite channels';
+
+  @override
+  String get favoritesAddToFavoriteChannels => 'Add to Favorite channels';
+
+  @override
+  String get favoritesRemoveFromFavoriteChannels =>
+      'Remove from Favorite channels';
+
+  @override
+  String get emojiMenuPinToTop => 'Pin to top';
+
+  @override
+  String get emojiMenuUnpinFromTop => 'Unpin from top';
+
+  @override
+  String get stickerMenuPinToTop => 'Pin to top';
+
+  @override
+  String get stickerMenuUnpinFromTop => 'Unpin from top';
+
+  @override
+  String get bookmarksSearchPlaceholder => 'Search bookmarks';
+
+  @override
+  String get bookmarksOnlyWithFiles => 'Only with files';
+
+  @override
+  String get bookmarksNoLongerAvailable => 'No longer available';
+
+  @override
+  String get bookmarksEditedAfterSave => 'Edited after you saved it';
+
+  @override
+  String bookmarksSavedOn(String date) {
+    return 'Saved $date';
+  }
+
+  @override
+  String bookmarksCopyTakenOn(String date) {
+    return 'Copy taken $date';
+  }
+
+  @override
+  String get bookmarksPoll => 'Poll';
+
+  @override
+  String get bookmarksFromAdultChannel => 'From an 18+ channel';
+
+  @override
+  String get bookmarksEditLabel => 'Edit label';
+
+  @override
+  String get bookmarksAddALabel => 'Add a label';
+
+  @override
+  String get bookmarksPartialSearch =>
+      'Only your newest bookmarks were searched.';
+
+  @override
+  String get bookmarksLoadFailed => 'Couldn\'t load bookmarks';
+
+  @override
+  String get bookmarksCouldNotChange =>
+      'Couldn\'t change the bookmark. Try again.';
+
+  @override
+  String get bookmarksEmptyTitle => 'No bookmarks yet';
+
+  @override
+  String get bookmarksEndTitle => 'You\'re at the end';
+
+  @override
+  String get bookmarksEndText => 'That\'s all of them.';
+
+  @override
+  String get bookmarksCopyText => 'Copy text';
+
+  @override
+  String get bookmarksLostAccess =>
+      'You lost access to this saved message. Remove?';
+
+  @override
+  String get bookmarksRemove => 'Remove';
+
+  @override
+  String bookmarksJumpTo(String name) {
+    return 'Jump to $name';
+  }
+
+  @override
+  String bookmarksGroupMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '$count member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookmarksDirectMessage => 'Direct message';
+
+  @override
+  String bookmarksLabel(String label) {
+    return 'Label: $label';
+  }
+
+  @override
+  String get favoriteItemsTab => 'Favorites';
+
+  @override
+  String get favoriteItemsSearchPlaceholder => 'Search favorites';
+
+  @override
+  String get favoriteItemsOptions => 'Favorites options';
+
+  @override
+  String get favoriteItemsSend => 'Send';
+
+  @override
+  String get favoriteItemsRename => 'Rename';
+
+  @override
+  String get favoriteItemsEditTags => 'Edit tags';
+
+  @override
+  String get favoriteItemsCopyLink => 'Copy link';
+
+  @override
+  String get favoriteItemsJumpToMessage => 'Jump to message';
+
+  @override
+  String get favoriteItemsShowInFolder => 'Show in folder';
+
+  @override
+  String get favoriteItemsDownload => 'Download';
+
+  @override
+  String get favoriteItemsDownloadFailed =>
+      'Couldn\'t download that. Try again.';
+
+  @override
+  String get favoriteItemsRestore => 'Restore';
+
+  @override
+  String get favoriteItemsUploadAgain => 'Upload again';
+
+  @override
+  String get favoriteItemsFileMissing => 'File missing';
+
+  @override
+  String favoriteItemsNamedFileMissing(String name) {
+    return '$name, file missing';
+  }
+
+  @override
+  String favoriteItemsMeta(String kind, String detail) {
+    return '$kind, $detail';
+  }
+
+  @override
+  String favoriteItemsAddedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String favoriteItemsRestoreItem(String name) {
+    return 'Restore $name';
+  }
+
+  @override
+  String favoriteItemsSendItem(String name) {
+    return 'Send $name';
+  }
+
+  @override
+  String get favoriteItemsName => 'Name';
+
+  @override
+  String get favoriteItemsTags => 'Tags';
+
+  @override
+  String get favoriteItemsAltText => 'Alt text';
+
+  @override
+  String get favoriteItemsAltTextPlaceholder =>
+      'Describe it for people using screen readers';
+
+  @override
+  String get favoriteItemsTagsPlaceholder => 'Separate tags with commas';
+
+  @override
+  String get favoriteItemsSortBy => 'Sort by';
+
+  @override
+  String get favoriteItemsType => 'Type';
+
+  @override
+  String get favoriteItemsExport => 'Export favorites';
+
+  @override
+  String get favoriteItemsImport => 'Import favorites';
+
+  @override
+  String get favoriteItemsSettings => 'Favorites settings';
+
+  @override
+  String get favoriteItemsOpenFavorites => 'Open Favorites';
+
+  @override
+  String get favoriteItemsEmptyTitle => 'No favorites yet';
+
+  @override
+  String get favoriteItemsEmptyHintDesktop =>
+      'Hover any media and select the star, or right-click it';
+
+  @override
+  String get favoriteItemsEmptyHintTouch =>
+      'Press and hold any media, then tap Add to Favorites';
+
+  @override
+  String get favoriteItemsNoResults => 'No results';
+
+  @override
+  String get favoriteItemsTryAnotherSearch =>
+      'Try another word or show all types.';
+
+  @override
+  String get favoriteItemsTryAnotherWord => 'Try another word.';
+
+  @override
+  String get favoriteItemsCheckConnection =>
+      'Check your connection and try again.';
+
+  @override
+  String get favoriteItemsLoadFailed => 'Couldn\'t load favorites';
+
+  @override
+  String get favoriteItemsLoadStale =>
+      'Couldn\'t refresh favorites. What you see may be out of date.';
+
+  @override
+  String get favoriteItemsTryAgain => 'Try again';
+
+  @override
+  String get favoriteItemsDone => 'Done';
+
+  @override
+  String favoriteItemsResultsFor(int count, String query) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results for \"$query\" in names and tags',
+      one: '$count result for \"$query\" in names and tags',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsFirstTitle => 'Your first favorite is here';
+
+  @override
+  String get favoriteItemsFirstText =>
+      'Everything you add shows up in this tab. Select one to send it, or rename and tag it from its menu.';
+
+  @override
+  String get favoriteItemsFirstTextTouch =>
+      'Everything you add shows up in this tab. Tap one to send it, or press and hold it to rename or tag it.';
+
+  @override
+  String get favoriteItemsUploadFile => 'Upload file';
+
+  @override
+  String get favoriteItemsDropToAdd => 'Drop files to add them to Favorites';
+
+  @override
+  String favoriteItemsUploadingOne(String name, double percent) {
+    final intl.NumberFormat percentNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String percentString = percentNumberFormat.format(percent);
+
+    return 'Uploading $name ($percentString)';
+  }
+
+  @override
+  String favoriteItemsUploadingMany(int done, int total, double percent) {
+    final intl.NumberFormat percentNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String percentString = percentNumberFormat.format(percent);
+
+    return 'Uploading $done of $total ($percentString)';
+  }
+
+  @override
+  String get favoriteItemsUploadingSpoken => 'Uploading files to Favorites';
+
+  @override
+  String favoriteItemsUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count files to Favorites',
+      one: 'Added $count file to Favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsUploadAlreadyFavorite(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files were already in your Favorites',
+      one: '$count file was already in your Favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsUploadTooLarge(String name, String limit) {
+    return '$name is too large to add to Favorites. The limit is $limit.';
+  }
+
+  @override
+  String favoriteItemsUploadUnsupported(String name) {
+    return '$name can\'t be added to Favorites. Choose an image, GIF, video or audio file.';
+  }
+
+  @override
+  String favoriteItemsUploadFailed(String name) {
+    return 'Couldn\'t add $name to Favorites. Try again.';
+  }
+
+  @override
+  String get favoriteItemsUploadCancelled => 'Upload cancelled';
+
+  @override
+  String get favoriteItemsAddFromLink => 'Add from link';
+
+  @override
+  String get favoriteItemsLinkLabel => 'Link';
+
+  @override
+  String get favoriteItemsLinkAdd => 'Add';
+
+  @override
+  String get favoriteItemsLinkInvalid =>
+      'Enter a link that starts with http:// or https://.';
+
+  @override
+  String favoriteItemsOpenPreview(String title) {
+    return 'Open $title';
+  }
+
+  @override
+  String get favoriteItemsGotIt => 'Got it';
+
+  @override
+  String favoriteItemsShowingNewest(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Showing results from your newest $countString favorites';
+  }
+
+  @override
+  String get favoriteItemsFilterAll => 'All favorites';
+
+  @override
+  String get favoriteItemsFilterImages => 'Images';
+
+  @override
+  String get favoriteItemsFilterGifs => 'GIFs';
+
+  @override
+  String get favoriteItemsFilterVideos => 'Videos';
+
+  @override
+  String get favoriteItemsFilterStickers => 'Stickers';
+
+  @override
+  String get favoriteItemsFilterLinks => 'Links';
+
+  @override
+  String get favoriteItemsFilterAudio => 'Audio';
+
+  @override
+  String get favoriteItemsRecentlyUsed => 'Recently used';
+
+  @override
+  String get favoriteItemsSortAdded => 'Recently added';
+
+  @override
+  String get favoriteItemsSortName => 'Name';
+
+  @override
+  String get favoriteItemsSortSize => 'Size';
+
+  @override
+  String get favoriteItemsToggleShortcut => 'Toggle Favorites';
+
+  @override
+  String get favoriteItemsShowButton => 'Show Favorites button';
+
+  @override
+  String get favoriteItemsPinned => 'Pinned';
+
+  @override
+  String get favoriteItemsCopiesOnThisComputer => 'Copies on this computer';
+
+  @override
+  String get favoriteItemsCopiesOffTitle => 'Copies on this computer are off';
+
+  @override
+  String get favoriteItemsCopiesOffDetail =>
+      'Keep a copy of each favorite in a folder you choose.';
+
+  @override
+  String favoriteItemsCopiesCopying(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Copying $doneString of $totalString';
+  }
+
+  @override
+  String get favoriteItemsCopiesUpToDateTitle =>
+      'Copies on this computer are up to date';
+
+  @override
+  String get favoriteItemsCopiesUpToDate => 'Up to date';
+
+  @override
+  String favoriteItemsCopiesCountAndSize(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files, $size',
+      one: '$count file, $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsCopiesUpToDateCopied(String when) {
+    return 'Up to date, last copied $when';
+  }
+
+  @override
+  String get favoriteItemsCopiesPausedTitle => 'Copies paused';
+
+  @override
+  String get favoriteItemsCopiesPausedDetail =>
+      'Resume from Favorites settings';
+
+  @override
+  String get favoriteItemsCopiesOfflineTitle => 'Waiting for a connection';
+
+  @override
+  String get favoriteItemsCopiesOfflineDetail =>
+      'Copying resumes when you\'re back online';
+
+  @override
+  String get favoriteItemsCopiesDiskFull =>
+      'Your disk is full. Free up some space and try again.';
+
+  @override
+  String get favoriteItemsCopiesMissingFolder =>
+      'Fluxer can\'t find the folder. Reconnect the drive or choose another folder.';
+
+  @override
+  String get favoriteItemsCopiesNoPermission =>
+      'Fluxer isn\'t allowed to write to this folder. Choose another folder or change its permissions.';
+
+  @override
+  String get favoriteItemsCopiesOtherAccount =>
+      'This folder has another account\'s favorites. Choose another folder.';
+
+  @override
+  String get favoriteItemsOpenFolder => 'Open folder';
+
+  @override
+  String get favoriteItemsChooseFolder => 'Choose folder';
+
+  @override
+  String get favoriteItemsCopiesPause => 'Pause';
+
+  @override
+  String get favoriteItemsCopiesResume => 'Resume';
+
+  @override
+  String get favoriteItemsCopiesOnThisPhone => 'Copies on this phone';
+
+  @override
+  String get favoriteItemsCopiesOffTitlePhone => 'Copies on this phone are off';
+
+  @override
+  String get favoriteItemsCopiesOffDetailPhone =>
+      'Keep a copy of each favorite on this phone.';
+
+  @override
+  String get favoriteItemsCopiesUpToDateTitlePhone =>
+      'Copies on this phone are up to date';
+
+  @override
+  String get favoriteItemsKeepCopiesPhone => 'Keep copies on this phone';
+
+  @override
+  String get favoriteItemsKeepCopiesTextPhone =>
+      'Fluxer saves every favorite as a file on this phone and updates the copies when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+
+  @override
+  String get favoriteItemsCopiesTurnedOffPhone =>
+      'Copying is off. The copies already on this phone are still there.';
+
+  @override
+  String get favoriteItemsCopiesRemovedNotePhone =>
+      'When you remove a favorite, its copy on this phone is kept for 30 days and then deleted.';
+
+  @override
+  String get favoriteItemsCopiesDiskFullPhone =>
+      'This phone is out of storage. Free up some space and try again.';
+
+  @override
+  String get favoriteItemsCopiesSaveFailedPhone =>
+      'Fluxer couldn\'t save copies on this phone. Try again.';
+
+  @override
+  String favoriteItemsRestoreMismatchPhone(String name) {
+    return 'Couldn\'t restore $name. The copy on this phone is a different file.';
+  }
+
+  @override
+  String favoriteItemsRestoreBannerPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The original files of $count favorites are no longer available. You can restore them from the copies on this phone.',
+      one:
+          'The original file of $count favorite is no longer available. You can restore it from the copy on this phone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsCopiesStorageUsed => 'Storage used';
+
+  @override
+  String get favoriteItemsKeepCopies => 'Keep copies on this computer';
+
+  @override
+  String get favoriteItemsKeepCopiesText =>
+      'Fluxer saves every favorite as a file in a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from this copy.';
+
+  @override
+  String get favoriteItemsCopiesTurnedOff =>
+      'Copying is off. Your folder and the files in it are still there.';
+
+  @override
+  String get favoriteItemsCopiesRemovedNote =>
+      'When you remove a favorite, its copy moves to the Removed folder in this folder and is deleted after 30 days.';
+
+  @override
+  String get favoriteItemsCopiesStatus => 'Status';
+
+  @override
+  String get favoriteItemsCopiesFiles => 'Files';
+
+  @override
+  String get favoriteItemsCopiesOnDisk => 'On disk';
+
+  @override
+  String get favoriteItemsCopiesLastCopied => 'Last copied';
+
+  @override
+  String get favoriteItemsCopiesNever => 'Not yet';
+
+  @override
+  String get favoriteItemsRestoreBannerTitle => 'Missing files';
+
+  @override
+  String favoriteItemsRestoreBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The original files of $count favorites are no longer available. You can restore them from the copies on this computer.',
+      one:
+          'The original file of $count favorite is no longer available. You can restore it from the copy on this computer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsRestoreAll => 'Restore all';
+
+  @override
+  String favoriteItemsRestoring(int done, int total) {
+    return 'Restoring $done of $total';
+  }
+
+  @override
+  String favoriteItemsRestoredFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restored $count files',
+      one: 'Restored $count file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsRestoredFilesSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restored $count files.',
+      one: 'Restored $count file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsTransferTitle => 'Export and import';
+
+  @override
+  String get favoriteItemsTransferText =>
+      'An export is a single .zip with every file and a list of names, tags and where each one came from. Importing it doesn\'t need the original messages or links and skips anything you already have.';
+
+  @override
+  String get favoriteItemsShowInSuggestions => 'Show favorites in suggestions';
+
+  @override
+  String get favoriteItemsShowInSuggestionsText =>
+      'When you type a colon and a word in the message box, matching favorites show up next to emojis.';
+
+  @override
+  String get favoriteItemsShowButtonText =>
+      'Shows a star button next to the message box. Select it to open Favorites.';
+
+  @override
+  String get favoriteItemsHowItWorks => 'How Favorites works';
+
+  @override
+  String get favoriteItemsLearnMore => 'Learn more';
+
+  @override
+  String get favoriteItemsYourFavorites => 'Your favorites';
+
+  @override
+  String get favoriteItemsExportPreparing => 'Getting your favorites ready';
+
+  @override
+  String get favoriteItemsImportPreparing => 'Reading the file';
+
+  @override
+  String get favoriteItemsExportRunning => 'Exporting favorites';
+
+  @override
+  String get favoriteItemsImportRunning => 'Importing favorites';
+
+  @override
+  String favoriteItemsExportProgress(int done, int total) {
+    return 'Exporting $done of $total';
+  }
+
+  @override
+  String favoriteItemsImportProgress(int done, int total) {
+    return 'Importing $done of $total';
+  }
+
+  @override
+  String get favoriteItemsAllTypes => 'All types';
+
+  @override
+  String get favoriteItemsSelect => 'Select';
+
+  @override
+  String get favoriteItemsListView => 'List';
+
+  @override
+  String get favoriteItemsGridView => 'Grid';
+
+  @override
+  String get favoriteItemsLayout => 'Layout';
+
+  @override
+  String favoriteItemsSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '$count selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsExportSelected => 'Export';
+
+  @override
+  String get favoriteItemsMore => 'More';
+
+  @override
+  String get favoriteItemsSelectAll => 'Select all';
+
+  @override
+  String favoriteItemsExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count favorites',
+      one: 'Exported $count favorite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsExportedSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count favorites.',
+      one: 'Exported $count favorite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsMissingFilesSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files were no longer available.',
+      one: '$count file was no longer available.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsExportFailed =>
+      'Couldn\'t export your favorites. Try again.';
+
+  @override
+  String get favoriteItemsNothingToExport =>
+      'There are no favorites to export yet';
+
+  @override
+  String favoriteItemsImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count favorites',
+      one: 'Imported $count favorite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsImportedSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count favorites.',
+      one: 'Imported $count favorite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsAlreadyHereSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count were already in your favorites.',
+      one: '$count was already in your favorites.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsNothingNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nothing new to import. All $count are already in your favorites.',
+      one: 'Nothing new to import. It is already in your favorites.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteItemsImportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items couldn\'t be added',
+      one: '$count item couldn\'t be added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoriteItemsImportUnreadable =>
+      'That file can\'t be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt).';
+
+  @override
+  String get favoriteItemsImportNewer =>
+      'This archive was made by a newer version of Fluxer. Update the app and try again.';
+
+  @override
+  String get favoriteItemsExportCancelled => 'Export cancelled';
+
+  @override
+  String get favoriteItemsImportCancelled => 'Import cancelled';
+
+  @override
+  String get favoriteItemsImportCancelledSentence => 'Import cancelled.';
+
+  @override
+  String favoriteItemsSentenceJoin(String first, String second) {
+    return '$first $second';
+  }
+
+  @override
+  String get favoriteItemsTransferBusy =>
+      'An export or import is still running. Try again when it finishes.';
+
+  @override
+  String get favoriteItemsKeywordExport => 'Export';
+
+  @override
+  String get favoriteItemsKeywordImport => 'Import';
+
+  @override
+  String get favoriteItemsKeywordFolder => 'Folder';
+
+  @override
+  String get favoriteItemsKeywordRestore => 'Restore';
 }

@@ -9,12 +9,10 @@ enum NagbarType {
   voiceSessionRestore,
   premiumOnboarding,
   giftInventory,
-  guildMembershipCta,
   visionaryMfa,
   pushNotification,
   linuxInputAccess,
   desktopDownload,
   softwareEncoder,
   streamerMode,
-  stageSpeakerInvite,
 }

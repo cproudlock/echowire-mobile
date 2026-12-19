@@ -1,7 +1,7 @@
 import 'package:fluxer_app/features/accessibility/presentation/allow_image_frame_animation.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/media/media_thumb_hash_placeholder.dart';
 import 'package:fluxer_app/features/chat/presentation/widgets/media/retrying_network_image.dart';
-import 'package:fluxer_app/features/chat/utils/media/media_dimension_utils.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/media/thumb_hash_placeholder.dart';
+import 'package:fluxer_app/features/chat/utils/media/dimension_utils.dart';
 import 'package:fluxer_app/features/chat/utils/media/media_proxy_url.dart';
 import 'package:fluxer_app/material_ui.dart';
 
@@ -15,6 +15,7 @@ class FluxerAnimatedImage extends StatelessWidget {
     this.placeholder,
     this.errorPlaceholder,
     this.fadeInDuration = Duration.zero,
+    this.onForbidden,
     super.key,
   });
 
@@ -33,6 +34,8 @@ class FluxerAnimatedImage extends StatelessWidget {
   final Widget? errorPlaceholder;
 
   final Duration fadeInDuration;
+
+  final VoidCallback? onForbidden;
 
   bool get _loadAnimated => loadAnimated ?? playing;
 
@@ -74,6 +77,7 @@ class FluxerAnimatedImage extends StatelessWidget {
                 disablePlaceholderOnCacheHit: placeholder == null,
                 placeholder: fallback,
                 errorPlaceholder: errorChild,
+                onForbidden: onForbidden,
               );
         final Widget loading = poster ?? fallback;
         return SizedBox(
@@ -95,6 +99,7 @@ class FluxerAnimatedImage extends StatelessWidget {
                       fadeInDuration: fadeInDuration,
                       placeholder: loading,
                       errorPlaceholder: poster ?? errorChild,
+                      onForbidden: onForbidden,
                     ),
                   ),
                 ),

@@ -4,13 +4,11 @@ import 'package:fluxer_app/features/shell/domain/nagbar_type.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/account_limited_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/email_verification_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/gift_inventory_nagbar.dart';
-import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/guild_membership_cta_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/premium_expired_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/premium_grace_period_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/premium_onboarding_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/push_notification_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/scheduled_maintenance_nagbar.dart';
-import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/stage_speaker_invite_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/streamer_mode_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/unclaimed_account_nagbar.dart';
 import 'package:fluxer_app/features/shell/presentation/widgets/nagbars/visionary_mfa_nagbar.dart';
@@ -54,10 +52,8 @@ class NagbarContainer extends ConsumerWidget {
       NagbarType.premiumOnboarding => const PremiumOnboardingNagbar(),
       NagbarType.giftInventory => const GiftInventoryNagbar(),
       NagbarType.visionaryMfa => const VisionaryMfaNagbar(),
-      NagbarType.guildMembershipCta => const GuildMembershipCtaNagbar(),
       NagbarType.pushNotification => const PushNotificationNagbar(),
       NagbarType.streamerMode => const StreamerModeNagbar(),
-      NagbarType.stageSpeakerInvite => const StageSpeakerInviteNagbar(),
       _ => const SizedBox.shrink(),
     };
   }

@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluxer_app/core/theme/fluxer_theme_extension.dart';
 import 'package:fluxer_app/features/members/domain/member.dart';
-import 'package:fluxer_app/features/members/domain/member_role_management.dart';
+import 'package:fluxer_app/features/members/domain/role_management.dart';
 import 'package:fluxer_app/features/members/presentation/sheets/no_roles_available_sheet.dart';
 import 'package:fluxer_app/features/members/presentation/widgets/manage_member_roles_picker.dart';
-import 'package:fluxer_app/features/members/presentation/widgets/member_role_badge.dart';
+import 'package:fluxer_app/features/members/presentation/widgets/role_badge.dart';
 import 'package:fluxer_app/features/shell/presentation/responsive_layout.dart';
 import 'package:fluxer_app/features/ui/action_menu/context_menu_widgets.dart';
 import 'package:fluxer_app/features/ui/tappable/fluxer_gesture_detector.dart';
@@ -24,6 +24,7 @@ class UserProfileRolesSection extends ConsumerWidget {
     required this.canManageRoles,
     required this.isGuildOwner,
     required this.viewerHighestRole,
+    this.compact = false,
     super.key,
   });
 
@@ -35,6 +36,7 @@ class UserProfileRolesSection extends ConsumerWidget {
   final bool canManageRoles;
   final bool isGuildOwner;
   final MemberRole? viewerHighestRole;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,11 +54,11 @@ class UserProfileRolesSection extends ConsumerWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.backgroundSecondary,
+        color: compact ? Colors.transparent : colors.backgroundSecondary,
         borderRadius: layout.radiusXl,
       ),
       child: Padding(
-        padding: EdgeInsets.all(layout.s4),
+        padding: compact ? EdgeInsets.zero : EdgeInsets.all(layout.s4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -72,6 +74,7 @@ class UserProfileRolesSection extends ConsumerWidget {
                         color: colors.textPrimary,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
+                        height: compact ? 20 / 14 : null,
                       ),
                     ),
                   ),

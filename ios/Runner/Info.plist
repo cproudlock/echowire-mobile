@@ -295,6 +295,10 @@
 		<string>ddgQuickLink</string>
 		<string>qwantbrowser</string>
 	</array>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>echowire uses the camera when you take a photo to send in a chat or turn on your camera in a call.</string>
 	<key>NSFaceIDUsageDescription</key>
@@ -353,6 +357,8 @@
 		<string>audio</string>
 		<string>voip</string>
 	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

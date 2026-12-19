@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluxer_app/core/database/fluxer_database.dart' as db;
+import 'package:fluxer_app/core/router/fluxer_router.dart';
 import 'package:fluxer_app/core/theme/fluxer_layout_theme.dart';
 import 'package:fluxer_app/core/theme/fluxer_theme_extension.dart';
-import 'package:fluxer_app/features/channels/providers/channel_typing_provider.dart';
+import 'package:fluxer_app/features/channels/providers/typing_provider.dart';
 import 'package:fluxer_app/features/friends/providers/friend_providers.dart';
 import 'package:fluxer_app/features/members/domain/member_list_group_names.dart';
 import 'package:fluxer_app/features/members/presentation/menus/guild_member_context_menu.dart';
@@ -24,6 +25,7 @@ import 'package:fluxer_app/shared/providers/input_modality_provider.dart';
 import 'package:fluxer_app/shared/utils/display_name.dart';
 import 'package:fluxer_app/shared/utils/guild_user_display.dart';
 import 'package:fluxer_app/shared/widgets/custom_status_display.dart';
+import 'package:fluxer_app/shared/widgets/window_hover_controls.dart';
 import 'package:fluxer_dart/export.dart';
 import 'package:fluxer_dart/gateway.dart';
 
@@ -37,6 +39,29 @@ String _memberDisplayName(
   globalName: member.user.globalName,
   username: member.user.username,
 );
+
+@visibleForTesting
+UserPresence memberListRowPresence(
+  MemberListMember listMember, {
+  required bool isSelf,
+  required UserPresence? Function() readStored,
+}) {
+  final String? listStatus = listMember.status;
+  final bool hasListStatus = listStatus != null && listStatus.isNotEmpty;
+  if (!isSelf && hasListStatus) {
+    return UserPresence(
+      status: listStatus,
+      customStatus: listMember.customStatus,
+      mobile: listMember.mobile,
+    );
+  }
+  return readStored() ??
+      UserPresence(
+        status: hasListStatus ? listStatus : 'offline',
+        customStatus: listMember.customStatus,
+        mobile: listMember.mobile,
+      );
+}
 
 class MemberListSidebarMemberRow extends ConsumerStatefulWidget {
   const MemberListSidebarMemberRow({
@@ -64,7 +89,8 @@ class MemberListSidebarMemberRow extends ConsumerStatefulWidget {
 }
 
 class _MemberListSidebarMemberRowState
-    extends ConsumerState<MemberListSidebarMemberRow> {
+    extends ConsumerState<MemberListSidebarMemberRow>
+    with WindowHoverGate<MemberListSidebarMemberRow> {
   var _isHovered = false;
   var _contextMenuOpen = false;
   var _profileOpen = false;
@@ -95,13 +121,13 @@ class _MemberListSidebarMemberRowState
       guildId: widget.guildId,
       member: member,
     );
-    final UserPresence? presenceUser = ref.watch(
-      userPresenceProvider(widget.userId),
+    final UserPresence presence = memberListRowPresence(
+      listMember,
+      isSelf: ref.watch(currentUserIdProvider) == widget.userId,
+      readStored: () => ref.watch(userPresenceProvider(widget.userId)),
     );
-    final String status =
-        presenceUser?.status ?? listMember.status ?? 'offline';
-    final String? customStatus =
-        presenceUser?.customStatus ?? listMember.customStatus;
+    final String status = presence.status;
+    final String? customStatus = presence.customStatus;
     final int? roleColor = resolveMemberHighestRoleColor(
       roleIds: member.roles,
       rolesById: widget.rolesById,
@@ -138,7 +164,7 @@ class _MemberListSidebarMemberRowState
           displayName: displayName,
           avatarUrl: avatarUrl,
           status: status,
-          isMobileStatus: presenceUser?.mobile ?? false,
+          isMobileStatus: presence.mobile,
           customStatus: customStatus,
           roleColor: roleColor,
           showUserTag: showUserTag,
@@ -155,8 +181,14 @@ class _MemberListSidebarMemberRowState
       child: SizedBox(
         height: memberListRowHeightOf(context),
         child: MouseRegion(
-          onEnter: (_) => setState(() => _isHovered = true),
-          onExit: (_) => setState(() => _isHovered = false),
+          onEnter: (_) {
+            attachHoverGate();
+            setState(() => _isHovered = true);
+          },
+          onExit: (_) {
+            detachHoverGate();
+            setState(() => _isHovered = false);
+          },
           cursor: SystemMouseCursors.click,
           child: FluxerActivatable(
             onActivate: _showProfile,
@@ -173,7 +205,7 @@ class _MemberListSidebarMemberRowState
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: layout.s2),
                   decoration: BoxDecoration(
-                    color: _isHovered
+                    color: (_isHovered && hoverAllowed)
                         ? context.colors.backgroundModifierHover
                         : Colors.transparent,
                     borderRadius: layout.radiusMd,
@@ -186,7 +218,7 @@ class _MemberListSidebarMemberRowState
                         imageUrl: avatarUrl,
                         avatarColor: member.user.avatarColor,
                         status: status,
-                        isMobileStatus: presenceUser?.mobile ?? false,
+                        isMobileStatus: presence.mobile,
                         isTyping: isTyping,
                         size: 32,
                       ),
@@ -287,7 +319,7 @@ class _MemberListSidebarMemberRowState
     final colors = context.colors;
     final bool active = _contextMenuOpen || _profileOpen;
     final double rowHeight = memberListRowHeightOf(context);
-    final bool highlighted = _isHovered || active;
+    final bool highlighted = (_isHovered && hoverAllowed) || active;
     final bool faded = widget.dimmed && !highlighted;
     final Color nameColor = roleColor != null
         ? Color(roleColor)
@@ -298,8 +330,14 @@ class _MemberListSidebarMemberRowState
       height: rowHeight,
       child: Center(
         child: MouseRegion(
-          onEnter: (_) => setState(() => _isHovered = true),
-          onExit: (_) => setState(() => _isHovered = false),
+          onEnter: (_) {
+            attachHoverGate();
+            setState(() => _isHovered = true);
+          },
+          onExit: (_) {
+            detachHoverGate();
+            setState(() => _isHovered = false);
+          },
           cursor: SystemMouseCursors.click,
           child: FluxerActivatable(
             onActivate: _showProfile,
@@ -321,7 +359,7 @@ class _MemberListSidebarMemberRowState
                   decoration: BoxDecoration(
                     color: active
                         ? colors.backgroundModifierSelected
-                        : _isHovered
+                        : (_isHovered && hoverAllowed)
                         ? colors.backgroundModifierHover
                         : Colors.transparent,
                     borderRadius: context.layout.radiusMd,
@@ -433,9 +471,12 @@ class MemberListDetailsMemberRow extends ConsumerWidget {
       guildId: guildId,
       member: member,
     );
-    final UserPresence? presenceUser = ref.watch(userPresenceProvider(userId));
-    final String? customStatus =
-        presenceUser?.customStatus ?? listMember.customStatus;
+    final UserPresence presence = memberListRowPresence(
+      listMember,
+      isSelf: ref.watch(currentUserIdProvider) == userId,
+      readStored: () => ref.watch(userPresenceProvider(userId)),
+    );
+    final String? customStatus = presence.customStatus;
     final int? roleColor = resolveMemberHighestRoleColor(
       roleIds: member.roles,
       rolesById: rolesById,
@@ -460,7 +501,7 @@ class MemberListDetailsMemberRow extends ConsumerWidget {
       label: memberRowSemanticLabel(
         FluxerLocalizations.of(context),
         displayName: displayName,
-        status: presenceUser?.status ?? listMember.status ?? 'offline',
+        status: presence.status,
         isOwner: isOwner,
         isBot: member.user.bot ?? false,
         isSystem: member.user.system ?? false,
@@ -492,9 +533,8 @@ class MemberListDetailsMemberRow extends ConsumerWidget {
                   userId: userId,
                   imageUrl: avatarUrl,
                   avatarColor: member.user.avatarColor,
-                  status:
-                      presenceUser?.status ?? listMember.status ?? 'offline',
-                  isMobileStatus: presenceUser?.mobile ?? false,
+                  status: presence.status,
+                  isMobileStatus: presence.mobile,
                   size: 32,
                 ),
                 const SizedBox(width: 12),

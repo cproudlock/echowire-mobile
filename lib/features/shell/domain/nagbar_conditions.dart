@@ -10,14 +10,12 @@ class NagbarConditions {
     required this.canShowVoiceSessionRestore,
     required this.canShowPremiumOnboarding,
     required this.canShowGiftInventory,
-    required this.canShowGuildMembershipCta,
     required this.canShowVisionaryMfa,
     required this.canShowPushNotification,
     required this.canShowLinuxInputAccess,
     required this.canShowDesktopDownload,
     required this.canShowSoftwareEncoder,
     required this.canShowStreamerMode,
-    this.canShowStageSpeakerInvite = false,
   });
 
   final bool canShowCorruptedInstallation;
@@ -30,12 +28,10 @@ class NagbarConditions {
   final bool canShowVoiceSessionRestore;
   final bool canShowPremiumOnboarding;
   final bool canShowGiftInventory;
-  final bool canShowGuildMembershipCta;
   final bool canShowVisionaryMfa;
   final bool canShowPushNotification;
   final bool canShowLinuxInputAccess;
   final bool canShowDesktopDownload;
   final bool canShowSoftwareEncoder;
   final bool canShowStreamerMode;
-  final bool canShowStageSpeakerInvite;
 }

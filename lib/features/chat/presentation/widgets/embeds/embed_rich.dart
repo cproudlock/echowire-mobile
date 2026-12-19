@@ -1,21 +1,22 @@
 import 'package:fluxer_app/core/theme/fluxer_theme_extension.dart';
-import 'package:fluxer_app/features/chat/domain/chat_fullscreen_video_launch_context.dart';
-import 'package:fluxer_app/features/chat/domain/chat_video_source.dart';
+import 'package:fluxer_app/features/chat/domain/fullscreen_video_launch_context.dart';
 import 'package:fluxer_app/features/chat/domain/message.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/embeds/embed_gallery_media.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/embeds/embed_media_semantics.dart';
+import 'package:fluxer_app/features/chat/domain/video_source.dart';
 import 'package:fluxer_app/features/chat/presentation/widgets/embeds/embed_shared.dart';
 import 'package:fluxer_app/features/chat/presentation/widgets/embeds/embed_youtube.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/media/chat_inline_video_player.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/media/chat_network_image.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/media/media_thumb_hash_placeholder.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/messages/message_double_tap_exemption.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/embeds/gallery_media.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/embeds/media_semantics.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/media/inline_video_player.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/media/network_image.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/media/thumb_hash_placeholder.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/messages/double_tap_exemption.dart';
 import 'package:fluxer_app/features/chat/presentation/widgets/messages/message_markdown.dart';
-import 'package:fluxer_app/features/chat/presentation/widgets/wallpaper/chat_wallpaper_text_theme.dart';
-import 'package:fluxer_app/features/chat/utils/embeds/embed_gallery_utils.dart';
-import 'package:fluxer_app/features/chat/utils/embeds/embed_media_viewer_utils.dart';
-import 'package:fluxer_app/features/chat/utils/embeds/embed_youtube_utils.dart';
-import 'package:fluxer_app/features/chat/utils/media/media_dimension_utils.dart';
+import 'package:fluxer_app/features/chat/presentation/widgets/wallpaper/wallpaper_text_theme.dart';
+import 'package:fluxer_app/features/chat/utils/embeds/gallery_utils.dart';
+import 'package:fluxer_app/features/chat/utils/embeds/media_viewer_utils.dart';
+import 'package:fluxer_app/features/chat/utils/embeds/youtube_utils.dart';
+import 'package:fluxer_app/features/chat/utils/media/dimension_utils.dart';
+import 'package:fluxer_app/features/mature_content/presentation/widgets/mature_media_overlay.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/chat_preferences_provider.dart';
 import 'package:fluxer_app/features/ui/tappable/fluxer_gesture_detector.dart';
 import 'package:fluxer_app/material_ui.dart';
@@ -130,6 +131,7 @@ class EmbedRich extends StatelessWidget {
                           child: EmbedTitle(
                             title: embed.title!,
                             url: embed.url,
+                            channelId: channelId,
                           ),
                         ),
                       if (embed.description != null && !isYouTube)
@@ -137,6 +139,7 @@ class EmbedRich extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 6),
                           child: MessageMarkdown(
                             data: embed.description!,
+                            channelId: channelId,
                             baseStyle: context.textStyles.embedDescription,
                             markdownContext: FluxerMarkdownContext
                                 .restrictedEmbedDescription,
@@ -149,6 +152,7 @@ class EmbedRich extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 6),
                           child: _EmbedFields(
                             fields: embed.fields,
+                            channelId: channelId,
                             revealSpoilers: revealSpoilers,
                             spoilerSyncController: spoilerSyncController,
                           ),
@@ -165,12 +169,25 @@ class EmbedRich extends StatelessWidget {
                       else if (hasVideo)
                         Padding(
                           padding: const EdgeInsets.only(top: 4, bottom: 4),
-                          child: ClipRRect(
+                          child: MatureMediaOverlay(
+                            channelId: channelId,
+                            isMatureMedia: embed.isMatureMedia,
+                            mediaUrl: embedVideoRevealUrl(embed),
                             borderRadius: BorderRadius.circular(4),
-                            child: ChatInlineVideoPlayer(
-                              source: videoLaunchContext!.source,
-                              launchContext: videoLaunchContext,
-                              dimensionSize: dimensionSize,
+                            placeholderSize: embedVideoPlaceholderSize(
+                              embed,
+                              mediaDimensionsForSize(dimensionSize),
+                            ),
+                            thumbHash:
+                                embed.thumbnail?.placeholder ??
+                                embed.video?.placeholder,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: ChatInlineVideoPlayer(
+                                source: videoLaunchContext!.source,
+                                launchContext: videoLaunchContext,
+                                dimensionSize: dimensionSize,
+                              ),
                             ),
                           ),
                         )
@@ -192,6 +209,7 @@ class EmbedRich extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 4, bottom: 4),
                           child: _EmbedMediaImage(
                             media: embed.image!,
+                            isMatureMedia: embed.isMatureMedia,
                             dimensionSize: dimensionSize,
                             title: embed.title,
                             embedPageUrl: embed.url,
@@ -214,37 +232,47 @@ class EmbedRich extends StatelessWidget {
                 ),
                 if (shouldRenderInlineThumbnail) ...[
                   const SizedBox(width: 12),
-                  MessageDoubleTapExempt(
-                    child: EmbedMediaSemantics(
-                      title: embed.title,
-                      canOpen: canOpenEmbedMediaViewer(embed.thumbnail!),
-                      child: FluxerGestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: canOpenEmbedMediaViewer(embed.thumbnail!)
-                            ? () => openEmbedMediaViewer(
-                                context,
-                                media: embed.thumbnail!,
-                                title: embed.title,
-                                embedPageUrl: embed.url,
-                                embedIndex: embedIndex,
-                                channelId: channelId,
-                                messageId: messageId,
-                                actionScope: videoActionScope,
-                              )
-                            : null,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: ChatNetworkImage(
-                            imageUrl: embedMediaEffectiveUrl(embed.thumbnail!),
-                            contentType: embed.thumbnail!.contentType,
-                            width: 72,
-                            height: 72,
-                            memCacheWidth:
-                                (72 * MediaQuery.devicePixelRatioOf(context))
-                                    .round(),
-                            fit: BoxFit.cover,
-                            placeholder: MediaThumbHashPlaceholder(
-                              thumbHash: embed.thumbnail!.placeholder,
+                  MatureMediaOverlay(
+                    channelId: channelId,
+                    isMatureMedia: embed.isMatureMedia,
+                    mediaUrl: embedMediaEffectiveUrl(embed.thumbnail!),
+                    borderRadius: BorderRadius.circular(4),
+                    placeholderSize: const Size.square(72),
+                    thumbHash: embed.thumbnail!.placeholder,
+                    child: MessageDoubleTapExempt(
+                      child: EmbedMediaSemantics(
+                        title: embed.title,
+                        canOpen: canOpenEmbedMediaViewer(embed.thumbnail!),
+                        child: FluxerGestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: canOpenEmbedMediaViewer(embed.thumbnail!)
+                              ? () => openEmbedMediaViewer(
+                                  context,
+                                  media: embed.thumbnail!,
+                                  title: embed.title,
+                                  embedPageUrl: embed.url,
+                                  embedIndex: embedIndex,
+                                  channelId: channelId,
+                                  messageId: messageId,
+                                  actionScope: videoActionScope,
+                                )
+                              : null,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: ChatNetworkImage(
+                              imageUrl: embedMediaEffectiveUrl(
+                                embed.thumbnail!,
+                              ),
+                              contentType: embed.thumbnail!.contentType,
+                              width: 72,
+                              height: 72,
+                              memCacheWidth:
+                                  (72 * MediaQuery.devicePixelRatioOf(context))
+                                      .round(),
+                              fit: BoxFit.cover,
+                              placeholder: MediaThumbHashPlaceholder(
+                                thumbHash: embed.thumbnail!.placeholder,
+                              ),
                             ),
                           ),
                         ),
@@ -263,12 +291,14 @@ class EmbedRich extends StatelessWidget {
 
 class _EmbedFields extends StatelessWidget {
   final List<EmbedField> fields;
+  final String? channelId;
   final bool revealSpoilers;
   final FluxerSpoilerSyncController? spoilerSyncController;
 
   const _EmbedFields({
     required this.fields,
     required this.revealSpoilers,
+    this.channelId,
     this.spoilerSyncController,
   });
 
@@ -302,6 +332,7 @@ class _EmbedFields extends StatelessWidget {
         if (row.length == 1 && !row[0].isInline) {
           return _EmbedFieldTile(
             field: row[0],
+            channelId: channelId,
             revealSpoilers: revealSpoilers,
             spoilerSyncController: spoilerSyncController,
           );
@@ -313,6 +344,7 @@ class _EmbedFields extends StatelessWidget {
                 (f) => Expanded(
                   child: _EmbedFieldTile(
                     field: f,
+                    channelId: channelId,
                     revealSpoilers: revealSpoilers,
                     spoilerSyncController: spoilerSyncController,
                   ),
@@ -327,12 +359,14 @@ class _EmbedFields extends StatelessWidget {
 
 class _EmbedFieldTile extends StatelessWidget {
   final EmbedField field;
+  final String? channelId;
   final bool revealSpoilers;
   final FluxerSpoilerSyncController? spoilerSyncController;
 
   const _EmbedFieldTile({
     required this.field,
     required this.revealSpoilers,
+    this.channelId,
     this.spoilerSyncController,
   });
 
@@ -344,6 +378,7 @@ class _EmbedFieldTile extends StatelessWidget {
       children: [
         EmbedInlineText(
           text: field.name,
+          channelId: channelId,
           style: context.textStyles.smallText.copyWith(
             color: context.colors.textPrimary,
           ),
@@ -351,6 +386,7 @@ class _EmbedFieldTile extends StatelessWidget {
         const SizedBox(height: 2),
         MessageMarkdown(
           data: field.value,
+          channelId: channelId,
           baseStyle: context.textStyles.embedDescription.copyWith(
             color: context.colors.textChat,
             fontSize: 13,
@@ -366,6 +402,7 @@ class _EmbedFieldTile extends StatelessWidget {
 
 class _EmbedMediaImage extends StatelessWidget {
   final EmbedMedia media;
+  final bool isMatureMedia;
   final MediaDimensionSize dimensionSize;
   final String? title;
   final String? embedPageUrl;
@@ -376,6 +413,7 @@ class _EmbedMediaImage extends StatelessWidget {
 
   const _EmbedMediaImage({
     required this.media,
+    required this.isMatureMedia,
     required this.dimensionSize,
     required this.embedIndex,
     this.title,
@@ -429,25 +467,33 @@ class _EmbedMediaImage extends StatelessWidget {
         ),
       ),
     );
-    return MessageDoubleTapExempt(
-      child: EmbedMediaSemantics(
-        title: title,
-        canOpen: canOpenEmbedMediaViewer(media),
-        child: FluxerGestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: canOpenEmbedMediaViewer(media)
-              ? () => openEmbedMediaViewer(
-                  context,
-                  media: media,
-                  title: title,
-                  embedPageUrl: embedPageUrl,
-                  embedIndex: embedIndex,
-                  channelId: channelId,
-                  messageId: messageId,
-                  actionScope: actionScope,
-                )
-              : null,
-          child: image,
+    return MatureMediaOverlay(
+      channelId: channelId,
+      isMatureMedia: isMatureMedia,
+      mediaUrl: embedMediaEffectiveUrl(media),
+      borderRadius: BorderRadius.circular(4),
+      placeholderSize: size,
+      thumbHash: media.placeholder,
+      child: MessageDoubleTapExempt(
+        child: EmbedMediaSemantics(
+          title: title,
+          canOpen: canOpenEmbedMediaViewer(media),
+          child: FluxerGestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: canOpenEmbedMediaViewer(media)
+                ? () => openEmbedMediaViewer(
+                    context,
+                    media: media,
+                    title: title,
+                    embedPageUrl: embedPageUrl,
+                    embedIndex: embedIndex,
+                    channelId: channelId,
+                    messageId: messageId,
+                    actionScope: actionScope,
+                  )
+                : null,
+            child: image,
+          ),
         ),
       ),
     );

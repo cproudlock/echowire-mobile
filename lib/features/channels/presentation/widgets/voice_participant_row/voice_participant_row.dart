@@ -11,11 +11,11 @@ import 'package:fluxer_app/features/ui/action_menu/context_menu_widgets.dart';
 import 'package:fluxer_app/features/ui/list/fluxer_selectable_row.dart';
 import 'package:fluxer_app/features/ui/tappable/fluxer_gesture_detector.dart';
 import 'package:fluxer_app/features/voice/domain/participant_tile_source.dart';
-import 'package:fluxer_app/features/voice/providers/voice_active_speakers_provider.dart';
-import 'package:fluxer_app/features/voice/providers/voice_channel_participants_provider.dart';
-import 'package:fluxer_app/features/voice/providers/voice_screen_share_watch_tile_provider.dart';
-import 'package:fluxer_app/features/voice/providers/voice_session_provider.dart';
-import 'package:fluxer_app/features/voice/providers/voice_session_state.dart';
+import 'package:fluxer_app/features/voice/providers/active_speakers_provider.dart';
+import 'package:fluxer_app/features/voice/providers/channel_participants_provider.dart';
+import 'package:fluxer_app/features/voice/providers/screen_share_watch_tile_provider.dart';
+import 'package:fluxer_app/features/voice/providers/session_provider.dart';
+import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/features/voice/utils/audio/speaking_match.dart';
 import 'package:fluxer_app/features/voice/utils/grid_layout/participant_tile_id.dart';
 import 'package:fluxer_app/features/voice/utils/media/participant_track_resolver.dart';
@@ -52,6 +52,13 @@ class VoiceParticipantRow extends ConsumerStatefulWidget {
 }
 
 class _VoiceParticipantRowState extends ConsumerState<VoiceParticipantRow> {
+  static const EdgeInsetsGeometry _kPadding = EdgeInsetsDirectional.fromSTEB(
+    34,
+    3,
+    8,
+    3,
+  );
+
   bool _profileOpen = false;
 
   Future<void> _openProfile() async {
@@ -182,9 +189,8 @@ class _VoiceParticipantRowState extends ConsumerState<VoiceParticipantRow> {
             unawaited(widget.onMenu(details.globalPosition)),
         onLongPress: () =>
             unawaited(widget.onMenu(contextMenuPositionAtCenter(context))),
-        child: AnimatedContainer(
-          duration: context.motion.fast,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: Container(
+          padding: _kPadding,
           decoration: BoxDecoration(
             color: highlighted
                 ? colors.backgroundModifierHover
@@ -244,11 +250,12 @@ class _VoiceParticipantRowState extends ConsumerState<VoiceParticipantRow> {
       hoverColor: colors.backgroundModifierHover,
       pressedColor: colors.backgroundModifierHover,
       borderRadius: context.layout.radiusMd,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: _kPadding,
       semanticLabel: semanticLabel,
       customSemanticsActions: semanticsActions,
       onTap: () => unawaited(_openProfile()),
       onDoubleTap: canWatch ? () => unawaited(_watch()) : null,
+      waitForDoubleTap: true,
       onContextMenuRequested: (TapUpDetails details) =>
           widget.onMenu(details.globalPosition),
       childBuilder: (BuildContext context, Set<WidgetState> states) {

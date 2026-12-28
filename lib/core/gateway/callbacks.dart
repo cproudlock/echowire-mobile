@@ -1,4 +1,3 @@
-import 'package:fluxer_app/features/chat/domain/message.dart';
 import 'package:fluxer_app/features/chat/domain/message_poll.dart';
 import 'package:fluxer_app/features/chat/providers/messages/realtime_events.dart';
 import 'package:fluxer_dart/export.dart' hide ChannelType;
@@ -24,10 +23,6 @@ typedef CallCreateCallback = void Function(CallCreateEvent event);
 typedef CallUpdateCallback = void Function(CallUpdateEvent event);
 
 typedef ChannelCallback = void Function(String channelId);
-
-typedef SavedMessageCreateCallback = void Function(Message message);
-
-typedef SavedMessageDeleteCallback = void Function(String messageId);
 
 typedef InviteCreateCallback = void Function(Map<String, dynamic> data);
 
@@ -131,6 +126,16 @@ typedef VoiceServerUpdateCallback = void Function(VoiceServerUpdateEvent event);
 
 typedef VoiceServerP2pUpdateCallback =
     void Function(VoiceServerP2pUpdateEvent event);
+
+typedef VoiceServerFluxerUpdateCallback =
+    void Function(VoiceServerFluxerUpdateEvent event);
+
+typedef StreamCreateCallback = void Function(StreamCreateEvent event);
+
+typedef StreamServerUpdateCallback =
+    void Function(StreamServerUpdateEvent event);
+
+typedef StreamDeleteCallback = void Function(StreamDeleteEvent event);
 
 typedef VoiceSignalCallback = void Function(VoiceSignalEvent event);
 

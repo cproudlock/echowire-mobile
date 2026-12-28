@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show HttpException;
 import 'dart:typed_data';
 import 'dart:ui' as ui show Locale;
 
@@ -17,14 +18,15 @@ import 'package:fluxer_app/core/providers/app/account_user_id.dart';
 import 'package:fluxer_app/core/providers/app/ui_lifecycle_provider.dart';
 import 'package:fluxer_app/core/providers/database_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/connection_provider.dart';
+import 'package:fluxer_app/core/providers/gateway/reconnect_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/session_recovery_provider.dart';
 import 'package:fluxer_app/core/router/fluxer_router.dart';
 import 'package:fluxer_app/features/channels/data/ack_batcher.dart';
 import 'package:fluxer_app/features/channels/providers/ack_batcher_provider.dart';
 import 'package:fluxer_app/features/chat/data/attachment_upload_client.dart';
-import 'package:fluxer_app/features/chat/domain/favorite_meme.dart';
 import 'package:fluxer_app/features/chat/domain/message.dart';
 import 'package:fluxer_app/features/chat/providers/core/chat_view_model.dart';
+import 'package:fluxer_app/features/chat/providers/core/local_sends.dart';
 import 'package:fluxer_app/features/chat/providers/core/read_viewport_provider.dart';
 import 'package:fluxer_app/features/chat/providers/messages/realtime_events.dart';
 import 'package:fluxer_app/features/chat/providers/messages/realtime_provider.dart';
@@ -103,26 +105,6 @@ Message _msg({
   authorName: 'author',
   content: content,
   timestamp: DateTime.utc(2026, 6, 16, 12),
-);
-
-FavoriteMeme _favoriteMeme(String id) => FavoriteMeme(
-  id: id,
-  userId: 'me',
-  name: 'Meme',
-  altText: null,
-  tags: const <String>[],
-  attachmentId: 'attachment-$id',
-  filename: 'meme.png',
-  contentType: 'image/png',
-  contentHash: null,
-  size: 1,
-  width: 100,
-  height: 100,
-  duration: null,
-  isGifv: false,
-  url: 'https://cdn.example/meme.png',
-  klipySlug: null,
-  tenorSlugId: null,
 );
 
 void main() {
@@ -998,32 +980,6 @@ void main() {
     },
   );
 
-  test('retrying a failed favorite meme send resends the meme id', () async {
-    final _SendAdapter adapter = _SendAdapter(
-      serverMessageId: _snowflakeForUtc(DateTime.utc(2026, 6, 16, 12)),
-      failureCode: 'UNKNOWN_CHANNEL',
-    );
-    final (container, _, _) = await setUpChannel(adapter: adapter);
-    final notifier = container.read(chatViewModelProvider.notifier);
-
-    await notifier.sendFavoriteMemeMessage(_favoriteMeme('meme-1'));
-    await _flushAsync();
-
-    final Message failed = container
-        .read(chatViewModelProvider)
-        .messages
-        .firstWhere((Message m) => m.hasFailed);
-    expect(adapter.lastBody?['favorite_meme_id'], 'meme-1');
-    adapter
-      ..failureCode = null
-      ..lastBody = null;
-
-    await notifier.retryMessageSend(failed.id);
-    await _flushAsync();
-
-    expect(adapter.lastBody?['favorite_meme_id'], 'meme-1');
-  });
-
   test('retrying a failed favorite item send resends the item id', () async {
     final _SendAdapter adapter = _SendAdapter(
       serverMessageId: _snowflakeForUtc(DateTime.utc(2026, 6, 16, 12)),
@@ -1247,25 +1203,128 @@ void main() {
       );
     });
 
-    test('fails when the gateway is still connected', () async {
-      final (container, adapter, _, connection) = await setUpOffline();
+    test('waits even when the gateway still looks connected', () async {
+      final (container, adapter, serverMessageId, connection) =
+          await setUpOffline();
       connection.current = GatewayState.connected;
       adapter.connectionErrorSends = 1;
       final notifier = container.read(chatViewModelProvider.notifier);
 
       await notifier.sendMessage(text: 'offline');
       await _flushAsync();
+      expect(adapter.messagePostCount, 1);
+      expect(
+        container.read(chatViewModelProvider).messages.single.isSending,
+        isTrue,
+      );
+
       container.read(gatewaySessionRecoveryProvider.notifier).bump();
       await _flushAsync();
 
-      expect(adapter.messagePostCount, 1);
+      expect(adapter.messagePostCount, 2);
       expect(
-        container.read(chatViewModelProvider).messages.single.hasFailed,
-        isTrue,
+        container.read(chatViewModelProvider).messages.single.id,
+        serverMessageId,
       );
     });
 
-    test('a send parked in another channel is resent on return', () async {
+    test('a connection reset mid-request waits instead of failing', () async {
+      final (container, adapter, _, connection) = await setUpOffline();
+      connection.current = GatewayState.connected;
+      adapter
+        ..connectionErrorSends = 1
+        ..connectionErrorIsReset = true;
+      final notifier = container.read(chatViewModelProvider.notifier);
+
+      await notifier.sendMessage(text: 'reset');
+      await _flushAsync();
+      final String? nonce = adapter.lastSentNonce;
+      container.read(gatewaySessionRecoveryProvider.notifier).bump();
+      await _flushAsync();
+
+      expect(adapter.messagePostCount, 2);
+      expect(adapter.lastSentNonce, nonce);
+      expect(
+        container.read(chatViewModelProvider).messages.single.hasFailed,
+        isFalse,
+      );
+    });
+
+    test('a waiting send is retried without a reconnect', () async {
+      final (container, adapter, serverMessageId, connection) =
+          await setUpOffline();
+      connection.current = GatewayState.connected;
+      adapter.connectionErrorSends = 1;
+      final notifier = container.read(chatViewModelProvider.notifier);
+
+      await notifier.sendMessage(text: 'offline');
+      await _flushAsync();
+      await Future<void>.delayed(const Duration(milliseconds: 5200));
+      await _flushAsync();
+
+      expect(adapter.messagePostCount, 2);
+      expect(
+        container.read(chatViewModelProvider).messages.single.id,
+        serverMessageId,
+      );
+    });
+
+    test('messages written offline are sent in order', () async {
+      final (container, adapter, _, connection) = await setUpOffline();
+      connection.current = GatewayState.reconnecting;
+      container
+          .read(gatewayDeviceOfflineProvider.notifier)
+          .setOffline(value: true);
+      final notifier = container.read(chatViewModelProvider.notifier);
+
+      for (final String text in <String>['one', 'two', 'three']) {
+        await notifier.sendMessage(text: text);
+      }
+      await _flushAsync();
+      expect(adapter.messagePostCount, 0);
+      expect(
+        container
+            .read(chatViewModelProvider)
+            .messages
+            .every((Message m) => m.isSending),
+        isTrue,
+      );
+
+      container
+          .read(gatewayDeviceOfflineProvider.notifier)
+          .setOffline(value: false);
+      await _flushAsync();
+      await _flushAsync();
+
+      expect(adapter.sentContents, <String>['one', 'two', 'three']);
+    });
+
+    test('a waiting send that is refused fails and frees the queue', () async {
+      final (container, adapter, _, connection) = await setUpOffline();
+      connection.current = GatewayState.reconnecting;
+      adapter.connectionErrorSends = 1;
+      final notifier = container.read(chatViewModelProvider.notifier);
+
+      await notifier.sendMessage(text: 'offline');
+      await _flushAsync();
+      adapter
+        ..failureCode = 'NEW_CONVERSATIONS_LIMITED'
+        ..failureStatus = 403;
+      container.read(gatewaySessionRecoveryProvider.notifier).bump();
+      await _flushAsync();
+
+      expect(
+        container.read(chatViewModelProvider).messages.first.hasFailed,
+        isTrue,
+      );
+      expect(container.read(localSendsProvider).queuedSends, isEmpty);
+      expect(
+        container.read(localSendsProvider).hasQueueFor('channel-1'),
+        isFalse,
+      );
+    });
+
+    test('a send waiting in another channel goes out without it', () async {
       final (container, adapter, serverMessageId, connection) =
           await setUpOffline();
       final db = container.read(fluxerDatabaseProvider);
@@ -1284,14 +1343,15 @@ void main() {
       container.read(gatewaySessionRecoveryProvider.notifier).bump();
       await _flushAsync();
 
-      expect(adapter.messagePostCount, 1);
-      expect(container.read(chatViewModelProvider).messages, isEmpty);
+      expect(adapter.messagePostCount, 2);
+      expect(adapter.lastPostedChannelId, 'channel-1');
+      expect(container.read(chatViewModelProvider).channelId, 'channel-2');
 
       await notifier.switchChannel('channel-1');
       await _flushAsync();
 
-      expect(adapter.messagePostCount, 2);
       final ChatViewState state = container.read(chatViewModelProvider);
+      expect(adapter.messagePostCount, 2);
       expect(state.messages.single.id, serverMessageId);
       expect(state.messages.single.isSending, isFalse);
     });
@@ -2167,6 +2227,9 @@ class _SendAdapter implements HttpClientAdapter {
   String failureMessage;
   int rateLimitedSends = 0;
   int connectionErrorSends = 0;
+  bool connectionErrorIsReset = false;
+  final List<String> sentContents = <String>[];
+  String? lastPostedChannelId;
   double rateLimitRetryAfterSeconds = 0.05;
   final List<Map<String, Object?>> aroundMessages;
   final List<Map<String, Object?>> latestMessages;
@@ -2242,8 +2305,12 @@ class _SendAdapter implements HttpClientAdapter {
           : jsonDecode(raw) as Map<String, dynamic>;
       lastSentNonce = body['nonce'] as String?;
       lastBody = body;
+      lastPostedChannelId = options.uri.pathSegments.reversed.elementAt(1);
       if (connectionErrorSends > 0) {
         connectionErrorSends--;
+        if (connectionErrorIsReset) {
+          throw const HttpException('Connection reset by peer');
+        }
         throw DioException.connectionError(
           requestOptions: options,
           reason: 'Connection refused',
@@ -2278,6 +2345,7 @@ class _SendAdapter implements HttpClientAdapter {
           },
         );
       }
+      sentContents.add(body['content'] as String? ?? '');
       final Map<String, Object?> sent = _messageJson(
         id: serverMessageId,
         channelId: 'channel-1',

@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:fluxer_app/core/platform/fluxer_platform.dart';
+import 'package:fluxer_app/core/talker.dart';
+import 'package:fluxer_app/features/ui/voice/video_surface_host.dart';
 import 'package:fluxer_app/features/voice/providers/track_handoff_provider.dart';
 import 'package:fluxer_app/features/voice/utils/media/track_renderer_cache.dart';
 import 'package:fluxer_app/features/voice/utils/pip/video_surface_registry.dart';
@@ -39,23 +40,19 @@ class VoiceCachedVideoTrack extends ConsumerStatefulWidget {
 }
 
 class _RendererHold {
-  _RendererHold(this.key);
+  _RendererHold(this.key, this.track);
 
   final String key;
+  final VideoTrack track;
   var released = false;
 }
 
 class _VoiceCachedVideoTrackState extends ConsumerState<VoiceCachedVideoTrack>
-    implements VoiceVideoSurface {
+    with VoiceVideoSurfaceHost<VoiceCachedVideoTrack> {
   late final VoiceTrackRendererCache<RTCVideoRenderer> _cache;
   _RendererHold? _hold;
   RTCVideoRenderer? _renderer;
   VideoTrackRenderer? _built;
-  String? _surfaceKey;
-
-  @override
-  Rect? get globalRect =>
-      mounted ? voiceVideoSurfaceGlobalRect(context.findRenderObject()) : null;
 
   @override
   Size? get videoSize {
@@ -71,41 +68,17 @@ class _VoiceCachedVideoTrackState extends ConsumerState<VoiceCachedVideoTrack>
     );
   }
 
-  void _onRendererChanged() {
-    final String? key = _surfaceKey;
-    if (key != null) {
-      VoiceVideoSurfaceRegistry.instance.markChanged(key);
-    }
-  }
-
   void _setRenderer(RTCVideoRenderer? renderer) {
     final RTCVideoRenderer? previous = _renderer;
     if (identical(previous, renderer)) {
       return;
     }
     _renderer = renderer;
-    if (!isFluxerNativeMobileOs) {
+    if (!VoiceVideoSurfaceRegistry.instance.enabled) {
       return;
     }
-    previous?.removeListener(_onRendererChanged);
-    renderer?.addListener(_onRendererChanged);
-  }
-
-  void _registerSurface(String? key) {
-    if (!isFluxerNativeMobileOs) {
-      return;
-    }
-    final String? previous = _surfaceKey;
-    if (previous == key) {
-      return;
-    }
-    if (previous != null) {
-      VoiceVideoSurfaceRegistry.instance.remove(previous, this);
-    }
-    _surfaceKey = key;
-    if (key != null) {
-      VoiceVideoSurfaceRegistry.instance.add(key, this);
-    }
+    previous?.removeListener(markSurfaceChanged);
+    renderer?.addListener(markSurfaceChanged);
   }
 
   @override
@@ -127,15 +100,14 @@ class _VoiceCachedVideoTrackState extends ConsumerState<VoiceCachedVideoTrack>
   @override
   void dispose() {
     _releaseHold();
-    _registerSurface(null);
     super.dispose();
   }
 
   void _bind(String key) {
     _releaseHold();
-    final _RendererHold hold = _RendererHold(key);
+    final _RendererHold hold = _RendererHold(key, widget.track);
     _hold = hold;
-    _registerSurface(key);
+    registerSurface(key);
     final RTCVideoRenderer? ready = _cache.retainIfPresent(key);
     if (ready != null) {
       _setRenderer(ready);
@@ -168,6 +140,7 @@ class _VoiceCachedVideoTrackState extends ConsumerState<VoiceCachedVideoTrack>
 
   void _releaseHold() {
     final _RendererHold? hold = _hold;
+    final RTCVideoRenderer? renderer = _renderer;
     _hold = null;
     _setRenderer(null);
     _built = null;
@@ -176,6 +149,22 @@ class _VoiceCachedVideoTrackState extends ConsumerState<VoiceCachedVideoTrack>
     }
     hold.released = true;
     _cache.release(hold.key);
+    if (renderer != null) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _reattachShared(renderer, hold),
+      );
+    }
+  }
+
+  void _reattachShared(RTCVideoRenderer renderer, _RendererHold hold) {
+    if (!_cache.isHeld(hold.key) || renderer.srcObject != null) {
+      return;
+    }
+    try {
+      renderer.srcObject = hold.track.mediaStream;
+    } on Object catch (error) {
+      talker.debug('[Voice] Reattaching a shared renderer failed: $error');
+    }
   }
 
   @override

@@ -15,12 +15,12 @@ import 'package:fluxer_app/features/settings/providers/preferences/voice_setting
 import 'package:fluxer_app/features/settings/utils/sound/sfx_playback.dart';
 import 'package:fluxer_app/features/ui/system_permissions/media_permission_blocked_modal.dart';
 import 'package:fluxer_app/features/voice/domain/screen_share_source.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/active_screen_share_source_provider.dart';
 import 'package:fluxer_app/features/voice/providers/capability_providers.dart';
 import 'package:fluxer_app/features/voice/providers/session_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
 import 'package:fluxer_app/features/voice/services/settings_applicator.dart';
 import 'package:fluxer_app/features/voice/session_errors.dart';
@@ -60,7 +60,7 @@ class ScreenShare {
     if (!s.isInVoice || s.channelId == null || !s.isConnected) {
       return;
     }
-    if (togglingScreenShare) {
+    if (togglingScreenShare || refreshingScreenShare) {
       return;
     }
     final bool isSupported = ref
@@ -76,8 +76,8 @@ class ScreenShare {
       );
       return;
     }
-    final VoiceMeshTransport? mesh = s.mesh;
-    if (mesh != null && Platform.isIOS) {
+    final VoiceTransport? transport = s.transport;
+    if (s.mesh != null && Platform.isIOS) {
       state = state.copyWith(
         errorMessage: kVoiceSessionErrorP2pScreenShareUnavailable,
       );
@@ -94,7 +94,7 @@ class ScreenShare {
     }
     final Room? room = s.liveKitRoom;
     final LocalParticipant? lp = room?.localParticipant;
-    if (mesh == null && (room == null || lp == null)) {
+    if (transport == null && (room == null || lp == null)) {
       return;
     }
     talker.debug('[Voice] toggleSelfStream requested: enable=$nextSelfStream');
@@ -127,14 +127,21 @@ class ScreenShare {
           return;
         }
         talker.debug('[Voice] Screen-share background service is running.');
+        if (!ref.mounted ||
+            !state.isConnected ||
+            !identical(state.transport, transport) ||
+            !identical(state.liveKitRoom, room)) {
+          await disableAndroidScreenShareBackground();
+          return;
+        }
       }
       var awaitingBroadcast = false;
       try {
         final VoiceSettingsApplicator applicator = _ctx.hotSwap
             .voiceSettingsApplicator();
         final VoiceSettingsState settings = ref.read(voiceSettingsProvider);
-        if (mesh != null) {
-          await mesh.setScreenShare(
+        if (transport != null) {
+          awaitingBroadcast = await transport.setScreenShare(
             nextSelfStream
                 ? applicator.buildScreenShareCaptureOptions(
                     settings,
@@ -143,6 +150,8 @@ class ScreenShare {
                 : null,
             target: (VideoDimensions? source) =>
                 applicator.screenShareTarget(settings, source: source),
+            shareAudio: sharesScreenAudio(settings),
+            onBroadcastSettled: _onIosBroadcastSettled,
           );
         } else if (room != null && lp != null) {
           awaitingBroadcast = await applicator.setScreenShareEnabled(
@@ -215,6 +224,12 @@ class ScreenShare {
     }
   }
 
+  void resetForReplacedTransport() {
+    lastReportedSelfStream = null;
+    ref.read(activeScreenShareSourceProvider.notifier).set(null);
+    unawaited(disableAndroidScreenShareBackground());
+  }
+
   Future<void> changeSelfStreamSource({
     required String screenShareNotificationText,
     required ScreenShareSource source,
@@ -227,12 +242,12 @@ class ScreenShare {
       return;
     }
     final VoiceSessionState s = state;
-    if (!s.isConnected || togglingScreenShare) {
+    if (!s.isConnected || togglingScreenShare || refreshingScreenShare) {
       return;
     }
-    final VoiceMeshTransport? mesh = s.mesh;
+    final VoiceTransport? transport = s.transport;
     final Room? room = s.liveKitRoom;
-    if (mesh == null && room == null) {
+    if (transport == null && room == null) {
       return;
     }
     talker.debug('[Voice] changeSelfStreamSource requested: ${source.kind}');
@@ -242,14 +257,15 @@ class ScreenShare {
       final VoiceSettingsApplicator applicator = _ctx.hotSwap
           .voiceSettingsApplicator();
       final VoiceSettingsState settings = ref.read(voiceSettingsProvider);
-      if (mesh != null) {
-        await mesh.setScreenShare(
+      if (transport != null) {
+        await transport.setScreenShare(
           applicator.buildScreenShareCaptureOptions(
             settings,
             sourceId: source.id,
           ),
           target: (VideoDimensions? dimensions) =>
               applicator.screenShareTarget(settings, source: dimensions),
+          shareAudio: sharesScreenAudio(settings),
         );
       } else if (room != null) {
         await applicator.refreshScreenShare(
@@ -307,7 +323,9 @@ class ScreenShare {
     if (!Platform.isAndroid) {
       return true;
     }
-    final bool hasCapturePermission = await Helper.requestCapturePermission();
+    final bool hasCapturePermission =
+        await (state.transport?.requestScreenCapture() ??
+            Helper.requestCapturePermission());
     if (!hasCapturePermission) {
       talker.warning('[Voice] Screen-share capture permission denied by user.');
     }
@@ -344,9 +362,9 @@ class ScreenShare {
     required LocalParticipant? participant,
   }) async {
     try {
-      final VoiceMeshTransport? mesh = state.mesh;
-      if (mesh != null) {
-        await mesh.setScreenShare(null);
+      final VoiceTransport? transport = state.transport;
+      if (transport != null) {
+        await transport.setScreenShare(null);
       } else if (room != null && participant != null) {
         await _ctx.hotSwap.voiceSettingsApplicator().setScreenShareEnabled(
           participant: participant,
@@ -411,9 +429,9 @@ class ScreenShare {
   }
 
   bool hasPublishedLocalScreenShareVideo({required bool requireTrack}) {
-    final VoiceMeshTransport? mesh = state.mesh;
-    if (mesh != null) {
-      return mesh.hasScreenShare;
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
+      return transport.hasScreenShare;
     }
     final LocalParticipant? lp = state.liveKitRoom?.localParticipant;
     if (lp == null) {
@@ -436,9 +454,9 @@ class ScreenShare {
     if (hasPublishedLocalScreenShareVideo(requireTrack: true)) {
       return;
     }
-    final VoiceMeshTransport? mesh = state.mesh;
-    final Listenable? participant = mesh != null
-        ? mesh.local
+    final VoiceTransport? transport = state.transport;
+    final Listenable? participant = transport != null
+        ? transport.local
         : state.liveKitRoom?.localParticipant;
     if (participant == null) {
       return;
@@ -487,7 +505,9 @@ class ScreenShare {
           hasPublishedLocalScreenShareVideo(requireTrack: true)) {
         _clearScreenShareError();
       }
-      if (actualSelfStream == currentSelfStream) {
+      final bool announcedByServer =
+          state.transport?.serverAnnouncesScreenShare ?? false;
+      if (!announcedByServer && actualSelfStream == currentSelfStream) {
         return;
       }
       if (lastReportedSelfStream == actualSelfStream) {
@@ -504,7 +524,9 @@ class ScreenShare {
           !state.isReconnecting) {
         unawaited(disableAndroidScreenShareBackground());
       }
-      await _applySelfStreamState(selfStream: actualSelfStream);
+      if (!announcedByServer) {
+        await _applySelfStreamState(selfStream: actualSelfStream);
+      }
     } finally {
       reconcilingSelfStream = false;
       if (selfStreamReconcileDirty) {

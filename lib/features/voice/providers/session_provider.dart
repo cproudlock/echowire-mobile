@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_webrtc/flutter_webrtc.dart';
+import 'package:fluxer_app/core/account_sessions/controller.dart';
 import 'package:fluxer_app/core/gateway/providers/event_providers.dart';
 import 'package:fluxer_app/core/permissions/channel_permission_cache_provider.dart';
 import 'package:fluxer_app/core/providers/app/account_user_id.dart';
+import 'package:fluxer_app/core/providers/database_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/session_recovery_provider.dart';
 import 'package:fluxer_app/features/friends/providers/blocked_user_ids_provider.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
@@ -11,9 +13,11 @@ import 'package:fluxer_app/features/voice/domain/screen_share_source.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/callkit_engine_gate_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
+import 'package:fluxer_app/features/voice/providers/stream_audio_provider.dart';
 import 'package:fluxer_app/features/voice/providers/track_handoff_provider.dart';
 import 'package:fluxer_app/features/voice/providers/transmit_provider.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
+import 'package:fluxer_app/features/voice/utils/connection/call_switch_confirm.dart';
 import 'package:fluxer_app/features/voice/utils/media/track_renderer_cache.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_audio_session.dart';
 import 'package:fluxer_dart/gateway.dart';
@@ -61,6 +65,8 @@ const List<Duration> kMicPublishFailureRetryDelays = <Duration>[
 ];
 
 const Duration kPostReadyVoiceReassertDelay = Duration(seconds: 3);
+
+const Duration kUnavailableGuildVoiceGrace = Duration(minutes: 1);
 
 String? normalizeVoiceGuildId(String? value) {
   if (value == null || value.isEmpty) {
@@ -113,6 +119,10 @@ class VoiceSession extends _$VoiceSession {
       ..listen<Set<String>>(
         blockedUserIdsProvider,
         (_, _) => unawaited(applyAllParticipantVolumes()),
+      )
+      ..listen<VoiceStreamAudioPrefsState>(
+        voiceStreamAudioProvider,
+        (_, _) => _ctx.engine.applyStreamVolumes(),
       )
       ..listen<bool>(
         voiceMicrophoneGateOpenProvider,
@@ -179,8 +189,23 @@ class VoiceSession extends _$VoiceSession {
   void reportJoinError(String errorMessage) =>
       _ctx.connection.reportJoinError(errorMessage);
 
-  Future<void> retryFailedVoiceConnection() =>
-      _ctx.connection.retryFailedVoiceConnection();
+  Future<void> retryFailedVoiceConnection() async {
+    if (await _acquireCallLease()) {
+      await _ctx.connection.retryFailedVoiceConnection();
+    }
+  }
+
+  Future<bool> _acquireCallLease() async {
+    final AccountSessionsController? sessions = ref.read(
+      accountSessionsProvider,
+    );
+    return sessions == null ||
+        await sessions.callLease.acquire(
+              ref.read(sessionAccountIdProvider),
+              confirm: confirmCallSwitch,
+            ) &&
+            ref.mounted;
+  }
 
   void dismissFailedVoiceConnection() =>
       _ctx.connection.dismissFailedVoiceConnection();
@@ -197,22 +222,39 @@ class VoiceSession extends _$VoiceSession {
     bool forceJoin = false,
     bool skipChannelGate = false,
     bool p2p = false,
-  }) => _ctx.connection.connectToVoiceChannel(
-    guildId: guildId,
-    channelId: channelId,
-    startOutgoingCall: startOutgoingCall,
-    ringSilently: ringSilently,
-    outboundRingRecipients: outboundRingRecipients,
-    initialSelfMute: initialSelfMute,
-    initialSelfDeaf: initialSelfDeaf,
-    initialSelfVideo: initialSelfVideo,
-    forceJoin: forceJoin,
-    skipChannelGate: skipChannelGate,
-    p2p: p2p,
-  );
+  }) async {
+    if (!await _acquireCallLease()) {
+      return false;
+    }
+    return await _ctx.connection.connectToVoiceChannel(
+      guildId: guildId,
+      channelId: channelId,
+      startOutgoingCall: startOutgoingCall,
+      ringSilently: ringSilently,
+      outboundRingRecipients: outboundRingRecipients,
+      initialSelfMute: initialSelfMute,
+      initialSelfDeaf: initialSelfDeaf,
+      initialSelfVideo: initialSelfVideo,
+      forceJoin: forceJoin,
+      skipChannelGate: skipChannelGate,
+      p2p: p2p,
+    );
+  }
 
   void handleVoiceServerUpdate(VoiceServerUpdateEvent event) =>
       _ctx.connection.handleVoiceServerUpdate(event);
+
+  void handleVoiceServerFluxerUpdate(VoiceServerFluxerUpdateEvent event) =>
+      _ctx.connection.handleVoiceServerFluxerUpdate(event);
+
+  void handleStreamCreate(StreamCreateEvent event) =>
+      _ctx.engine.onStreamCreate(event);
+
+  void handleStreamServerUpdate(StreamServerUpdateEvent event) =>
+      _ctx.engine.onStreamServerUpdate(event);
+
+  void handleStreamDelete(StreamDeleteEvent event) =>
+      _ctx.engine.onStreamDelete(event);
 
   void handleVoiceServerP2pUpdate(VoiceServerP2pUpdateEvent event) =>
       _ctx.connection.handleVoiceServerP2pUpdate(event);
@@ -231,6 +273,12 @@ class VoiceSession extends _$VoiceSession {
 
   void handleGuildDeleted(String guildId) =>
       _ctx.events.handleGuildDeleted(guildId);
+
+  bool handleGuildUnavailable(String guildId) =>
+      _ctx.events.handleGuildUnavailable(guildId);
+
+  void handleGuildAvailable(String guildId) =>
+      _ctx.events.handleGuildAvailable(guildId);
 
   void handleEntranceSoundPlay(EntranceSoundPlayEvent event) =>
       _ctx.events.handleEntranceSoundPlay(event);

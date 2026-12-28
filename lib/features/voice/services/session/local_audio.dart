@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:fluxer_app/core/api/retry_interceptor.dart';
 import 'package:fluxer_app/core/database/fluxer_database.dart' as db;
 import 'package:fluxer_app/core/providers/app/account_user_id.dart';
@@ -11,16 +10,19 @@ import 'package:fluxer_app/core/providers/gateway/performance_providers.dart';
 import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
 import 'package:fluxer_app/features/ui/system_permissions/media_permission_blocked_modal.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/noise_filter_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/features/voice/providers/transmit_provider.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
+import 'package:fluxer_app/features/voice/providers/voice_activity_gate_provider.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
 import 'package:fluxer_app/features/voice/services/settings_applicator.dart';
 import 'package:fluxer_app/features/voice/session_errors.dart';
+import 'package:fluxer_app/features/voice/utils/audio/device_selection.dart';
 import 'package:fluxer_app/features/voice/utils/audio/effective_audio_state.dart';
+import 'package:fluxer_app/features/voice/utils/audio/microphone_mute_tone.dart';
 import 'package:fluxer_app/features/voice/utils/audio/processing_profile.dart';
 import 'package:fluxer_app/features/voice/utils/audio/publish_options.dart';
 import 'package:fluxer_app/features/voice/utils/audio/volume_utils.dart';
@@ -83,24 +85,30 @@ class LocalAudio {
     return bitrate;
   }
 
+  bool _microphoneWanted = false;
+
   Future<void> setSessionMicrophoneEnabled({required bool enabled}) async {
+    _microphoneWanted = enabled;
     if (_ctx.connection.shouldDeferWebRtcMediaWork('microphone_publish')) {
       return;
     }
     if (enabled) {
-      await _prepareNoiseFilter();
-      if (!ref.mounted) {
+      await _prepareCapture();
+      if (!ref.mounted || !_microphoneWanted) {
         return;
       }
     }
     final VoiceSettingsState settings = ref.read(voiceSettingsProvider);
     final VoiceSettingsApplicator applicator = _ctx.hotSwap
         .voiceSettingsApplicator();
-    final VoiceMeshTransport? mesh = state.mesh;
-    if (mesh != null) {
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
       final int channelBitrate = await currentChannelBitrate();
-      mesh.setMicrophoneGate(open: ref.read(voiceMicrophoneGateOpenProvider));
-      await mesh.setMicrophoneEnabled(
+      if (enabled != _microphoneWanted) {
+        return;
+      }
+      applyMicrophoneGate(open: ref.read(voiceMicrophoneGateOpenProvider));
+      await transport.setMicrophoneEnabled(
         enabled: enabled,
         options: applicator.buildAudioCaptureOptions(settings),
         inputGain: inputVoiceVolumePercentToGain(settings.inputVolume),
@@ -123,13 +131,22 @@ class LocalAudio {
     }
   }
 
-  Future<void> _prepareNoiseFilter() =>
-      ref.read(voiceNoiseFilterProvider.notifier).prepareCapture();
+  Future<void> _prepareCapture() async {
+    await silenceSystemMuteTone();
+    if (ref.mounted) {
+      await ref.read(voiceNoiseFilterProvider.notifier).prepareCapture();
+    }
+  }
 
   void applyMicrophoneGate({required bool open}) {
-    final VoiceMeshTransport? mesh = state.mesh;
-    if (mesh != null) {
-      mesh.setMicrophoneGate(open: open);
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
+      transport.setMicrophoneGate(
+        open: open,
+        manual:
+            ref.read(voicePushToTalkActiveProvider) ||
+            voiceActivityGateApplies(ref.read(voiceSettingsProvider)),
+      );
       return;
     }
     final LocalTrackPublication? publication = state
@@ -143,6 +160,43 @@ class LocalAudio {
     track.mediaStreamTrack.enabled = open;
   }
 
+  Future<void> refreshMicrophone() async {
+    final VoiceSettingsState settings = ref.read(voiceSettingsProvider);
+    final VoiceSettingsApplicator applicator = _ctx.hotSwap
+        .voiceSettingsApplicator();
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
+      await transport.refreshMicrophone(
+        options: applicator.buildAudioCaptureOptions(settings),
+        inputGain: inputVoiceVolumePercentToGain(settings.inputVolume),
+      );
+      return;
+    }
+    final Room? room = state.liveKitRoom;
+    if (room == null) {
+      return;
+    }
+    try {
+      await applicator.refreshMicrophone(
+        room: room,
+        settings: settings,
+        channelBitrate: await currentChannelBitrate(),
+      );
+    } on Object catch (error) {
+      talker.warning('[Voice] Microphone restart failed: $error');
+      if (ref.mounted) {
+        await reconcileLocalAudioPublish(
+          reason: 'microphone_restart_failed',
+          attempt: _ctx.connectGeneration,
+        );
+      }
+      return;
+    }
+    if (ref.mounted) {
+      applyMicrophoneGate(open: ref.read(voiceMicrophoneGateOpenProvider));
+    }
+  }
+
   Future<void> applyVoiceOutputRouting(VoiceSettingsState settings) async {
     final VoiceSettingsApplicator applicator = _ctx.hotSwap
         .voiceSettingsApplicator();
@@ -151,16 +205,8 @@ class LocalAudio {
   }
 
   Future<void> applyAudioOutputDevice(String outputDeviceId) async {
-    if (Platform.isAndroid ||
-        outputDeviceId == kDefaultVoiceDeviceId ||
-        outputDeviceId.isEmpty) {
-      return;
-    }
-    try {
-      await Helper.selectAudioOutput(outputDeviceId);
-    } on Object {
-      return;
-    }
+    await state.transport?.selectOutput(outputDeviceId);
+    await voiceDeviceSelection.applyOutput(outputDeviceId);
   }
 
   Future<void> onVoiceSettingsChanged(
@@ -178,7 +224,7 @@ class LocalAudio {
         previous.voiceProcessingMode != next.voiceProcessingMode ||
         previous.noiseSuppressionBackend != next.noiseSuppressionBackend;
     if (processingChanged) {
-      await _prepareNoiseFilter();
+      await _prepareCapture();
       if (!ref.mounted || !state.isInVoice) {
         return;
       }
@@ -196,8 +242,8 @@ class LocalAudio {
       await applyVoiceOutputRouting(next);
     }
     final Room? room = state.liveKitRoom;
-    final VoiceMeshTransport? mesh = state.mesh;
-    if ((room == null && mesh == null) || !state.isConnected) {
+    final VoiceTransport? transport = state.transport;
+    if ((room == null && transport == null) || !state.isConnected) {
       return;
     }
     final bool audioChanged =
@@ -222,26 +268,21 @@ class LocalAudio {
             previous.screenshareResolution != next.screenshareResolution ||
             previous.videoFrameRate != next.videoFrameRate ||
             previous.screenShareBitrate != next.screenShareBitrate);
-    if (mesh != null) {
-      await _ctx.mesh.applyMeshSettingsChange(
-        mesh,
+    if (transport != null) {
+      await _ctx.transports.applySettingsChange(
+        transport,
         next,
         audioChanged: audioChanged,
         inputVolumeChanged: inputVolumeChanged,
         cameraChanged: cameraChanged,
         screenShareQualityChanged: screenShareQualityChanged,
       );
+      applyMicrophoneGate(open: ref.read(voiceMicrophoneGateOpenProvider));
     } else if (room != null) {
       if (audioChanged) {
-        final VoiceState? vs = _ctx.teardown.selfConnectionVoiceState();
-        final bool micEnabled =
-            !(vs?.selfMute ?? false) && !(vs?.selfDeaf ?? false);
-        await applicator.refreshMicrophone(
-          room: room,
-          settings: next,
-          microphoneEnabled: micEnabled,
-          channelBitrate: await currentChannelBitrate(),
-        );
+        if (shouldPublishMicrophone()) {
+          await refreshMicrophone();
+        }
       } else if (inputVolumeChanged) {
         final LocalParticipant? participant = room.localParticipant;
         if (participant != null) {
@@ -268,7 +309,7 @@ class LocalAudio {
       final bool sharing = _ctx.screenShare.hasPublishedLocalScreenShareVideo(
         requireTrack: false,
       );
-      if (screenShareCodecChanged && sharing) {
+      if (screenShareCodecChanged && sharing && !Platform.isAndroid) {
         _ctx.screenShare.refreshingScreenShare = true;
         try {
           await applicator.refreshScreenShare(room: room, settings: next);

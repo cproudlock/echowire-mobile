@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fluxer_app/core/instance/instance_constants.dart';
+import 'package:fluxer_app/core/account_sessions/controller.dart';
 import 'package:fluxer_app/core/api/service_unavailable.dart';
 import 'package:fluxer_app/core/bootstrap/startup_first_frame_gate.dart';
+import 'package:fluxer_app/core/database/device/device_database.dart';
 import 'package:fluxer_app/core/database/fluxer_database.dart'
     show FluxerDatabase;
+import 'package:fluxer_app/core/instance/instance_constants.dart';
 import 'package:fluxer_app/core/providers/app/splash_exit_allowed_provider.dart';
 import 'package:fluxer_app/core/providers/app/startup_provider.dart';
 import 'package:fluxer_app/core/providers/database_provider.dart';
@@ -25,8 +27,10 @@ import 'package:fluxer_app/features/ui/icons/instance_branding_image.dart';
 import 'package:fluxer_app/material_ui.dart';
 import 'package:riverpod/src/framework.dart' show Override;
 
+import '../../../helpers/fake_account_sessions.dart';
 import '../../../helpers/fake_well_known.dart';
 import '../../../helpers/open_test_database.dart';
+import '../../../helpers/open_test_device_database.dart';
 import '../../../helpers/pump_fluxer_app.dart';
 import '../../../helpers/test_l10n.dart';
 
@@ -78,17 +82,6 @@ class _Authenticated extends AuthState {
   bool build() => true;
 }
 
-class _Switching extends AccountManager {
-  @override
-  AccountManagerState build() {
-    return const AccountManagerState(accounts: [], isSwitching: true);
-  }
-
-  void finish() {
-    state = state.copyWith(isSwitching: false);
-  }
-}
-
 class _NoopIncidentRead extends ServiceStatusIncidentRead {
   @override
   ServiceStatusIncident? build() => null;
@@ -110,7 +103,6 @@ class _AccountsPresent extends AccountManager {
           mediaBaseUrl: 'https://media.chat.example.com',
         ),
       ],
-      isSwitching: false,
     );
   }
 
@@ -119,6 +111,7 @@ class _AccountsPresent extends AccountManager {
 }
 
 late FluxerDatabase _database;
+late DeviceDatabase _deviceDatabase;
 
 List<Override> _splashOverrides(List<Override> overrides) {
   return <Override>[
@@ -137,6 +130,7 @@ Future<bool> _revealCompleteAfter(
       disableAnimations: false,
       overrides: _splashOverrides(<Override>[
         fluxerDatabaseProvider.overrideWithValue(_database),
+        deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
         appStartupProvider.overrideWith(
           lingered ? _SlowAppStartup.new : _ReadyAppStartup.new,
         ),
@@ -148,7 +142,10 @@ Future<bool> _revealCompleteAfter(
         unreadDmChannelsProvider.overrideWithValue(
           const UnreadDmState(loaded: true),
         ),
-        if (switching) accountManagerProvider.overrideWith(_Switching.new),
+        if (switching)
+          accountSessionsProvider.overrideWithValue(
+            FakeAccountSessions(_deviceDatabase, openedFromAccount: true),
+          ),
       ]),
       child: const SplashScreen(),
     ),
@@ -163,13 +160,6 @@ Future<bool> _revealCompleteAfter(
   container.read(guildReadStateReadyProvider.notifier).markReady();
   await tester.pump();
   await tester.pump();
-  if (switching) {
-    expect(container.read(splashExitAllowedProvider), isFalse);
-    expect(find.byType(InstanceBrandMark), findsOneWidget);
-    (container.read(accountManagerProvider.notifier) as _Switching).finish();
-    await tester.pump();
-    await tester.pump();
-  }
   expect(container.read(splashExitAllowedProvider), isTrue);
   expect(container.read(splashRevealZoomProvider), !switching);
   for (var i = 0; i < 20; i++) {
@@ -186,6 +176,7 @@ Future<bool> _revealCompleteAfter(
 void main() {
   setUp(() {
     _database = openTestDatabase();
+    _deviceDatabase = openTestDeviceDatabase();
   });
 
   testWidgets('unmounting before the reveal releases the gateway gate', (
@@ -193,6 +184,7 @@ void main() {
   ) async {
     final List<Override> overrides = _splashOverrides(<Override>[
       fluxerDatabaseProvider.overrideWithValue(_database),
+      deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
       appStartupProvider.overrideWith(_PendingAppStartup.new),
     ]);
     await tester.pumpWidget(
@@ -242,6 +234,7 @@ void main() {
       pumpFluxerApp(
         overrides: _splashOverrides(<Override>[
           fluxerDatabaseProvider.overrideWithValue(_database),
+          deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
           appStartupProvider.overrideWith(_ReadyAppStartup.new),
           gatewayReadyProvider.overrideWith(_ReadyGateway.new),
           authStateProvider.overrideWith(_Authenticated.new),
@@ -276,6 +269,7 @@ void main() {
           disableAnimations: false,
           overrides: _splashOverrides(<Override>[
             fluxerDatabaseProvider.overrideWithValue(_database),
+            deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
             appStartupProvider.overrideWith(_ReadyAppStartup.new),
             gatewayReadyProvider.overrideWith(_ReadyGateway.new),
             authStateProvider.overrideWith(_Authenticated.new),
@@ -318,6 +312,7 @@ void main() {
         pumpFluxerApp(
           overrides: _splashOverrides(<Override>[
             fluxerDatabaseProvider.overrideWithValue(_database),
+            deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
             appStartupProvider.overrideWith(_ReadyAppStartup.new),
             authStateProvider.overrideWith(_Authenticated.new),
           ]),
@@ -339,6 +334,7 @@ void main() {
         retry: (int retryCount, Object error) => null,
         overrides: _splashOverrides(<Override>[
           fluxerDatabaseProvider.overrideWithValue(_database),
+          deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
           appStartupProvider.overrideWith(_UnavailableAppStartup.new),
           serviceStatusIncidentReadProvider.overrideWith(_NoopIncidentRead.new),
         ]),
@@ -364,6 +360,7 @@ void main() {
       pumpFluxerApp(
         overrides: _splashOverrides(<Override>[
           fluxerDatabaseProvider.overrideWithValue(_database),
+          deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
           appStartupProvider.overrideWith(
             _AutoRetriedUnavailableAppStartup.new,
           ),
@@ -395,6 +392,7 @@ void main() {
         retry: (int retryCount, Object error) => null,
         overrides: _splashOverrides(<Override>[
           fluxerDatabaseProvider.overrideWithValue(_database),
+          deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
           appStartupProvider.overrideWith(_UnavailableAppStartup.new),
           serviceStatusIncidentReadProvider.overrideWith(_NoopIncidentRead.new),
           accountManagerProvider.overrideWith(_AccountsPresent.new),
@@ -421,6 +419,7 @@ void main() {
           retry: (int retryCount, Object error) => null,
           overrides: _splashOverrides(<Override>[
             fluxerDatabaseProvider.overrideWithValue(_database),
+            deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
             appStartupProvider.overrideWith(_GenericFailAppStartup.new),
             serviceStatusIncidentReadProvider.overrideWith(
               _NoopIncidentRead.new,
@@ -447,6 +446,7 @@ void main() {
           retry: (int retryCount, Object error) => null,
           overrides: _splashOverrides(<Override>[
             fluxerDatabaseProvider.overrideWithValue(_database),
+            deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
             appStartupProvider.overrideWith(_GenericFailAppStartup.new),
             serviceStatusIncidentReadProvider.overrideWith(
               _NoopIncidentRead.new,
@@ -476,6 +476,7 @@ void main() {
         retry: (int retryCount, Object error) => null,
         overrides: _splashOverrides(<Override>[
           fluxerDatabaseProvider.overrideWithValue(_database),
+          deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
           appStartupProvider.overrideWith(_UnavailableAppStartup.new),
           serviceStatusIncidentReadProvider.overrideWith(_NoopIncidentRead.new),
         ]),
@@ -503,6 +504,7 @@ void main() {
       pumpFluxerApp(
         overrides: _splashOverrides(<Override>[
           fluxerDatabaseProvider.overrideWithValue(_database),
+          deviceDatabaseProvider.overrideWithValue(_deviceDatabase),
           appStartupProvider.overrideWith(_PendingAppStartup.new),
         ]),
         child: const SplashScreen(),

@@ -20,6 +20,7 @@ import 'package:fluxer_app/features/voice/utils/audio/effective_audio_state.dart
 import 'package:fluxer_app/features/voice/utils/audio/entrance_sound_playback.dart';
 import 'package:fluxer_app/features/voice/utils/connection/channel_join_guard.dart';
 import 'package:fluxer_app/features/voice/utils/connection/connection_voice_state.dart';
+import 'package:fluxer_app/features/voice/utils/connection/transport_recovery.dart';
 import 'package:fluxer_dart/gateway.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -42,6 +43,10 @@ class GatewayEvents {
   int _queuedJoinRetries = 0;
 
   Timer? postReadyReassertTimer;
+
+  Timer? unavailableGuildTimer;
+
+  String? _reassertedConnectionId;
 
   void schedulePostReadyVoiceReassert() {
     postReadyReassertTimer?.cancel();
@@ -69,19 +74,31 @@ class GatewayEvents {
     if (connectionId == null || channelId == null || channelId.isEmpty) {
       return;
     }
+    final Map<String, VoiceState> voiceStates = ref.read(
+      voiceStatesMapProvider(readAccountUserId(ref)),
+    );
     if (voiceStatesContainConnection(
-      voiceStates: ref.read(voiceStatesMapProvider(readAccountUserId(ref))),
+      voiceStates: voiceStates,
       connectionId: connectionId,
     )) {
+      if (voiceStateBelongsToOtherSession(
+        voiceStateSessionId: _ctx.teardown
+            .selfConnectionVoiceState()
+            ?.sessionId,
+        gatewaySessionId: ref.read(gatewayConnectionProvider).sessionId,
+      )) {
+        _ctx.recovery.rejoinUnderCurrentSession();
+      }
       return;
     }
+    _reassertedConnectionId = connectionId;
     talker.info(
       '[Voice] Own voice state missing after gateway READY; re-asserting '
       '(channelId=$channelId, connectionId=$connectionId).',
     );
     final bool selfVideo =
         s.liveKitRoom?.localParticipant?.isCameraEnabled() ??
-        s.mesh?.local.hasCamera ??
+        s.transport?.local.hasCamera ??
         false;
     ref
         .read(gatewayConnectionProvider)
@@ -118,6 +135,7 @@ class GatewayEvents {
       return;
     }
     _ctx.recovery.cancelDeferredServerDisconnect();
+    _ctx.engine.onSelfVoiceState(voiceState);
     _ctx.connection.syncPendingSelfAudioFlags(
       selfMute: voiceState.selfMute,
       selfDeaf: voiceState.selfDeaf,
@@ -168,6 +186,37 @@ class GatewayEvents {
         ),
       );
     }
+  }
+
+  bool handleGuildUnavailable(String guildId) {
+    if (!voiceSessionIsInGuild(state: state, guildId: guildId)) {
+      return false;
+    }
+    talker.info(
+      '[Voice] Guild is unavailable, keeping the call for now '
+      '(guildId=$guildId, channelId=${state.channelId}).',
+    );
+    unavailableGuildTimer?.cancel();
+    unavailableGuildTimer = Timer(kUnavailableGuildVoiceGrace, () {
+      unavailableGuildTimer = null;
+      if (ref.mounted) {
+        handleGuildDeleted(guildId);
+      }
+    });
+    return true;
+  }
+
+  void handleGuildAvailable(String guildId) {
+    if (!voiceSessionIsInGuild(state: state, guildId: guildId)) {
+      return;
+    }
+    cancelUnavailableGuildTimer();
+    schedulePostReadyVoiceReassert();
+  }
+
+  void cancelUnavailableGuildTimer() {
+    unavailableGuildTimer?.cancel();
+    unavailableGuildTimer = null;
   }
 
   void handleGuildDeleted(String guildId) {
@@ -275,7 +324,18 @@ class GatewayEvents {
   }
 
   void handleGatewayError(GatewayErrorEvent event) {
-    final String? errorMessage = kVoiceGatewayJoinErrors[event.code];
+    if (event.code == GatewayErrorCodes.voiceConnectionNotFound &&
+        state.isConnected &&
+        _reassertedConnectionId != null &&
+        _reassertedConnectionId == state.activeConnectionId) {
+      _reassertedConnectionId = null;
+      _ctx.recovery.rejoinUnderCurrentSession();
+      return;
+    }
+    final String? errorMessage = resolveVoiceGatewayJoinError(
+      event.code,
+      fluxerVoice: event.fluxerVoice,
+    );
     if (errorMessage == null) {
       return;
     }
@@ -329,7 +389,7 @@ class GatewayEvents {
         !_ctx.localAudio.shouldPublishMicrophone()) {
       return;
     }
-    if (state.mesh != null) {
+    if (state.transport != null) {
       await _ctx.localAudio.setSessionMicrophoneEnabled(enabled: true);
       return;
     }
@@ -337,10 +397,8 @@ class GatewayEvents {
     if (room == null) {
       return;
     }
-    await _ctx.hotSwap.voiceSettingsApplicator().refreshMicrophone(
+    await _ctx.hotSwap.voiceSettingsApplicator().applyMicrophonePublishSettings(
       room: room,
-      settings: ref.read(voiceSettingsProvider),
-      microphoneEnabled: true,
       channelBitrate: next,
     );
   }

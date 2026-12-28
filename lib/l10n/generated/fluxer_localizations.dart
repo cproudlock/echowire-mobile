@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'fluxer_localizations_ar.dart';
@@ -116,7 +116,8 @@ abstract class FluxerLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -124,7 +125,9 @@ abstract class FluxerLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -295,6 +298,18 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Connected'**
   String get gatewayConnectedToast;
+
+  /// Toast shown when any action failed because the device is offline or the connection dropped before the server answered.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get errorNoConnection;
+
+  /// Banner shown instead of the reconnecting message when the device is online but the instance has not answered for a while. The app keeps showing cached content and reconnects on its own. domain is the instance host, for example fluxer.com.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach {domain}. Trying again…'**
+  String gatewayUnreachableToast(String domain);
 
   /// Banner shown instead of the reconnecting message when the device has no network connection. The app keeps showing cached content and reconnects on its own.
   ///
@@ -646,6 +661,186 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'{links, select, both{By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.} terms{By signing in, you agree to the <terms>Terms of service</terms>.} other{By signing in, you agree to the <privacy>Privacy policy</privacy>.}}'**
   String loginLegalAgreement(String links);
+
+  /// Heading of the single sign-in screen. The same screen signs people in and creates new accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account'**
+  String get signInOrCreateHeading;
+
+  /// Heading of the sign-up step where a new person confirms their email with a code.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get signInCreateAccountHeading;
+
+  /// Heading of the password sign-in step.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get signInPasswordHeading;
+
+  /// Text under the heading of the email code step. email is the address the code went to.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent to {email}.'**
+  String signInCodeSentTo(String email);
+
+  /// Placeholder in the field where people type the code we emailed them.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get signInCodeHint;
+
+  /// Disabled text button while a new sign-in code cannot be sent yet. seconds counts down.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code in {seconds}s'**
+  String signInCodeResendIn(int seconds);
+
+  /// Status on the email code step after another sign-in code was emailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a new code.'**
+  String get signInCodeResent;
+
+  /// Quiet text button that goes back to the email step of sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get signInUseDifferentEmail;
+
+  /// Error under the email field when the address is new and the instance does not allow sign-ups.
+  ///
+  /// In en, this message translates to:
+  /// **'No account uses this email, and this instance isn\'t taking new accounts right now.'**
+  String get signInRegistrationClosed;
+
+  /// Heading of the sign-up step where a new person picks their display name and username, before their account is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome! Let\'s set up your profile'**
+  String get signUpProfileHeading;
+
+  /// Text under the heading of the sign-up step where a new person picks their display name and username.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how other people will see you.'**
+  String get signUpProfileDescription;
+
+  /// Hint under the username field at sign-up on instances where usernames get a number tag. example is the username the person typed followed by a sample tag, such as anna#1234.
+  ///
+  /// In en, this message translates to:
+  /// **'A number is added after your username, like {example}. You can change both later.'**
+  String signUpUsernameTagHint(String example);
+
+  /// Hint under the username field at sign-up on instances where every username is unique.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a username nobody else has. You can change it later.'**
+  String get signUpUsernameUniqueHint;
+
+  /// Placeholder username used in the tag example on the sign-up profile step before the person types one.
+  ///
+  /// In en, this message translates to:
+  /// **'name'**
+  String get signUpUsernameSample;
+
+  /// Note at the bottom of the sign-up profile step. Tells a new person how they sign in next time and where to add a password. email is their address.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with a code we email to {email}. You can set a password later in Settings, under Account.'**
+  String signUpCodeNote(String email);
+
+  /// Error under the username field at sign-up when the server does not allow the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name.'**
+  String get signUpNameNotAllowed;
+
+  /// Notice right above the Create account button. Keep the <terms> and <privacy> tags around the words that open each document, and inflect those words to fit the sentence. Creating the account accepts the terms of service. The privacy policy is only explained, people never agree to it. 'both' shows both links, 'terms' only the terms of service, 'other' only the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'{links, select, both{By creating an account, you agree to the <terms>terms of service</terms>. The <privacy>privacy policy</privacy> explains how we handle your data.} terms{By creating an account, you agree to the <terms>terms of service</terms>.} other{The <privacy>privacy policy</privacy> explains how we handle your data.}}'**
+  String signUpLegalNotice(String links);
+
+  /// Notice right above the Create account button on an instance that has no terms or privacy policy links.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account, you agree that this instance has no tolerance for objectionable content or abusive users, and that its administrators can remove content and accounts that break these rules.'**
+  String get signUpBuiltInRulesNotice;
+
+  /// Quiet text button on the sign-in screen that creates an account without an email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without email'**
+  String get signInWithoutEmail;
+
+  /// Quiet text button that goes back from the sign-up step without an email to the email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Use email instead'**
+  String get signInUseEmailInstead;
+
+  /// Heading of the sign-up step without an email. The person types the name other people will see.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get signUpNameHeading;
+
+  /// Text under the heading of the sign-up step without an email.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add an email later to sign in on other devices.'**
+  String get signUpNameDescription;
+
+  /// Heading shown after someone enters a date of birth below the minimum age. Calm and neutral. productName is the app name.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t use {productName} yet'**
+  String ageBlockedHeading(String productName);
+
+  /// Text shown instead of account creation for a day after someone entered a date of birth below the minimum age.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to be a little older to have an account.'**
+  String get ageBlockedDescription;
+
+  /// Text under the heading shown right after someone enters a date of birth below the minimum age. Calm and neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to be a little older to have an account. We\'ve signed you out, and this account and the date you entered will be deleted.'**
+  String get ageBlockedAccountDeletedDescription;
+
+  /// Quiet text button under the age notice that goes to sign-in for an account that already exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to an existing account'**
+  String get ageBlockedSignInExisting;
+
+  /// Tooltip on a disabled submit button. fields is a list of field labels, such as Display name and Username. Keep the tone plain and specific.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill out the following fields: {fields}'**
+  String missingFieldsTooltip(String fields);
+
+  /// Joins a list of exactly two items.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String listConjunctionPair(String first, String second);
+
+  /// Adds an item to a list that is not finished yet. items is the list so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{items}, {next}'**
+  String listConjunctionMiddle(String items, String next);
+
+  /// Adds the last item to a list of three or more. items is the list so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{items}, and {last}'**
+  String listConjunctionLast(String items, String last);
 
   /// Button label that starts single sign-on.
   ///
@@ -2573,30 +2768,6 @@ abstract class FluxerLocalizations {
   /// **'{resolvedName}\'s group'**
   String dmOwnersGroup(String resolvedName);
 
-  /// DM context menu action to favorite a DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite DM'**
-  String get dmFavoriteDm;
-
-  /// DM context menu action to unfavorite a DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite DM'**
-  String get dmUnfavoriteDm;
-
-  /// DM context menu action to favorite a group DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite group DM'**
-  String get dmFavoriteGroupDm;
-
-  /// DM context menu action to unfavorite a group DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite group DM'**
-  String get dmUnfavoriteGroupDm;
-
   /// DM context menu action to change friend nickname.
   ///
   /// In en, this message translates to:
@@ -3005,18 +3176,6 @@ abstract class FluxerLocalizations {
   /// **'Verified community'**
   String get emojiInfoVerifiedCommunity;
 
-  /// Accessibility label for adding an emoji to favorites from the emoji info sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to favorites'**
-  String get emojiInfoAddToFavorites;
-
-  /// Accessibility label for removing an emoji from favorites from the emoji info sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from favorites'**
-  String get emojiInfoRemoveFromFavorites;
-
   /// Frequently used emojis section.
   ///
   /// In en, this message translates to:
@@ -3028,12 +3187,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'GIFs'**
   String get emojiTabGifs;
-
-  /// Media tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Media'**
-  String get emojiTabMedia;
 
   /// Stickers tab.
   ///
@@ -3080,7 +3233,7 @@ abstract class FluxerLocalizations {
   /// Empty state description for the GIF picker favorites view.
   ///
   /// In en, this message translates to:
-  /// **'Star a GIF to see it here.'**
+  /// **'Add a GIF to Favorites to see it here.'**
   String get gifPickerFavoritesEmptyDescription;
 
   /// Trending GIFs category and view title.
@@ -7427,6 +7580,30 @@ abstract class FluxerLocalizations {
   /// **'This community is for adults only.'**
   String get communityAdultsOnlyMessage;
 
+  /// Hint under the "Share age range" button when Apple or Google did not share an age range, for example because the request was declined or the account has none to share.
+  ///
+  /// In en, this message translates to:
+  /// **'No age range was shared, so images and videos in 18+ channels still start blurred. You can still tap each one to show it.'**
+  String get ageRangeUnlockDeclined;
+
+  /// Hint under the "Share age range" button on Android when Google Play could not be asked for an age range on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play couldn\'t share an age range on this device. Check that the Play Store and Google Play services are up to date, then try again.'**
+  String get ageRangeUnlockUnavailableGoogle;
+
+  /// Hint under the "Share age range" button when Fluxer does not need an age range in the region the user is in.
+  ///
+  /// In en, this message translates to:
+  /// **'Images and videos in 18+ channels don\'t start blurred where you are, so you don\'t need to share an age range.'**
+  String get ageRangeUnlockNotNeeded;
+
+  /// Hint under the "Share age range" button on Android when the Google Play device check failed, for example on a device that is not Play Protect certified.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play couldn\'t confirm this device, so echowire can\'t use an age range from it. This can happen on devices that aren\'t Play Protect certified.'**
+  String get ageRangeUnlockDeviceNotTrusted;
+
   /// Shown under the "Unlock mature content" button when the account has no date of birth, which Fluxer needs before it accepts an age range.
   ///
   /// In en, this message translates to:
@@ -8573,7 +8750,7 @@ abstract class FluxerLocalizations {
   /// Section title for favorites visibility.
   ///
   /// In en, this message translates to:
-  /// **'Favorites'**
+  /// **'Favorite channels'**
   String get lookAndFeelFavoritesSectionTitle;
 
   /// Section description for favorites visibility.
@@ -8585,7 +8762,7 @@ abstract class FluxerLocalizations {
   /// Toggle label — enable the Favorites feature.
   ///
   /// In en, this message translates to:
-  /// **'Enable favorites'**
+  /// **'Show Favorite channels'**
   String get lookAndFeelEnableFavoritesLabel;
 
   /// Toggle description for the Enable Favorites switch.
@@ -8594,16 +8771,10 @@ abstract class FluxerLocalizations {
   /// **'When enabled, you can favorite channels and they\'ll appear in the favorites section. When disabled, all favorite-related UI elements (buttons, menu items) will be hidden. Your existing favorites will be preserved.'**
   String get lookAndFeelEnableFavoritesDescription;
 
-  /// Title for the favorites section.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get favoritesTitle;
-
   /// Empty state title when no channels are favorited.
   ///
   /// In en, this message translates to:
-  /// **'No favorites yet'**
+  /// **'No favorite channels yet'**
   String get favoritesEmptyTitle;
 
   /// Empty state description for favorites.
@@ -8615,7 +8786,7 @@ abstract class FluxerLocalizations {
   /// Welcome screen title for favorites.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to favorites'**
+  /// **'Welcome to Favorite channels'**
   String get favoritesWelcomeTitle;
 
   /// Welcome screen description for favorites.
@@ -8633,43 +8804,43 @@ abstract class FluxerLocalizations {
   /// Button to disable favorites from welcome screen.
   ///
   /// In en, this message translates to:
-  /// **'Disable favorites'**
+  /// **'Hide Favorite channels'**
   String get favoritesDisableButton;
 
   /// Toast when a channel is added to favorites.
   ///
   /// In en, this message translates to:
-  /// **'Added to favorites'**
+  /// **'Added to Favorite channels'**
   String get favoritesAddedToast;
 
   /// Toast when a channel is removed from favorites.
   ///
   /// In en, this message translates to:
-  /// **'Removed from favorites'**
+  /// **'Removed from Favorite channels'**
   String get favoritesRemovedToast;
 
   /// Toast when favorites UI is hidden.
   ///
   /// In en, this message translates to:
-  /// **'Favorites hidden'**
+  /// **'Favorite channels hidden'**
   String get favoritesHiddenToast;
 
   /// Action to mute the favorites section.
   ///
   /// In en, this message translates to:
-  /// **'Mute favorites'**
+  /// **'Mute Favorite channels'**
   String get favoritesMute;
 
   /// Action to unmute the favorites section.
   ///
   /// In en, this message translates to:
-  /// **'Unmute favorites'**
+  /// **'Unmute Favorite channels'**
   String get favoritesUnmute;
 
   /// Accessibility label for favorites header menu.
   ///
   /// In en, this message translates to:
-  /// **'Favorites menu'**
+  /// **'Open Favorite channels menu'**
   String get favoritesHeaderMenu;
 
   /// Action to create a favorites category.
@@ -8732,250 +8903,16 @@ abstract class FluxerLocalizations {
   /// **'Other'**
   String get favoritesOtherCategory;
 
-  /// Action to remove a channel from favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from favorites'**
-  String get favoritesRemoveFromFavorites;
-
-  /// Action to add a channel to favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to favorites'**
-  String get favoritesAddToFavorites;
-
-  /// Action that adds the selected media to saved media.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to saved media'**
-  String get favoritesAddToSavedMedia;
-
-  /// Action that removes the selected media from saved media.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from saved media'**
-  String get favoritesRemoveFromSavedMedia;
-
-  /// Media context menu action that saves a GIF favorite by URL without uploading it.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to URL-only GIF favorites'**
-  String get favoritesAddToUrlOnlyGifFavorites;
-
-  /// Media context menu action that removes a GIF favorite saved by URL.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from URL-only GIF favorites'**
-  String get favoritesRemoveFromUrlOnlyGifFavorites;
-
-  /// Title for the add saved media form.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to saved media'**
-  String get savedMediaAddTitle;
-
-  /// Form field label for saved media name.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get savedMediaFormNameLabel;
-
-  /// Placeholder for saved media name input.
-  ///
-  /// In en, this message translates to:
-  /// **'My awesome media'**
-  String get savedMediaFormNameHint;
-
-  /// Form field label for saved media alt text.
-  ///
-  /// In en, this message translates to:
-  /// **'Alt text'**
-  String get savedMediaFormAltTextLabel;
-
-  /// Placeholder for saved media alt text input.
-  ///
-  /// In en, this message translates to:
-  /// **'Describe the media'**
-  String get savedMediaFormAltTextHint;
-
-  /// Form field label for saved media tags.
-  ///
-  /// In en, this message translates to:
-  /// **'Tags'**
-  String get savedMediaFormTagsLabel;
-
-  /// Placeholder for saved media tags input.
-  ///
-  /// In en, this message translates to:
-  /// **'funny, reaction, work'**
-  String get savedMediaFormTagsHint;
-
-  /// Error shown when saving saved media fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not update saved media.'**
-  String get savedMediaSaveError;
-
-  /// Validation error when saved media name is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'Name is required.'**
-  String get savedMediaNameRequired;
-
-  /// Action in the saved media item menu that opens the edit sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get savedMediaEdit;
-
-  /// Title of the sheet for editing a saved media item.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit saved media'**
-  String get savedMediaEditTitle;
-
-  /// Title of the sheet that confirms deleting a saved media item.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete saved media'**
-  String get savedMediaDeleteTitle;
-
-  /// Confirmation text in the delete saved media sheet. {name} is the saved item's name.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove \"{name}\" from your saved media?'**
-  String savedMediaDeleteConfirm(String name);
-
-  /// Error shown when deleting a saved media item fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t delete saved media.'**
-  String get savedMediaDeleteFailed;
-
-  /// Placeholder of the search field in the saved media picker.
-  ///
-  /// In en, this message translates to:
-  /// **'Search saved media'**
-  String get savedMediaSearchHint;
-
-  /// Title shown in the saved media picker when the list fails to load.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved media unavailable'**
-  String get savedMediaUnavailableTitle;
-
-  /// Body shown in the saved media picker when the list fails to load.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again in a moment.'**
-  String get savedMediaUnavailableBody;
-
-  /// Title shown in the saved media picker when nothing has been saved yet.
-  ///
-  /// In en, this message translates to:
-  /// **'No saved media'**
-  String get savedMediaEmptyTitle;
-
-  /// Body shown in the saved media picker when nothing has been saved yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Save media from messages to see it here.'**
-  String get savedMediaEmptyBody;
-
-  /// Title shown in the saved media picker when the search or filter matches nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'No results'**
-  String get savedMediaNoResultsTitle;
-
-  /// Body shown in the saved media picker when the search or filter matches nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a different search term or filter.'**
-  String get savedMediaNoResultsBody;
-
-  /// Saved media picker filter that shows every item.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get savedMediaFilterAll;
-
-  /// Saved media picker filter that shows only images.
-  ///
-  /// In en, this message translates to:
-  /// **'Images'**
-  String get savedMediaFilterImages;
-
-  /// Saved media picker filter that shows only videos.
-  ///
-  /// In en, this message translates to:
-  /// **'Videos'**
-  String get savedMediaFilterVideos;
-
-  /// Saved media picker filter that shows only audio.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio'**
-  String get savedMediaFilterAudio;
-
-  /// Saved media picker filter that shows only GIFs.
-  ///
-  /// In en, this message translates to:
-  /// **'GIFs'**
-  String get savedMediaFilterGifs;
-
-  /// Small badge on a saved media tile that marks it as a GIF.
+  /// Small badge on an animated image attachment in chat that marks it as a GIF.
   ///
   /// In en, this message translates to:
   /// **'GIF'**
   String get savedMediaGifBadge;
 
-  /// Title for the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'How should we save your GIF favorites?'**
-  String get gifFavoriteFirstTimeTitle;
-
-  /// Description for the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'You can store starred GIFs as URL-only favorites or upload them to your saved media. Pick the one that fits how you use them. You can change it any time in Settings > Advanced > Media.'**
-  String get gifFavoriteFirstTimeDescription;
-
-  /// Details for URL-only GIF favorite storage option.
-  ///
-  /// In en, this message translates to:
-  /// **'URL-only favorites (default): synced across your devices, no upload, doesn\'t count against saved media. The original media may disappear if its host removes it.'**
-  String get gifFavoriteFirstTimeUrlOnlyDetails;
-
-  /// Details for saved media GIF favorite storage option.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved media: uploaded, taggable, searchable, and persistent, but counts against your saved media limit.'**
-  String get gifFavoriteFirstTimeSavedMediaDetails;
-
-  /// Hint shown on the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ll only ask once.'**
-  String get gifFavoriteFirstTimeHint;
-
-  /// Primary action on the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Use URL-only (recommended)'**
-  String get gifFavoriteFirstTimeUseUrlOnly;
-
-  /// Secondary action on the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Use saved media'**
-  String get gifFavoriteFirstTimeUseSavedMedia;
-
   /// Title for hide favorites confirmation.
   ///
   /// In en, this message translates to:
-  /// **'Hide favorites'**
+  /// **'Hide Favorite channels'**
   String get favoritesHideConfirmTitle;
 
   /// Description for hide favorites confirmation.
@@ -9320,12 +9257,6 @@ abstract class FluxerLocalizations {
   /// **'Show stickers in expression autocomplete'**
   String get messagesMediaAutocompleteStickersLabel;
 
-  /// Toggle label for saved media in expression autocomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Show saved media in expression autocomplete'**
-  String get messagesMediaAutocompleteSavedMediaLabel;
-
   /// Section title for the theme saturation slider on the accessibility settings page.
   ///
   /// In en, this message translates to:
@@ -9625,12 +9556,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Reduced motion limits stickers to animate on interaction. Choose always animate to override.'**
   String get accessibilityStickersReducedMotionHint;
-
-  /// Helper text for sticker animation default on mobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Defaults to animate on interaction on mobile to preserve battery life.'**
-  String get accessibilityStickersDefaultsOnMobile;
 
   /// Section title for motion accessibility settings.
   ///
@@ -10098,6 +10023,30 @@ abstract class FluxerLocalizations {
   /// **'This client must be updated before joining this encrypted call.'**
   String get voiceE2eeUpdateRequired;
 
+  /// Shown when the gateway refuses a join because the call runs on the new voice system and this app can't join it.
+  ///
+  /// In en, this message translates to:
+  /// **'This call uses echowire\'s new voice system, which isn\'t available in this app yet.'**
+  String get voiceEngineUnsupportedError;
+
+  /// Shown when no server of the new voice system can take the call.
+  ///
+  /// In en, this message translates to:
+  /// **'The new voice system is unavailable right now. Try again shortly.'**
+  String get voiceEngineUnavailableError;
+
+  /// Shown when a call fails because the network blocks UDP.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network blocks the connection voice needs (UDP).'**
+  String get voiceUdpBlockedError;
+
+  /// Shown when the voice server ends the connection for sending above its media limits.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the call because your camera or screen share kept using more than its limit.'**
+  String get voiceOverLimitError;
+
   /// Non-fatal voice error when LiveKit mic publish fails but the room connection remains active.
   ///
   /// In en, this message translates to:
@@ -10265,6 +10214,12 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'In voice chat'**
   String get voiceInChat;
+
+  /// Error shown when joining a voice call fails because the connection to the server was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'echowire is reconnecting. Wait until you\'re back online, then try again.'**
+  String get voiceErrorGatewayReconnecting;
 
   /// Voice connection status when the most recent attempt to join the channel failed.
   ///
@@ -13491,12 +13446,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Optional arguments'**
   String get composerAutocompleteOptionalArgumentsHeading;
-
-  /// Section heading in composer autocomplete for saved media.
-  ///
-  /// In en, this message translates to:
-  /// **'Media'**
-  String get composerAutocompleteMediaHeading;
 
   /// Section heading in composer autocomplete for stickers.
   ///
@@ -17919,12 +17868,6 @@ abstract class FluxerLocalizations {
   /// **'Message character limit'**
   String get premiumPerkMessageCharacterLimit;
 
-  /// No description provided for @premiumPerkBookmarkedMessages.
-  ///
-  /// In en, this message translates to:
-  /// **'Bookmarked messages'**
-  String get premiumPerkBookmarkedMessages;
-
   /// No description provided for @premiumPerkFileUploadSize.
   ///
   /// In en, this message translates to:
@@ -18021,23 +17964,11 @@ abstract class FluxerLocalizations {
   /// **'Characters in a single message'**
   String get storePlutoniumCompareCharacters;
 
-  /// No description provided for @storePlutoniumCompareBookmarks.
-  ///
-  /// In en, this message translates to:
-  /// **'Messages you can bookmark'**
-  String get storePlutoniumCompareBookmarks;
-
   /// No description provided for @storePlutoniumCompareUpload.
   ///
   /// In en, this message translates to:
   /// **'Largest file you can upload'**
   String get storePlutoniumCompareUpload;
-
-  /// No description provided for @storePlutoniumCompareSavedMedia.
-  ///
-  /// In en, this message translates to:
-  /// **'Media items you can save for later'**
-  String get storePlutoniumCompareSavedMedia;
 
   /// No description provided for @storePlutoniumCompareAnimatedEmoji.
   ///
@@ -20166,13 +20097,13 @@ abstract class FluxerLocalizations {
   /// No description provided for @advancedSettingEnableFavoritesLabel.
   ///
   /// In en, this message translates to:
-  /// **'Enable favorites'**
+  /// **'Show Favorite channels'**
   String get advancedSettingEnableFavoritesLabel;
 
   /// No description provided for @advancedSettingEnableFavoritesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Show favorites throughout the app'**
+  /// **'Show Favorite channels in the community list and menus'**
   String get advancedSettingEnableFavoritesDescription;
 
   /// No description provided for @advancedSettingVoiceChannelJoinBehaviorLabel.
@@ -20210,18 +20141,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Automatically send GIFs from the picker without confirmation'**
   String get advancedSettingAutoSendGifsDescription;
-
-  /// No description provided for @advancedSettingSaveGifFavoritesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Save GIF favorites as saved media'**
-  String get advancedSettingSaveGifFavoritesLabel;
-
-  /// No description provided for @advancedSettingSaveGifFavoritesDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how starred GIF favorites are stored'**
-  String get advancedSettingSaveGifFavoritesDescription;
 
   /// No description provided for @advancedSettingMediaButtonsLabel.
   ///
@@ -20400,7 +20319,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @advancedSettingShowMediaFavoriteLabel.
   ///
   /// In en, this message translates to:
-  /// **'Show favorite button'**
+  /// **'Show Add to Favorites button on media'**
   String get advancedSettingShowMediaFavoriteLabel;
 
   /// No description provided for @advancedSettingShowSuppressEmbedsLabel.
@@ -20451,23 +20370,11 @@ abstract class FluxerLocalizations {
   /// **'Show stickers in expression autocomplete'**
   String get advancedSettingShowStickersAutocompleteLabel;
 
-  /// No description provided for @advancedSettingShowSavedMediaAutocompleteLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Show saved media in expression autocomplete'**
-  String get advancedSettingShowSavedMediaAutocompleteLabel;
-
   /// No description provided for @advancedSettingShowGifsButtonLabel.
   ///
   /// In en, this message translates to:
   /// **'Show GIFs button'**
   String get advancedSettingShowGifsButtonLabel;
-
-  /// No description provided for @advancedSettingShowMediaButtonLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Show media button'**
-  String get advancedSettingShowMediaButtonLabel;
 
   /// No description provided for @advancedSettingShowStickersButtonLabel.
   ///
@@ -21136,12 +21043,6 @@ abstract class FluxerLocalizations {
   /// **'Direct messages'**
   String get quickSwitcherDirectMessagesLabel;
 
-  /// Quick switcher label for the favorites virtual guild entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get quickSwitcherFavoritesLabel;
-
   /// Quick switcher settings entry for user settings.
   ///
   /// In en, this message translates to:
@@ -21160,23 +21061,11 @@ abstract class FluxerLocalizations {
   /// **'Bookmarks'**
   String get quickSwitcherBookmarksLabel;
 
-  /// Empty-state title on the saved messages page.
-  ///
-  /// In en, this message translates to:
-  /// **'No bookmarks'**
-  String get savedMessagesEmptyTitle;
-
   /// Empty-state body on the saved messages page.
   ///
   /// In en, this message translates to:
-  /// **'Bookmark messages to save them for later.'**
+  /// **'Bookmark a message to find it here later.'**
   String get savedMessagesEmptyBody;
-
-  /// End-of-list body on the saved messages page.
-  ///
-  /// In en, this message translates to:
-  /// **'There\'s nothing more to see here.'**
-  String get savedMessagesEndBody;
 
   /// Tooltip for removing a saved message bookmark.
   ///
@@ -24657,6 +24546,24 @@ abstract class FluxerLocalizations {
   /// Audit log action filter label.
   ///
   /// In en, this message translates to:
+  /// **'Sound added'**
+  String get auditLogActionSoundboardSoundCreate;
+
+  /// Audit log action filter label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound updated'**
+  String get auditLogActionSoundboardSoundUpdate;
+
+  /// Audit log action filter label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound deleted'**
+  String get auditLogActionSoundboardSoundDelete;
+
+  /// Audit log action filter label.
+  ///
+  /// In en, this message translates to:
   /// **'Message deleted'**
   String get auditLogActionMessageDelete;
 
@@ -24957,6 +24864,24 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'{actor} deleted the sticker {target}.'**
   String auditLogSummaryStickerDelete(String actor, String target);
+
+  /// Activity log entry summary for a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} added the sound {target}.'**
+  String auditLogSummarySoundboardSoundCreate(String actor, String target);
+
+  /// Activity log entry summary for a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} updated the sound {target}.'**
+  String auditLogSummarySoundboardSoundUpdate(String actor, String target);
+
+  /// Activity log entry summary for a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} deleted the sound {target}.'**
+  String auditLogSummarySoundboardSoundDelete(String actor, String target);
 
   /// Activity log entry summary.
   ///
@@ -27597,12 +27522,6 @@ abstract class FluxerLocalizations {
   /// **'Copy channel link'**
   String get keybindActionCopyChannelLink;
 
-  /// No description provided for @keybindActionToggleSavedMedia.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle saved media'**
-  String get keybindActionToggleSavedMedia;
-
   /// No description provided for @keybindActionSendVoiceMessage.
   ///
   /// In en, this message translates to:
@@ -29450,18 +29369,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'You\'re at {count, plural, one {{count} bookmark} other {{count} bookmarks}}. Remove one to add another.'**
   String bookmarkLimitMessage(int count);
-
-  /// Title of the dialog shown when the saved media limit is reached.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved media limit reached'**
-  String get savedMediaLimitTitle;
-
-  /// Body of the dialog shown when the saved media limit is reached.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re at the cap of {count, plural, one {{count} saved media item} other {{count} saved media items}}. Remove one to add another.'**
-  String savedMediaLimitMessage(int count);
 
   /// Title of the dialog shown when an action is flagged by safety systems.
   ///
@@ -31728,18 +31635,6 @@ abstract class FluxerLocalizations {
   /// **'Click to view all reactions'**
   String get reactionTooltipViewAll;
 
-  /// Emoji context menu action that adds the emoji to favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite emoji'**
-  String get emojiMenuFavorite;
-
-  /// Emoji context menu action that removes the emoji from favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite emoji'**
-  String get emojiMenuUnfavorite;
-
   /// Emoji context menu action that copies the emoji image URL.
   ///
   /// In en, this message translates to:
@@ -31757,18 +31652,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Copy emoji ID'**
   String get emojiMenuCopyId;
-
-  /// Sticker context menu action that adds the sticker to favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite sticker'**
-  String get stickerMenuFavorite;
-
-  /// Sticker context menu action that removes the sticker from favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite sticker'**
-  String get stickerMenuUnfavorite;
 
   /// Sticker context menu action that copies the sticker ID.
   ///
@@ -31823,106 +31706,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Cloned sticker {stickerName} to {targetName}'**
   String stickerClonedToast(String stickerName, String targetName);
-
-  /// Tooltip on the button in the favorite GIFs header that opens the GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Import GIFs'**
-  String get gifPickerImportFavorites;
-
-  /// Tooltip on the button in the favorite GIFs header that saves favorite GIF URLs to a text file.
-  ///
-  /// In en, this message translates to:
-  /// **'Export GIF URLs'**
-  String get gifPickerExportFavorites;
-
-  /// Toast shown when saving the favorite GIF URL list fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t export GIF URLs'**
-  String get gifExportFailed;
-
-  /// Title of the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Import favorite GIFs'**
-  String get gifImportTitle;
-
-  /// Label of the text area in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'GIF URLs'**
-  String get gifImportUrlsLabel;
-
-  /// Instruction text in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste GIF URLs below, one per line.'**
-  String get gifImportInstructions;
-
-  /// Shown in the favorite GIF import modal when no more favorites can be added.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re at the favorite GIF limit.'**
-  String get gifImportLimitReached;
-
-  /// Primary button in the favorite GIF import modal that starts the import.
-  ///
-  /// In en, this message translates to:
-  /// **'Import'**
-  String get gifImportStart;
-
-  /// Danger button in the favorite GIF import modal that stops the running import.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel import'**
-  String get gifImportCancel;
-
-  /// Button that closes the favorite GIF import modal while the import keeps running.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get gifImportClose;
-
-  /// Button that closes the favorite GIF import modal after the import finished.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get gifImportDone;
-
-  /// Button in the favorite GIF import modal after a completed import.
-  ///
-  /// In en, this message translates to:
-  /// **'Import more'**
-  String get gifImportMore;
-
-  /// Informational text in the favorite GIF import modal while the import is running.
-  ///
-  /// In en, this message translates to:
-  /// **'You can close this modal. The import will continue in the background.'**
-  String get gifImportBackground;
-
-  /// Progress text in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Importing… {processedCount} / {totalCount} processed, {importedCount} added.'**
-  String gifImportProgress(
-    int processedCount,
-    int totalCount,
-    int importedCount,
-  );
-
-  /// Completion text in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'{importedCount, plural, =1{Import complete. Added 1 GIF.} other{Import complete. Added {importedCount} GIFs.}}'**
-  String gifImportComplete(int importedCount);
-
-  /// Completion text in the favorite GIF import modal when some URLs were skipped.
-  ///
-  /// In en, this message translates to:
-  /// **'{importedCount, plural, =1{Import complete. Added 1 GIF, skipped {skippedCount} (duplicates or over the limit).} other{Import complete. Added {importedCount} GIFs, skipped {skippedCount} (duplicates or over the limit).}}'**
-  String gifImportCompleteWithSkipped(int importedCount, int skippedCount);
 
   /// Tooltip on the media download button in the media viewer and on inline media.
   ///
@@ -32664,6 +32447,18 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Mutual groups'**
   String get userProfileMutualGroupsTitle;
+
+  /// Placeholder of the search field in the keyboard shortcuts sheet. Filters by action or key.
+  ///
+  /// In en, this message translates to:
+  /// **'Search keybinds'**
+  String get keybindCheatsheetSearch;
+
+  /// Shown in the keyboard shortcuts sheet when no shortcut matches the search.
+  ///
+  /// In en, this message translates to:
+  /// **'No keybinds found'**
+  String get keybindCheatsheetEmpty;
 
   /// Screen-reader title of the keyboard shortcuts cheatsheet modal.
   ///
@@ -34020,6 +33815,12 @@ abstract class FluxerLocalizations {
   /// **'You can join now and wait.'**
   String get stageJoinAndWait;
 
+  /// Accessible label for the draggable handle that resizes the chat beside a stage. The arrow keys move it.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize chat'**
+  String get stageResizeChat;
+
   /// Opens the text chat of a stage.
   ///
   /// In en, this message translates to:
@@ -34439,12 +34240,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'{name}, favorite'**
   String pickerA11yFavoritedItem(String name);
-
-  /// Screen reader name of a saved media tile in the picker. name is the saved media name; type is its kind.
-  ///
-  /// In en, this message translates to:
-  /// **'{type, select, image{{name}, image} gif{{name}, GIF} video{{name}, video} audio{{name}, audio} other{{name}}}'**
-  String pickerA11ySavedMediaItem(String name, String type);
 
   /// Screen reader name of a photo in the attachment gallery grid.
   ///
@@ -36700,6 +36495,150 @@ abstract class FluxerLocalizations {
   /// **'TB'**
   String get favoriteItemsSizeUnitTerabyte;
 
+  /// Accessible label for an inline pill that shows a link to media sent from the Favorites picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {filename}'**
+  String favoriteLinkOpen(String filename);
+
+  /// Spoken after the label of an inline pill that shows a link to media sent from the Favorites picker. Lowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'favorite link'**
+  String get favoriteLinkRole;
+
+  /// Checkbox menu item and button in the Favorites picker. When off, favorite GIFs from the GIF provider are hidden from the picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {gifProviderName} GIFs'**
+  String favoriteItemsShowProviderGifs(String gifProviderName);
+
+  /// Empty-state title in the Favorites picker when every favorite is a GIF from the GIF provider and those are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{gifProviderName} GIFs are hidden'**
+  String favoriteItemsProviderGifsHidden(String gifProviderName);
+
+  /// Empty-state text in the Favorites picker when every favorite is a GIF from the GIF provider and those are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'All your favorites are {gifProviderName} GIFs.'**
+  String favoriteItemsAllProviderGifs(String gifProviderName);
+
+  /// Short title in the GIF picker header when the favorite GIFs view shows only GIFs from the GIF provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite {gifProviderName} GIFs'**
+  String gifPickerFavoriteProviderGifs(String gifProviderName);
+
+  /// Tooltip and label of the menu button in the favorite GIFs view of the GIF picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite GIF options'**
+  String get gifPickerFavoriteGifOptions;
+
+  /// Checkbox menu item in the favorite GIFs view of the GIF picker. When on, only favorite GIFs from the GIF provider show.
+  ///
+  /// In en, this message translates to:
+  /// **'{gifProviderName} GIFs only'**
+  String gifPickerProviderGifsOnly(String gifProviderName);
+
+  /// Empty-state title in the favorite GIFs view of the GIF picker when only GIFs from the GIF provider are shown and none are favorited.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite {gifProviderName} GIFs'**
+  String gifPickerNoFavoriteProviderGifs(String gifProviderName);
+
+  /// Empty-state text in the favorite GIFs view of the GIF picker. Refers to the checkbox menu item named "{gifProviderName} GIFs only".
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off {gifProviderName} GIFs only in the menu to see all your favorite GIFs.'**
+  String gifPickerTurnOffProviderGifsOnly(String gifProviderName);
+
+  /// Placeholder of the field where people paste links to add to Favorites. Links can be on separate lines or separated by spaces or commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste one or more links'**
+  String get favoriteItemsLinksPlaceholder;
+
+  /// Shown under the Links field while typing, with how many web addresses were found in the text.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No links found} =1{{count} link} other{{count} links}}'**
+  String favoriteItemsLinkCount(int count);
+
+  /// Error under the links field when more links were pasted than can be added in one go.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to {max} links at a time. Remove some and try again.'**
+  String favoriteItemsTooManyLinks(int max);
+
+  /// Shown above the list of links that failed when the dialog for adding links to Favorites opens again.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This link couldn\'t be added. Fix it or remove it, then try again.} other{These links couldn\'t be added. Fix them or remove them, then try again.}}'**
+  String favoriteItemsLinksFailedIntro(int count);
+
+  /// Accessible label of the list of links that failed to be added to Favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Links that couldn\'t be added'**
+  String get favoriteItemsLinksFailedList;
+
+  /// Reason under a link that could not be added to Favorites because the address is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a valid link.'**
+  String get favoriteItemsLinkReasonInvalid;
+
+  /// Reason under a link that could not be added to Favorites because the media behind it could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{productName} couldn\'t open this link.'**
+  String favoriteItemsLinkReasonUnsupported(String productName);
+
+  /// Reason under a link that could not be added to Favorites because the safety systems flagged it.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by our safety systems.'**
+  String get favoriteItemsLinkReasonBlocked;
+
+  /// Reason under a link that could not be added to Favorites because of an error, such as a network problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get favoriteItemsLinkReasonFailed;
+
+  /// Progress shown while several links are added to Favorites one after another. Followed by a Cancel action.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding link {done} of {total}'**
+  String favoriteItemsAddingLink(int done, int total);
+
+  /// Read out by screen readers when adding several links to Favorites starts, in place of the changing progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding links to Favorites'**
+  String get favoriteItemsAddingLinksSpoken;
+
+  /// Toast after several links were added to Favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Added {count} link to Favorites} other{Added {count} links to Favorites}}'**
+  String favoriteItemsLinksAdded(int count);
+
+  /// Toast after adding several links to Favorites where some of them were favorites already.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} link was already in your Favorites} other{{count} links were already in your Favorites}}'**
+  String favoriteItemsLinksAlreadyFavorite(int count);
+
+  /// Toast after someone cancelled adding several links to Favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped adding links'**
+  String get favoriteItemsLinksCancelled;
+
   /// Menu item and button that adds an image, GIF, video, sticker or link to Favorites.
   ///
   /// In en, this message translates to:
@@ -36733,26 +36672,26 @@ abstract class FluxerLocalizations {
   /// Emoji context menu action that keeps the emoji at the top of the emoji picker.
   ///
   /// In en, this message translates to:
-  /// **'Pin to top'**
-  String get emojiMenuPinToTop;
+  /// **'Pin to emoji picker'**
+  String get emojiMenuPinToPicker;
 
   /// Emoji context menu action that stops keeping the emoji at the top of the emoji picker.
   ///
   /// In en, this message translates to:
-  /// **'Unpin from top'**
-  String get emojiMenuUnpinFromTop;
+  /// **'Unpin from emoji picker'**
+  String get emojiMenuUnpinFromPicker;
 
   /// Sticker context menu action that keeps the sticker at the top of the sticker picker.
   ///
   /// In en, this message translates to:
-  /// **'Pin to top'**
-  String get stickerMenuPinToTop;
+  /// **'Pin to sticker picker'**
+  String get stickerMenuPinToPicker;
 
   /// Sticker context menu action that stops keeping the sticker at the top of the sticker picker.
   ///
   /// In en, this message translates to:
-  /// **'Unpin from top'**
-  String get stickerMenuUnpinFromTop;
+  /// **'Unpin from sticker picker'**
+  String get stickerMenuUnpinFromPicker;
 
   /// Placeholder and label of the search field above the list of bookmarked messages.
   ///
@@ -36775,13 +36714,13 @@ abstract class FluxerLocalizations {
   /// Shown on a bookmarked message when the original was edited after the bookmark was made. The bookmark keeps the old text.
   ///
   /// In en, this message translates to:
-  /// **'Edited after you saved it'**
+  /// **'Edited after you bookmarked it'**
   String get bookmarksEditedAfterSave;
 
   /// When a message was bookmarked. {date} is a date such as 9 Dec 2026.
   ///
   /// In en, this message translates to:
-  /// **'Saved {date}'**
+  /// **'Bookmarked {date}'**
   String bookmarksSavedOn(String date);
 
   /// For an older bookmark whose copy of the message was taken later than the bookmark itself. {date} is a date such as 9 Dec 2026.
@@ -36859,7 +36798,7 @@ abstract class FluxerLocalizations {
   /// Saved-messages card prompt shown when the user no longer has access to a saved message and is offered to remove it.
   ///
   /// In en, this message translates to:
-  /// **'You lost access to this saved message. Remove?'**
+  /// **'You lost access to this bookmarked message. Remove the bookmark?'**
   String get bookmarksLostAccess;
 
   /// Button on a saved message card the user lost access to. Removes the bookmark.
@@ -37165,8 +37104,8 @@ abstract class FluxerLocalizations {
   /// Menu item and button that adds images, GIFs, videos or audio files from this device to Favorites.
   ///
   /// In en, this message translates to:
-  /// **'Upload file'**
-  String get favoriteItemsUploadFile;
+  /// **'Upload files'**
+  String get favoriteItemsUploadFiles;
 
   /// Shown over Favorites while someone drags files from their device over it.
   ///
@@ -37228,17 +37167,17 @@ abstract class FluxerLocalizations {
   /// **'Upload cancelled'**
   String get favoriteItemsUploadCancelled;
 
-  /// Menu item, button and dialog title for adding a web link to Favorites.
+  /// Menu item, button and dialog title for adding one or more web links to Favorites.
   ///
   /// In en, this message translates to:
-  /// **'Add from link'**
-  String get favoriteItemsAddFromLink;
+  /// **'Add from links'**
+  String get favoriteItemsAddFromLinks;
 
-  /// Form field label for the address of a link to add to Favorites.
+  /// Form field label for the web addresses to add to Favorites. People can paste one link or many.
   ///
   /// In en, this message translates to:
-  /// **'Link'**
-  String get favoriteItemsLinkLabel;
+  /// **'Links'**
+  String get favoriteItemsLinksLabel;
 
   /// Submit button in the dialog that adds a link to Favorites.
   ///
@@ -37923,6 +37862,752 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Subscribing funds echowire and unlocks'**
   String get storePlutoniumHighlightsLead;
+
+  /// Accessible name of the account rail that lists every signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accountsRailLabel;
+
+  /// State of a signed-in account that is not running in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded'**
+  String get accountsRailNotLoaded;
+
+  /// State of a signed-in account that failed to start.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped working'**
+  String get accountsRailStopped;
+
+  /// State of a signed-in account that has an ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'In a call'**
+  String get accountsRailInCall;
+
+  /// Account rail tooltip for an account with an ongoing call. {duration} is a clock time such as 12:34.
+  ///
+  /// In en, this message translates to:
+  /// **'In a call for {duration}'**
+  String accountsRailInCallFor(String duration);
+
+  /// State of a signed-in account that has unread messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread messages'**
+  String get accountsRailUnread;
+
+  /// Number of unread mentions on a signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mention} other{{count} mentions}}'**
+  String accountsRailMentions(int count);
+
+  /// A display name or username and the instance it belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} on {host}'**
+  String accountsRailNameOnHost(String name, String host);
+
+  /// Account menu item that switches to the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get accountsRailOpen;
+
+  /// Desktop notification title or subtitle for a message from an account that is not on screen. context is the sender or channel, accountName is the receiving account.
+  ///
+  /// In en, this message translates to:
+  /// **'{context} · {accountName}'**
+  String notificationAccountContext(String context, String accountName);
+
+  /// Account menu item that marks every community, channel and direct message of the account as read.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get accountsRailMarkAllRead;
+
+  /// Account menu item that moves the account up in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get accountsRailMoveUp;
+
+  /// Account menu item that moves the account down in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get accountsRailMoveDown;
+
+  /// Account menu item that stops running the account in the background without signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'Unload'**
+  String get accountsRailUnload;
+
+  /// Button that closes the sign-in screen while adding another account.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel sign-in'**
+  String get accountsRailCancelSignIn;
+
+  /// Screen reader announcement after switching to another account.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {name}'**
+  String accountSwitchedTo(String name);
+
+  /// Screen reader action that switches to the next account.
+  ///
+  /// In en, this message translates to:
+  /// **'Next account'**
+  String get accountSwitchNext;
+
+  /// Screen reader action that switches to the previous account.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous account'**
+  String get accountSwitchPrevious;
+
+  /// Sign-in error when an account has the same ID as an account already stored from a different instance.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has the same ID as one you use on another instance. Sign out of that one first.'**
+  String get accountIdInUse;
+
+  /// Screen reader text for the dot on the You tab. {count} is the number of mentions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Activity on other accounts} =1{1 mention on other accounts} other{{count} mentions on other accounts}}'**
+  String accountOtherActivity(int count);
+
+  /// State of an account that is connecting in the account sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get accountConnecting;
+
+  /// Title of the dialog shown when joining a call while another signed-in account is already in a call.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch calls?'**
+  String get callSwitchTitle;
+
+  /// Body of the switch calls dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in a call in {channel} as {username} on {host}. Joining this one will leave that call.'**
+  String callSwitchBody(String channel, String username, String host);
+
+  /// Body of the switch calls dialog when the channel name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in a call as {username} on {host}. Joining this one will leave that call.'**
+  String callSwitchBodyNoChannel(String username, String host);
+
+  /// Button that leaves the current call and joins the new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch call'**
+  String get callSwitchConfirm;
+
+  /// Title of the dialog shown when unloading or signing out an account that is in a call.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the call?'**
+  String get callLeaveTitle;
+
+  /// Body of the leave call dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'{username} is in a call in {channel}.'**
+  String callLeaveBody(String username, String channel);
+
+  /// Body of the leave call dialog when the channel name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'{username} is in a call.'**
+  String callLeaveBodyNoChannel(String username);
+
+  /// Button that leaves the call.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave call'**
+  String get callLeaveConfirm;
+
+  /// Title of the bar shown while another signed-in account has an ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'In a call as {username}'**
+  String callOtherAccount(String username);
+
+  /// Button that switches to the account with the ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to call'**
+  String get callOtherAccountReturn;
+
+  /// Accessible name of the tab strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabs'**
+  String get tabsLabel;
+
+  /// Button after the last tab that opens a new tab.
+  ///
+  /// In en, this message translates to:
+  /// **'New tab'**
+  String get tabsNew;
+
+  /// Button that goes back in the history of the current tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tabsBack;
+
+  /// Button that goes forward in the history of the current tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get tabsForward;
+
+  /// Button, menu item and shortcut label that closes a tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Close tab'**
+  String get tabsClose;
+
+  /// Button on a pinned tab that opens its menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Tab options'**
+  String get tabsOptions;
+
+  /// Tooltip on the disabled new tab button.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to 9 tabs open'**
+  String get tabsLimitTooltip;
+
+  /// Toast shown when opening a tab while 9 tabs are open.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to 9 tabs open. Close one to open another.'**
+  String get tabsLimitToast;
+
+  /// Tab menu item that pins the tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin tab'**
+  String get tabsPin;
+
+  /// Tab menu item that unpins the tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin tab'**
+  String get tabsUnpin;
+
+  /// Tab menu item that closes every other tab except pinned tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Close other tabs'**
+  String get tabsCloseOthers;
+
+  /// Tab menu item that closes the tabs after this one except pinned tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Close tabs to the right'**
+  String get tabsCloseRight;
+
+  /// Menu item that opens a channel, DM, person or community in a new background tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in new tab'**
+  String get tabsOpenInNew;
+
+  /// Name shown for a tab group that has no name yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed group'**
+  String get tabsGroupUnnamed;
+
+  /// Accessible name of a tab group in the tab strip. {name} is the group name, or "Unnamed group".
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count, plural, =1{1 tab} other{{count} tabs}}'**
+  String tabsGroupLabel(String name, int count);
+
+  /// Tab menu item that puts the tab in a new tab group.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to new group'**
+  String get tabsGroupAddNew;
+
+  /// Tab menu item that lists the existing tab groups to move the tab into.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to group'**
+  String get tabsGroupAdd;
+
+  /// Tab menu item that takes the tab out of its tab group.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get tabsGroupRemove;
+
+  /// Tab group menu item, and title of the dialog that names a tab group and picks its color.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit group'**
+  String get tabsGroupEdit;
+
+  /// Tab group menu item that folds the group so only its name shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse group'**
+  String get tabsGroupCollapse;
+
+  /// Tab group menu item that unfolds a collapsed group to show its tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand group'**
+  String get tabsGroupExpand;
+
+  /// Tab group menu item that removes the group and keeps its tabs open.
+  ///
+  /// In en, this message translates to:
+  /// **'Ungroup'**
+  String get tabsGroupUngroup;
+
+  /// Tab group menu item that closes every tab in the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Close group'**
+  String get tabsGroupClose;
+
+  /// Label of the name field in the tab group dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get tabsGroupName;
+
+  /// Label of the color choices in the tab group dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get tabsGroupColor;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray'**
+  String get tabsGroupColorGrey;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get tabsGroupColorBlue;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get tabsGroupColorTeal;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get tabsGroupColorGreen;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get tabsGroupColorYellow;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get tabsGroupColorOrange;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get tabsGroupColorRed;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get tabsGroupColorPink;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get tabsGroupColorPurple;
+
+  /// Accessible name of a tab whose channel has your ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, in a call'**
+  String tabsInCall(String label);
+
+  /// Accessible name of a tab with unread mentions.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count, plural, =1{1 mention} other{{count} mentions}}'**
+  String tabsWithMentions(String label, int count);
+
+  /// Accessible name of a tab with unread messages.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, unread messages'**
+  String tabsWithUnread(String label);
+
+  /// Shortcut label that opens a new tab with the quick switcher.
+  ///
+  /// In en, this message translates to:
+  /// **'Open new tab'**
+  String get tabsShortcutOpen;
+
+  /// Shortcut label that moves to the next tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Next tab'**
+  String get tabsShortcutNext;
+
+  /// Shortcut label that moves to the previous tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous tab'**
+  String get tabsShortcutPrevious;
+
+  /// Shortcut label. {number} is the tab position from 1 to 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to tab {number}'**
+  String tabsShortcutGoTo(int number);
+
+  /// Shortcut label that pins or unpins the current tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin or unpin tab'**
+  String get tabsShortcutPin;
+
+  /// Shortcut label that shows the current tab next to the nearest conversation tab, or ends split view when it is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open or close split view'**
+  String get tabsShortcutSplit;
+
+  /// Tab menu item that shows this conversation next to the current tab. Also the label on the highlighted half of the window while a tab is dragged to its edge.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in split view'**
+  String get tabsSplitOpen;
+
+  /// Menu item that swaps the left and right sides of split view.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse views'**
+  String get tabsSplitReverse;
+
+  /// Menu item and button that ends split view and keeps both tabs open.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit split view'**
+  String get tabsSplitExit;
+
+  /// Button in the header of the right side of split view that ends split view and shows this conversation full width.
+  ///
+  /// In en, this message translates to:
+  /// **'Open as main view'**
+  String get tabsSplitOpenAsMain;
+
+  /// Button in the header of the right side of split view that opens a menu of split view actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Split view options'**
+  String get tabsSplitOptions;
+
+  /// Accessible name of the left side of split view, which shows the current page.
+  ///
+  /// In en, this message translates to:
+  /// **'Main view'**
+  String get tabsSplitMainView;
+
+  /// Accessible name of the right side of split view, and of a tab that is one half of split view. {name} is the conversation or tab name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, in split view'**
+  String tabsSplitPane(String name);
+
+  /// Accessible name of the divider between the two sides of split view. The arrow keys move it.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize split view'**
+  String get tabsSplitResize;
+
+  /// Shortcut label that moves the current tab one place to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'Move tab left'**
+  String get tabsShortcutMoveLeft;
+
+  /// Shortcut label that moves the current tab one place to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Move tab right'**
+  String get tabsShortcutMoveRight;
+
+  /// Shortcut label that shows or hides the bar of signed-in accounts at the edge of the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide account bar'**
+  String get accountsRailToggleShortcut;
+
+  /// Menu item that shows the bar of signed-in accounts again.
+  ///
+  /// In en, this message translates to:
+  /// **'Show account bar'**
+  String get accountsRailShow;
+
+  /// Menu item that hides the bar of signed-in accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide account bar'**
+  String get accountsRailHide;
+
+  /// Label of the experimental setting that shows tabs at the top of the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabs'**
+  String get tabsSettingLabel;
+
+  /// Label of the same experimental setting on phones, where it only keeps a second account ready. Phones have no channel tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast account switching'**
+  String get tabsSettingLabelPhone;
+
+  /// Description of the tabs setting on desktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Open channels and DMs in tabs in the title bar.'**
+  String get tabsSettingTitleBarDescription;
+
+  /// Description of the tabs setting on tablets and other large touch screens, which have no title bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open channels and DMs in tabs at the top of the screen.'**
+  String get tabsSettingScreenDescription;
+
+  /// Label of the experimental setting that keeps several accounts signed in at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple accounts'**
+  String get accountsSettingLabel;
+
+  /// Description of the multiple accounts setting. "Other instances" means self-hosted servers.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep several accounts signed in at once, on echowire and on other instances, with an account bar, an account switcher and one inbox for all of them.'**
+  String get accountsSettingDescription;
+
+  /// Label of the setting that chooses whether the account bar shows profile pictures or instance icons.
+  ///
+  /// In en, this message translates to:
+  /// **'Account bar shows'**
+  String get accountBarSettingLabel;
+
+  /// Description of the setting that chooses what the account bar shows. "Instance" means a server, such as fluxer.app or a self-hosted one.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the profile picture of each account in the account bar, or the icon of the instance it is on. Accounts on the same instance keep a small profile picture.'**
+  String get accountBarSettingDescription;
+
+  /// Option for what the account bar shows for each account.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile pictures'**
+  String get accountBarSettingPictures;
+
+  /// Option for what the account bar shows for each account.
+  ///
+  /// In en, this message translates to:
+  /// **'Instance icons'**
+  String get accountBarSettingInstances;
+
+  /// Label of the setting that chooses what a new tab shows when it opens.
+  ///
+  /// In en, this message translates to:
+  /// **'New tabs open'**
+  String get newTabSettingLabel;
+
+  /// Description of the new tabs setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the new tab button and its shortcut open.'**
+  String get newTabSettingDescription;
+
+  /// Option for what a new tab opens: the same place as the current tab, with its history.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy of the current tab'**
+  String get newTabSettingDuplicate;
+
+  /// Label of the experimental setting that shows back and forward buttons at the top of the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Back and forward buttons'**
+  String get navigationButtonsSettingLabel;
+
+  /// Description of the back and forward buttons setting on desktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Show back and forward buttons in the title bar to move through the places you have visited.'**
+  String get navigationButtonsSettingTitleBarDescription;
+
+  /// Description of the back and forward buttons setting on tablets and other large touch screens, which have no title bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show back and forward buttons at the top of the screen to move through the places you have visited.'**
+  String get navigationButtonsSettingScreenDescription;
+
+  /// Description of the fast account switching setting on phones. "You" is the name of the profile tab in the bottom navigation bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps your last used account ready, so you can switch back instantly. Swipe across the You tab to switch.'**
+  String get tabsSettingDescriptionPhone;
+
+  /// Accessible name of the button that opens the menu of an account in the account sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String accountOptionsFor(String name);
+
+  /// Heading of the inbox section with unread channels and mentions of the other signed-in accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Other accounts'**
+  String get inboxOtherAccounts;
+
+  /// Summary in the inbox. {mentionCount} is the total number of mentions and {accountCount} is how many other accounts have mentions.
+  ///
+  /// In en, this message translates to:
+  /// **'{mentionCount, plural, =1{1 mention} other{{mentionCount} mentions}} on {accountCount, plural, =1{1 other account} other{{accountCount} other accounts}}'**
+  String inboxOtherAccountsMentions(int mentionCount, int accountCount);
+
+  /// Summary in the inbox when other accounts have unread messages but no mentions. {accountCount} is how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread messages on {accountCount, plural, =1{1 other account} other{{accountCount} other accounts}}'**
+  String inboxOtherAccountsUnread(int accountCount);
+
+  /// Screen reader hint for the button that expands the other accounts section in the inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Show activity on other accounts'**
+  String get inboxOtherAccountsShow;
+
+  /// Screen reader hint for the button that collapses the other accounts section in the inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide activity on other accounts'**
+  String get inboxOtherAccountsHide;
+
+  /// Shown in the other accounts sheet of the inbox once everything has been read.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new on your other accounts.'**
+  String get inboxOtherAccountsEmpty;
+
+  /// Button in the inbox that switches to another signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get inboxSwitch;
+
+  /// Accessible label of the switch button in the inbox. {accountName} is the account's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to {accountName}'**
+  String inboxSwitchTo(String accountName);
+
+  /// Accessible label of the button that marks a channel on another account as read.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {channelName} as read on {accountName}'**
+  String inboxMarkChannelRead(String channelName, String accountName);
+
+  /// Accessible label of an inbox row that opens a channel on another account.
+  ///
+  /// In en, this message translates to:
+  /// **'{channelName} in {communityName} on {accountName}'**
+  String inboxChannelOnAccount(
+    String channelName,
+    String communityName,
+    String accountName,
+  );
+
+  /// Accessible label of an inbox row that opens a direct message on another account. {channelName} is the conversation name.
+  ///
+  /// In en, this message translates to:
+  /// **'{channelName} on {accountName}'**
+  String inboxConversationOnAccount(String channelName, String accountName);
+
+  /// Small heading above the newest mentions of another account in the inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent mentions'**
+  String get inboxRecentMentions;
+
+  /// Accessible label of an inbox row that opens a mention on another account.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention from {authorName} in {channelName} on {accountName}'**
+  String inboxMentionFrom(
+    String authorName,
+    String channelName,
+    String accountName,
+  );
+
+  /// Where a mention on another account was written. Keep the middle dot between the two names.
+  ///
+  /// In en, this message translates to:
+  /// **'{channelName} · {communityName}'**
+  String inboxMentionPlace(String channelName, String communityName);
+
+  /// Where a mention on another account was written, when it was a direct message.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct message'**
+  String get inboxDirectMessage;
+
+  /// Shown in the inbox under another account when its recent mentions could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this account\'s mentions.'**
+  String get inboxMentionsFailed;
+
+  /// Button that loads another account's mentions again after it failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get inboxMentionsTryAgain;
+
+  /// Shown in the inbox under another account when that account filters out @everyone, role or community mentions that this inbox would show.
+  ///
+  /// In en, this message translates to:
+  /// **'This account\'s own mention filters hide some mentions here.'**
+  String get inboxMentionsHidden;
 }
 
 class _FluxerLocalizationsDelegate

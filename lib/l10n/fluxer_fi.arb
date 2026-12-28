@@ -1124,21 +1124,6 @@
         "description": "DM context menu action to unpin a group DM."
     },
     "dmFavoriteDm": "Lisää suosikkeihin",
-    "@dmFavoriteDm": {
-        "description": "DM context menu action to favorite a DM."
-    },
-    "dmUnfavoriteDm": "Poista suosikeista",
-    "@dmUnfavoriteDm": {
-        "description": "DM context menu action to unfavorite a DM."
-    },
-    "dmFavoriteGroupDm": "Lisää ryhmäkeskustelu suosikkeihin",
-    "@dmFavoriteGroupDm": {
-        "description": "DM context menu action to favorite a group DM."
-    },
-    "dmUnfavoriteGroupDm": "Poista ryhmäkeskustelun suosikeista",
-    "@dmUnfavoriteGroupDm": {
-        "description": "DM context menu action to unfavorite a group DM."
-    },
     "dmChangeFriendNickname": "Muuta kaverin lempinimeä",
     "@dmChangeFriendNickname": {
         "description": "DM context menu action to change friend nickname."
@@ -1388,10 +1373,6 @@
     "emojiTabGifs": "GIFit",
     "@emojiTabGifs": {
         "description": "GIFs tab."
-    },
-    "emojiTabMedia": "Media",
-    "@emojiTabMedia": {
-        "description": "Media tab."
     },
     "emojiTabStickers": "Tarrat",
     "@emojiTabStickers": {
@@ -4328,37 +4309,17 @@
     "@lookAndFeelShowActiveNowDescription": {
         "description": "Toggle description for show-active-now."
     },
-    "lookAndFeelFavoritesSectionTitle": "Suosikit",
-    "@lookAndFeelFavoritesSectionTitle": {
-        "description": "Section title for favorites visibility."
-    },
     "lookAndFeelFavoritesSectionDescription": "Hallitse suosikkien näkyvyyttä kaikkialla sovelluksessa.",
     "@lookAndFeelFavoritesSectionDescription": {
         "description": "Section description for favorites visibility."
-    },
-    "lookAndFeelEnableFavoritesLabel": "Ota suosikit käyttöön",
-    "@lookAndFeelEnableFavoritesLabel": {
-        "description": "Toggle label — enable the Favorites feature."
     },
     "lookAndFeelEnableFavoritesDescription": "Kun käytössä, voit lisätä kanavia suosikkeihin ja ne näkyvät Suosikit-osiossa. Kun poissa käytöstä, kaikki suosikkeihin liittyvät käyttöliittymäelementit (painikkeet, valikkokohteet) piilotetaan. Nykyiset suosikkisi säilytetään.",
     "@lookAndFeelEnableFavoritesDescription": {
         "description": "Toggle description for the Enable Favorites switch."
     },
-    "favoritesTitle": "Suosikit",
-    "@favoritesTitle": {
-        "description": "Title for the favorites section."
-    },
-    "favoritesEmptyTitle": "Ei vielä suosikkeja",
-    "@favoritesEmptyTitle": {
-        "description": "Empty state title when no channels are favorited."
-    },
     "favoritesEmptyDescription": "Tähtää kanavia chat-otsikosta pitääksesi ne täällä.",
     "@favoritesEmptyDescription": {
         "description": "Empty state description for favorites."
-    },
-    "favoritesWelcomeTitle": "Tervetuloa suosikkeihin",
-    "@favoritesWelcomeTitle": {
-        "description": "Welcome screen title for favorites."
     },
     "favoritesWelcomeDescription": "Henkilökohtainen tilasi nopeaan pääsyyn kanaviin, yksityisviesteihin ja ryhmiin, joista pidät. Paina tähteä missä tahansa kanavassa lisätäksesi sen tänne.",
     "@favoritesWelcomeDescription": {
@@ -4367,34 +4328,6 @@
     "favoritesWelcomeTip": "Ei sinua varten? Voit poistaa sen käytöstä milloin tahansa.",
     "@favoritesWelcomeTip": {
         "description": "Welcome screen tip for disabling favorites."
-    },
-    "favoritesDisableButton": "Poista suosikit käytöstä",
-    "@favoritesDisableButton": {
-        "description": "Button to disable favorites from welcome screen."
-    },
-    "favoritesAddedToast": "Lisätty suosikkeihin",
-    "@favoritesAddedToast": {
-        "description": "Toast when a channel is added to favorites."
-    },
-    "favoritesRemovedToast": "Poistettu suosikeista",
-    "@favoritesRemovedToast": {
-        "description": "Toast when a channel is removed from favorites."
-    },
-    "favoritesHiddenToast": "Suosikit piilotettu",
-    "@favoritesHiddenToast": {
-        "description": "Toast when favorites UI is hidden."
-    },
-    "favoritesMute": "Mykistä suosikit",
-    "@favoritesMute": {
-        "description": "Action to mute the favorites section."
-    },
-    "favoritesUnmute": "Poista suosikkien mykistys",
-    "@favoritesUnmute": {
-        "description": "Action to unmute the favorites section."
-    },
-    "favoritesHeaderMenu": "Suosikkien valikko",
-    "@favoritesHeaderMenu": {
-        "description": "Accessibility label for favorites header menu."
     },
     "favoritesCreateCategory": "Luo kategoria",
     "@favoritesCreateCategory": {
@@ -4435,18 +4368,6 @@
     "favoritesOtherCategory": "Muu",
     "@favoritesOtherCategory": {
         "description": "Label for favorites in deleted categories."
-    },
-    "favoritesRemoveFromFavorites": "Poista suosikeista",
-    "@favoritesRemoveFromFavorites": {
-        "description": "Action to remove a channel from favorites."
-    },
-    "favoritesAddToFavorites": "Lisää suosikkeihin",
-    "@favoritesAddToFavorites": {
-        "description": "Action to add a channel to favorites."
-    },
-    "favoritesHideConfirmTitle": "Piilota suosikit",
-    "@favoritesHideConfirmTitle": {
-        "description": "Title for hide favorites confirmation."
     },
     "favoritesHideConfirmDescription": "Tämä piilottaa kaikki suosikkeihin liittyvät käyttöliittymäelementit, mukaan lukien painikkeet ja valikkokohteet. Nykyiset suosikkisi säilytetään ja ne voidaan ottaa uudelleen käyttöön milloin tahansa kohdasta Asetukset > Lisäasetukset > Ulkoasu.",
     "@favoritesHideConfirmDescription": {
@@ -4670,9 +4591,6 @@
         "description": "Toggle label for stickers in expression autocomplete."
     },
     "messagesMediaAutocompleteSavedMediaLabel": "Näytä tallennettu media ilmeiden automaattisessa täydennyksessä",
-    "@messagesMediaAutocompleteSavedMediaLabel": {
-        "description": "Toggle label for saved media in expression autocomplete."
-    },
     "accessibilityDmMessagePreviewGroupTitle": "Suorien viestien esikatselut",
     "@accessibilityDmMessagePreviewGroupTitle": {
         "description": "Section title for DM message preview accessibility settings."
@@ -6108,10 +6026,6 @@
     "quickSwitcherDirectMessagesLabel": "Suorat viestit",
     "@quickSwitcherDirectMessagesLabel": {
         "description": "Quick switcher subtitle for the home virtual guild entry."
-    },
-    "quickSwitcherFavoritesLabel": "Suosikit",
-    "@quickSwitcherFavoritesLabel": {
-        "description": "Quick switcher label for the favorites virtual guild entry."
     },
     "quickSwitcherUserSettingsLabel": "Käyttäjäasetukset",
     "@quickSwitcherUserSettingsLabel": {
@@ -8608,18 +8522,6 @@
     "permissionMentionEveryoneDescription": "Mainitse kaikki tai mikä tahansa rooli (vaikka roolia ei olisi asetettu mainittavaksi).",
     "@permissionMentionEveryoneDescription": {
         "description": "Permission description."
-    },
-    "savedMessagesEndBody": "Ei tässä enempää nähtävää.",
-    "@savedMessagesEndBody": {
-        "description": "End-of-list body on the saved messages page."
-    },
-    "savedMessagesEmptyTitle": "Ei kirjanmerkkejä",
-    "@savedMessagesEmptyTitle": {
-        "description": "Empty-state title on the saved messages page."
-    },
-    "savedMessagesEmptyBody": "Tallenna viestejä kirjanmerkkeihin myöhempää käyttöä varten.",
-    "@savedMessagesEmptyBody": {
-        "description": "Empty-state body on the saved messages page."
     },
     "savedMessagesRemoveTooltip": "Poista kirjanmerkki",
     "@savedMessagesRemoveTooltip": {
@@ -11877,21 +11779,9 @@
     "@emojiInfoVerifiedCommunity": {
         "description": "Tooltip for the verified badge on a source community in the emoji info sheet."
     },
-    "emojiInfoAddToFavorites": "Lisää suosikkeihin",
-    "@emojiInfoAddToFavorites": {
-        "description": "Accessibility label for adding an emoji to favorites from the emoji info sheet."
-    },
-    "emojiInfoRemoveFromFavorites": "Poista suosikeista",
-    "@emojiInfoRemoveFromFavorites": {
-        "description": "Accessibility label for removing an emoji from favorites from the emoji info sheet."
-    },
     "gifPickerFavoritesEmptyTitle": "Ei vielä suosikki-GIFejä",
     "@gifPickerFavoritesEmptyTitle": {
         "description": "Empty state title for the GIF picker favorites view."
-    },
-    "gifPickerFavoritesEmptyDescription": "Tähtää GIF-tiedosto nähdäksesi sen täällä.",
-    "@gifPickerFavoritesEmptyDescription": {
-        "description": "Empty state description for the GIF picker favorites view."
     },
     "networkErrorMessage": "Tapahtui virhe. Yritä uudelleen.",
     "@networkErrorMessage": {
@@ -12309,85 +12199,6 @@
         "description": "Accessibility label suffix for unavailable guild icons."
     },
     "favoritesAddToSavedMedia": "Tallenna mediaan",
-    "@favoritesAddToSavedMedia": {
-        "description": "Action that adds the selected media to saved media."
-    },
-    "favoritesRemoveFromSavedMedia": "Poista tallennetuista tiedostoista",
-    "@favoritesRemoveFromSavedMedia": {
-        "description": "Action that removes the selected media from saved media."
-    },
-    "favoritesAddToUrlOnlyGifFavorites": "Lisää URL-osoitteesta ladattuihin GIF-suosikkeihin",
-    "@favoritesAddToUrlOnlyGifFavorites": {
-        "description": "Media context menu action that saves a GIF favorite by URL without uploading it."
-    },
-    "favoritesRemoveFromUrlOnlyGifFavorites": "Poista URL-osoitteesta ladatuista GIF-suosikeista",
-    "@favoritesRemoveFromUrlOnlyGifFavorites": {
-        "description": "Media context menu action that removes a GIF favorite saved by URL."
-    },
-    "savedMediaAddTitle": "Tallenna mediaan",
-    "@savedMediaAddTitle": {
-        "description": "Title for the add saved media form."
-    },
-    "savedMediaFormNameLabel": "Nimi",
-    "@savedMediaFormNameLabel": {
-        "description": "Form field label for saved media name."
-    },
-    "savedMediaFormNameHint": "Omat mediat",
-    "@savedMediaFormNameHint": {
-        "description": "Placeholder for saved media name input."
-    },
-    "savedMediaFormAltTextLabel": "Alt-teksti",
-    "@savedMediaFormAltTextLabel": {
-        "description": "Form field label for saved media alt text."
-    },
-    "savedMediaFormAltTextHint": "Kuvaile mediaa",
-    "@savedMediaFormAltTextHint": {
-        "description": "Placeholder for saved media alt text input."
-    },
-    "savedMediaFormTagsLabel": "Tunnisteet",
-    "@savedMediaFormTagsLabel": {
-        "description": "Form field label for saved media tags."
-    },
-    "savedMediaFormTagsHint": "hauska, reaktio, työ",
-    "@savedMediaFormTagsHint": {
-        "description": "Placeholder for saved media tags input."
-    },
-    "savedMediaSaveError": "Tallennusmedian päivitys epäonnistui.",
-    "@savedMediaSaveError": {
-        "description": "Error shown when saving saved media fails."
-    },
-    "savedMediaNameRequired": "Nimi on pakollinen.",
-    "@savedMediaNameRequired": {
-        "description": "Validation error when saved media name is empty."
-    },
-    "gifFavoriteFirstTimeTitle": "Miten haluat tallentaa suosikkihyfisi?",
-    "@gifFavoriteFirstTimeTitle": {
-        "description": "Title for the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeDescription": "Voit tallentaa tähtikuvioituja GIF-tiedostoja suosikkeihin URL-osoitteina tai ladata ne tallennettuun mediaasi. Valitse tapa, joka sopii käyttötapaasi. Voit muuttaa sitä milloin tahansa kohdassa Asetukset > Lisäasetukset > Media.",
-    "@gifFavoriteFirstTimeDescription": {
-        "description": "Description for the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUrlOnlyDetails": "URL-only suosikit (oletus): synkronoidaan laitteidesi välillä, ei latausta, ei lasketa tallennettuun mediaan. Alkuperäinen media voi kadota, jos sen isäntä poistaa sen.",
-    "@gifFavoriteFirstTimeUrlOnlyDetails": {
-        "description": "Details for URL-only GIF favorite storage option."
-    },
-    "gifFavoriteFirstTimeSavedMediaDetails": "Tallennettu media: ladattu, merkittävä, haettavissa ja pysyvä, mutta se vähentää tallennetun median rajaasi.",
-    "@gifFavoriteFirstTimeSavedMediaDetails": {
-        "description": "Details for saved media GIF favorite storage option."
-    },
-    "gifFavoriteFirstTimeHint": "Kysymme vain kerran.",
-    "@gifFavoriteFirstTimeHint": {
-        "description": "Hint shown on the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUseUrlOnly": "Käytä vain URL-osoitetta (suositeltu)",
-    "@gifFavoriteFirstTimeUseUrlOnly": {
-        "description": "Primary action on the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUseSavedMedia": "Käytä tallennettua mediaa",
-    "@gifFavoriteFirstTimeUseSavedMedia": {
-        "description": "Secondary action on the first-time GIF favorite storage prompt."
-    },
     "messagesMediaCameraUploadsSectionTitle": "Kameran lataukset",
     "@messagesMediaCameraUploadsSectionTitle": {
         "description": "Section title for camera capture upload settings."
@@ -13601,10 +13412,6 @@
     "@composerAutocompleteOptionalArgumentsHeading": {
         "description": "Section heading in composer autocomplete for adding optional slash-command arguments."
     },
-    "composerAutocompleteMediaHeading": "Media",
-    "@composerAutocompleteMediaHeading": {
-        "description": "Section heading in composer autocomplete for saved media."
-    },
     "composerAutocompleteStickersHeading": "Tarrat",
     "@composerAutocompleteStickersHeading": {
         "description": "Section heading in composer autocomplete for stickers."
@@ -14378,9 +14185,7 @@
     "storePlutoniumCompareBackgrounds": "Tallennettavat videopuhelun taustat",
     "storePlutoniumCompareCommunities": "Yhteisöt, joihin voit liittyä",
     "storePlutoniumCompareCharacters": "Merkkejä yhdessä viestissä",
-    "storePlutoniumCompareBookmarks": "Viestit, joihin voit lisätä kirjanmerkin",
     "storePlutoniumCompareUpload": "Suurin tiedosto, jonka voit ladata",
-    "storePlutoniumCompareSavedMedia": "Tallennettavat mediat",
     "storePlutoniumCompareAnimatedEmoji": "Käytä animoituja emojeja viesteissä",
     "storePlutoniumCompareCustomEmoji": "Käytä mukautettuja emojeita ja tarroja missä tahansa yhteisössä",
     "storePlutoniumCompareAvatar": "Animoitu profiilikuva ja profiilibanneri",
@@ -14525,16 +14330,12 @@
     "advancedSettingMobileSplashZoomAnimationDescription": "Loitonna logoa, kun poistut aloitusnäytöstä",
     "advancedSettingKeyboardHintsLabel": "Näppäimistövihjeet",
     "advancedSettingKeyboardHintsDescription": "Näppäinkomentoihin liittyvät vihjeet työkaluvihjeissä.",
-    "advancedSettingEnableFavoritesLabel": "Ota suosikit käyttöön",
-    "advancedSettingEnableFavoritesDescription": "Näytä suosikit koko sovelluksessa",
     "advancedSettingVoiceChannelJoinBehaviorLabel": "Äänikanavalle liittymisen toiminta",
     "advancedSettingVoiceChannelJoinBehaviorDescription": "Vahvistus tai kaksoisklikkaus liittymistä äänikanavaan.",
     "advancedSettingRequireDoubleClickJoinLabel": "Vaadi kaksoisnapsautus äänikanaville liittymiseen",
     "advancedSettingConfirmBeforeJoiningVoiceLabel": "Vahvista ennen puhekanaville liittymistä",
     "advancedSettingAutoSendGifsLabel": "Lähetä GIF-kuvat automaattisesti, kun ne on valittu",
     "advancedSettingAutoSendGifsDescription": "Lähetä GIF-kuvat automaattisesti valitsimesta ilman vahvistusta",
-    "advancedSettingSaveGifFavoritesLabel": "Tallenna GIF-suosikit tallennettuun mediaan",
-    "advancedSettingSaveGifFavoritesDescription": "Valitse, miten tähdellä merkityt GIF-suosikit tallennetaan",
     "advancedSettingMediaButtonsLabel": "Mediatoiminnot",
     "advancedSettingMediaButtonsDescription": "Mukauta, mitkä painikkeet ja indikaattorit näkyvät kuvien liitteissä ja upotuksissa",
     "advancedSettingPreuploadAttachmentsLabel": "Lataa liitteet ennen lähettämistä",
@@ -14564,7 +14365,6 @@
     "advancedSettingShowAttachmentExpiryLabel": "Näytä liitteen vanhenemisilmaisin",
     "advancedSettingShowMediaDeleteLabel": "Näytä poistopainike",
     "advancedSettingShowMediaDownloadLabel": "Näytä latauspainike",
-    "advancedSettingShowMediaFavoriteLabel": "Näytä suosikkipainike",
     "advancedSettingShowSuppressEmbedsLabel": "Näytä estä upotukset -painike",
     "advancedSettingShowMessageActionBarLabel": "Näytä viestin toimintopalkki",
     "advancedSettingShowOnlyMoreButtonLabel": "Näytä vain Lisää-painike",
@@ -14575,7 +14375,6 @@
     "advancedSettingShowStickersAutocompleteLabel": "Näytä tarrat ilmaisujen automaattisessa täydennyksessä",
     "advancedSettingShowSavedMediaAutocompleteLabel": "Näytä tallennettu media pikavalinnassa",
     "advancedSettingShowGifsButtonLabel": "Näytä GIF-painike",
-    "advancedSettingShowMediaButtonLabel": "Näytä mediapainike",
     "advancedSettingShowStickersButtonLabel": "Näytä tarrat-painike",
     "advancedSettingShowEmojiButtonLabel": "Näytä emoji-painike",
     "advancedSettingShowSendButtonLabel": "Näytä lähetyspainike",
@@ -17185,10 +16984,6 @@
     "@bookmarkLimitTitle": {
         "description": "Title of the dialog shown when the bookmark limit is reached."
     },
-    "savedMediaLimitTitle": "Tallennetun median raja saavutettu",
-    "@savedMediaLimitTitle": {
-        "description": "Title of the dialog shown when the saved media limit is reached."
-    },
     "errorContentBlockedTitle": "Sisältö estetty",
     "@errorContentBlockedTitle": {
         "description": "Title of the dialog shown when an action is flagged by safety systems."
@@ -18643,15 +18438,6 @@
             }
         }
     },
-    "savedMediaLimitMessage": "Olet saavuttanut {count, plural, one {{count} tallennetun mediakohteen} other {{count} tallennetun mediakohteen}} enimmäismäärän. Poista yksi, jotta voit lisätä uuden.",
-    "@savedMediaLimitMessage": {
-        "description": "Body of the dialog shown when the saved media limit is reached.",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "emojiNameInvalidCharacters": "Emojien nimissä voi käyttää vain kirjaimia, numeroita ja alaviivoja.",
     "@emojiNameInvalidCharacters": {
         "description": "Body of the invalid emoji name dialog when the name has unsupported characters."
@@ -19144,79 +18930,6 @@
     "sensitiveContentAppLockedHint": "Jos haluat valita täällä ”Näytä”, avaa echowire verkossa tai työpöytäsovelluksessa, siirry asetuksissa kohtaan ”Tietosuoja” ja ota käyttöön ”Salli 18+-sisältö iPhonessa ja iPadissa”.",
     "@sensitiveContentAppLockedHint": {
         "description": "Hint under the sensitive content settings in the iOS app when the account has not allowed 18+ content on the web. The quoted labels must match the web app's labels."
-    },
-    "savedMediaEdit": "Muokkaa",
-    "@savedMediaEdit": {
-        "description": "Action in the saved media item menu that opens the edit sheet."
-    },
-    "savedMediaEditTitle": "Muokkaa tallennettua mediaa",
-    "@savedMediaEditTitle": {
-        "description": "Title of the sheet for editing a saved media item."
-    },
-    "savedMediaDeleteTitle": "Poista tallennettu media",
-    "@savedMediaDeleteTitle": {
-        "description": "Title of the sheet that confirms deleting a saved media item."
-    },
-    "savedMediaDeleteConfirm": "Poistetaanko ”{name}” tallennetusta mediastasi?",
-    "@savedMediaDeleteConfirm": {
-        "description": "Confirmation text in the delete saved media sheet. {name} is the saved item's name.",
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "savedMediaDeleteFailed": "Tallennettua mediaa ei voitu poistaa.",
-    "@savedMediaDeleteFailed": {
-        "description": "Error shown when deleting a saved media item fails."
-    },
-    "savedMediaSearchHint": "Hae tallennettuja medioita",
-    "@savedMediaSearchHint": {
-        "description": "Placeholder of the search field in the saved media picker."
-    },
-    "savedMediaUnavailableTitle": "Tallennettu media ei ole saatavilla",
-    "@savedMediaUnavailableTitle": {
-        "description": "Title shown in the saved media picker when the list fails to load."
-    },
-    "savedMediaUnavailableBody": "Yritä hetken kuluttua uudelleen.",
-    "@savedMediaUnavailableBody": {
-        "description": "Body shown in the saved media picker when the list fails to load."
-    },
-    "savedMediaEmptyTitle": "Ei tallennettuja medioita",
-    "@savedMediaEmptyTitle": {
-        "description": "Title shown in the saved media picker when nothing has been saved yet."
-    },
-    "savedMediaEmptyBody": "Tallenna mediaa viesteistä, niin se näkyy täällä.",
-    "@savedMediaEmptyBody": {
-        "description": "Body shown in the saved media picker when nothing has been saved yet."
-    },
-    "savedMediaNoResultsTitle": "Ei tuloksia",
-    "@savedMediaNoResultsTitle": {
-        "description": "Title shown in the saved media picker when the search or filter matches nothing."
-    },
-    "savedMediaNoResultsBody": "Kokeile toista hakusanaa tai suodatinta.",
-    "@savedMediaNoResultsBody": {
-        "description": "Body shown in the saved media picker when the search or filter matches nothing."
-    },
-    "savedMediaFilterAll": "Kaikki",
-    "@savedMediaFilterAll": {
-        "description": "Saved media picker filter that shows every item."
-    },
-    "savedMediaFilterImages": "Kuvat",
-    "@savedMediaFilterImages": {
-        "description": "Saved media picker filter that shows only images."
-    },
-    "savedMediaFilterVideos": "Videot",
-    "@savedMediaFilterVideos": {
-        "description": "Saved media picker filter that shows only videos."
-    },
-    "savedMediaFilterAudio": "Ääni",
-    "@savedMediaFilterAudio": {
-        "description": "Saved media picker filter that shows only audio."
-    },
-    "savedMediaFilterGifs": "GIFit",
-    "@savedMediaFilterGifs": {
-        "description": "Saved media picker filter that shows only GIFs."
     },
     "savedMediaGifBadge": "GIF",
     "@savedMediaGifBadge": {
@@ -19778,5 +19491,12 @@
         "description": "Muted hint next to the copy voice diagnostics action when the user is currently connected to a voice call."
     },
     "quickSwitcherSearchAliasInbox": "Saap.",
-    "quickSwitcherSearchAliasSaved": "Tallenn."
+    "quickSwitcherSearchAliasSaved": "Tallenn.",
+    "dmUnfavoriteDm": "Poista suosikeista",
+    "dmUnfavoriteGroupDm": "Poista ryhmäkeskustelun suosikeista",
+    "favoritesRemoveFromSavedMedia": "Poista tallennetuista tiedostoista",
+    "favoritesAddToUrlOnlyGifFavorites": "Lisää URL-osoitteesta ladattuihin GIF-suosikkeihin",
+    "favoritesRemoveFromUrlOnlyGifFavorites": "Poista URL-osoitteesta ladatuista GIF-suosikeista",
+    "savedMediaAddTitle": "Tallenna mediaan",
+    "savedMediaFormNameHint": "Omat mediat"
 }

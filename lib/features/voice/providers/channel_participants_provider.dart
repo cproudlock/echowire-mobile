@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:drift/drift.dart' show BooleanExpressionOperators;
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:fluxer_app/core/database/drift_stream_utils.dart';
 import 'package:fluxer_app/core/database/fluxer_database.dart' as database;
 import 'package:fluxer_app/core/gateway/providers/event_providers.dart';
 import 'package:fluxer_app/core/providers/app/account_user_id.dart';
@@ -53,22 +56,28 @@ String voiceSidebarVoiceFlagsKey({
   return '$guildId|$channelId|$userId';
 }
 
-final Map<String, database.User> _voiceParticipantUsersCache =
-    <String, database.User>{};
-
-final Map<String, database.Member> _voiceGuildMembersCache =
-    <String, database.Member>{};
-
-String _voiceGuildMemberCacheKey(String guildId, String userId) {
-  return '$guildId|$userId';
+class _ParticipantCache {
+  final Map<String, database.User> users = <String, database.User>{};
+  final Map<(String, String), database.Member> members =
+      <(String, String), database.Member>{};
+  Map<String, String?> friendNicknames = const <String, String?>{};
 }
 
-Map<String, String?>? _friendNicknamesCache;
+final Expando<_ParticipantCache> _participantCaches =
+    Expando<_ParticipantCache>();
 
-void clearVoiceParticipantUsersCache() {
-  _voiceParticipantUsersCache.clear();
-  _voiceGuildMembersCache.clear();
-  _friendNicknamesCache = null;
+_ParticipantCache _participantCacheFor(database.FluxerDatabase db) =>
+    _participantCaches[db] ??= _ParticipantCache();
+
+_ParticipantCache _participantCacheOf(Ref ref) =>
+    _participantCacheFor(ref.read(fluxerDatabaseProvider));
+
+void clearVoiceParticipantUsersCache(Ref ref) {
+  _participantCaches[ref.read(fluxerDatabaseProvider)] = null;
+  ref
+    ..invalidate(friendNicknamesLoaderProvider)
+    ..invalidate(voiceParticipantUsersLoaderProvider)
+    ..invalidate(voiceGuildMembersLoaderProvider);
 }
 
 Future<Map<String, database.User>> prefetchVoiceParticipantUsers(
@@ -123,17 +132,18 @@ Future<Map<String, database.User>> _resolveVoiceParticipantUsers(
   if (userIds.isEmpty) {
     return const <String, database.User>{};
   }
+  final Map<String, database.User> cached = _participantCacheOf(ref).users;
   final List<String> missing = userIds
-      .where((String id) => !_voiceParticipantUsersCache.containsKey(id))
+      .where((String id) => !cached.containsKey(id))
       .toList();
   if (missing.isNotEmpty) {
     final database.FluxerDatabase db = ref.read(fluxerDatabaseProvider);
     final List<database.User> rows = await db.userDao.getUsersByIds(missing);
     for (final database.User user in rows) {
-      _voiceParticipantUsersCache[user.id] = user;
+      cached[user.id] = user;
     }
   }
-  return _voiceParticipantUsersCache;
+  return cached;
 }
 
 List<VoiceState> _voiceStatesForGuildChannelKey(
@@ -155,10 +165,11 @@ List<VoiceState> _voiceStatesForGuildChannelKey(
   return ref.watch(voiceStatesInChannelProvider(guildId, channelId));
 }
 
-Map<String, database.User> _cachedUsersForIds(Set<String> userIds) {
+Map<String, database.User> _cachedUsersForIds(Ref ref, Set<String> userIds) {
+  final Map<String, database.User> cached = _participantCacheOf(ref).users;
   final Map<String, database.User> byId = <String, database.User>{};
   for (final String userId in userIds) {
-    final database.User? user = _voiceParticipantUsersCache[userId];
+    final database.User? user = cached[userId];
     if (user != null) {
       byId[userId] = user;
     }
@@ -290,9 +301,8 @@ int _compareVoiceStateForSort(
 
 @Riverpod(keepAlive: true)
 Future<void> friendNicknamesLoader(Ref ref) async {
-  _friendNicknamesCache ??= await ref
-      .read(fluxerDatabaseProvider)
-      .relationshipDao
+  final database.FluxerDatabase db = ref.read(fluxerDatabaseProvider);
+  _participantCacheOf(ref).friendNicknames = await db.relationshipDao
       .getNicknamesByUserId();
 }
 
@@ -302,16 +312,16 @@ Stream<int> voiceParticipantUsersLoader(Ref ref, String userIdsKey) {
     return Stream<int>.value(0);
   }
   int revision = 0;
-  return ref
-      .read(fluxerDatabaseProvider)
-      .userDao
-      .watchUsersByIds(userIdsKey.split(','))
-      .map((List<database.User> rows) {
-        for (final database.User user in rows) {
-          _voiceParticipantUsersCache[user.id] = user;
-        }
-        return ++revision;
-      });
+  final database.FluxerDatabase db = ref.read(fluxerDatabaseProvider);
+  return db.userDao.watchUsersByIds(userIdsKey.split(',')).map((
+    List<database.User> rows,
+  ) {
+    final Map<String, database.User> cached = _participantCacheFor(db).users;
+    for (final database.User user in rows) {
+      cached[user.id] = user;
+    }
+    return ++revision;
+  });
 }
 
 @riverpod
@@ -327,11 +337,22 @@ Future<void> voiceGuildMembersLoader(Ref ref, String guildMembersKey) async {
   }
   final List<String> userIds = userIdsKey.split(',');
   final database.FluxerDatabase db = ref.read(fluxerDatabaseProvider);
+  final StreamSubscription<List<database.Member>> changes =
+      (db.select(db.members)..where(
+            (database.$MembersTable m) =>
+                m.guildId.equals(guildId) & m.userId.isIn(userIds),
+          ))
+          .watch()
+          .distinct(listEquals)
+          .suppressDriftCancellation
+          .skip(1)
+          .listen((_) => ref.invalidateSelf());
+  ref.onDispose(changes.cancel);
   final List<database.Member> memberRows = await db.memberDao
       .getMembersByUserIds(guildId, userIds);
+  final _ParticipantCache cache = _participantCacheFor(db);
   for (final database.Member member in memberRows) {
-    _voiceGuildMembersCache[_voiceGuildMemberCacheKey(guildId, member.userId)] =
-        member;
+    cache.members[(guildId, member.userId)] = member;
   }
 }
 
@@ -367,9 +388,10 @@ List<VoiceChannelParticipantData> voiceChannelParticipants(
   ref
     ..watch(voiceParticipantUsersLoaderProvider(userIdsKey))
     ..watch(friendNicknamesLoaderProvider);
-  final Map<String, String?> nicknameByUserId =
-      _friendNicknamesCache ?? const <String, String?>{};
-  final Map<String, database.User> byId = _cachedUsersForIds(userIds);
+  final Map<String, String?> nicknameByUserId = _participantCacheOf(
+    ref,
+  ).friendNicknames;
+  final Map<String, database.User> byId = _cachedUsersForIds(ref, userIds);
   final List<VoiceState> sortedInChannel = List<VoiceState>.of(inChannel)
     ..sort(
       (VoiceState a, VoiceState b) =>
@@ -485,19 +507,19 @@ List<VoiceSidebarParticipant> voiceChannelSidebarParticipants(
     ..watch(voiceParticipantUsersLoaderProvider(userIdsKey))
     ..watch(voiceGuildMembersLoaderProvider(guildMembersKey))
     ..watch(friendNicknamesLoaderProvider);
-  final Map<String, database.User> usersById = _cachedUsersForIds(userIds);
+  final Map<String, database.User> usersById = _cachedUsersForIds(ref, userIds);
+  final Map<(String, String), database.Member> members = _participantCacheOf(
+    ref,
+  ).members;
   final Map<String, database.Member> membersByUserId =
       <String, database.Member>{
         for (final String userId in userIds)
-          if (_voiceGuildMembersCache[_voiceGuildMemberCacheKey(
-                guildId,
-                userId,
-              )]
-              case final database.Member member)
+          if (members[(guildId, userId)] case final database.Member member)
             userId: member,
       };
-  final Map<String, String?> nicknameByUserId =
-      _friendNicknamesCache ?? const <String, String?>{};
+  final Map<String, String?> nicknameByUserId = _participantCacheOf(
+    ref,
+  ).friendNicknames;
   final List<VoiceSidebarParticipant> out = <VoiceSidebarParticipant>[];
   for (final String userId in userIds) {
     final database.User? user = usersById[userId];

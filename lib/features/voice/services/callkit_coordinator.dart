@@ -1,22 +1,26 @@
 import 'dart:async';
-import 'dart:io';
 
 // LiveKit CallKit audio ownership APIs are marked @experimental.
 // ignore_for_file: experimental_member_use
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show BuildContext, WidgetsBinding;
 import 'package:flutter_callkit_incoming/entities/call_event.dart';
 import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
+import 'package:fluxer_app/core/account_sessions/controller.dart';
 import 'package:fluxer_app/core/audio/chat_attachment/audio_session.dart';
 import 'package:fluxer_app/core/audio/system_voice_call_guard.dart';
 import 'package:fluxer_app/core/gateway/providers/event_providers.dart';
+import 'package:fluxer_app/core/platform/fluxer_platform.dart';
 import 'package:fluxer_app/core/providers/app/account_user_id.dart';
 import 'package:fluxer_app/core/providers/app/ui_lifecycle_provider.dart';
+import 'package:fluxer_app/core/providers/database_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/connection_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/gateway_ready_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/reconnect_provider.dart';
+import 'package:fluxer_app/core/providers/gateway/session_recovery_provider.dart';
 import 'package:fluxer_app/core/push/apns/voip_mobile_device_registration.dart';
 import 'package:fluxer_app/core/router/fluxer_router.dart';
 import 'package:fluxer_app/core/talker.dart';
@@ -66,9 +70,13 @@ VoiceCallKitVoiceSnapshot _voiceCallKitVoiceSnapshot(VoiceSessionState state) {
   );
 }
 
+bool get _isIOS => defaultTargetPlatform == TargetPlatform.iOS;
+
+bool get _isAndroid => defaultTargetPlatform == TargetPlatform.android;
+
 @Riverpod(keepAlive: true)
 void voiceCallKitCoordinator(Ref ref) {
-  if (!(Platform.isIOS || Platform.isAndroid)) {
+  if (!isNativeVoiceCallKitPlatform) {
     return;
   }
   final VoiceCallKitCoordinatorLogic logic = VoiceCallKitCoordinatorLogic(ref)
@@ -78,11 +86,22 @@ void voiceCallKitCoordinator(Ref ref) {
 
 class VoiceCallKitCoordinatorLogic {
   VoiceCallKitCoordinatorLogic(this._ref)
-    : _isMobileCallKitPlatform = Platform.isIOS || Platform.isAndroid;
+    : _accounts = _ref.read(accountSessionsProvider),
+      _accountId = _ref.read(sessionAccountIdProvider),
+      _isMobileCallKitPlatform = _isIOS || _isAndroid;
+
+  static final Set<VoiceCallKitCoordinatorLogic> _running =
+      <VoiceCallKitCoordinatorLogic>{};
+
+  static final Stream<CallEvent?> _callEvents = FlutterCallkitIncoming.onEvent;
 
   final Ref _ref;
+  final AccountSessionsController? _accounts;
+  final String? _accountId;
   final bool _isMobileCallKitPlatform;
-  final VoiceCallKitSessionStore _sessions = VoiceCallKitSessionStore();
+  late final VoiceCallKitSessionStore _sessions = VoiceCallKitSessionStore(
+    onSessionEnded: _dismissForeignSheet,
+  );
   StreamSubscription<CallEvent?>? _eventSubscription;
   Future<void> _syncQueue = Future<void>.value();
   bool _permissionsRequested = false;
@@ -100,7 +119,8 @@ class VoiceCallKitCoordinatorLogic {
   bool _mutedForHold = false;
   final Set<String> _acceptInFlight = <String>{};
   final Set<String> _foreignJoinChannels = <String>{};
-  final Set<String> _foreignSheets = <String>{};
+  final Map<String, Completer<void>> _foreignSheets =
+      <String, Completer<void>>{};
   final Set<String> _pendingRingsSeen = <String>{};
   final Set<String> _handledAcceptIds = <String>{};
   final Set<String> _handledEndIds = <String>{};
@@ -108,15 +128,74 @@ class VoiceCallKitCoordinatorLogic {
   final List<Timer> _speakerReapplyTimers = <Timer>[];
   String? _interruptedChannelIdPendingLeave;
 
+  bool get _otherAccountInCall =>
+      _accounts?.callLease.otherHolder(_accountId) != null;
+
+  bool get _isOpenAccount =>
+      _accounts == null || _accounts.active.accountId == _accountId;
+
+  bool get _holdsCall => _ref.read(voiceSessionProvider).isInVoice;
+
+  Iterable<VoiceCallKitCoordinatorLogic> get _otherAccounts => _running.where(
+    (VoiceCallKitCoordinatorLogic logic) => !identical(logic, this),
+  );
+
+  bool get _otherAccountHasCalls =>
+      _otherAccountInCall ||
+      _otherAccounts.any(
+        (VoiceCallKitCoordinatorLogic logic) => !logic._sessions.isEmpty,
+      );
+
+  bool get _isAnswering =>
+      _acceptInFlight.isNotEmpty ||
+      _foreignJoinChannels.isNotEmpty ||
+      _ref.read(pendingForeignCallJoinProvider) != null;
+
+  bool get _callUsesAudioSession =>
+      _sessions.hasActiveVoiceSession ||
+      _otherAccounts.any(
+        (VoiceCallKitCoordinatorLogic logic) =>
+            logic._sessions.hasActiveVoiceSession ||
+            logic._callKitOwnsAudioSession,
+      );
+
+  bool _isInVoiceOn(String channelId) =>
+      _holdsCall && _ref.read(voiceSessionProvider).channelId == channelId;
+
+  bool _isOtherAccountsActiveCall(String callKitId) => _otherAccounts.any(
+    (VoiceCallKitCoordinatorLogic logic) =>
+        logic._sessions.sessionForCallKitId(callKitId)?.kind ==
+        VoiceCallKitSessionKind.activeVoice,
+  );
+
+  bool _handlesEvent(CallEvent event) {
+    if (event is CallEventActionDidUpdateDevicePushTokenVoip) {
+      return _isOpenAccount;
+    }
+    final String? callKitId = _callKitIdOf(event);
+    if (callKitId == null) {
+      return _holdsCall || _isOpenAccount && !_otherAccountInCall;
+    }
+    for (final VoiceCallKitCoordinatorLogic logic in _running) {
+      if (logic._sessions.sessionForCallKitId(callKitId) != null) {
+        return identical(logic, this);
+      }
+    }
+    return _isOpenAccount;
+  }
+
   void init() {
-    if (Platform.isAndroid) {
+    _running.add(this);
+    if (_isAndroid) {
       _androidVoiceTaskRemovedChannel.setMethodCallHandler((
         MethodCall call,
       ) async {
         if (call.method != 'notifyTaskRemoved') {
           return;
         }
-        await _enqueueSync(_handleAppTaskRemoved);
+        for (final VoiceCallKitCoordinatorLogic logic in _running.toList()) {
+          await logic._enqueueSync(logic._handleAppTaskRemoved);
+        }
       });
     }
     _ref.listen<PendingForeignCallJoin?>(pendingForeignCallJoinProvider, (
@@ -131,9 +210,7 @@ class VoiceCallKitCoordinatorLogic {
       }
       _scheduleSync(_flushForeignCallJoin);
     });
-    _eventSubscription = FlutterCallkitIncoming.onEvent.listen(
-      _handleCallEvent,
-    );
+    _eventSubscription = _callEvents.listen(_handleCallEvent);
     unawaited(_attachNativeCalls());
     _ref
       ..listen<List<String>>(pendingIncomingVoiceChannelIdsProvider, (
@@ -170,7 +247,7 @@ class VoiceCallKitCoordinatorLogic {
         if (previousSnapshot == nextSnapshot) {
           return;
         }
-        if (Platform.isAndroid) {
+        if (_isAndroid) {
           _recordVoiceCallInProgress(previousSnapshot, nextSnapshot);
         }
         _scheduleSync(() => _syncVoiceSession(previousSnapshot, nextSnapshot));
@@ -193,6 +270,13 @@ class VoiceCallKitCoordinatorLogic {
           await _flushForeignCallJoin();
           await _leaveInterruptedVoiceSessionIfNeeded();
         });
+      })
+      ..listen<int>(gatewayFullRecoveryProvider, (int? previous, int next) {
+        if (next <= 0 || previous == next) {
+          return;
+        }
+        _pendingRingsSeen.clear();
+        _scheduleRingSweepAfterReady();
       })
       ..listen<bool>(appUiForegroundProvider, (bool? previous, bool next) {
         if (previous == next) {
@@ -218,8 +302,11 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   void dispose() {
-    if (Platform.isAndroid) {
-      _androidVoiceTaskRemovedChannel.setMethodCallHandler(null);
+    _running.remove(this);
+    if (_isAndroid) {
+      if (_running.isEmpty) {
+        _androidVoiceTaskRemovedChannel.setMethodCallHandler(null);
+      }
     }
     _cancelAudioSessionRecovery();
     _cancelSpeakerOutputReapply();
@@ -229,7 +316,9 @@ class VoiceCallKitCoordinatorLogic {
     _foregroundServiceReassertTimer?.cancel();
     _foregroundServiceReassertTimer = null;
     unawaited(_eventSubscription?.cancel());
-    unawaited(_endAllCallKitSessions());
+    if (!_sessions.isEmpty) {
+      unawaited(_endAllCallKitSessions());
+    }
   }
 
   void _cancelRingSweep() {
@@ -322,7 +411,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _enterCallKitAudioOwnership() async {
-    if (_callKitOwnsAudioSession || Platform.isAndroid) {
+    if (_callKitOwnsAudioSession || _isAndroid) {
       return;
     }
     _callKitOwnsAudioSession = true;
@@ -345,13 +434,23 @@ class VoiceCallKitCoordinatorLogic {
       return;
     }
     _callKitOwnsAudioSession = false;
+    final bool ownedByOtherAccount = _otherAccounts.any(
+      (VoiceCallKitCoordinatorLogic logic) => logic._callKitOwnsAudioSession,
+    );
     try {
-      await AudioManager.instance.setEngineAvailability(
-        AudioEngineAvailability.defaultAvailability,
-      );
-      _ref
-          .read(voiceCallKitEngineSuppressedProvider.notifier)
-          .setSuppressed(suppressed: false);
+      if (!ownedByOtherAccount) {
+        await AudioManager.instance.setEngineAvailability(
+          AudioEngineAvailability.defaultAvailability,
+        );
+      }
+      if (_ref.mounted) {
+        _ref
+            .read(voiceCallKitEngineSuppressedProvider.notifier)
+            .setSuppressed(suppressed: false);
+      }
+      if (ownedByOtherAccount) {
+        return;
+      }
       await AudioManager.instance.setAudioSessionManagementMode(
         AudioSessionManagementMode.automatic,
       );
@@ -376,7 +475,9 @@ class VoiceCallKitCoordinatorLogic {
       await _applySpeakerOutputAndRetry(reason: 'audio session activate');
       return;
     }
-    await _setEngineAvailabilityForCallKitAudioSession(isActive: false);
+    await _setEngineAvailabilityForCallKitAudioSession(
+      isActive: !_callUsesAudioSession,
+    );
     if (shouldScheduleCallKitAudioSessionRecovery(
       isAudioSessionActive: false,
       hasActiveVoiceSession: _sessions.hasActiveVoiceSession,
@@ -464,7 +565,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _ensureAndroidPermissions() async {
-    if (!Platform.isAndroid || _permissionsRequested) {
+    if (!_isAndroid || _permissionsRequested) {
       return;
     }
     final bool inVoice = _voiceCallKitVoiceSnapshot(
@@ -530,7 +631,7 @@ class VoiceCallKitCoordinatorLogic {
     }
 
     final bool isForeground = _ref.read(appUiForegroundProvider);
-    if (!isForeground && pendingChannelIds.isNotEmpty && Platform.isIOS) {
+    if (!isForeground && pendingChannelIds.isNotEmpty && _isIOS) {
       await _adoptNativeCallsForChannels(pendingSet);
     }
     if (!shouldPresentIncomingVoiceCallKit(
@@ -621,14 +722,17 @@ class VoiceCallKitCoordinatorLogic {
     VoiceCallKitVoiceSnapshot? previous,
     VoiceCallKitVoiceSnapshot next,
   ) async {
-    if (Platform.isAndroid) {
+    final bool otherAccountTookOver = !next.isInVoice && _otherAccountInCall;
+    if (_isAndroid && !otherAccountTookOver) {
       await syncAndroidVoiceTaskRemovedWatcher(active: next.isInVoice);
     }
     if (!next.isInVoice) {
       _mutedForHold = false;
       _heldCallKitIds.clear();
       _cancelSpeakerOutputReapply();
-      ChatAttachmentAudioSession.instance.restoreAfterVoiceCall();
+      if (!otherAccountTookOver) {
+        ChatAttachmentAudioSession.instance.restoreAfterVoiceCall();
+      }
       if (previous?.isInVoice ?? false) {
         final String? leftChannelId = previous?.channelId;
         if (_sessions.hasIncomingRing && leftChannelId != null) {
@@ -681,19 +785,20 @@ class VoiceCallKitCoordinatorLogic {
       if (_sessions.hasIncomingRing) {
         return;
       }
-      if (Platform.isIOS && await _iosHasUnansweredCall()) {
+      if (_isIOS && await _iosHasUnansweredCall()) {
         return;
       }
       final VoiceCallKitVoiceSnapshot voice = _voiceCallKitVoiceSnapshot(
         _ref.read(voiceSessionProvider),
       );
-      if (!shouldDismissCallKitOnForeground(
-        isInVoice: voice.isInVoice,
-        lifecycleState: WidgetsBinding.instance.lifecycleState,
-      )) {
+      if (_isAnswering ||
+          !shouldDismissCallKitOnForeground(
+            isInVoice: voice.isInVoice,
+            lifecycleState: WidgetsBinding.instance.lifecycleState,
+          )) {
         return;
       }
-      await _dismissCallKitUiOnly();
+      await _endAllCallKitSessions();
       return;
     }
     final VoiceCallKitVoiceSnapshot voice = _voiceCallKitVoiceSnapshot(
@@ -720,14 +825,14 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _attachNativeCalls() async {
-    if (Platform.isIOS) {
+    if (_isIOS) {
       try {
         await _iosVoipCallKit.invokeMethod<void>('listening');
       } on Object catch (error) {
         talker.warning('[VoiceCallKit] listening failed: $error');
       }
     }
-    final String? interruptedChannelId = Platform.isAndroid
+    final String? interruptedChannelId = _isAndroid && !_otherAccountInCall
         ? await takeInterruptedVoiceCallChannelId()
         : null;
     _interruptedChannelIdPendingLeave = interruptedChannelId;
@@ -738,7 +843,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<List<CallKitParams>> _reportedCalls() async {
-    if (Platform.isIOS) {
+    if (_isIOS) {
       try {
         final Object? raw = await _iosVoipCallKit.invokeMethod<Object>(
           'currentCalls',
@@ -760,7 +865,10 @@ class VoiceCallKitCoordinatorLogic {
   }) async {
     final List<CallKitParams> calls = await _reportedCalls();
     for (final CallKitParams params in calls) {
-      if (Platform.isAndroid &&
+      if (_isOtherAccountsActiveCall(params.id)) {
+        continue;
+      }
+      if (_isAndroid &&
           isStaleNativeVoiceCallOnLaunch(
             extra: params.extra,
             channelId: _resolveChannelId(callKitId: params.id, params: params),
@@ -769,7 +877,7 @@ class VoiceCallKitCoordinatorLogic {
         await _discardStaleNativeCall(params);
         continue;
       }
-      if (Platform.isIOS && isNativeActiveVoiceCallKitCall(params.extra)) {
+      if (_isIOS && isNativeActiveVoiceCallKitCall(params.extra)) {
         await _discardStaleNativeCall(params);
         continue;
       }
@@ -788,17 +896,7 @@ class VoiceCallKitCoordinatorLogic {
     _handledAcceptIds.add(params.id);
     _handledEndIds.add(params.id);
     _markProgrammaticEnd(params.id);
-    await _runProgrammaticCallKitEnd(() async {
-      try {
-        if (Platform.isIOS) {
-          await _endIosVoipCall(params.id);
-        } else {
-          await FlutterCallkitIncoming.endCall(params.id);
-        }
-      } on Object catch (error) {
-        talker.warning('[VoiceCallKit] ending stale call failed: $error');
-      }
-    });
+    await _runProgrammaticCallKitEnd(() => _endNativeCall(params.id));
   }
 
   Future<void> _adoptNativeCallsForChannels(Set<String> channelIds) async {
@@ -847,22 +945,50 @@ class VoiceCallKitCoordinatorLogic {
       kVoiceCallKitExtraTargetUserId,
     );
     final String? guildId = _callKitExtra(params, kVoiceCallKitExtraGuildId);
+    final String? messageId = _callKitExtra(
+      params,
+      kVoiceCallKitExtraMessageId,
+    );
+    final bool isOwnRing =
+        !params.isAccepted &&
+        !incomingRingBelongsToOtherAccount(
+          ringTargetUserId: targetUserId,
+          activeUserId: _ref.read(currentUserIdProvider),
+        );
+    if (isOwnRing && _isInVoiceOn(channelId)) {
+      _scheduleSync(
+        () => _endRingForJoinedChannel(params.id, channelId: channelId),
+      );
+      return false;
+    }
     _sessions
       ..registerSession(
         channelId: channelId,
         callKitId: params.id,
-        messageId: _callKitExtra(params, kVoiceCallKitExtraMessageId),
+        messageId: messageId,
         kind: VoiceCallKitSessionKind.incomingRing,
         targetUserId: targetUserId,
         guildId: guildId,
       )
       ..markIncomingPresented(channelId);
     _publishIncomingHold();
-    await nudgeGatewayReconnectAfterResume(
+    if (isOwnRing && _isPendingOnGateway(channelId, messageId: messageId)) {
+      _pendingRingsSeen.add(channelId);
+    }
+    await nudgeGatewayReconnect(
       _ref.read(gatewayConnectionProvider),
+      probeTimeout: kGatewayLivenessTimeout,
     );
+    if (!_ref.mounted) {
+      return false;
+    }
+    if (isOwnRing &&
+        !_pendingRingsSeen.contains(channelId) &&
+        _ref.read(gatewayReadyProvider)) {
+      _scheduleRingSweepAfterReady();
+    }
     if (!params.isAccepted &&
-        !Platform.isIOS &&
+        !_isIOS &&
         _ref.read(appUiForegroundProvider) &&
         incomingRingBelongsToOtherAccount(
           ringTargetUserId: targetUserId,
@@ -882,24 +1008,69 @@ class VoiceCallKitCoordinatorLogic {
     return params.isAccepted;
   }
 
+  bool _isPendingOnGateway(String channelId, {required String? messageId}) {
+    if (!_ref.read(gatewayReadyProvider) ||
+        !_ref
+            .read(pendingIncomingVoiceChannelIdsProvider)
+            .contains(channelId)) {
+      return false;
+    }
+    final String? pendingMessageId = _ref
+        .read(activeCallsProvider(readAccountUserId(_ref)))[channelId]
+        ?.messageId;
+    return messageId == null ||
+        pendingMessageId == null ||
+        messageId == pendingMessageId;
+  }
+
+  Future<void> _endRingForJoinedChannel(
+    String callKitId, {
+    required String channelId,
+  }) async {
+    if (!_isInVoiceOn(channelId) ||
+        _acceptInFlight.contains(callKitId) ||
+        _acceptInFlight.contains(channelId) ||
+        _foreignJoinChannels.contains(channelId)) {
+      return;
+    }
+    final VoiceCallKitSession? session = _sessions.sessionForCallKitId(
+      callKitId,
+    );
+    if (session?.kind == VoiceCallKitSessionKind.activeVoice) {
+      return;
+    }
+    if (session != null) {
+      await _endCallKitSession(callKitId, channelId: channelId);
+      return;
+    }
+    _markProgrammaticEnd(callKitId);
+    await _runProgrammaticCallKitEnd(() => _endNativeCall(callKitId));
+  }
+
   Future<void> _endRingsMissingFromGateway() async {
     if (!_ref.read(gatewayReadyProvider)) {
       return;
     }
     final List<String> stale = _sessions.incomingRingChannelIdsAbsentFrom(
-      _ref.read(activeCallsProvider(readAccountUserId(_ref))).keys.toSet(),
+      _ref.read(pendingIncomingVoiceChannelIdsProvider).toSet(),
     );
+    if (stale.isNotEmpty &&
+        _ref.read(gatewayConnectionProvider).state != GatewayState.connected) {
+      _scheduleRingSweepAfterReady();
+      return;
+    }
     final String? activeUserId = _ref.read(currentUserIdProvider);
     final String? pendingChannelId = _ref
         .read(pendingForeignCallJoinProvider)
         ?.channelId;
     for (final String channelId in stale) {
+      final String? callKitId = _sessions.callKitIdForChannel(channelId);
       if (_acceptInFlight.contains(channelId) ||
+          _acceptInFlight.contains(callKitId) ||
           _foreignJoinChannels.contains(channelId) ||
           channelId == pendingChannelId) {
         continue;
       }
-      final String? callKitId = _sessions.callKitIdForChannel(channelId);
       final VoiceCallKitSession? session = callKitId == null
           ? null
           : _sessions.sessionForCallKitId(callKitId);
@@ -915,7 +1086,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _showIncomingCallKit({required String channelId}) async {
-    if (Platform.isIOS) {
+    if (_isIOS) {
       return;
     }
     if (_sessions.containsChannel(channelId)) {
@@ -941,9 +1112,11 @@ class VoiceCallKitCoordinatorLogic {
       l10n: _resolveLocalizations(),
       messageId: callState?.messageId,
     );
+    _forgetHandledRing(callKitId);
     try {
       await FlutterCallkitIncoming.showCallkitIncoming(params);
       _sessions.markIncomingPresented(channelId);
+      _pendingRingsSeen.add(channelId);
       _publishIncomingHold();
     } on Object catch (error) {
       talker.warning('[VoiceCallKit] showCallkitIncoming failed: $error');
@@ -980,7 +1153,7 @@ class VoiceCallKitCoordinatorLogic {
       await _syncCallKitConnectedState(voice);
       return;
     }
-    if (Platform.isIOS) {
+    if (_isIOS) {
       if (!voice.isConnected) {
         return;
       }
@@ -1118,7 +1291,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _holdIosVoipCall([String? callKitId]) async {
-    if (!Platform.isIOS) {
+    if (!_isIOS) {
       return;
     }
     try {
@@ -1132,7 +1305,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _acknowledgeIosAccept() async {
-    if (!Platform.isIOS) {
+    if (!_isIOS) {
       return;
     }
     try {
@@ -1154,7 +1327,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _endIosVoipCall([String? callKitId]) async {
-    if (!Platform.isIOS) {
+    if (!_isIOS) {
       return;
     }
     try {
@@ -1171,7 +1344,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _markCallConnected(String callKitId) async {
-    if (Platform.isIOS) {
+    if (_isIOS) {
       await _holdIosVoipCall(callKitId);
       return;
     }
@@ -1264,28 +1437,6 @@ class VoiceCallKitCoordinatorLogic {
     }
   }
 
-  Future<void> _dismissCallKitUiOnly() async {
-    if (Platform.isIOS) {
-      await _endIosVoipCall();
-    }
-    if (_sessions.isEmpty) {
-      return;
-    }
-    _markProgrammaticEndAll();
-    await _runProgrammaticCallKitEnd(() async {
-      try {
-        if (!Platform.isIOS) {
-          await FlutterCallkitIncoming.endAllCalls();
-        }
-      } on Object catch (error) {
-        talker.warning('[VoiceCallKit] dismiss UI failed: $error');
-      }
-      _sessions.clearAll();
-      _pendingRingsSeen.clear();
-    });
-    await _exitCallKitAudioOwnership();
-  }
-
   Future<void> _endCallKitForChannel(String channelId) async {
     final String? callKitId = _sessions.callKitIdForChannel(channelId);
     if (callKitId == null) {
@@ -1305,15 +1456,7 @@ class VoiceCallKitCoordinatorLogic {
         _sessions.isCallKitConnected(callKitId);
     _markProgrammaticEnd(callKitId);
     await _runProgrammaticCallKitEnd(() async {
-      try {
-        if (Platform.isIOS) {
-          await _endIosVoipCall(callKitId);
-        } else {
-          await FlutterCallkitIncoming.endCall(callKitId);
-        }
-      } on Object catch (error) {
-        talker.warning('[VoiceCallKit] endCall failed: $error');
-      }
+      await _endNativeCall(callKitId);
       _sessions.unregisterSession(callKitId, channelId: channelId);
       _pendingRingsSeen.remove(channelId);
     });
@@ -1328,7 +1471,7 @@ class VoiceCallKitCoordinatorLogic {
         ? null
         : _sessions.callKitIdForChannel(liveVoiceChannelId);
     if (shouldReassertAndroidForegroundCall(
-      isAndroid: Platform.isAndroid,
+      isAndroid: _isAndroid,
       endedChannelId: channelId,
       endedWasAccepted: endedWasAccepted,
       liveVoiceChannelId: liveVoiceChannelId,
@@ -1353,7 +1496,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _reassertAndroidForegroundCall() async {
-    if (!Platform.isAndroid) {
+    if (!_isAndroid) {
       return;
     }
     final VoiceCallKitVoiceSnapshot voice = _voiceCallKitVoiceSnapshot(
@@ -1419,12 +1562,8 @@ class VoiceCallKitCoordinatorLogic {
         }
       }
       await clearVoiceCallInProgress();
-      try {
-        if (!Platform.isIOS) {
-          await FlutterCallkitIncoming.endAllCalls();
-        }
-      } on Object catch (error) {
-        talker.warning('[VoiceCallKit] endAllCalls on task removed: $error');
+      if (!_isIOS) {
+        await _endAllAndroidCalls();
       }
       _sessions.clearAll();
       _pendingRingsSeen.clear();
@@ -1481,28 +1620,53 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _endAllCallKitSessions() async {
-    if (Platform.isIOS) {
+    final bool keepsOtherCalls = _otherAccountHasCalls;
+    final bool endsActiveCall = _sessions.hasActiveVoiceSession;
+    if (_isIOS && !keepsOtherCalls) {
       await _endIosVoipCall();
     }
-    if (_sessions.isEmpty) {
-      await _exitCallKitAudioOwnership();
-      return;
-    }
-    _markProgrammaticEndAll();
-    await _runProgrammaticCallKitEnd(() async {
-      try {
-        if (!Platform.isIOS) {
-          await FlutterCallkitIncoming.endAllCalls();
+    if (!_sessions.isEmpty) {
+      _markProgrammaticEndAll();
+      await _runProgrammaticCallKitEnd(() async {
+        if (keepsOtherCalls) {
+          for (final String callKitId in _sessions.callKitIds) {
+            await _endNativeCall(callKitId);
+          }
+        } else if (!_isIOS) {
+          await _endAllAndroidCalls();
         }
-      } on Object catch (error) {
-        talker.warning('[VoiceCallKit] endAllCalls failed: $error');
-      }
-      _sessions.clearAll();
-      _pendingRingsSeen.clear();
-    });
-    _heldCallKitIds.clear();
-    _mutedForHold = false;
+        _sessions.clearAll();
+        _pendingRingsSeen.clear();
+      });
+      _heldCallKitIds.clear();
+      _mutedForHold = false;
+    }
     await _exitCallKitAudioOwnership();
+    if (_isAndroid && keepsOtherCalls && endsActiveCall) {
+      for (final VoiceCallKitCoordinatorLogic logic in _otherAccounts) {
+        logic._scheduleAndroidForegroundCallReassert();
+      }
+    }
+  }
+
+  Future<void> _endAllAndroidCalls() async {
+    try {
+      await FlutterCallkitIncoming.endAllCalls();
+    } on Object catch (error) {
+      talker.warning('[VoiceCallKit] endAllCalls failed: $error');
+    }
+  }
+
+  Future<void> _endNativeCall(String callKitId) async {
+    try {
+      if (_isIOS) {
+        await _endIosVoipCall(callKitId);
+      } else {
+        await FlutterCallkitIncoming.endCall(callKitId);
+      }
+    } on Object catch (error) {
+      talker.warning('[VoiceCallKit] endCall failed: $error');
+    }
   }
 
   FluxerLocalizations _resolveLocalizations() {
@@ -1521,7 +1685,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   Future<void> _handleCallEvent(CallEvent? event) async {
-    if (event == null) {
+    if (event == null || !_handlesEvent(event)) {
       return;
     }
     switch (event) {
@@ -1540,12 +1704,18 @@ class VoiceCallKitCoordinatorLogic {
       case CallEventActionCallToggleAudioSession(:final isActive):
         _scheduleSync(() => _handleToggleAudioSession(isActive: isActive));
       case CallEventActionDidUpdateDevicePushTokenVoip():
-        if (Platform.isIOS) {
+        if (_isIOS) {
           unawaited(
             _ref.read(apnsVoipMobileDeviceRegistrationProvider.notifier).sync(),
           );
         }
       case CallEventActionCallIncoming(:final callKitParams):
+        if (!callKitParams.isAccepted) {
+          _forgetHandledRing(callKitParams.id);
+          _scheduleSync(
+            () async => _programmaticEndAt.remove(callKitParams.id),
+          );
+        }
         await _adoptCall(callKitParams);
       case CallEventActionCallToggleHold(:final id, :final isOnHold):
         _scheduleSync(() => _handleToggleHold(id, isOnHold: isOnHold));
@@ -1564,6 +1734,29 @@ class VoiceCallKitCoordinatorLogic {
         await _handleCallConnectedById(id);
     }
   }
+
+  void _forgetHandledRing(String callKitId) {
+    if (_acceptInFlight.contains(callKitId) ||
+        _sessions.sessionForCallKitId(callKitId)?.kind ==
+            VoiceCallKitSessionKind.activeVoice) {
+      return;
+    }
+    _handledAcceptIds.remove(callKitId);
+    _handledEndIds.remove(callKitId);
+  }
+
+  String? _callKitIdOf(CallEvent event) => switch (event) {
+    CallEventActionCallAccept(:final callKitParams) ||
+    CallEventActionCallDecline(:final callKitParams) ||
+    CallEventActionCallEnded(:final callKitParams) ||
+    CallEventActionCallIncoming(:final callKitParams) ||
+    CallEventActionCallStart(:final callKitParams) => callKitParams.id,
+    CallEventActionCallTimeout(:final id) ||
+    CallEventActionCallToggleMute(:final id) ||
+    CallEventActionCallToggleHold(:final id) ||
+    CallEventActionCallConnected(:final id) => id,
+    _ => null,
+  };
 
   Future<void> _handleCallStart(CallKitParams params) async {
     final VoiceCallKitVoiceSnapshot voice = _voiceCallKitVoiceSnapshot(
@@ -1620,23 +1813,25 @@ class VoiceCallKitCoordinatorLogic {
     required String targetUserId,
     String? guildId,
   }) async {
-    _ref
-        .read(pendingForeignCallJoinProvider.notifier)
-        .queue(
-          PendingForeignCallJoin(
-            accountUserId: targetUserId,
-            channelId: channelId,
-            callKitId: callKitId,
-            guildId: guildId,
-          ),
-        );
     try {
       await _ref
           .read(accountManagerProvider.notifier)
           .switchToAccount(targetUserId);
+      _sessions.unregisterSession(callKitId, channelId: channelId);
+      _accounts
+          ?.sessionFor(targetUserId)
+          ?.container
+          .read(pendingForeignCallJoinProvider.notifier)
+          .queue(
+            PendingForeignCallJoin(
+              accountUserId: targetUserId,
+              channelId: channelId,
+              callKitId: callKitId,
+              guildId: guildId,
+            ),
+          );
     } on Object catch (error) {
       talker.warning('[VoiceCallKit] account switch for call failed: $error');
-      _ref.read(pendingForeignCallJoinProvider.notifier).take();
       await _endCallKitSession(callKitId, channelId: channelId);
     }
   }
@@ -1689,37 +1884,54 @@ class VoiceCallKitCoordinatorLogic {
       if (!connected) {
         return;
       }
-      final VoiceCallKitVoiceSnapshot voice = _voiceCallKitVoiceSnapshot(
-        _ref.read(voiceSessionProvider),
+      await _finishAnsweredJoin(
+        callKitId: pending.callKitId,
+        channelId: pending.channelId,
+        targetUserId: pending.accountUserId,
+        guildId: pending.guildId,
       );
-      final VoiceCallKitSession? session = _sessions.sessionForCallKitId(
-        pending.callKitId,
-      );
-      if (session == null) {
-        _sessions.registerExistingSession(
-          VoiceCallKitSession(
-            callKitId: pending.callKitId,
-            channelId: pending.channelId,
-            kind: VoiceCallKitSessionKind.activeVoice,
-            connectionId: voice.activeConnectionId,
-            targetUserId: pending.accountUserId,
-            guildId: pending.guildId,
-          ),
-        );
-      } else if (session.kind != VoiceCallKitSessionKind.activeVoice) {
-        _sessions.promoteSessionToActiveVoice(
-          callKitId: pending.callKitId,
-          channelId: pending.channelId,
-          voice: voice,
-        );
-      }
-      await _markCallConnected(pending.callKitId);
-      await _applySpeakerOutputAndRetry(reason: 'call accept');
     } on Object catch (error) {
       talker.warning('[VoiceCallKit] foreign call join failed: $error');
     } finally {
       _foreignJoinChannels.remove(pending.channelId);
     }
+  }
+
+  Future<void> _finishAnsweredJoin({
+    required String callKitId,
+    required String channelId,
+    String? messageId,
+    String? targetUserId,
+    String? guildId,
+  }) async {
+    final VoiceCallKitVoiceSnapshot voice = _voiceCallKitVoiceSnapshot(
+      _ref.read(voiceSessionProvider),
+    );
+    if (_sessions.sessionForCallKitId(callKitId) == null) {
+      _sessions.registerExistingSession(
+        VoiceCallKitSession(
+          callKitId: callKitId,
+          channelId: channelId,
+          kind: VoiceCallKitSessionKind.activeVoice,
+          messageId: messageId,
+          connectionId: voice.activeConnectionId,
+          targetUserId: targetUserId,
+          guildId: guildId,
+        ),
+      );
+    } else {
+      _sessions.promoteSessionToActiveVoice(
+        callKitId: callKitId,
+        channelId: channelId,
+        voice: voice,
+      );
+    }
+    await _markCallConnected(callKitId);
+    await _applySpeakerOutputAndRetry(reason: 'call accept');
+  }
+
+  void _dismissForeignSheet(String channelId) {
+    _foreignSheets.remove(channelId)?.complete();
   }
 
   Future<void> _presentForeignIncomingSheet({
@@ -1730,16 +1942,20 @@ class VoiceCallKitCoordinatorLogic {
     String? guildId,
     String? avatarUrl,
   }) async {
-    if (!_foreignSheets.add(channelId)) {
+    if (_foreignSheets.containsKey(channelId)) {
       return;
     }
+    final Completer<void> dismissal = Completer<void>();
+    _foreignSheets[channelId] = dismissal;
     try {
       BuildContext? ctx = rootNavigatorKey.currentContext;
       if (ctx == null || !ctx.mounted) {
         await Future<void>.delayed(const Duration(milliseconds: 200));
         ctx = rootNavigatorKey.currentContext;
       }
-      if (ctx == null || !ctx.mounted) {
+      if (ctx == null ||
+          !ctx.mounted ||
+          !_sessions.containsChannel(channelId)) {
         return;
       }
       final String? result = resolveIncomingVoiceSheetResult(
@@ -1747,9 +1963,13 @@ class VoiceCallKitCoordinatorLogic {
           ctx,
           callerName: callerName,
           avatarUrl: avatarUrl,
+          remoteDismiss: dismissal.future,
         ),
         stillRinging: true,
       );
+      if (dismissal.isCompleted) {
+        return;
+      }
       if (result == kIncomingVoiceResultAccept) {
         if (_acceptInFlight.contains(callKitId) ||
             _acceptInFlight.contains(channelId)) {
@@ -1784,7 +2004,9 @@ class VoiceCallKitCoordinatorLogic {
         await _endCallKitSession(callKitId, channelId: channelId);
       }
     } finally {
-      _foreignSheets.remove(channelId);
+      if (identical(_foreignSheets[channelId], dismissal)) {
+        _foreignSheets.remove(channelId);
+      }
     }
   }
 
@@ -1869,32 +2091,11 @@ class VoiceCallKitCoordinatorLogic {
       if (!connected) {
         return;
       }
-      final VoiceCallKitVoiceSnapshot voice = _voiceCallKitVoiceSnapshot(
-        _ref.read(voiceSessionProvider),
+      await _finishAnsweredJoin(
+        callKitId: resolved.id,
+        channelId: channelId,
+        messageId: resolved.extra?[kVoiceCallKitExtraMessageId] as String?,
       );
-      final String callKitId = resolved.id;
-      final VoiceCallKitSession? session = _sessions.sessionForCallKitId(
-        callKitId,
-      );
-      if (session == null) {
-        _sessions.registerExistingSession(
-          VoiceCallKitSession(
-            callKitId: callKitId,
-            channelId: channelId,
-            kind: VoiceCallKitSessionKind.activeVoice,
-            messageId: resolved.extra?[kVoiceCallKitExtraMessageId] as String?,
-            connectionId: voice.activeConnectionId,
-          ),
-        );
-      } else if (session.kind != VoiceCallKitSessionKind.activeVoice) {
-        _sessions.promoteSessionToActiveVoice(
-          callKitId: callKitId,
-          channelId: channelId,
-          voice: voice,
-        );
-      }
-      await _markCallConnected(callKitId);
-      await _applySpeakerOutputAndRetry(reason: 'call accept');
     } finally {
       _acceptInFlight.remove(params.id);
       final String? acceptedChannelId = channelId;
@@ -1977,6 +2178,7 @@ class VoiceCallKitCoordinatorLogic {
   }
 
   void _unregisterCallKitSessionForChannel(String channelId) {
+    _pendingRingsSeen.remove(channelId);
     final String? callKitId = _sessions.callKitIdForChannel(channelId);
     if (callKitId != null) {
       _sessions.unregisterSession(callKitId, channelId: channelId);
@@ -2202,7 +2404,7 @@ class VoiceCallKitCoordinatorLogic {
     required Map<String, VoiceState>? previous,
     required Map<String, VoiceState> next,
   }) async {
-    if (_isApplyingCallKitMuteToVoice || !Platform.isIOS) {
+    if (_isApplyingCallKitMuteToVoice || !_isIOS) {
       return;
     }
     final VoiceSessionState voice = _ref.read(voiceSessionProvider);

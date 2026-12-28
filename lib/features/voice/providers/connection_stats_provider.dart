@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:fluxer_app/core/providers/app/ui_lifecycle_provider.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/providers/session_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -170,21 +170,22 @@ class VoiceConnectionStatsNotifier extends _$VoiceConnectionStatsNotifier {
 
   void _refresh() {
     final VoiceSessionState voice = ref.read(voiceSessionProvider);
-    final VoiceMeshTransport? mesh = voice.mesh;
+    final VoiceTransport? transport = voice.transport;
     final Room? room = voice.liveKitRoom;
-    if (mesh != null) {
-      unawaited(_refreshFromMesh(mesh));
+    if (transport != null) {
+      unawaited(_refreshFromTransport(transport));
     } else if (room != null) {
       _refreshFromRoom(room);
     }
   }
 
-  Future<void> _refreshFromMesh(VoiceMeshTransport mesh) async {
-    final int? rtt = await mesh.roundTripMs();
-    if (!ref.mounted || !identical(ref.read(voiceSessionProvider).mesh, mesh)) {
+  Future<void> _refreshFromTransport(VoiceTransport transport) async {
+    final int? rtt = await transport.roundTripMs();
+    if (!ref.mounted ||
+        !identical(ref.read(voiceSessionProvider).transport, transport)) {
       return;
     }
-    _applySample(rtt: rtt, participantCount: mesh.peers.length + 1);
+    _applySample(rtt: rtt, participantCount: transport.participantCount);
   }
 
   void _refreshFromRoom(Room room) {
@@ -204,17 +205,9 @@ class VoiceConnectionStatsNotifier extends _$VoiceConnectionStatsNotifier {
       return;
     }
     final int? latency = rtt ?? state.currentLatencyMs;
-    final VoiceLatencySignalTone tone = voiceLatencySignalTone(
-      latencyMs: latency,
-    );
-    final VoiceLatencySignalTone previousTone = voiceLatencySignalTone(
-      latencyMs: state.currentLatencyMs,
-      history: state.latencyHistory,
-    );
     final bool signalChanged =
         latency != state.currentLatencyMs ||
-        participantCount != state.participantCount ||
-        tone != previousTone;
+        participantCount != state.participantCount;
     if (!signalChanged) {
       return;
     }
@@ -245,10 +238,7 @@ class VoiceConnectionStatsNotifier extends _$VoiceConnectionStatsNotifier {
 
 enum VoiceLatencySignalTone { green, yellow, orange, red, loading }
 
-VoiceLatencySignalTone voiceLatencySignalTone({
-  required int? latencyMs,
-  List<int> history = const <int>[],
-}) {
+VoiceLatencySignalTone voiceLatencySignalTone({required int? latencyMs}) {
   if (latencyMs == null) {
     return VoiceLatencySignalTone.loading;
   }

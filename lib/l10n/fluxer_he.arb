@@ -1564,21 +1564,6 @@
         }
     },
     "dmFavoriteDm": "סימון צ'אט כמועדף",
-    "@dmFavoriteDm": {
-        "description": "DM context menu action to favorite a DM."
-    },
-    "dmUnfavoriteDm": "הסר ממועדפים",
-    "@dmUnfavoriteDm": {
-        "description": "DM context menu action to unfavorite a DM."
-    },
-    "dmFavoriteGroupDm": "סימון שיחת קבוצה מועדפת",
-    "@dmFavoriteGroupDm": {
-        "description": "DM context menu action to favorite a group DM."
-    },
-    "dmUnfavoriteGroupDm": "הסר מועדפים מהודעה קבוצתית",
-    "@dmUnfavoriteGroupDm": {
-        "description": "DM context menu action to unfavorite a group DM."
-    },
     "dmChangeFriendNickname": "שנה כינוי לחבר",
     "@dmChangeFriendNickname": {
         "description": "DM context menu action to change friend nickname."
@@ -1871,13 +1856,6 @@
         "description": "Tooltip for the verified badge on a source community in the emoji info sheet."
     },
     "emojiInfoAddToFavorites": "הוסף למועדפים",
-    "@emojiInfoAddToFavorites": {
-        "description": "Accessibility label for adding an emoji to favorites from the emoji info sheet."
-    },
-    "emojiInfoRemoveFromFavorites": "הסר ממועדפים",
-    "@emojiInfoRemoveFromFavorites": {
-        "description": "Accessibility label for removing an emoji from favorites from the emoji info sheet."
-    },
     "emojiFrequentlyUsed": "נפוצים",
     "@emojiFrequentlyUsed": {
         "description": "Frequently used emojis section."
@@ -1885,10 +1863,6 @@
     "emojiTabGifs": "קובצי GIF",
     "@emojiTabGifs": {
         "description": "GIFs tab."
-    },
-    "emojiTabMedia": "מדיה",
-    "@emojiTabMedia": {
-        "description": "Media tab."
     },
     "emojiTabStickers": "מדבקות",
     "@emojiTabStickers": {
@@ -1917,10 +1891,6 @@
     "gifPickerFavoritesEmptyTitle": "אין עדיין קובצי GIF מועדפים",
     "@gifPickerFavoritesEmptyTitle": {
         "description": "Empty state title for the GIF picker favorites view."
-    },
-    "gifPickerFavoritesEmptyDescription": "סמנו GIF בכוכב כדי לראות אותו כאן.",
-    "@gifPickerFavoritesEmptyDescription": {
-        "description": "Empty state description for the GIF picker favorites view."
     },
     "gifPickerTrending": "קובצי GIF פופולריים",
     "@gifPickerTrending": {
@@ -5384,37 +5354,18 @@
     "@lookAndFeelShowActiveNowDescription": {
         "description": "Toggle description for show-active-now."
     },
-    "lookAndFeelFavoritesSectionTitle": "מועדפים",
-    "@lookAndFeelFavoritesSectionTitle": {
-        "description": "Section title for favorites visibility."
-    },
     "lookAndFeelFavoritesSectionDescription": "נהלו את הנראות של המועדפים בכל האפליקציה.",
     "@lookAndFeelFavoritesSectionDescription": {
         "description": "Section description for favorites visibility."
     },
     "lookAndFeelEnableFavoritesLabel": "הפעל מועדפים",
-    "@lookAndFeelEnableFavoritesLabel": {
-        "description": "Toggle label — enable the Favorites feature."
-    },
     "lookAndFeelEnableFavoritesDescription": "כאשר מופעל, תוכל לסמן ערוצים כמועדפים והם יופיעו בקטע המועדפים. כאשר מושבת, כל רכיבי הממשק הקשורים למועדפים (לחצנים, פריטי תפריט) יוסתרו. המועדפים הקיימים שלך יישמרו.",
     "@lookAndFeelEnableFavoritesDescription": {
         "description": "Toggle description for the Enable Favorites switch."
     },
-    "favoritesTitle": "מועדפים",
-    "@favoritesTitle": {
-        "description": "Title for the favorites section."
-    },
-    "favoritesEmptyTitle": "עדיין אין מועדפים",
-    "@favoritesEmptyTitle": {
-        "description": "Empty state title when no channels are favorited."
-    },
     "favoritesEmptyDescription": "כוכב ערוצים מכותרת הצ'אט כדי לשמור אותם כאן.",
     "@favoritesEmptyDescription": {
         "description": "Empty state description for favorites."
-    },
-    "favoritesWelcomeTitle": "ברוכים הבאים למועדפים",
-    "@favoritesWelcomeTitle": {
-        "description": "Welcome screen title for favorites."
     },
     "favoritesWelcomeDescription": "המרחב האישי שלך לגישה מהירה לערוצים, להודעות פרטיות ולקבוצות שאתה אוהב. לחץ על הכוכב בכל ערוץ כדי להוסיף אותו לכאן.",
     "@favoritesWelcomeDescription": {
@@ -5423,34 +5374,6 @@
     "favoritesWelcomeTip": "לא בשבילך? כבה את זה מתי שתרצה.",
     "@favoritesWelcomeTip": {
         "description": "Welcome screen tip for disabling favorites."
-    },
-    "favoritesDisableButton": "השבתת מועדפים",
-    "@favoritesDisableButton": {
-        "description": "Button to disable favorites from welcome screen."
-    },
-    "favoritesAddedToast": "נוסף למועדפים",
-    "@favoritesAddedToast": {
-        "description": "Toast when a channel is added to favorites."
-    },
-    "favoritesRemovedToast": "הוסר מהמועדפים",
-    "@favoritesRemovedToast": {
-        "description": "Toast when a channel is removed from favorites."
-    },
-    "favoritesHiddenToast": "המועדפים הוסתרו",
-    "@favoritesHiddenToast": {
-        "description": "Toast when favorites UI is hidden."
-    },
-    "favoritesMute": "השתק מועדפים",
-    "@favoritesMute": {
-        "description": "Action to mute the favorites section."
-    },
-    "favoritesUnmute": "בטל השתקה של מועדפים",
-    "@favoritesUnmute": {
-        "description": "Action to unmute the favorites section."
-    },
-    "favoritesHeaderMenu": "תפריט מועדפים",
-    "@favoritesHeaderMenu": {
-        "description": "Accessibility label for favorites header menu."
     },
     "favoritesCreateCategory": "יצירת קטגוריה",
     "@favoritesCreateCategory": {
@@ -5491,98 +5414,6 @@
     "favoritesOtherCategory": "אחר",
     "@favoritesOtherCategory": {
         "description": "Label for favorites in deleted categories."
-    },
-    "favoritesRemoveFromFavorites": "הסר מהמועדפים",
-    "@favoritesRemoveFromFavorites": {
-        "description": "Action to remove a channel from favorites."
-    },
-    "favoritesAddToFavorites": "הוסף למועדפים",
-    "@favoritesAddToFavorites": {
-        "description": "Action to add a channel to favorites."
-    },
-    "favoritesAddToSavedMedia": "הוספה למדיה השמורה",
-    "@favoritesAddToSavedMedia": {
-        "description": "Action that adds the selected media to saved media."
-    },
-    "favoritesRemoveFromSavedMedia": "הסרה מהתקשורת השמורה",
-    "@favoritesRemoveFromSavedMedia": {
-        "description": "Action that removes the selected media from saved media."
-    },
-    "favoritesAddToUrlOnlyGifFavorites": "הוסף למועדפים של GIF לפי כתובת URL בלבד",
-    "@favoritesAddToUrlOnlyGifFavorites": {
-        "description": "Media context menu action that saves a GIF favorite by URL without uploading it."
-    },
-    "favoritesRemoveFromUrlOnlyGifFavorites": "הסרה מרשימת ה-GIF המועדפים שנשמרו לפי כתובת URL",
-    "@favoritesRemoveFromUrlOnlyGifFavorites": {
-        "description": "Media context menu action that removes a GIF favorite saved by URL."
-    },
-    "savedMediaAddTitle": "הוספה למדיה השמורה",
-    "@savedMediaAddTitle": {
-        "description": "Title for the add saved media form."
-    },
-    "savedMediaFormNameLabel": "שם",
-    "@savedMediaFormNameLabel": {
-        "description": "Form field label for saved media name."
-    },
-    "savedMediaFormNameHint": "המדיה המדהימה שלי",
-    "@savedMediaFormNameHint": {
-        "description": "Placeholder for saved media name input."
-    },
-    "savedMediaFormAltTextLabel": "טקסט חלופי",
-    "@savedMediaFormAltTextLabel": {
-        "description": "Form field label for saved media alt text."
-    },
-    "savedMediaFormAltTextHint": "תאר/י את המדיה",
-    "@savedMediaFormAltTextHint": {
-        "description": "Placeholder for saved media alt text input."
-    },
-    "savedMediaFormTagsLabel": "תגיות",
-    "@savedMediaFormTagsLabel": {
-        "description": "Form field label for saved media tags."
-    },
-    "savedMediaFormTagsHint": "מצחיק, תגובה, עבודה",
-    "@savedMediaFormTagsHint": {
-        "description": "Placeholder for saved media tags input."
-    },
-    "savedMediaSaveError": "לא ניתן לעדכן מדיה שמורה.",
-    "@savedMediaSaveError": {
-        "description": "Error shown when saving saved media fails."
-    },
-    "savedMediaNameRequired": "נדרש שם.",
-    "@savedMediaNameRequired": {
-        "description": "Validation error when saved media name is empty."
-    },
-    "gifFavoriteFirstTimeTitle": "איך נרצה לשמור את ה-GIFים המועדפים שלך?",
-    "@gifFavoriteFirstTimeTitle": {
-        "description": "Title for the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeDescription": "אפשר לשמור GIFים שסימנת כאהובים כמועדפים עם כתובת URL בלבד, או להעלות אותם למדיה השמורה שלך. בחר את האפשרות שמתאימה לך. תוכל לשנות זאת בכל עת בהגדרות > מתקדם > מדיה.",
-    "@gifFavoriteFirstTimeDescription": {
-        "description": "Description for the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUrlOnlyDetails": "מועדפים בלבד (ברירת מחדל): מסונכרנים בין המכשירים שלך, ללא העלאה, לא נספרים במדיה שמורה. המדיה המקורית עלולה להיעלם אם המארח שלה יסיר אותה.",
-    "@gifFavoriteFirstTimeUrlOnlyDetails": {
-        "description": "Details for URL-only GIF favorite storage option."
-    },
-    "gifFavoriteFirstTimeSavedMediaDetails": "מדיה שמורה: הועלתה, ניתנת לתיוג, לחיפוש וקבועה, אך נספרת במגבלת המדיה השמורה שלך.",
-    "@gifFavoriteFirstTimeSavedMediaDetails": {
-        "description": "Details for saved media GIF favorite storage option."
-    },
-    "gifFavoriteFirstTimeHint": "נשאל רק פעם אחת.",
-    "@gifFavoriteFirstTimeHint": {
-        "description": "Hint shown on the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUseUrlOnly": "השתמש רק בכתובת URL (מומלץ)",
-    "@gifFavoriteFirstTimeUseUrlOnly": {
-        "description": "Primary action on the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUseSavedMedia": "השתמש במדיה שמורה",
-    "@gifFavoriteFirstTimeUseSavedMedia": {
-        "description": "Secondary action on the first-time GIF favorite storage prompt."
-    },
-    "favoritesHideConfirmTitle": "הסתרת מועדפים",
-    "@favoritesHideConfirmTitle": {
-        "description": "Title for hide favorites confirmation."
     },
     "favoritesHideConfirmDescription": "זה יסתיר את כל רכיבי הממשק הקשורים למועדפים, כולל כפתורים ופריטי תפריט. המועדפים הקיימים שלך יישמרו וניתן יהיה להפעיל אותם מחדש בכל עת מתוך הגדרות > מתקדם > מראה.",
     "@favoritesHideConfirmDescription": {
@@ -5816,10 +5647,6 @@
     "messagesMediaAutocompleteStickersLabel": "הצגת מדבקות בהשלמה אוטומטית של הבעות",
     "@messagesMediaAutocompleteStickersLabel": {
         "description": "Toggle label for stickers in expression autocomplete."
-    },
-    "messagesMediaAutocompleteSavedMediaLabel": "הצגת מדיה שמורה בהשלמה אוטומטית של ביטויים",
-    "@messagesMediaAutocompleteSavedMediaLabel": {
-        "description": "Toggle label for saved media in expression autocomplete."
     },
     "accessibilitySaturationTitle": "רוויה",
     "@accessibilitySaturationTitle": {
@@ -8384,10 +8211,6 @@
     "@composerAutocompleteOptionalArgumentsHeading": {
         "description": "Section heading in composer autocomplete for adding optional slash-command arguments."
     },
-    "composerAutocompleteMediaHeading": "מדיה",
-    "@composerAutocompleteMediaHeading": {
-        "description": "Section heading in composer autocomplete for saved media."
-    },
     "composerAutocompleteStickersHeading": "מדבקות",
     "@composerAutocompleteStickersHeading": {
         "description": "Section heading in composer autocomplete for stickers."
@@ -10665,9 +10488,7 @@
     "storePlutoniumCompareBackgrounds": "רקעים לשיחות וידאו שתוכל לשמור",
     "storePlutoniumCompareCommunities": "קהילות שתוכל להצטרף אליהן",
     "storePlutoniumCompareCharacters": "תווים בהודעה בודדת",
-    "storePlutoniumCompareBookmarks": "הודעות שניתן לשמור בסימניות",
     "storePlutoniumCompareUpload": "הקובץ הגדול ביותר שניתן להעלות",
-    "storePlutoniumCompareSavedMedia": "פריטי מדיה שתוכל לשמור למועד מאוחר יותר",
     "storePlutoniumCompareAnimatedEmoji": "השתמש באימוג'י מונפשים בהודעות",
     "storePlutoniumCompareCustomEmoji": "השתמש באימוג'י ומדבקות מותאמים אישית בכל קהילה",
     "storePlutoniumCompareAvatar": "תמונת פרופיל וכרזת פרופיל מונפשות",
@@ -11408,8 +11229,6 @@
     "advancedSettingMobileSplashZoomAnimationDescription": "כווץ את הלוגו החוצה בעת יציאה ממסך הפתיחה",
     "advancedSettingKeyboardHintsLabel": "רמזי מקלדת",
     "advancedSettingKeyboardHintsDescription": "רמזים לקיצורי מקלדת בכלי טיפים",
-    "advancedSettingEnableFavoritesLabel": "הפעלת מועדפים",
-    "advancedSettingEnableFavoritesDescription": "הצג מועדפים בכל האפליקציה.",
     "advancedSettingVoiceChannelJoinBehaviorLabel": "התנהגות הצטרפות לערוץ קולי",
     "advancedSettingVoiceChannelJoinBehaviorDescription": "אישור או לחיצה כפולה להצטרפות לערוץ קולי בקהילה",
     "advancedSettingRequireDoubleClickJoinLabel": "דרושה לחיצה כפולה כדי להצטרף לערוצי קוליים",
@@ -11447,7 +11266,6 @@
     "advancedSettingShowAttachmentExpiryLabel": "הצגת חיווי תפוגת קובץ מצורף",
     "advancedSettingShowMediaDeleteLabel": "הצגת כפתור המחיקה",
     "advancedSettingShowMediaDownloadLabel": "הצג כפתור הורדה",
-    "advancedSettingShowMediaFavoriteLabel": "הצגת כפתור מועדפים",
     "advancedSettingShowSuppressEmbedsLabel": "הצגת כפתור השתקת הטמעות",
     "advancedSettingShowMessageActionBarLabel": "הצגת סרגל פעולות ההודעה",
     "advancedSettingShowOnlyMoreButtonLabel": "הצג רק את כפתור 'עוד'",
@@ -11456,9 +11274,7 @@
     "advancedSettingShowDefaultEmojisAutocompleteLabel": "הצגת אימוג'י ברירת מחדל בהשלמה אוטומטית של ביטויים",
     "advancedSettingShowCustomEmojisAutocompleteLabel": "הצגת אימוג'י מותאמים אישית בהשלמה אוטומטית של ביטויים",
     "advancedSettingShowStickersAutocompleteLabel": "הצגת מדבקות בהשלמה אוטומטית של הבעות",
-    "advancedSettingShowSavedMediaAutocompleteLabel": "הצגת מדיה שמורה בהשלמה אוטומטית של ביטויים",
     "advancedSettingShowGifsButtonLabel": "הצגת כפתור ה-GIF-ים",
-    "advancedSettingShowMediaButtonLabel": "הצגת כפתור המדיה",
     "advancedSettingShowStickersButtonLabel": "הצגת כפתור המדבקות",
     "advancedSettingShowEmojiButtonLabel": "הצגת לחצן אימוג'י",
     "advancedSettingShowSendButtonLabel": "הצגת כפתור השליחה",
@@ -11638,10 +11454,6 @@
     "@quickSwitcherDirectMessagesLabel": {
         "description": "Quick switcher subtitle for the home virtual guild entry."
     },
-    "quickSwitcherFavoritesLabel": "מועדפים",
-    "@quickSwitcherFavoritesLabel": {
-        "description": "Quick switcher label for the favorites virtual guild entry."
-    },
     "quickSwitcherUserSettingsLabel": "הגדרות משתמש",
     "@quickSwitcherUserSettingsLabel": {
         "description": "Quick switcher settings entry for user settings."
@@ -11653,18 +11465,6 @@
     "quickSwitcherBookmarksLabel": "סימניות",
     "@quickSwitcherBookmarksLabel": {
         "description": "Quick switcher settings entry for bookmarks."
-    },
-    "savedMessagesEmptyTitle": "אין סימניות",
-    "@savedMessagesEmptyTitle": {
-        "description": "Empty-state title on the saved messages page."
-    },
-    "savedMessagesEmptyBody": "סמנו הודעות בסימנייה כדי לשמור אותן לאחר מכן.",
-    "@savedMessagesEmptyBody": {
-        "description": "Empty-state body on the saved messages page."
-    },
-    "savedMessagesEndBody": "אין עוד מה לראות כאן.",
-    "@savedMessagesEndBody": {
-        "description": "End-of-list body on the saved messages page."
     },
     "savedMessagesRemoveTooltip": "הסר סימנייה",
     "@savedMessagesRemoveTooltip": {
@@ -17212,10 +17012,6 @@
     "@bookmarkLimitTitle": {
         "description": "Title of the dialog shown when the bookmark limit is reached."
     },
-    "savedMediaLimitTitle": "הגעת למגבלת המדיה השמורה",
-    "@savedMediaLimitTitle": {
-        "description": "Title of the dialog shown when the saved media limit is reached."
-    },
     "errorContentBlockedTitle": "התוכן נחסם",
     "@errorContentBlockedTitle": {
         "description": "Title of the dialog shown when an action is flagged by safety systems."
@@ -18660,15 +18456,6 @@
             }
         }
     },
-    "savedMediaLimitMessage": "הגעת למגבלה של {count, plural, one {פריט מדיה שמור אחד} other {{count} פריטי מדיה שמורים}}. הסר אחד כדי להוסיף אחר.",
-    "@savedMediaLimitMessage": {
-        "description": "Body of the dialog shown when the saved media limit is reached.",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "emojiNameInvalidCharacters": "שמות אימוג'י יכולים להכיל רק אותיות, מספרים וקווים תחתונים.",
     "@emojiNameInvalidCharacters": {
         "description": "Body of the invalid emoji name dialog when the name has unsupported characters."
@@ -19161,79 +18948,6 @@
     "sensitiveContentAppLockedHint": "כדי לבחור כאן \"הצגה\", פתח את echowire בדפדפן או במחשב, עבור אל \"פרטיות\" בהגדרות והפעל את \"אפשר תוכן 18+ ב-iPhone וב-iPad\".",
     "@sensitiveContentAppLockedHint": {
         "description": "Hint under the sensitive content settings in the iOS app when the account has not allowed 18+ content on the web. The quoted labels must match the web app's labels."
-    },
-    "savedMediaEdit": "עריכה",
-    "@savedMediaEdit": {
-        "description": "Action in the saved media item menu that opens the edit sheet."
-    },
-    "savedMediaEditTitle": "עריכת מדיה שמורה",
-    "@savedMediaEditTitle": {
-        "description": "Title of the sheet for editing a saved media item."
-    },
-    "savedMediaDeleteTitle": "מחיקת מדיה שמורה",
-    "@savedMediaDeleteTitle": {
-        "description": "Title of the sheet that confirms deleting a saved media item."
-    },
-    "savedMediaDeleteConfirm": "להסיר את \"{name}\" מהמדיה השמורה שלך?",
-    "@savedMediaDeleteConfirm": {
-        "description": "Confirmation text in the delete saved media sheet. {name} is the saved item's name.",
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "savedMediaDeleteFailed": "לא ניתן היה למחוק את המדיה השמורה.",
-    "@savedMediaDeleteFailed": {
-        "description": "Error shown when deleting a saved media item fails."
-    },
-    "savedMediaSearchHint": "חיפוש מדיה שמורה",
-    "@savedMediaSearchHint": {
-        "description": "Placeholder of the search field in the saved media picker."
-    },
-    "savedMediaUnavailableTitle": "המדיה השמורה אינה זמינה",
-    "@savedMediaUnavailableTitle": {
-        "description": "Title shown in the saved media picker when the list fails to load."
-    },
-    "savedMediaUnavailableBody": "נסה שוב בעוד רגע.",
-    "@savedMediaUnavailableBody": {
-        "description": "Body shown in the saved media picker when the list fails to load."
-    },
-    "savedMediaEmptyTitle": "אין מדיה שמורה",
-    "@savedMediaEmptyTitle": {
-        "description": "Title shown in the saved media picker when nothing has been saved yet."
-    },
-    "savedMediaEmptyBody": "שמור מדיה מהודעות כדי לראות אותה כאן.",
-    "@savedMediaEmptyBody": {
-        "description": "Body shown in the saved media picker when nothing has been saved yet."
-    },
-    "savedMediaNoResultsTitle": "אין תוצאות",
-    "@savedMediaNoResultsTitle": {
-        "description": "Title shown in the saved media picker when the search or filter matches nothing."
-    },
-    "savedMediaNoResultsBody": "נסה מונח חיפוש או מסנן אחר.",
-    "@savedMediaNoResultsBody": {
-        "description": "Body shown in the saved media picker when the search or filter matches nothing."
-    },
-    "savedMediaFilterAll": "הכל",
-    "@savedMediaFilterAll": {
-        "description": "Saved media picker filter that shows every item."
-    },
-    "savedMediaFilterImages": "תמונות",
-    "@savedMediaFilterImages": {
-        "description": "Saved media picker filter that shows only images."
-    },
-    "savedMediaFilterVideos": "סרטונים",
-    "@savedMediaFilterVideos": {
-        "description": "Saved media picker filter that shows only videos."
-    },
-    "savedMediaFilterAudio": "שמע",
-    "@savedMediaFilterAudio": {
-        "description": "Saved media picker filter that shows only audio."
-    },
-    "savedMediaFilterGifs": "קובצי GIF",
-    "@savedMediaFilterGifs": {
-        "description": "Saved media picker filter that shows only GIFs."
     },
     "savedMediaGifBadge": "GIF",
     "@savedMediaGifBadge": {
@@ -19797,5 +19511,18 @@
     "nagbarJoinCommunity": "הצטרף/הצטרפי ל-{communityName}",
     "premiumSave17": "חסכו 17%",
     "premiumUpgradeNow": "שדרגו עכשיו",
-    "quickSwitcherSearchAliasYou": "אתה/את"
+    "quickSwitcherSearchAliasYou": "אתה/את",
+    "dmUnfavoriteDm": "הסר ממועדפים",
+    "dmFavoriteGroupDm": "סימון שיחת קבוצה מועדפת",
+    "dmUnfavoriteGroupDm": "הסר מועדפים מהודעה קבוצתית",
+    "emojiInfoRemoveFromFavorites": "הסר ממועדפים",
+    "favoritesMute": "השתק מועדפים",
+    "favoritesUnmute": "בטל השתקה של מועדפים",
+    "favoritesAddToFavorites": "הוסף למועדפים",
+    "favoritesRemoveFromSavedMedia": "הסרה מהתקשורת השמורה",
+    "favoritesAddToUrlOnlyGifFavorites": "הוסף למועדפים של GIF לפי כתובת URL בלבד",
+    "favoritesRemoveFromUrlOnlyGifFavorites": "הסרה מרשימת ה-GIF המועדפים שנשמרו לפי כתובת URL",
+    "savedMediaFormAltTextHint": "תאר/י את המדיה",
+    "advancedSettingEnableFavoritesDescription": "הצג מועדפים בכל האפליקציה.",
+    "savedMessagesEmptyBody": "סמנו הודעות בסימנייה כדי לשמור אותן לאחר מכן."
 }

@@ -51,6 +51,10 @@ class GatewayEventHandler {
     this.onGuildVoiceEnded,
     this.onVoiceServerUpdate,
     this.onVoiceServerP2pUpdate,
+    this.onVoiceServerFluxerUpdate,
+    this.onStreamCreate,
+    this.onStreamServerUpdate,
+    this.onStreamDelete,
     this.onVoiceSignal,
     this.onStageChannelsReady,
     this.onStageGuildCreate,
@@ -78,8 +82,6 @@ class GatewayEventHandler {
     this.onGuildThreadsActive,
     this.onChannelPermissionChanged,
     this.onChannelDelete,
-    this.onSavedMessageCreate,
-    this.onSavedMessageDelete,
     this.onPermissionsClearAll,
     this.onMessageCreate,
     this.onMessageUpdate,
@@ -113,7 +115,7 @@ class GatewayEventHandler {
     this.onWebhooksUpdate,
     this.onEntranceSoundPlay,
     this.resolveParentThreadActor,
-    this.openChannelId,
+    this.openChannelIds,
     this.onThreadMemberListUpdate,
     this.onForumUnreads,
     this.onGuildChannelUpdated,
@@ -196,11 +198,16 @@ class GatewayEventHandler {
 
   final GuildVoiceStatesSnapshotCallback? onGuildVoiceStatesSnapshot;
 
-  final GuildCallback? onGuildVoiceEnded;
+  final void Function(String guildId, {required bool unavailable})?
+  onGuildVoiceEnded;
 
   final VoiceServerUpdateCallback? onVoiceServerUpdate;
 
   final VoiceServerP2pUpdateCallback? onVoiceServerP2pUpdate;
+  final VoiceServerFluxerUpdateCallback? onVoiceServerFluxerUpdate;
+  final StreamCreateCallback? onStreamCreate;
+  final StreamServerUpdateCallback? onStreamServerUpdate;
+  final StreamDeleteCallback? onStreamDelete;
 
   final VoiceSignalCallback? onVoiceSignal;
 
@@ -255,10 +262,6 @@ class GatewayEventHandler {
   final ChannelCallback? onChannelPermissionChanged;
 
   final ChannelCallback? onChannelDelete;
-
-  final SavedMessageCreateCallback? onSavedMessageCreate;
-
-  final SavedMessageDeleteCallback? onSavedMessageDelete;
 
   final void Function()? onPermissionsClearAll;
 
@@ -327,7 +330,7 @@ class GatewayEventHandler {
   final ThreadActor? Function(String guildId, String parentId)?
   resolveParentThreadActor;
 
-  final String? Function()? openChannelId;
+  final Set<String> Function()? openChannelIds;
 
   final ThreadMemberListUpdateCallback? onThreadMemberListUpdate;
 
@@ -775,6 +778,18 @@ class GatewayEventHandler {
           'channelId=${e.channelId}',
         );
         _ctx.emit(() => onVoiceServerP2pUpdate?.call(e));
+      case final VoiceServerFluxerUpdateEvent e:
+        talker.info(
+          '[Gateway] VOICE_SERVER_UPDATE fluxer_voice guildId=${e.guildId} '
+          'channelId=${e.channelId}',
+        );
+        _ctx.emit(() => onVoiceServerFluxerUpdate?.call(e));
+      case final StreamCreateEvent e:
+        _ctx.emit(() => onStreamCreate?.call(e));
+      case final StreamServerUpdateEvent e:
+        _ctx.emit(() => onStreamServerUpdate?.call(e));
+      case final StreamDeleteEvent e:
+        _ctx.emit(() => onStreamDelete?.call(e));
       case final VoiceSignalEvent e:
         _ctx.emit(() => onVoiceSignal?.call(e));
       case StageInstanceCreateEvent():
@@ -863,21 +878,6 @@ class GatewayEventHandler {
           () => talker.debug('[Gateway] INVITE_DELETE: ${event.code}'),
         );
         _ctx.emit(() => onInviteDelete?.call(event.code));
-      case SavedMessageCreateEvent():
-        logGatewayDebug(
-          () => talker.debug(
-            '[Gateway] SAVED_MESSAGE_CREATE: ${event.message.id}',
-          ),
-        );
-        await _ctx.messages.handleSavedMessageCreate(event);
-      case SavedMessageDeleteEvent():
-        logGatewayDebug(
-          () => talker.debug(
-            '[Gateway] SAVED_MESSAGE_DELETE: ${event.messageId}',
-          ),
-        );
-        await database.savedMessageDao.removeSavedMessage(event.messageId);
-        _ctx.emit(() => onSavedMessageDelete?.call(event.messageId));
       case RecentMentionDeleteEvent():
         logGatewayDebug(
           () => talker.debug(
@@ -890,17 +890,6 @@ class GatewayEventHandler {
           () => talker.debug('[Gateway] WEBHOOKS_UPDATE: ${event.channelId}'),
         );
         _ctx.emit(() => onWebhooksUpdate?.call(event.guildId, event.channelId));
-      case FavoriteMemeCreateEvent():
-        logGatewayDebug(() => talker.debug('[Gateway] FAVORITE_MEME_CREATE'));
-        await _ctx.user.upsertFavoriteMeme(event.data);
-      case FavoriteMemeUpdateEvent():
-        logGatewayDebug(() => talker.debug('[Gateway] FAVORITE_MEME_UPDATE'));
-        await _ctx.user.upsertFavoriteMeme(event.data);
-      case FavoriteMemeDeleteEvent():
-        logGatewayDebug(
-          () => talker.debug('[Gateway] FAVORITE_MEME_DELETE: ${event.id}'),
-        );
-        await _ctx.user.handleFavoriteMemeDelete(event);
       case FavoriteItemCreateEvent():
         logGatewayDebug(
           () =>
@@ -1003,6 +992,12 @@ class GatewayEventHandler {
       case final GatewayErrorEvent e:
         talker.warning('[Gateway] Error: [${e.code}] ${e.message}');
         _ctx.emit(() => onGatewayError?.call(e));
+      case SavedMessageCreateEvent() ||
+          SavedMessageDeleteEvent() ||
+          FavoriteMemeCreateEvent() ||
+          FavoriteMemeUpdateEvent() ||
+          FavoriteMemeDeleteEvent():
+        break;
       case UnknownGatewayEvent():
         if (event.parseError != null) {
           talker.warning(

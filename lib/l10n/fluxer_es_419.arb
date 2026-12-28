@@ -1124,21 +1124,6 @@
         "description": "DM context menu action to unpin a group DM."
     },
     "dmFavoriteDm": "Añadir chat privado a favoritos",
-    "@dmFavoriteDm": {
-        "description": "DM context menu action to favorite a DM."
-    },
-    "dmUnfavoriteDm": "Quitar chat privado de favoritos",
-    "@dmUnfavoriteDm": {
-        "description": "DM context menu action to unfavorite a DM."
-    },
-    "dmFavoriteGroupDm": "Añadir chat privado grupal a favoritos",
-    "@dmFavoriteGroupDm": {
-        "description": "DM context menu action to favorite a group DM."
-    },
-    "dmUnfavoriteGroupDm": "Remover chat privado grupal de favoritos",
-    "@dmUnfavoriteGroupDm": {
-        "description": "DM context menu action to unfavorite a group DM."
-    },
     "dmChangeFriendNickname": "Cambiar apodo de amigo",
     "@dmChangeFriendNickname": {
         "description": "DM context menu action to change friend nickname."
@@ -1390,9 +1375,6 @@
         "description": "GIFs tab."
     },
     "emojiTabMedia": "Multimedia",
-    "@emojiTabMedia": {
-        "description": "Media tab."
-    },
     "emojiTabStickers": "Stickers",
     "@emojiTabStickers": {
         "description": "Stickers tab."
@@ -4328,38 +4310,19 @@
     "@lookAndFeelShowActiveNowDescription": {
         "description": "Toggle description for show-active-now."
     },
-    "lookAndFeelFavoritesSectionTitle": "Favoritos",
-    "@lookAndFeelFavoritesSectionTitle": {
-        "description": "Section title for favorites visibility."
-    },
     "lookAndFeelFavoritesSectionDescription": "Controla la visibilidad de los favoritos en toda la aplicación.",
     "@lookAndFeelFavoritesSectionDescription": {
         "description": "Section description for favorites visibility."
     },
-    "lookAndFeelEnableFavoritesLabel": "Habilitar favoritos",
-    "@lookAndFeelEnableFavoritesLabel": {
-        "description": "Toggle label — enable the Favorites feature."
-    },
     "lookAndFeelEnableFavoritesDescription": "Cuando está activado, puedes marcar canales como favoritos y aparecerán en la sección de Favoritos. Cuando está desactivado, todos los elementos de la interfaz relacionados con los favoritos (botones, opciones de menú) se ocultaran. Tus favoritos existentes se conservarán.",
     "@lookAndFeelEnableFavoritesDescription": {
         "description": "Toggle description for the Enable Favorites switch."
-    },
-    "favoritesTitle": "Favoritos",
-    "@favoritesTitle": {
-        "description": "Title for the favorites section."
-    },
-    "favoritesEmptyTitle": "Aún no tienes favoritos",
-    "@favoritesEmptyTitle": {
-        "description": "Empty state title when no channels are favorited."
     },
     "favoritesEmptyDescription": "Marca canales como favoritos desde el encabezado del chat para mantenerlos aquí.",
     "@favoritesEmptyDescription": {
         "description": "Empty state description for favorites."
     },
     "favoritesWelcomeTitle": "Bienvenido a Favoritos",
-    "@favoritesWelcomeTitle": {
-        "description": "Welcome screen title for favorites."
-    },
     "favoritesWelcomeDescription": "Tu espacio personal para acceder rápidamente a los canales, mensajes directos y grupos que más te gustan. Presiona la estrella en cualquier canal para añadirlo aquí.",
     "@favoritesWelcomeDescription": {
         "description": "Welcome screen description for favorites."
@@ -4367,34 +4330,6 @@
     "favoritesWelcomeTip": "¿No es para ti? Puedes desactivarlo en cualquier momento.",
     "@favoritesWelcomeTip": {
         "description": "Welcome screen tip for disabling favorites."
-    },
-    "favoritesDisableButton": "Desactivar favoritos",
-    "@favoritesDisableButton": {
-        "description": "Button to disable favorites from welcome screen."
-    },
-    "favoritesAddedToast": "Añadido a favoritos",
-    "@favoritesAddedToast": {
-        "description": "Toast when a channel is added to favorites."
-    },
-    "favoritesRemovedToast": "Eliminado de favoritos",
-    "@favoritesRemovedToast": {
-        "description": "Toast when a channel is removed from favorites."
-    },
-    "favoritesHiddenToast": "Favoritos ocultos",
-    "@favoritesHiddenToast": {
-        "description": "Toast when favorites UI is hidden."
-    },
-    "favoritesMute": "Silenciar favoritos",
-    "@favoritesMute": {
-        "description": "Action to mute the favorites section."
-    },
-    "favoritesUnmute": "Activar notificaciones de favoritos",
-    "@favoritesUnmute": {
-        "description": "Action to unmute the favorites section."
-    },
-    "favoritesHeaderMenu": "Menú de favoritos",
-    "@favoritesHeaderMenu": {
-        "description": "Accessibility label for favorites header menu."
     },
     "favoritesCreateCategory": "Crear categoría",
     "@favoritesCreateCategory": {
@@ -4435,18 +4370,6 @@
     "favoritesOtherCategory": "Otros",
     "@favoritesOtherCategory": {
         "description": "Label for favorites in deleted categories."
-    },
-    "favoritesRemoveFromFavorites": "Quitar de favoritos",
-    "@favoritesRemoveFromFavorites": {
-        "description": "Action to remove a channel from favorites."
-    },
-    "favoritesAddToFavorites": "Añadir a favoritos",
-    "@favoritesAddToFavorites": {
-        "description": "Action to add a channel to favorites."
-    },
-    "favoritesHideConfirmTitle": "Ocultar favoritos",
-    "@favoritesHideConfirmTitle": {
-        "description": "Title for hide favorites confirmation."
     },
     "favoritesHideConfirmDescription": "Esto ocultará todos los elementos de la interfaz relacionados con favoritos, incluidos los botones y las opciones del menú. Tus favoritos actuales se conservarán y podrás volver a activarlos en cualquier momento desde Ajustes > Avanzado > Apariencia.",
     "@favoritesHideConfirmDescription": {
@@ -4670,9 +4593,6 @@
         "description": "Toggle label for stickers in expression autocomplete."
     },
     "messagesMediaAutocompleteSavedMediaLabel": "Mostrar archivos multimedia guardados al autocompletar expresiones",
-    "@messagesMediaAutocompleteSavedMediaLabel": {
-        "description": "Toggle label for saved media in expression autocomplete."
-    },
     "accessibilityDmMessagePreviewGroupTitle": "Vistas previas de mensajes de chats privados",
     "@accessibilityDmMessagePreviewGroupTitle": {
         "description": "Section title for DM message preview accessibility settings."
@@ -6093,10 +6013,6 @@
     "quickSwitcherDirectMessagesLabel": "Mensajes directos",
     "@quickSwitcherDirectMessagesLabel": {
         "description": "Quick switcher subtitle for the home virtual guild entry."
-    },
-    "quickSwitcherFavoritesLabel": "Favoritos",
-    "@quickSwitcherFavoritesLabel": {
-        "description": "Quick switcher label for the favorites virtual guild entry."
     },
     "quickSwitcherUserSettingsLabel": "Ajustes de usuario",
     "@quickSwitcherUserSettingsLabel": {
@@ -10297,9 +10213,6 @@
         "description": "Title and accessibility label for the overflow menu in the mobile media viewer."
     },
     "savedMessagesEmptyTitle": "Sin marcadores",
-    "@savedMessagesEmptyTitle": {
-        "description": "Empty-state title on the saved messages page."
-    },
     "savedMessagesRemoveTooltip": "Eliminar marcador",
     "@savedMessagesRemoveTooltip": {
         "description": "Tooltip for removing a saved message bookmark."
@@ -11324,13 +11237,6 @@
         "description": "Section header above the source community in the emoji info sheet."
     },
     "emojiInfoAddToFavorites": "Añadir a favoritos",
-    "@emojiInfoAddToFavorites": {
-        "description": "Accessibility label for adding an emoji to favorites from the emoji info sheet."
-    },
-    "emojiInfoRemoveFromFavorites": "Eliminar de favoritos",
-    "@emojiInfoRemoveFromFavorites": {
-        "description": "Accessibility label for removing an emoji from favorites from the emoji info sheet."
-    },
     "authShowPassword": "Mostrar contraseña",
     "@authShowPassword": {
         "description": "Screen reader label for the show-password toggle on auth forms."
@@ -11683,26 +11589,6 @@
     "@lookAndFeelMessageGroupSpacingLabel": {
         "description": "Label for message group spacing select in Look & Feel."
     },
-    "savedMediaFormNameLabel": "Nombre",
-    "@savedMediaFormNameLabel": {
-        "description": "Form field label for saved media name."
-    },
-    "savedMediaFormAltTextLabel": "Texto alternativo",
-    "@savedMediaFormAltTextLabel": {
-        "description": "Form field label for saved media alt text."
-    },
-    "savedMediaFormTagsLabel": "Etiquetas",
-    "@savedMediaFormTagsLabel": {
-        "description": "Form field label for saved media tags."
-    },
-    "savedMediaFormTagsHint": "divertido, reacción, trabajo",
-    "@savedMediaFormTagsHint": {
-        "description": "Placeholder for saved media tags input."
-    },
-    "gifFavoriteFirstTimeTitle": "¿Cómo deberíamos guardar tus GIF favoritos?",
-    "@gifFavoriteFirstTimeTitle": {
-        "description": "Title for the first-time GIF favorite storage prompt."
-    },
     "next": "Siguiente",
     "@next": {
         "description": "Generic next button label."
@@ -11744,10 +11630,6 @@
     "gifPickerFavoritesEmptyTitle": "Aún no hay GIF favoritos",
     "@gifPickerFavoritesEmptyTitle": {
         "description": "Empty state title for the GIF picker favorites view."
-    },
-    "gifPickerFavoritesEmptyDescription": "Marca un GIF para verlo aquí.",
-    "@gifPickerFavoritesEmptyDescription": {
-        "description": "Empty state description for the GIF picker favorites view."
     },
     "relativeTimeWeeks": "{count, plural, =1{hace 1 semana} other{hace {count} semanas}}",
     "@relativeTimeWeeks": {
@@ -11954,45 +11836,6 @@
         "description": "Accessibility label suffix for unavailable guild icons."
     },
     "favoritesAddToSavedMedia": "Añadir a contenido multimedia guardado",
-    "@favoritesAddToSavedMedia": {
-        "description": "Action that adds the selected media to saved media."
-    },
-    "favoritesRemoveFromSavedMedia": "Quitar de contenido multimedia guardado",
-    "@favoritesRemoveFromSavedMedia": {
-        "description": "Action that removes the selected media from saved media."
-    },
-    "favoritesAddToUrlOnlyGifFavorites": "Añadir a favoritos de GIF solo por URL",
-    "@favoritesAddToUrlOnlyGifFavorites": {
-        "description": "Media context menu action that saves a GIF favorite by URL without uploading it."
-    },
-    "favoritesRemoveFromUrlOnlyGifFavorites": "Quitar de favoritos de GIF solo por URL",
-    "@favoritesRemoveFromUrlOnlyGifFavorites": {
-        "description": "Media context menu action that removes a GIF favorite saved by URL."
-    },
-    "savedMediaAddTitle": "Añadir a contenido multimedia guardado",
-    "@savedMediaAddTitle": {
-        "description": "Title for the add saved media form."
-    },
-    "savedMediaFormNameHint": "Mis increíbles archivos multimedia",
-    "@savedMediaFormNameHint": {
-        "description": "Placeholder for saved media name input."
-    },
-    "savedMediaFormAltTextHint": "Describir el contenido multimedia",
-    "@savedMediaFormAltTextHint": {
-        "description": "Placeholder for saved media alt text input."
-    },
-    "savedMediaSaveError": "No se pudo actualizar el contenido multimedia guardado.",
-    "@savedMediaSaveError": {
-        "description": "Error shown when saving saved media fails."
-    },
-    "savedMediaNameRequired": "El nombre es obligatorio.",
-    "@savedMediaNameRequired": {
-        "description": "Validation error when saved media name is empty."
-    },
-    "gifFavoriteFirstTimeDescription": "Puedes guardar los GIF destacados como favoritos solo por URL o subirlos a tu contenido multimedia guardado. Elige la opción que mejor se adapte a tu forma de usarlos. Puedes cambiarla en cualquier momento en Ajustes > Avanzado > Multimedia.",
-    "@gifFavoriteFirstTimeDescription": {
-        "description": "Description for the first-time GIF favorite storage prompt."
-    },
     "lookAndFeelChatWallpaperTitle": "Fondo de chat",
     "@lookAndFeelChatWallpaperTitle": {
         "description": "Look and Feel section title for chat wallpaper presets."
@@ -12072,26 +11915,6 @@
     "shareMediaFailedToast": "No se pudo compartir el contenido multimedia",
     "@shareMediaFailedToast": {
         "description": "Toast shown when sharing media to all destinations fails."
-    },
-    "gifFavoriteFirstTimeUrlOnlyDetails": "Favoritos solo con URL (predeterminado): se sincronizan en tus dispositivos, sin carga, no cuentan para el almacenamiento de medios. El medio original puede desaparecer si su host lo elimina.",
-    "@gifFavoriteFirstTimeUrlOnlyDetails": {
-        "description": "Details for URL-only GIF favorite storage option."
-    },
-    "gifFavoriteFirstTimeSavedMediaDetails": "Medios guardados: subidos, etiquetables, buscables y persistentes, pero cuentan para tu límite de medios guardados.",
-    "@gifFavoriteFirstTimeSavedMediaDetails": {
-        "description": "Details for saved media GIF favorite storage option."
-    },
-    "gifFavoriteFirstTimeHint": "Solo te preguntaremos una vez.",
-    "@gifFavoriteFirstTimeHint": {
-        "description": "Hint shown on the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUseUrlOnly": "Usar solo URL (recomendado)",
-    "@gifFavoriteFirstTimeUseUrlOnly": {
-        "description": "Primary action on the first-time GIF favorite storage prompt."
-    },
-    "gifFavoriteFirstTimeUseSavedMedia": "Usar medios guardados",
-    "@gifFavoriteFirstTimeUseSavedMedia": {
-        "description": "Secondary action on the first-time GIF favorite storage prompt."
     },
     "messagesMediaCameraUploadsSectionTitle": "Cargas de la cámara",
     "@messagesMediaCameraUploadsSectionTitle": {
@@ -12918,10 +12741,6 @@
     "composerAutocompleteOptionalArgumentsHeading": "Argumentos opcionales",
     "@composerAutocompleteOptionalArgumentsHeading": {
         "description": "Section heading in composer autocomplete for adding optional slash-command arguments."
-    },
-    "composerAutocompleteMediaHeading": "Archivos multimedia",
-    "@composerAutocompleteMediaHeading": {
-        "description": "Section heading in composer autocomplete for saved media."
     },
     "composerAutocompleteStickersHeading": "Stickers",
     "@composerAutocompleteStickersHeading": {
@@ -13965,9 +13784,7 @@
     "storePlutoniumCompareBackgrounds": "Fondos de videollamada que puedes guardar",
     "storePlutoniumCompareCommunities": "Comunidades a las que puedes unirte",
     "storePlutoniumCompareCharacters": "Caracteres en un solo mensaje",
-    "storePlutoniumCompareBookmarks": "Mensajes que puedes guardar",
     "storePlutoniumCompareUpload": "El archivo más grande que puedes subir",
-    "storePlutoniumCompareSavedMedia": "Elementos multimedia que puedes guardar para después",
     "storePlutoniumCompareAnimatedEmoji": "Usar emojis animados en mensajes",
     "storePlutoniumCompareCustomEmoji": "Usa emojis y stickers personalizados en cualquier comunidad",
     "storePlutoniumCompareAvatar": "Avatar y banner de perfil animados",
@@ -14409,8 +14226,6 @@
     "advancedSettingMobileSplashZoomAnimationLabel": "Animación de zoom al iniciar",
     "advancedSettingMobileSplashZoomAnimationDescription": "Reduce el tamaño del logo al salir de la pantalla de inicio",
     "advancedSettingKeyboardHintsDescription": "Muestra sugerencias de atajos de teclado en los consejos",
-    "advancedSettingEnableFavoritesLabel": "Habilitar favoritos",
-    "advancedSettingEnableFavoritesDescription": "Mostrar favoritos en toda la aplicación",
     "advancedSettingVoiceChannelJoinBehaviorLabel": "Comportamiento al unirse a canales de voz",
     "advancedSettingVoiceChannelJoinBehaviorDescription": "Confirmación o doble clic para unirse a canales de voz de la comunidad",
     "advancedSettingRequireDoubleClickJoinLabel": "Requerir doble clic para unirse a canales de voz",
@@ -14446,7 +14261,6 @@
     "advancedSettingShowAttachmentExpiryLabel": "Mostrar indicador de vencimiento de archivos adjuntos",
     "advancedSettingShowMediaDeleteLabel": "Mostrar botón para eliminar",
     "advancedSettingShowMediaDownloadLabel": "Mostrar botón de descarga",
-    "advancedSettingShowMediaFavoriteLabel": "Mostrar botón de favoritos",
     "advancedSettingShowSuppressEmbedsLabel": "Mostrar el botón para ocultar previsualizaciones",
     "advancedSettingShowMessageActionBarLabel": "Mostrar barra de acciones del mensaje",
     "advancedSettingShowOnlyMoreButtonLabel": "Mostrar solo el botón de más",
@@ -14457,7 +14271,6 @@
     "advancedSettingShowStickersAutocompleteLabel": "Mostrar stickers en el autocompletado de expresiones",
     "advancedSettingShowSavedMediaAutocompleteLabel": "Mostrar contenido guardado en el autocompletado de expresiones",
     "advancedSettingShowGifsButtonLabel": "Mostrar botón de GIF",
-    "advancedSettingShowMediaButtonLabel": "Mostrar botón de contenido multimedia",
     "advancedSettingShowStickersButtonLabel": "Mostrar botón de stickers",
     "advancedSettingShowEmojiButtonLabel": "Mostrar botón de emoji",
     "advancedSettingShowSendButtonLabel": "Mostrar botón de enviar",
@@ -14542,14 +14355,6 @@
                 "type": "int"
             }
         }
-    },
-    "savedMessagesEmptyBody": "Guarda mensajes para verlos después.",
-    "@savedMessagesEmptyBody": {
-        "description": "Empty-state body on the saved messages page."
-    },
-    "savedMessagesEndBody": "No hay nada más que ver aquí.",
-    "@savedMessagesEndBody": {
-        "description": "End-of-list body on the saved messages page."
     },
     "uiSearch": "Buscar",
     "@uiSearch": {
@@ -17185,10 +16990,6 @@
     "@bookmarkLimitTitle": {
         "description": "Title of the dialog shown when the bookmark limit is reached."
     },
-    "savedMediaLimitTitle": "Límite de contenido multimedia guardado alcanzado",
-    "@savedMediaLimitTitle": {
-        "description": "Title of the dialog shown when the saved media limit is reached."
-    },
     "errorContentBlockedTitle": "Contenido bloqueado",
     "@errorContentBlockedTitle": {
         "description": "Title of the dialog shown when an action is flagged by safety systems."
@@ -18643,15 +18444,6 @@
             }
         }
     },
-    "savedMediaLimitMessage": "Alcanzaste el límite de {count, plural, one {{count} elemento multimedia guardado} other {{count} elementos multimedia guardados}}. Quita uno para agregar otro.",
-    "@savedMediaLimitMessage": {
-        "description": "Body of the dialog shown when the saved media limit is reached.",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "emojiNameInvalidCharacters": "Los nombres de emoji solo pueden usar letras, números y guiones bajos.",
     "@emojiNameInvalidCharacters": {
         "description": "Body of the invalid emoji name dialog when the name has unsupported characters."
@@ -19144,79 +18936,6 @@
     "sensitiveContentAppLockedHint": "Para elegir “Mostrar” aquí, abre echowire en la web o en el escritorio, ve a “Privacidad” en tu configuración y activa “Permitir contenido 18+ en iPhone y iPad”.",
     "@sensitiveContentAppLockedHint": {
         "description": "Hint under the sensitive content settings in the iOS app when the account has not allowed 18+ content on the web. The quoted labels must match the web app's labels."
-    },
-    "savedMediaEdit": "Editar",
-    "@savedMediaEdit": {
-        "description": "Action in the saved media item menu that opens the edit sheet."
-    },
-    "savedMediaEditTitle": "Editar contenido multimedia guardado",
-    "@savedMediaEditTitle": {
-        "description": "Title of the sheet for editing a saved media item."
-    },
-    "savedMediaDeleteTitle": "Eliminar contenido multimedia guardado",
-    "@savedMediaDeleteTitle": {
-        "description": "Title of the sheet that confirms deleting a saved media item."
-    },
-    "savedMediaDeleteConfirm": "¿Quitar “{name}” de tu contenido multimedia guardado?",
-    "@savedMediaDeleteConfirm": {
-        "description": "Confirmation text in the delete saved media sheet. {name} is the saved item's name.",
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "savedMediaDeleteFailed": "No se pudo eliminar el contenido multimedia guardado.",
-    "@savedMediaDeleteFailed": {
-        "description": "Error shown when deleting a saved media item fails."
-    },
-    "savedMediaSearchHint": "Buscar contenido multimedia guardado",
-    "@savedMediaSearchHint": {
-        "description": "Placeholder of the search field in the saved media picker."
-    },
-    "savedMediaUnavailableTitle": "Contenido multimedia guardado no disponible",
-    "@savedMediaUnavailableTitle": {
-        "description": "Title shown in the saved media picker when the list fails to load."
-    },
-    "savedMediaUnavailableBody": "Intenta de nuevo en un momento.",
-    "@savedMediaUnavailableBody": {
-        "description": "Body shown in the saved media picker when the list fails to load."
-    },
-    "savedMediaEmptyTitle": "No hay contenido multimedia guardado",
-    "@savedMediaEmptyTitle": {
-        "description": "Title shown in the saved media picker when nothing has been saved yet."
-    },
-    "savedMediaEmptyBody": "Guarda contenido multimedia de los mensajes para verlo aquí.",
-    "@savedMediaEmptyBody": {
-        "description": "Body shown in the saved media picker when nothing has been saved yet."
-    },
-    "savedMediaNoResultsTitle": "Sin resultados",
-    "@savedMediaNoResultsTitle": {
-        "description": "Title shown in the saved media picker when the search or filter matches nothing."
-    },
-    "savedMediaNoResultsBody": "Prueba con otro término de búsqueda o filtro.",
-    "@savedMediaNoResultsBody": {
-        "description": "Body shown in the saved media picker when the search or filter matches nothing."
-    },
-    "savedMediaFilterAll": "Todo",
-    "@savedMediaFilterAll": {
-        "description": "Saved media picker filter that shows every item."
-    },
-    "savedMediaFilterImages": "Imágenes",
-    "@savedMediaFilterImages": {
-        "description": "Saved media picker filter that shows only images."
-    },
-    "savedMediaFilterVideos": "Videos",
-    "@savedMediaFilterVideos": {
-        "description": "Saved media picker filter that shows only videos."
-    },
-    "savedMediaFilterAudio": "Audio",
-    "@savedMediaFilterAudio": {
-        "description": "Saved media picker filter that shows only audio."
-    },
-    "savedMediaFilterGifs": "GIF",
-    "@savedMediaFilterGifs": {
-        "description": "Saved media picker filter that shows only GIFs."
     },
     "savedMediaGifBadge": "GIF",
     "@savedMediaGifBadge": {
@@ -19779,5 +19498,19 @@
     },
     "reconnectingTitle": "¡echowire ha dejado el grupo!",
     "quickSwitcherSearchAliasDm": "Chat",
-    "notificationsMentionPreferMentionDescription": "Por defecto, permite que te mencionen y advierte al remitente si desactiva esta opción"
+    "notificationsMentionPreferMentionDescription": "Por defecto, permite que te mencionen y advierte al remitente si desactiva esta opción",
+    "dmUnfavoriteDm": "Quitar chat privado de favoritos",
+    "dmFavoriteGroupDm": "Añadir chat privado grupal a favoritos",
+    "dmUnfavoriteGroupDm": "Remover chat privado grupal de favoritos",
+    "favoritesAddedToast": "Añadido a favoritos",
+    "favoritesUnmute": "Activar notificaciones de favoritos",
+    "favoritesAddToFavorites": "Añadir a favoritos",
+    "emojiInfoRemoveFromFavorites": "Eliminar de favoritos",
+    "favoritesRemoveFromSavedMedia": "Quitar de contenido multimedia guardado",
+    "favoritesAddToUrlOnlyGifFavorites": "Añadir a favoritos de GIF solo por URL",
+    "favoritesRemoveFromUrlOnlyGifFavorites": "Quitar de favoritos de GIF solo por URL",
+    "savedMediaAddTitle": "Añadir a contenido multimedia guardado",
+    "savedMediaFormNameHint": "Mis increíbles archivos multimedia",
+    "savedMediaFormAltTextHint": "Describir el contenido multimedia",
+    "savedMediaNameRequired": "El nombre es obligatorio."
 }

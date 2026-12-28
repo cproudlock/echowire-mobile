@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluxer_app/core/providers/app/account_user_id.dart';
-import 'package:fluxer_app/features/chat/domain/favorite_meme.dart';
 import 'package:fluxer_app/features/chat/domain/gif_selection.dart';
 import 'package:fluxer_app/features/chat/presentation/widgets/composer/channel_textarea.dart';
 import 'package:fluxer_app/features/chat/providers/channel/message_permissions_provider.dart';
@@ -17,8 +16,8 @@ import 'package:fluxer_app/features/chat/utils/composer/composer_scroll.dart';
 import 'package:fluxer_app/features/favorites/domain/favorite_item.dart';
 import 'package:fluxer_app/features/favorites/domain/favorite_target.dart';
 import 'package:fluxer_app/features/favorites/domain/selection.dart';
+import 'package:fluxer_app/features/favorites/utils/link_marker.dart';
 import 'package:fluxer_app/material_ui.dart';
-import 'package:fluxer_dart/export.dart' as sdk;
 import 'package:fluxer_markdown/fluxer_markdown.dart' show hasVisibleContent;
 
 class ComposerExpressionInsert {
@@ -78,42 +77,6 @@ class ComposerExpressionInsert {
     _ctx.focusNode.requestFocus();
   }
 
-  void handleFavoriteMemeSelection(FavoriteMemeSelection selection) {
-    unawaited(_processFavoriteMemeSelection(selection));
-  }
-
-  Future<void> _processFavoriteMemeSelection(
-    FavoriteMemeSelection selection,
-  ) async {
-    final meme = selection.meme;
-    if (selection.autoSend) {
-      clearSlashSession();
-      _ctx.controller.clear();
-      ref.read(chatViewModelProvider.notifier).updateMessageText('');
-    }
-    if (!selection.autoSend) {
-      _insertGifUrl(meme.shareUrl);
-      _ctx.focusNode.requestFocus();
-      return;
-    }
-
-    final perms = await _currentPermissions();
-    if (_hasProviderShareUrl(meme)) {
-      await ref
-          .read(chatViewModelProvider.notifier)
-          .sendStandaloneMessage(meme.shareUrl);
-    } else if (perms.canShowAttachControls && perms.canShowEmbedControls) {
-      await ref
-          .read(chatViewModelProvider.notifier)
-          .sendFavoriteMemeMessage(meme);
-    } else {
-      _insertGifUrl(meme.url);
-    }
-
-    ref.read(expressionPanelProvider.notifier).close();
-    _ctx.focusNode.requestFocus();
-  }
-
   void handleFavoriteItemSelection(FavoriteItemSelection selection) {
     unawaited(_processFavoriteItemSelection(selection));
   }
@@ -128,7 +91,7 @@ class ComposerExpressionInsert {
       ref.read(chatViewModelProvider.notifier).updateMessageText('');
     }
     final bool asAttachment =
-        item.sendAs == sdk.FavoriteItemResponseSendAsSendAs.attachment &&
+        item.sendAs == 'attachment' &&
         !item.optimistic &&
         selection.autoSend &&
         (await _currentPermissions()).canShowAttachControls;
@@ -140,7 +103,7 @@ class ComposerExpressionInsert {
           .read(chatViewModelProvider.notifier)
           .sendFavoriteItemMessage(item);
     } else {
-      final String link = favoriteItemLink(item);
+      final String link = markFavoriteLink(favoriteItemLink(item));
       if (!item.optimistic) {
         unawaited(
           ref
@@ -164,10 +127,6 @@ class ComposerExpressionInsert {
     ref.read(expressionPanelProvider.notifier).close();
     _ctx.focusNode.requestFocus();
   }
-
-  bool _hasProviderShareUrl(FavoriteMeme meme) =>
-      (meme.klipySlug?.trim().isNotEmpty ?? false) ||
-      (meme.tenorSlugId?.trim().isNotEmpty ?? false);
 
   Future<ChannelMessagePermissions> _currentPermissions() async {
     final channelId = ref.read(

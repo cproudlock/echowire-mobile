@@ -8,11 +8,13 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:fluxer_app/core/audio/system_voice_call_guard.dart';
 import 'package:fluxer_app/core/generated/limit_defaults.dart';
 import 'package:fluxer_app/core/platform/fluxer_platform.dart';
+import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/voice/domain/output_route.dart';
 import 'package:fluxer_app/features/voice/domain/video_quality_caps.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/noise_filter_provider.dart';
 import 'package:fluxer_app/features/voice/providers/video_quality_provider.dart';
+import 'package:fluxer_app/features/voice/utils/audio/device_selection.dart';
 import 'package:fluxer_app/features/voice/utils/audio/processing_profile.dart';
 import 'package:fluxer_app/features/voice/utils/audio/publish_options.dart';
 import 'package:fluxer_app/features/voice/utils/audio/speaker_route.dart';
@@ -20,6 +22,7 @@ import 'package:fluxer_app/features/voice/utils/audio/volume_utils.dart';
 import 'package:fluxer_app/features/voice/utils/e2ee/p2p_mode.dart';
 import 'package:fluxer_app/features/voice/utils/media/camera_platform.dart';
 import 'package:fluxer_app/features/voice/utils/media/camera_resolution_presets.dart';
+import 'package:fluxer_app/features/voice/utils/screen_share/broadcast_request.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_presets.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_sender.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_target.dart';
@@ -79,7 +82,6 @@ class VoiceSettingsApplicator {
   }
 
   static Future<void> _cameraRefreshInFlight = Future<void>.value();
-  static VoidCallback? _pendingIosBroadcastListener;
 
   RoomOptions buildRoomOptions(
     VoiceSettingsState settings, {
@@ -200,6 +202,11 @@ class VoiceSettingsApplicator {
     final AudioCaptureOptions captureOptions = buildAudioCaptureOptions(
       settings,
     );
+    final LocalAudioTrack? track = _microphoneTrack(participant);
+    if (enabled && (track == null || track.muted)) {
+      await voiceDeviceSelection.applyInput(captureOptions.deviceId);
+      track?.currentOptions = captureOptions;
+    }
     final AudioPublishOptions? publishOptions = enabled
         ? buildMicrophonePublishOptions(channelBitrate: channelBitrate)
         : null;
@@ -287,6 +294,40 @@ class VoiceSettingsApplicator {
     );
   }
 
+  Future<void> enableCamera({
+    required LocalParticipant participant,
+    required CameraCaptureOptions options,
+  }) async {
+    final LocalTrackPublication? publication = participant
+        .getTrackPublicationBySource(TrackSource.camera);
+    if (publication != null) {
+      final LocalTrack? track = publication.track;
+      if (track is LocalVideoTrack && track.muted) {
+        track.currentOptions = options;
+      }
+      await participant.setCameraEnabled(true, cameraCaptureOptions: options);
+      return;
+    }
+    final LocalVideoTrack track = await LocalVideoTrack.createCameraTrack(
+      options,
+    );
+    try {
+      await participant.publishVideoTrack(track);
+    } on Object {
+      await _discardTrack(track);
+      rethrow;
+    }
+  }
+
+  Future<void> _discardTrack(LocalTrack track) async {
+    try {
+      await track.stop();
+      await track.dispose();
+    } on Object catch (error) {
+      talker.warning('[Voice] Failed to discard capture track: $error');
+    }
+  }
+
   Future<bool> setScreenShareEnabled({
     required LocalParticipant participant,
     required Room room,
@@ -297,12 +338,11 @@ class VoiceSettingsApplicator {
     void Function(Object? error)? onBroadcastSettled,
   }) async {
     if (!enabled) {
-      _clearPendingIosBroadcast();
+      BroadcastRequest.cancelPending();
       await participant.setScreenShareEnabled(false);
       return false;
     }
 
-    final RoomOptions roomOptions = room.roomOptions;
     final ScreenShareCaptureOptions captureOptions =
         buildScreenShareCaptureOptions(settings, sourceId: sourceId);
     final VideoPublishOptions publishOptions = buildScreenSharePublishOptions(
@@ -321,25 +361,36 @@ class VoiceSettingsApplicator {
       return true;
     }
 
-    // setScreenShareEnabled has no publishOptions param.
-    // ignore: invalid_use_of_internal_member
-    room.engine.roomOptions = roomOptions.copyWith(
-      defaultVideoPublishOptions: publishOptions,
-      defaultScreenShareCaptureOptions: captureOptions,
-      defaultAudioPublishOptions: captureScreenAudio
-          ? kScreenShareAudioPublishOptions
-          : roomOptions.defaultAudioPublishOptions,
-    );
+    if (participant.getTrackPublicationBySource(TrackSource.screenShareVideo) !=
+        null) {
+      await participant.setScreenShareEnabled(true);
+      return false;
+    }
+    final List<LocalTrack> tracks = captureScreenAudio
+        ? await LocalVideoTrack.createScreenShareTracksWithAudio(captureOptions)
+        : <LocalTrack>[
+            await LocalVideoTrack.createScreenShareTrack(captureOptions),
+          ];
     try {
-      await participant.setScreenShareEnabled(
-        true,
-        captureScreenAudio: captureScreenAudio,
-        screenShareCaptureOptions: captureOptions,
-      );
-    } finally {
-      // LiveKit internal API.
-      // ignore: invalid_use_of_internal_member
-      room.engine.roomOptions = roomOptions;
+      for (final LocalTrack track in tracks) {
+        if (track is LocalVideoTrack) {
+          await participant.publishVideoTrack(
+            track,
+            publishOptions: publishOptions,
+          );
+        } else if (track is LocalAudioTrack) {
+          await participant.publishAudioTrack(
+            track,
+            publishOptions: kScreenShareAudioPublishOptions,
+          );
+        }
+      }
+    } on Object {
+      await participant.setScreenShareEnabled(false);
+      for (final LocalTrack track in tracks) {
+        await _discardTrack(track);
+      }
+      rethrow;
     }
     unawaited(
       applyScreenShareSender(participant: participant, settings: settings),
@@ -401,13 +452,7 @@ class VoiceSettingsApplicator {
     required VoiceSettingsState settings,
     required void Function(Object? error)? onSettled,
   }) async {
-    _clearPendingIosBroadcast();
-    final BroadcastManager broadcast = BroadcastManager();
-    void onBroadcastChanged() {
-      if (!broadcast.isBroadcasting) {
-        return;
-      }
-      _clearPendingIosBroadcast();
+    await BroadcastRequest.start(() {
       if (!identical(room.localParticipant, participant) ||
           room.connectionState != ConnectionState.connected) {
         return;
@@ -421,18 +466,7 @@ class VoiceSettingsApplicator {
           onSettled: onSettled,
         ),
       );
-    }
-
-    _pendingIosBroadcastListener = onBroadcastChanged;
-    broadcast
-      ..shouldPublishTrack = false
-      ..addListener(onBroadcastChanged);
-    try {
-      await broadcast.requestActivation();
-    } on Object {
-      _clearPendingIosBroadcast();
-      rethrow;
-    }
+    });
   }
 
   Future<void> _publishIosBroadcast({
@@ -459,19 +493,6 @@ class VoiceSettingsApplicator {
       unawaited(BroadcastManager().requestStop());
       onSettled?.call(error);
     }
-  }
-
-  static void clearPendingIosBroadcast() => _clearPendingIosBroadcast();
-
-  static void _clearPendingIosBroadcast() {
-    final VoidCallback? listener = _pendingIosBroadcastListener;
-    if (listener == null) {
-      return;
-    }
-    _pendingIosBroadcastListener = null;
-    BroadcastManager()
-      ..removeListener(listener)
-      ..shouldPublishTrack = true;
   }
 
   Future<void> refreshScreenShare({
@@ -513,7 +534,7 @@ class VoiceSettingsApplicator {
     );
   }
 
-  Future<void> refreshMicrophoneAfterRouteChange({
+  Future<void> refreshMicrophone({
     required Room room,
     required VoiceSettingsState settings,
     required int channelBitrate,
@@ -523,50 +544,33 @@ class VoiceSettingsApplicator {
       return;
     }
     final LocalAudioTrack? track = _microphoneTrack(participant);
-    final AudioCaptureOptions options = buildAudioCaptureOptions(settings);
-    if (track != null) {
-      await track.restartTrack(options);
-      await applyInputVolumeToMicrophone(
-        participant: participant,
-        inputVolumePercent: settings.inputVolume,
-      );
-      await applyMicrophonePublishSettings(
+    if (track == null || track.muted) {
+      await setMicrophoneEnabled(
         room: room,
+        settings: settings,
+        enabled: true,
         channelBitrate: channelBitrate,
       );
       return;
     }
-    await refreshMicrophone(
-      room: room,
-      settings: settings,
-      microphoneEnabled: true,
-      channelBitrate: channelBitrate,
-    );
-  }
-
-  Future<void> refreshMicrophone({
-    required Room room,
-    required VoiceSettingsState settings,
-    required bool microphoneEnabled,
-    required int channelBitrate,
-  }) async {
-    final LocalParticipant? participant = room.localParticipant;
-    if (participant == null) {
+    final AudioCaptureOptions options = buildAudioCaptureOptions(settings);
+    await voiceDeviceSelection.applyInput(options.deviceId);
+    try {
+      await track.restartTrack(options);
+    } on Object {
+      await participant.setMicrophoneEnabled(false);
+      rethrow;
+    }
+    if (track.muted) {
+      await track.stop();
       return;
     }
-    if (!microphoneEnabled) {
-      return;
-    }
-    await setMicrophoneEnabled(
-      room: room,
-      settings: settings,
-      enabled: false,
-      channelBitrate: channelBitrate,
+    await applyInputVolumeToMicrophone(
+      participant: participant,
+      inputVolumePercent: settings.inputVolume,
     );
-    await setMicrophoneEnabled(
+    await applyMicrophonePublishSettings(
       room: room,
-      settings: settings,
-      enabled: true,
       channelBitrate: channelBitrate,
     );
   }
@@ -616,7 +620,7 @@ class VoiceSettingsApplicator {
       await _applyCameraOptionsToTrack(track: track, options: options);
       return;
     }
-    await participant.setCameraEnabled(true, cameraCaptureOptions: options);
+    await enableCamera(participant: participant, options: options);
   }
 
   Future<void> _applyCameraOptionsToTrack({

@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/friends/providers/blocked_user_ids_provider.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
+import 'package:fluxer_app/features/voice/services/engine/transport.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
 import 'package:fluxer_app/features/voice/utils/audio/participant_volume_utils.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -23,6 +24,10 @@ class RemoteAudio {
   Ref get ref => _ctx.ref;
 
   Future<void> applyParticipantVolume(String userId) async {
+    if (state.engine case final EngineTransport engine) {
+      _ctx.engine.applyParticipantVolumes(engine, <String>[userId]);
+      return;
+    }
     final VoiceSettingsState settings = ref.read(voiceSettingsProvider);
     await applyParticipantVolumeToMedia(
       media: state.media,
@@ -37,6 +42,10 @@ class RemoteAudio {
   }
 
   Future<void> applyAllParticipantVolumes() async {
+    if (state.engine case final EngineTransport engine) {
+      _ctx.engine.applyAllVolumes(engine);
+      return;
+    }
     final VoiceSettingsState settings = ref.read(voiceSettingsProvider);
     await applyAllParticipantVolumesToMedia(
       media: state.media,
@@ -56,9 +65,6 @@ class RemoteAudio {
   Future<void> _applyParticipantVolumeForPublication(
     RemoteTrackPublication publication,
   ) async {
-    if (publication.source != TrackSource.microphone) {
-      return;
-    }
     final Participant participant = publication.participant;
     final String? userId = parseUserIdFromParticipantIdentity(
       participant.identity,
@@ -101,10 +107,22 @@ class RemoteAudio {
     try {
       await publication.subscribe();
       _ctx.joinTiming?.markOnce('first_remote_audio');
-      await _applyParticipantVolumeForPublication(publication);
     } on Object catch (e) {
       talker.warning('[Voice] Failed to subscribe remote track: $e');
     }
+  }
+
+  Future<void> handleRemoteTrackSubscribed(
+    RemoteTrackPublication publication,
+  ) async {
+    if (publication.source != TrackSource.microphone) {
+      return;
+    }
+    if (_ctx.connection.effectiveAudioStateForSelfConnection().effectiveDeaf) {
+      await publication.unsubscribe();
+      return;
+    }
+    await _applyParticipantVolumeForPublication(publication);
   }
 
   Future<void> reconcileRemoteAudioSubscriptions({
@@ -120,10 +138,10 @@ class RemoteAudio {
     if (_ctx.connection.shouldDeferWebRtcMediaWork('reconcile_remote_audio')) {
       return;
     }
-    final VoiceMeshTransport? mesh = state.mesh;
+    final VoiceTransport? transport = state.transport;
     final Room? room = state.liveKitRoom;
-    if (mesh != null) {
-      mesh.setDeafened(deafened: deaf);
+    if (transport != null) {
+      transport.setDeafened(deafened: deaf);
     } else if (room != null) {
       await _reconcileLiveKitRemoteAudio(room, deaf: deaf, reason: reason);
     }

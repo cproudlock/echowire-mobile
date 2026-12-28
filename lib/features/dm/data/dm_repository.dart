@@ -225,12 +225,21 @@ class DmRepository {
       schedule();
     }, onError: controller.addError);
 
-    controller.onCancel = () async {
-      disposed = true;
-      await dmSub.cancel();
-      await readStateSub?.cancel();
-      await controller.close();
-    };
+    controller
+      ..onPause = () {
+        dmSub.pause();
+        readStateSub?.pause();
+      }
+      ..onResume = () {
+        dmSub.resume();
+        readStateSub?.resume();
+      }
+      ..onCancel = () async {
+        disposed = true;
+        await dmSub.cancel();
+        await readStateSub?.cancel();
+        await controller.close();
+      };
 
     return controller.stream;
   }
@@ -261,7 +270,7 @@ class DmRepository {
         : const <String, db.Message>{};
     final readStates = channelIds.isEmpty
         ? <db.ReadState>[]
-        : await _db.readStateDao.watchReadStatesForChannels(channelIds).first;
+        : await _db.readStateDao.getReadStatesFor(channelIds);
     final readStateMap = {for (final rs in readStates) rs.channelId: rs};
 
     final allRecipientIds = <String>{};

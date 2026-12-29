@@ -12,6 +12,7 @@ import 'package:fluxer_app/features/settings/providers/preferences/voice_setting
 import 'package:fluxer_app/features/voice/domain/screen_share_source.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/callkit_engine_gate_provider.dart';
+import 'package:fluxer_app/features/voice/providers/direct_consent_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/features/voice/providers/stream_audio_provider.dart';
 import 'package:fluxer_app/features/voice/providers/track_handoff_provider.dart';
@@ -21,6 +22,7 @@ import 'package:fluxer_app/features/voice/utils/connection/call_switch_confirm.d
 import 'package:fluxer_app/features/voice/utils/media/track_renderer_cache.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_audio_session.dart';
 import 'package:fluxer_dart/gateway.dart';
+import 'package:fluxer_voice_native/fluxer_voice_native.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -123,6 +125,10 @@ class VoiceSession extends _$VoiceSession {
       ..listen<VoiceStreamAudioPrefsState>(
         voiceStreamAudioProvider,
         (_, _) => _ctx.engine.applyStreamVolumes(),
+      )
+      ..listen<DirectConsentState>(
+        directConsentProvider,
+        (_, _) => _ctx.engine.applyDirectConsent(),
       )
       ..listen<bool>(
         voiceMicrophoneGateOpenProvider,
@@ -330,6 +336,9 @@ class VoiceSession extends _$VoiceSession {
     screenShareNotificationText: screenShareNotificationText,
     source: source,
   );
+
+  Future<VideoSnapshot?> snapshotScreenShare({required int maxLongEdge}) =>
+      _ctx.screenShare.snapshotScreenShare(maxLongEdge: maxLongEdge);
 
   Future<void> handleChannelUpdated(String channelId) =>
       _ctx.events.handleChannelUpdated(channelId);

@@ -22,6 +22,17 @@ class FakeBackend implements EngineBackend {
     return true;
   }
 
+  bool playsSounds = true;
+  final List<(int, SoundClip, double)> sounds = <(int, SoundClip, double)>[];
+
+  @override
+  bool playSound(int sound, SoundClip clip, double gain) {
+    if (playsSounds) {
+      sounds.add((sound, clip, gain));
+    }
+    return playsSounds;
+  }
+
   void emit(String type, [Map<String, Object?> body = const {}]) =>
       _events.add(<String, Object?>{'type': type, 'connection': 1, ...body});
 
@@ -117,6 +128,17 @@ class FakeHost implements EngineHost {
   @override
   Future<void> stopCapture(int connection) async =>
       log.add('stopCapture:$connection');
+
+  VideoSnapshot? snapshot;
+
+  @override
+  Future<VideoSnapshot?> snapshotScreen(
+    int connection, {
+    required int maxLongEdge,
+  }) async {
+    log.add('snapshotScreen:$connection:$maxLongEdge');
+    return snapshot;
+  }
 }
 
 class FakeStreamGateway implements EngineStreamGateway {

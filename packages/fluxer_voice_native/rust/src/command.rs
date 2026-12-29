@@ -4,6 +4,8 @@ use fluxer_voice_client_core::{AudioSource, VideoTrack};
 use serde::Deserialize;
 use zeroize::Zeroizing;
 
+use crate::sound::SoundId;
+
 pub type ConnectionHandle = u32;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -19,13 +21,6 @@ impl ConnectionKind {
         match self {
             Self::Voice => VideoTrack::Camera,
             Self::StreamPublish | Self::StreamWatch => VideoTrack::Screen,
-        }
-    }
-
-    pub fn audio_source(self) -> AudioSource {
-        match self {
-            Self::Voice => AudioSource::Microphone,
-            Self::StreamPublish | Self::StreamWatch => AudioSource::ScreenAudio,
         }
     }
 }
@@ -81,6 +76,10 @@ pub struct ConnectRequest {
     pub receive_only: bool,
     #[serde(default)]
     pub video_offers: Vec<VideoOffer>,
+    #[serde(default)]
+    pub screen_offers: Vec<VideoOffer>,
+    #[serde(default)]
+    pub screen_connection: Option<ConnectionHandle>,
     #[serde(default)]
     pub decodable_codecs: Vec<String>,
     #[serde(default)]
@@ -159,9 +158,22 @@ pub enum Command {
         source: AudioSourceName,
         volume: f32,
     },
+    SetSoundGain {
+        sound: SoundId,
+        gain: f32,
+    },
+    StopSound {
+        sound: SoundId,
+    },
     SetReceiveOnly {
         connection: ConnectionHandle,
         receive_only: bool,
+    },
+    SetDirectConsent {
+        connection: ConnectionHandle,
+        consent: bool,
+        relay_only: bool,
+        seq: u64,
     },
     SetVideoWants {
         connection: ConnectionHandle,

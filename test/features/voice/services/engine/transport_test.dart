@@ -8,6 +8,8 @@ import 'package:fluxer_voice_native/fluxer_voice_native.dart';
 import 'package:fluxer_voice_native/testing.dart';
 import 'package:livekit_client/livekit_client.dart';
 
+import '../../../../helpers/track_snapshots.dart';
+
 const AudioCaptureOptions _capture = AudioCaptureOptions(
   echoCancellation: false,
   autoGainControl: false,
@@ -212,6 +214,30 @@ void main() {
     expect(find('10', 'a')!.hasScreenShare, isFalse);
   });
 
+  test('your own share from another device plays on that device only', () {
+    join('3', 'laptop');
+    join('3', 'tablet');
+    transport.watchStreams(<String>{'laptop'});
+    expect(gateway.log, <String>['watch:guild:1:2:3']);
+    transport.streams.onServerUpdate(
+      streamKey: 'guild:1:2:3',
+      token: 'stream',
+      endpoint: 'wss://stream.example.com',
+    );
+    backend.emit('participant_video', <String, Object?>{
+      'connection': 2,
+      'user_id': '3',
+      'session_id': 'laptop',
+      'track': 'screen',
+      'active': true,
+      'paused': false,
+    });
+    expect(find('3', 'laptop')!.hasScreenShare, isTrue);
+    expect(find('3', 'tablet')!.hasScreenShare, isFalse);
+    expect(transport.local.hasScreenShare, isFalse);
+    expect(transport.hasScreenShare, isFalse);
+  });
+
   test('a shared screen brings its audio along', () async {
     final Future<bool> shared = transport.setScreenShare(
       const ScreenShareCaptureOptions(captureScreenAudio: true),
@@ -229,6 +255,57 @@ void main() {
     });
     await shared;
     expect(host.log, contains('startTrack:2:shared-video:shared-audio'));
+  });
+
+  test('asks the host for a screen that is shared without a track', () async {
+    host.snapshot = VideoSnapshot(
+      width: 1,
+      height: 1,
+      rotation: 0,
+      pixels: Uint8List(4),
+    );
+    final Future<void> published = transport.streams.publish(
+      FakeScreenCapture(),
+    );
+    await pumpEventQueue();
+    transport.streams.onServerUpdate(
+      streamKey: 'guild:1:2:3',
+      token: 'token',
+      endpoint: 'wss://voice.example.com',
+    );
+    backend.emit('state', <String, Object?>{
+      'connection': 2,
+      'state': 'connected',
+    });
+    await published;
+
+    expect(
+      await transport.snapshotScreenShare(maxLongEdge: 640),
+      same(host.snapshot),
+    );
+    expect(host.log.last, 'snapshotScreen:2:640');
+  });
+
+  test('takes a picture of the shared screen', () async {
+    final List<String> requests = recordTrackSnapshots();
+    expect(await transport.snapshotScreenShare(maxLongEdge: 640), isNull);
+
+    final Future<bool> shared = transport.setScreenShare(
+      const ScreenShareCaptureOptions(),
+    );
+    await pumpEventQueue();
+    transport.streams.onServerUpdate(
+      streamKey: 'guild:1:2:3',
+      token: 'token',
+      endpoint: 'wss://voice.example.com',
+    );
+    backend.emit('state', <String, Object?>{
+      'connection': 2,
+      'state': 'connected',
+    });
+    await shared;
+    expect(await transport.snapshotScreenShare(maxLongEdge: 640), isNotNull);
+    expect(requests, <String>['shared-video:640']);
   });
 
   test('streams are watched as their owners join', () {

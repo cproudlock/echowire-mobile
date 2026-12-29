@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:fluxer_voice_native/src/direct.dart';
 
 enum EngineConnectionState { connecting, connected, reconnecting, closed }
 
@@ -12,6 +13,8 @@ enum EngineCloseReason {
   mediaUnreachable,
   ingressFull,
   qosLimit,
+  directUnavailable,
+  directRequired,
   encryptionUnsupported,
   rejected,
   rateLimited,
@@ -69,6 +72,11 @@ sealed class EngineEvent {
         connection: connection,
         code: json['code'] as String?,
       ),
+      'direct' => EngineDirectEvent(
+        connection: connection,
+        direct: _direct(json),
+      ),
+      'sound_ended' => EngineSoundEndedEvent(sound: json['sound']! as int),
       'audio_fault' => EngineAudioFaultEvent(
         fault: _enumValue(EngineAudioFault.values, json['fault']),
       ),
@@ -85,6 +93,28 @@ sealed class EngineEvent {
     };
   }
 }
+
+EngineDirect _direct(Map<String, Object?> json) => EngineDirect(
+  mode: _enumValue(EngineDirectMode.values, json['mode']),
+  relayed: json['relayed'] as bool?,
+  notice: json['notice'] == null
+      ? null
+      : _enumValue(EngineDirectNotice.values, json['notice']),
+  screenHosted: json['screen_hosted'] == true,
+  consent: json['consent'] == true,
+  relayOnly: json['relay_only'] == true,
+  links: <EngineDirectLink>[
+    for (final Map<String, Object?> link
+        in (json['links'] as List<Object?>? ?? const <Object?>[])
+            .cast<Map<String, Object?>>())
+      EngineDirectLink(
+        userId: link['user_id']! as String,
+        sessionId: link['session_id']! as String,
+        state: _enumValue(EngineDirectLinkState.values, link['state']),
+        relayed: link['relayed'] == true,
+      ),
+  ],
+);
 
 T _enumValue<T extends Enum>(List<T> values, Object? name) {
   final String camel = (name! as String).replaceAllMapped(
@@ -165,6 +195,12 @@ class EngineEncryptedEvent extends EngineConnectionEvent {
   final String? code;
 }
 
+class EngineDirectEvent extends EngineConnectionEvent {
+  const EngineDirectEvent({required super.connection, required this.direct});
+
+  final EngineDirect direct;
+}
+
 class EngineStatsEvent extends EngineConnectionEvent {
   const EngineStatsEvent({
     required super.connection,
@@ -194,6 +230,12 @@ class EngineLocalSpeakingEvent extends EngineEvent {
   const EngineLocalSpeakingEvent({required this.speaking});
 
   final bool speaking;
+}
+
+class EngineSoundEndedEvent extends EngineEvent {
+  const EngineSoundEndedEvent({required this.sound});
+
+  final int sound;
 }
 
 class EngineAudioFaultEvent extends EngineEvent {

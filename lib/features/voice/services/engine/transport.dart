@@ -11,6 +11,7 @@ import 'package:fluxer_app/features/voice/services/capture_queue.dart';
 import 'package:fluxer_app/features/voice/services/engine/participant.dart';
 import 'package:fluxer_app/features/voice/utils/audio/engine_device_names.dart';
 import 'package:fluxer_app/features/voice/utils/media/camera_resolution_presets.dart';
+import 'package:fluxer_app/features/voice/utils/media/track_snapshot.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/broadcast_request.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_target.dart';
 import 'package:fluxer_dart/gateway.dart';
@@ -26,12 +27,22 @@ class EngineTransport implements VoiceTransport {
     required EngineGrant grant,
     required EngineCallObserver observer,
     required EngineStreamGateway streamGateway,
+  }) : this._(
+         client: client,
+         call: EngineCall(client: client, grant: grant, observer: observer),
+         streamGateway: streamGateway,
+       );
+
+  EngineTransport._({
+    required EngineClient client,
+    required this.call,
+    required EngineStreamGateway streamGateway,
   }) : _client = client,
-       call = EngineCall(client: client, grant: grant, observer: observer),
        streams = EngineStreams(
          client: client,
-         voice: grant,
+         voice: call.grant,
          gateway: streamGateway,
+         voiceConnection: () => call.connection,
        );
 
   final EngineClient _client;
@@ -271,6 +282,9 @@ class EngineTransport implements VoiceTransport {
     await track?.dispose();
   }
 
+  EngineSound? playSound(SoundClip clip, {required double gain}) =>
+      _client.playSound(clip, gain: gain);
+
   Set<String> get watchedSessionIds => _watched;
 
   void watchStreams(Iterable<String> sessionIds) {
@@ -279,8 +293,9 @@ class EngineTransport implements VoiceTransport {
   }
 
   void refreshWatched() {
-    streams.setWatched(<String>{
-      for (final String sessionId in _watched) ?call.remote[sessionId]?.userId,
+    streams.setWatched(<String, String>{
+      for (final String sessionId in _watched)
+        sessionId: ?call.remote[sessionId]?.userId,
     });
   }
 
@@ -340,13 +355,24 @@ class EngineTransport implements VoiceTransport {
     required ScreenShareCaptureOptions options,
     required ScreenShareTargetResolver target,
   }) async {
-    final int? connection = streams.streamOf(call.grant.userId)?.connection;
+    final int? connection = streams.streamOf(connectionId)?.connection;
     if (connection != null && streams.isPublishing) {
       await _client.updateCapture(
         connection,
         _captureSettings(target(null).videoParameters),
       );
     }
+  }
+
+  @override
+  Future<VideoSnapshot?> snapshotScreenShare({required int maxLongEdge}) async {
+    if (_screen?.track case final LocalVideoTrack track) {
+      return await snapshotTrack(track, maxLongEdge: maxLongEdge);
+    }
+    final int? connection = streams.streamOf(connectionId)?.connection;
+    return connection == null
+        ? null
+        : await _client.snapshotScreen(connection, maxLongEdge: maxLongEdge);
   }
 
   @override

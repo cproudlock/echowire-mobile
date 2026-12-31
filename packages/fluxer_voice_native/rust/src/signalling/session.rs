@@ -1,15 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
 use fluxer_voice_client_core::{
-    DaveOutbound, MediaSinkState, PeerConnection, SessionDescription, TransportEnd, VideoTrack,
+    DaveOutbound, GroupFailure, MediaSinkState, PeerConnection, SessionDescription, TransportEnd,
+    VideoRtpCodec, VideoTrack,
 };
 use fluxer_voice_protocol::commit_welcome::commit_welcome_frames;
 use fluxer_voice_protocol::qos::MediaLimits;
 use fluxer_voice_protocol::signalling::{
-    VOICE_DAVE_PROTOCOL_VERSION, VOICE_FEATURE_DIRECT, VOICE_HELLO_FEATURES_FIELD, VoiceOpcode,
+    VOICE_DAVE_PROTOCOL_VERSION, VOICE_FEATURE_DIRECT, VOICE_FEATURE_VIDEO_MAX_FPS,
+    VOICE_HELLO_FEATURES_FIELD, VOICE_SINK_WANTS_MAX_FPS_FIELD, VOICE_SINK_WANTS_MAX_FPS_MAX,
+    VoiceOpcode,
 };
 use futures_util::{SinkExt, StreamExt};
 use serde::de::DeserializeOwned;
@@ -21,23 +25,30 @@ use tokio_tungstenite::tungstenite::Message;
 use tokio_tungstenite::tungstenite::protocol::CloseFrame;
 use tokio_tungstenite::tungstenite::protocol::frame::coding::CloseCode;
 use url::Url;
+use zeroize::Zeroizing;
 
-use super::close::{close_reason, resumable};
+use super::close::{close_reason, needs_grant, resumable};
 use super::direct::{self, Direct};
 use super::frame::{self, Decoded, Inbound, Payload};
+use super::health::{Keys, Silence};
 use super::outbox::{DaveSent, Outbox};
 use super::payload::{
-    self, Client, Clients, Description, PrepareEpoch, Speaking, Transition, Video,
+    self, Client, Clients, Description, NamedCodecs, PrepareEpoch, Speaking, Transition, Video,
 };
+use super::quality::Quality;
 use super::ready::{self, Ready};
-use super::roster::{self, Roster, SPEAKING_SOUNDSHARE, SPEAKING_VOICE};
+use super::recovery::Recovery;
+use super::roster::{self, Roster, SPEAKING_PRIORITY, SPEAKING_SOUNDSHARE, SPEAKING_VOICE};
 use super::socket::{self, Socket};
+use super::want::LayerWant;
 use crate::command::{ConnectRequest, ConnectionHandle, ConnectionKind, VideoWant};
 use crate::event::{CloseReason, ConnectionState, Event, EventSink};
 use crate::media::hub::AudioHub;
 use crate::media::{DaveMessage, MediaCommand, MediaHandle, MediaNotice, MediaThread};
 use crate::tracks::{PerTrack, TRACKS};
 use crate::video::VideoSink;
+use crate::video::codec::{CodecSet, Direction};
+use crate::video::publisher::TrackCodecs;
 
 const QUALITY_FULL: u8 = 100;
 const RESUME_WINDOW: Duration = Duration::from_secs(60);
@@ -45,19 +56,30 @@ const SETUP_TIMEOUT: Duration = Duration::from_secs(30);
 const RESUME_REPLY_TIMEOUT: Duration = Duration::from_secs(10);
 const RESUMES_MAX: usize = 20;
 const STABLE_AFTER: Duration = Duration::from_secs(30);
+const RESTART_TIMEOUT: Duration = Duration::from_secs(10);
+const GRANT_TIMEOUT: Duration = Duration::from_secs(20);
+const GRANT_MARGIN: Duration = Duration::from_secs(5);
+const CLOSE_REASON_WAIT: Duration = Duration::from_millis(500);
+const LISTING_WAIT: Duration = Duration::from_secs(2);
 const CLOSE_TIMEOUT: Duration = Duration::from_millis(500);
 const RETRY_DELAYS_MS: [u64; 6] = [0, 500, 1_000, 2_000, 4_000, 5_000];
 const HEARTBEATS_MISSED_MAX: u32 = 2;
 const HEARTBEAT_INTERVAL_DEFAULT: Duration = Duration::from_millis(13_750);
+const CODEC_UPDATE_INTERVAL: Duration = Duration::from_secs(1);
 
 pub enum Control {
     Wants(VideoTrack, Vec<VideoWant>),
     Publish(VideoTrack, bool),
     Deafened(bool),
+    CodecFailed(VideoRtpCodec, Direction),
     DirectConsent {
         consent: bool,
         relay_only: bool,
         seq: u64,
+    },
+    Grant {
+        endpoint: String,
+        token: Zeroizing<String>,
     },
     Close,
 }
@@ -82,6 +104,8 @@ enum Phase {
 enum Step {
     Continue,
     Resume,
+    Restart,
+    RenewGrant,
     Close(CloseReason),
 }
 
@@ -92,6 +116,8 @@ enum Wake {
     Heartbeat,
     Deadline,
     Consent,
+    Codecs,
+    Check,
 }
 
 struct Heartbeat {
@@ -121,7 +147,8 @@ pub struct Session {
     events: EventSink,
     media: MediaThread,
     controls: UnboundedReceiver<Control>,
-    notices: UnboundedReceiver<MediaNotice>,
+    notices: UnboundedReceiver<(u32, MediaNotice)>,
+    generation: u32,
     url: Url,
     connector: Option<Connector>,
     socket: Option<Socket>,
@@ -136,12 +163,26 @@ pub struct Session {
     resumes: usize,
     connected_since: Instant,
     video_announced: PerTrack<bool>,
-    speaking: PerTrack<bool>,
+    speaking: PerTrack<u32>,
     published: PerTrack<bool>,
     wants: PerTrack<Vec<VideoWant>>,
     deafened: bool,
     direct: Direct,
     listing: bool,
+    codecs: CodecSet,
+    codecs_due: Option<Instant>,
+    codecs_sent: Option<Instant>,
+    track_codecs: TrackCodecs,
+    takes_max_framerate: bool,
+    recovery: Recovery,
+    grant_ends: Option<Instant>,
+    close_reason_due: Option<Instant>,
+    silence: Silence,
+    keys: Keys,
+    quality: Quality,
+    known: BTreeMap<PeerConnection, PerTrack<bool>>,
+    returned: Vec<(PeerConnection, PerTrack<bool>)>,
+    listing_due: Option<Instant>,
 }
 
 impl Session {
@@ -163,22 +204,15 @@ impl Session {
             None
         };
         let (sender, notices) = unbounded_channel();
-        let media = MediaThread::spawn(
-            request.connection,
-            request.screen_connection,
-            request.kind,
-            sender,
-            events.clone(),
-            hub,
-            video,
-        )
-        .map_err(|_| CloseReason::Internal)?;
+        let media = MediaThread::spawn(&request, sender, events.clone(), hub, video)
+            .map_err(|_| CloseReason::Internal)?;
         Ok(Self {
             local,
             events,
             media,
             controls,
             notices,
+            generation: 0,
             url,
             connector,
             socket: None,
@@ -199,6 +233,20 @@ impl Session {
             deafened,
             direct: Direct::new(direct_claim(&request)),
             listing: true,
+            codecs: CodecSet::new(&request.video_codecs),
+            codecs_due: None,
+            codecs_sent: None,
+            track_codecs: TrackCodecs::default(),
+            takes_max_framerate: false,
+            recovery: Recovery::new(),
+            grant_ends: grant_end(&request.token),
+            close_reason_due: None,
+            silence: Silence::new(deafened),
+            keys: Keys::default(),
+            quality: Quality::default(),
+            known: BTreeMap::new(),
+            returned: Vec::new(),
+            listing_due: None,
             request,
         })
     }
@@ -223,54 +271,206 @@ impl Session {
     }
 
     async fn drive(&mut self) -> CloseReason {
-        match self.open().await {
-            Ok(Some(socket)) => self.socket = Some(socket),
-            Ok(None) => return CloseReason::Rejoin,
-            Err(reason) => return reason,
+        let mut step = self.connect().await;
+        loop {
+            step = match step {
+                Step::Continue => self.advance().await,
+                Step::Resume => self.resume().await,
+                Step::Restart => self.restart().await,
+                Step::RenewGrant => self.renew_grant().await,
+                Step::Close(reason) => return reason,
+            };
         }
-        let identify = payload::identify(&self.request, self.direct.enabled());
+    }
+
+    async fn advance(&mut self) -> Step {
+        let step = match self.wait().await {
+            Wake::Frame(frame) => self.on_frame(frame).await,
+            Wake::Control(control) => self.on_control(control).await,
+            Wake::Notice(notice) => self.on_notice(notice).await,
+            Wake::Heartbeat => self.on_heartbeat().await,
+            Wake::Deadline => self.on_deadline(),
+            Wake::Consent => Step::Continue,
+            Wake::Codecs => self.send_codecs().await,
+            Wake::Check => self.on_check(),
+        };
+        self.sync_direct().await;
+        step
+    }
+
+    async fn connect(&mut self) -> Step {
+        let socket = match self.open().await {
+            Ok(Some(socket)) => socket,
+            Ok(None) => return Step::Restart,
+            Err(step) => return step,
+        };
+        self.socket = Some(socket);
+        self.heartbeat = Heartbeat::new();
+        self.deadline = Instant::now()
+            + if self.recovery.was_established() {
+                RESTART_TIMEOUT
+            } else {
+                SETUP_TIMEOUT
+            };
+        let identify = payload::identify(&self.request, &self.codecs, self.direct.enabled());
         self.transmit(frame::text(VoiceOpcode::Identify, &identify))
             .await;
-        loop {
-            let step = match self.wait().await {
-                Wake::Frame(frame) => self.on_frame(frame).await,
-                Wake::Control(control) => self.on_control(control).await,
-                Wake::Notice(notice) => self.on_notice(notice).await,
-                Wake::Heartbeat => self.on_heartbeat().await,
-                Wake::Deadline => self.on_deadline(),
-                Wake::Consent => Step::Continue,
-            };
-            self.sync_direct().await;
-            match step {
-                Step::Continue => {}
-                Step::Close(reason) => return reason,
-                Step::Resume => {
-                    if let Some(reason) = self.resume().await {
-                        return reason;
+        Step::Continue
+    }
+
+    async fn restart(&mut self) -> Step {
+        if !self.may_recover() {
+            return Step::Close(CloseReason::Rejoin);
+        }
+        let Some(delay) = self.recovery.next_delay() else {
+            return Step::Close(CloseReason::Rejoin);
+        };
+        self.start_over();
+        if let Err(step) = self.until(tokio::time::sleep(delay)).await {
+            return step;
+        }
+        if self.grant_ends.is_some_and(|ends| Instant::now() >= ends) {
+            return Step::RenewGrant;
+        }
+        self.connect().await
+    }
+
+    fn may_recover(&mut self) -> bool {
+        self.phase != Phase::Established || self.recovery.dropped()
+    }
+
+    async fn renew_grant(&mut self) -> Step {
+        if self.request.kind != ConnectionKind::Voice
+            || !self.may_recover()
+            || !self.recovery.renew()
+        {
+            return Step::Close(CloseReason::Rejoin);
+        }
+        self.start_over();
+        self.events.post(Event::GrantExpired {
+            connection: self.request.connection,
+        });
+        match self.until(tokio::time::sleep(GRANT_TIMEOUT)).await {
+            Ok(()) => Step::Close(CloseReason::Rejoin),
+            Err(step) => step,
+        }
+    }
+
+    fn on_grant(&mut self, endpoint: String, token: Zeroizing<String>) -> Step {
+        if token == self.request.token {
+            return Step::Continue;
+        }
+        let Some(url) = frame::voice_url(&endpoint) else {
+            return Step::Close(CloseReason::Rejected);
+        };
+        if url.scheme() == "wss" && self.connector.is_none() {
+            self.connector = socket::tls();
+        }
+        self.url = url;
+        self.grant_ends = grant_end(&token);
+        self.request.endpoint = endpoint;
+        self.request.token = token;
+        Step::Restart
+    }
+
+    fn start_over(&mut self) {
+        if self.phase == Phase::Established {
+            self.post_state(ConnectionState::Reconnecting, None);
+        }
+        self.generation = self.generation.wrapping_add(1);
+        self.media.send(MediaCommand::Reset(self.generation));
+        self.track_codecs = TrackCodecs::default();
+        self.media.send(MediaCommand::Codecs(self.track_codecs));
+        self.socket = None;
+        self.phase = Phase::Identifying;
+        self.resuming = false;
+        self.resumes = 0;
+        self.sequence = None;
+        self.outbox = Outbox::default();
+        self.ready = None;
+        self.video_announced = PerTrack::default();
+        self.speaking = PerTrack::default();
+        self.codecs_due = None;
+        self.close_reason_due = None;
+        self.listing = true;
+        self.listing_due = None;
+        self.known.extend(self.roster.clear());
+        for (peer, live) in self.returned.drain(..) {
+            if let Some(known) = self.known.get_mut(&peer) {
+                for track in TRACKS {
+                    *known.get_mut(track) |= *live.get(track);
+                }
+            }
+        }
+        self.silence.restart();
+        self.keys.restart();
+        self.quality.restart();
+        self.direct.restart(direct_claim(&self.request));
+    }
+
+    fn on_check(&mut self) -> Step {
+        let now = Instant::now();
+        let due = |at: Option<Instant>| at.is_some_and(|at| at <= now);
+        if due(self.close_reason_due) {
+            return Step::Restart;
+        }
+        if due(self.listing_due) {
+            self.listing_due = None;
+            self.settle_listing();
+            for (peer, live) in std::mem::take(&mut self.returned) {
+                for track in TRACKS {
+                    if *live.get(track) {
+                        self.post_video(peer, track);
                     }
                 }
             }
         }
+        if due(self.keys.due()) {
+            return if self.keys.failed() {
+                Step::Close(CloseReason::EncryptionUnsupported)
+            } else {
+                Step::Restart
+            };
+        }
+        if self.online() && due(self.silence.due()) {
+            self.silence.spend();
+            return Step::Restart;
+        }
+        Step::Continue
     }
 
-    async fn open(&mut self) -> Result<Option<Socket>, CloseReason> {
+    fn settle_listing(&mut self) {
+        for peer in std::mem::take(&mut self.known).into_keys() {
+            self.forget(peer);
+        }
+    }
+
+    fn expect_keys(&mut self) {
+        let expected =
+            !self.request.stage && self.phase == Phase::Established && !self.roster.is_empty();
+        self.keys.expect(expected);
+    }
+
+    async fn open(&mut self) -> Result<Option<Socket>, Step> {
         let url = self.url.clone();
         let connector = self.connector.clone();
         self.until(async move { socket::open(&url, connector).await.ok() })
             .await
     }
 
-    async fn until<T>(&mut self, future: impl Future<Output = T>) -> Result<T, CloseReason> {
+    async fn until<T>(&mut self, future: impl Future<Output = T>) -> Result<T, Step> {
         tokio::pin!(future);
         loop {
             let step = tokio::select! {
                 done = &mut future => return Ok(done),
                 control = self.controls.recv() => self.on_control(control).await,
-                notice = self.notices.recv() => self.on_notice(notice).await,
+                notice = current(&mut self.notices, self.generation) => {
+                    self.on_notice(notice).await
+                }
             };
             self.sync_direct().await;
-            if let Step::Close(reason) = step {
-                return Err(reason);
+            if !matches!(step, Step::Continue) {
+                return Err(step);
             }
         }
     }
@@ -294,6 +494,16 @@ impl Session {
     async fn wait(&mut self) -> Wake {
         let deadline = (self.phase != Phase::Established || self.resuming).then_some(self.deadline);
         let consent = self.direct.deadline();
+        let codecs = self.codecs_due.filter(|_| self.online());
+        let check = [
+            self.close_reason_due,
+            self.listing_due,
+            self.keys.due(),
+            self.silence.due().filter(|_| self.online()),
+        ]
+        .into_iter()
+        .flatten()
+        .min();
         let Some(socket) = self.socket.as_mut() else {
             return Wake::Frame(None);
         };
@@ -301,13 +511,19 @@ impl Session {
             biased;
             control = self.controls.recv() => Wake::Control(control),
             frame = socket.next() => Wake::Frame(frame),
-            notice = self.notices.recv() => Wake::Notice(notice),
+            notice = current(&mut self.notices, self.generation) => Wake::Notice(notice),
             () = sleep_until(self.heartbeat.next) => Wake::Heartbeat,
             () = sleep_until(deadline.unwrap_or(self.heartbeat.next)), if deadline.is_some() => {
                 Wake::Deadline
             }
             () = sleep_until(consent.unwrap_or(self.heartbeat.next)), if consent.is_some() => {
                 Wake::Consent
+            }
+            () = sleep_until(codecs.unwrap_or(self.heartbeat.next)), if codecs.is_some() => {
+                Wake::Codecs
+            }
+            () = sleep_until(check.unwrap_or(self.heartbeat.next)), if check.is_some() => {
+                Wake::Check
             }
         }
     }
@@ -321,7 +537,7 @@ impl Session {
             Some(Ok(Message::Binary(bytes))) => frame::decode_binary(&bytes),
             Some(Ok(Message::Close(close))) => return self.on_close(close),
             Some(Ok(_)) => return Step::Continue,
-            Some(Err(_)) | None => return self.lost(CloseReason::Rejoin),
+            Some(Err(_)) | None => return self.lost(),
         };
         match decoded {
             Decoded::Unknown(sequence) if self.follows(sequence) => Step::Continue,
@@ -329,7 +545,7 @@ impl Session {
                 self.outbox.answered(frame.op);
                 self.dispatch(frame).await
             }
-            _ => Step::Close(CloseReason::Rejoin),
+            _ => Step::Restart,
         }
     }
 
@@ -347,18 +563,23 @@ impl Session {
             (u16::from(close.code), close.reason.to_string())
         });
         if resumable(code, &reason) {
-            self.lost(CloseReason::Rejoin)
-        } else {
-            Step::Close(close_reason(code, &reason))
+            return self.lost();
+        }
+        if self.recovery.was_established() && needs_grant(code) {
+            return Step::RenewGrant;
+        }
+        match close_reason(code, &reason) {
+            CloseReason::Rejoin => Step::RenewGrant,
+            reason => Step::Close(reason),
         }
     }
 
-    fn lost(&mut self, otherwise: CloseReason) -> Step {
+    fn lost(&mut self) -> Step {
         self.socket = None;
-        if self.phase == Phase::Established {
+        if self.phase == Phase::Established && self.close_reason_due.is_none() {
             Step::Resume
         } else {
-            Step::Close(otherwise)
+            Step::Restart
         }
     }
 
@@ -384,6 +605,16 @@ impl Session {
     }
 
     async fn on_event(&mut self, op: VoiceOpcode, d: Value) -> Step {
+        if matches!(
+            op,
+            VoiceOpcode::ClientFlags
+                | VoiceOpcode::ClientPlatform
+                | VoiceOpcode::Speaking
+                | VoiceOpcode::Video
+                | VoiceOpcode::ClientDisconnect
+        ) {
+            self.settle_listing();
+        }
         match op {
             VoiceOpcode::Speaking => self.on_speaking(d),
             VoiceOpcode::Video => {
@@ -417,6 +648,14 @@ impl Session {
             }
             VoiceOpcode::MediaLimits => {
                 if let (Ok(limits), Some(ready)) = (MediaLimits::from_value(&d), &self.ready) {
+                    if ready.negotiates_limits()
+                        && let Some(notice) = self.quality.observe(&limits)
+                    {
+                        self.events.post(Event::Quality {
+                            connection: self.request.connection,
+                            notice,
+                        });
+                    }
                     self.media
                         .send(MediaCommand::Limits(Box::new(ready.limits(&limits))));
                 }
@@ -432,6 +671,12 @@ impl Session {
                     self.media.send(MediaCommand::SinkState(state));
                 }
             }
+            VoiceOpcode::SessionUpdate => {
+                if let Some(codecs) = parse::<NamedCodecs>(d).and_then(|named| named.track_codecs())
+                {
+                    self.set_track_codecs(codecs).await;
+                }
+            }
             op if op.requires_direct_negotiation() => self.direct.on_frame(op, &d),
             _ => {}
         }
@@ -442,18 +687,20 @@ impl Session {
         if let Some(interval) = d.get("heartbeat_interval").and_then(Value::as_u64) {
             self.heartbeat.interval = Duration::from_millis(interval.clamp(1_000, 60_000));
         }
-        self.direct.set_negotiated(
+        let supports = |wanted: &str| {
             d.get(VOICE_HELLO_FEATURES_FIELD)
                 .and_then(Value::as_array)
-                .is_some_and(|features| features.iter().any(|name| name == VOICE_FEATURE_DIRECT)),
-        );
+                .is_some_and(|features| features.iter().any(|name| name == wanted))
+        };
+        self.direct.set_negotiated(supports(VOICE_FEATURE_DIRECT));
+        self.takes_max_framerate = supports(VOICE_FEATURE_VIDEO_MAX_FPS);
         self.heartbeat.missed = 0;
         self.beat().await
     }
 
     async fn on_heartbeat(&mut self) -> Step {
         if self.heartbeat.missed >= HEARTBEATS_MISSED_MAX {
-            return self.lost(CloseReason::Rejoin);
+            return self.lost();
         }
         self.beat().await
     }
@@ -472,10 +719,7 @@ impl Session {
     }
 
     fn on_deadline(&mut self) -> Step {
-        if self.resuming {
-            return self.lost(CloseReason::Rejoin);
-        }
-        Step::Close(CloseReason::Rejoin)
+        self.lost()
     }
 
     fn on_ready(&mut self, d: Value) -> Step {
@@ -486,6 +730,13 @@ impl Session {
             return Step::Close(CloseReason::Rejected);
         };
         self.media.send(MediaCommand::Connect(Box::new(plan)));
+        if self.generation > 0 {
+            for track in TRACKS {
+                if *self.published.get(track) {
+                    self.media.send(MediaCommand::VideoPublished(track, true));
+                }
+            }
+        }
         self.ready = Some(ready);
         self.phase = Phase::ConnectingMedia;
         Step::Continue
@@ -493,7 +744,7 @@ impl Session {
 
     async fn select_protocol(&mut self) -> Step {
         let Some(ready) = &self.ready else {
-            return Step::Close(CloseReason::Rejoin);
+            return Step::Restart;
         };
         let payload = json!({
             "protocol": "quic",
@@ -502,7 +753,7 @@ impl Session {
                 "port": ready.port,
                 "mode": "aead_quic_tls13",
             },
-            "codecs": ready::codecs(&self.request),
+            "codecs": self.codecs.advertisement(),
         });
         self.phase = Phase::Selecting;
         self.transmit(frame::text(VoiceOpcode::SelectProtocol, &payload))
@@ -529,19 +780,72 @@ impl Session {
             media_session_id,
             dave_protocol_version: description.dave_protocol_version,
         }));
+        if let Some(codecs) = description.codecs.track_codecs() {
+            self.set_track_codecs(codecs).await;
+        }
         self.phase = Phase::Established;
         self.connected_since = Instant::now();
         self.post_state(ConnectionState::Connected, None);
         let shares_screen = self.sends(VideoTrack::Screen);
-        if let Some(connection) = self.request.screen_connection.filter(|_| shares_screen) {
+        let announces_screen = shares_screen && !self.recovery.was_established();
+        if let Some(connection) = self.request.screen_connection.filter(|_| announces_screen) {
             self.events.post(Event::State {
                 connection,
                 state: ConnectionState::Connected,
                 reason: None,
             });
         }
+        self.recovery.established();
+        if !self.known.is_empty() || !self.returned.is_empty() {
+            self.listing_due = Some(Instant::now() + LISTING_WAIT);
+        }
+        self.expect_keys();
         self.direct.set_screen_on_link(shares_screen);
         self.announce().await;
+        Step::Continue
+    }
+
+    async fn set_track_codecs(&mut self, codecs: TrackCodecs) {
+        if codecs == self.track_codecs {
+            return;
+        }
+        let backup_changed = codecs.backup.is_some() != self.track_codecs.backup.is_some();
+        self.track_codecs = codecs;
+        self.media.send(MediaCommand::Codecs(codecs));
+        if backup_changed && *self.published.get(VideoTrack::Camera) {
+            self.send_video(VideoTrack::Camera).await;
+        }
+    }
+
+    fn withdraw_codec(&mut self, codec: VideoRtpCodec, direction: Direction) {
+        if self.codecs.withdraw(codec, direction) {
+            let earliest = self.codecs_sent.map(|sent| sent + CODEC_UPDATE_INTERVAL);
+            let now = Instant::now();
+            self.codecs_due = Some(earliest.map_or(now, |earliest| earliest.max(now)));
+            match direction {
+                Direction::Decode => self.media.send(MediaCommand::Undecodable(codec)),
+                Direction::Encode if !self.codecs.encodes_any() => self.report_encode_failure(),
+                Direction::Encode => {}
+            }
+        }
+    }
+
+    fn report_encode_failure(&self) {
+        for track in TRACKS {
+            if *self.published.get(track)
+                && let Some(connection) = self.handle_of(track)
+            {
+                self.events.post(Event::EncodeFailed { connection });
+            }
+        }
+    }
+
+    async fn send_codecs(&mut self) -> Step {
+        self.codecs_due = None;
+        self.codecs_sent = Some(Instant::now());
+        let payload = json!({"codecs": self.codecs.advertisement()});
+        self.transmit(frame::text(VoiceOpcode::SessionUpdate, &payload))
+            .await;
         Step::Continue
     }
 
@@ -583,9 +887,9 @@ impl Session {
         Step::Continue
     }
 
-    async fn resume(&mut self) -> Option<CloseReason> {
+    async fn resume(&mut self) -> Step {
         if self.outbox.awaits_answer() {
-            return Some(CloseReason::Rejoin);
+            return Step::Restart;
         }
         if !self.resuming && self.connected_since.elapsed() >= STABLE_AFTER {
             self.resumes = 0;
@@ -596,18 +900,18 @@ impl Session {
         while self.resumes < RESUMES_MAX {
             let delay = RETRY_DELAYS_MS[self.resumes.min(RETRY_DELAYS_MS.len() - 1)];
             self.resumes += 1;
-            if let Err(reason) = self
+            if let Err(step) = self
                 .until(tokio::time::sleep(Duration::from_millis(delay)))
                 .await
             {
-                return Some(reason);
+                return step;
             }
             if Instant::now() >= expires {
                 break;
             }
             let opened = match self.open().await {
                 Ok(opened) => opened,
-                Err(reason) => return Some(reason),
+                Err(step) => return step,
             };
             if let Some(socket) = opened {
                 self.socket = Some(socket);
@@ -623,15 +927,15 @@ impl Session {
                 });
                 self.transmit(frame::text(VoiceOpcode::Resume, &payload))
                     .await;
-                return None;
+                return Step::Continue;
             }
         }
-        Some(CloseReason::Rejoin)
+        Step::Close(CloseReason::Rejoin)
     }
 
     fn on_clients(&mut self, d: Value) -> Step {
         let Some(clients) = parse::<Clients>(d) else {
-            return Step::Close(CloseReason::Rejoin);
+            return Step::Restart;
         };
         let peers: Vec<PeerConnection> = clients
             .user_ids
@@ -640,6 +944,9 @@ impl Session {
             .filter_map(|(user_id, session_id)| roster::peer(user_id, session_id))
             .collect();
         self.listing &= !peers.is_empty();
+        if peers.is_empty() {
+            self.settle_listing();
+        }
         self.join(peers);
         Step::Continue
     }
@@ -653,12 +960,17 @@ impl Session {
             return;
         }
         for peer in &joined {
+            if let Some(live) = self.known.remove(peer) {
+                self.returned.push((*peer, live));
+                continue;
+            }
             self.events.post(Event::ParticipantJoined {
                 connection: self.request.connection,
                 participant: (*peer).into(),
                 existing: self.listing,
             });
         }
+        self.expect_keys();
         self.media.send(MediaCommand::Joined(joined.clone()));
         for peer in joined {
             self.sync_ssrcs(peer);
@@ -685,6 +997,9 @@ impl Session {
             && self.roster.leave(peer)
         {
             self.direct.peer_left(peer.session_id.as_str());
+            self.silence.set_talking(peer, false);
+            self.returned.retain(|(returned, _)| *returned != peer);
+            self.expect_keys();
             self.forget(peer);
         }
     }
@@ -696,6 +1011,12 @@ impl Session {
         let Some(peer) = roster::peer(&speaking.user_id, &speaking.session_id) else {
             return;
         };
+        if peer != self.local {
+            let talking = speaking.speaking & SPEAKING_VOICE != 0;
+            self.silence.set_talking(peer, talking);
+            let priority = talking && speaking.speaking & SPEAKING_PRIORITY != 0;
+            self.media.send(MediaCommand::Priority(peer, priority));
+        }
         if self
             .roster
             .set_audio(peer, speaking.ssrc, speaking.speaking)
@@ -765,8 +1086,8 @@ impl Session {
         }
     }
 
-    fn wanted(&self) -> Vec<(u32, u8)> {
-        let mut wanted: Vec<(u32, u8)> = TRACKS
+    fn wanted(&self) -> Vec<LayerWant> {
+        let mut wanted: Vec<LayerWant> = TRACKS
             .into_iter()
             .flat_map(|track| self.wants.get(track).iter().map(move |want| (track, want)))
             .filter_map(|(track, want)| {
@@ -777,8 +1098,15 @@ impl Session {
                     VideoTrack::Screen => source.audio_ssrc,
                 };
                 Some([
-                    (source.video_ssrc, want.quality.min(QUALITY_FULL)),
-                    (audio_ssrc, QUALITY_FULL),
+                    LayerWant {
+                        ssrc: source.video_ssrc,
+                        quality: want.quality.min(QUALITY_FULL),
+                        pixel_count: want.pixel_count,
+                        max_framerate: want
+                            .max_framerate
+                            .map(|fps| fps.clamp(1, VOICE_SINK_WANTS_MAX_FPS_MAX)),
+                    },
+                    LayerWant::of(audio_ssrc, QUALITY_FULL),
                 ])
             })
             .flatten()
@@ -787,13 +1115,13 @@ impl Session {
             for member in self.roster.members() {
                 let screen = member.get(VideoTrack::Screen);
                 for ssrc in [screen.video_ssrc, screen.audio_ssrc] {
-                    if wanted.iter().all(|(wanted, _)| *wanted != ssrc) {
-                        wanted.push((ssrc, 0));
+                    if wanted.iter().all(|wanted| wanted.ssrc != ssrc) {
+                        wanted.push(LayerWant::of(ssrc, 0));
                     }
                 }
             }
         }
-        wanted.retain(|(ssrc, _)| *ssrc != 0);
+        wanted.retain(|want| want.ssrc != 0);
         wanted
     }
 
@@ -804,9 +1132,25 @@ impl Session {
 
     fn wants_frame(&self) -> Message {
         let mut payload = Map::new();
+        let mut pixel_counts = Map::new();
+        let mut max_framerates = Map::new();
         payload.insert("any".to_owned(), json!(0));
-        for (ssrc, quality) in self.wanted() {
-            payload.insert(ssrc.to_string(), json!(quality));
+        for want in self.wanted() {
+            let ssrc = want.ssrc.to_string();
+            if let Some(pixels) = want.pixel_count {
+                pixel_counts.insert(ssrc.clone(), json!(pixels));
+            }
+            if let Some(framerate) = want.max_framerate.filter(|_| self.takes_max_framerate) {
+                max_framerates.insert(ssrc.clone(), json!(framerate));
+            }
+            payload.insert(ssrc, json!(want.quality));
+        }
+        payload.insert("pixelCounts".to_owned(), Value::Object(pixel_counts));
+        if !max_framerates.is_empty() {
+            payload.insert(
+                VOICE_SINK_WANTS_MAX_FPS_FIELD.to_owned(),
+                Value::Object(max_framerates),
+            );
         }
         frame::text(VoiceOpcode::MediaSinkWants, &Value::Object(payload))
     }
@@ -831,14 +1175,14 @@ impl Session {
                     transition_id,
                     bytes,
                 },
-                None => return Step::Close(CloseReason::Rejoin),
+                None => return Step::Restart,
             },
             VoiceOpcode::MlsWelcome => match frame::split_transition(&bytes) {
                 Some((transition_id, bytes)) => DaveMessage::Welcome {
                     transition_id,
                     bytes,
                 },
-                None => return Step::Close(CloseReason::Rejoin),
+                None => return Step::Restart,
             },
             _ => return Step::Continue,
         };
@@ -867,8 +1211,11 @@ impl Session {
             }
             Some(Control::Deafened(deafened)) => {
                 self.deafened = deafened;
+                self.silence.set_deafened(deafened);
                 self.sync_link_wants();
             }
+            Some(Control::Grant { endpoint, token }) => return self.on_grant(endpoint, token),
+            Some(Control::CodecFailed(codec, direction)) => self.withdraw_codec(codec, direction),
             Some(Control::DirectConsent {
                 consent,
                 relay_only,
@@ -883,9 +1230,32 @@ impl Session {
             None => return Step::Close(CloseReason::Internal),
             Some(MediaNotice::Connected) => return self.select_protocol().await,
             Some(MediaNotice::Ended(end)) => return self.on_media_ended(end).await,
+            Some(MediaNotice::Heard) => self.silence.heard(),
+            Some(MediaNotice::RouteChanged) => {
+                if cfg!(target_os = "android") || !self.direct.has_links() {
+                    return Step::Restart;
+                }
+            }
+            Some(MediaNotice::GroupKeyed) => self.keys.keyed(),
+            Some(MediaNotice::GroupLost(reason)) => {
+                self.keys.lost();
+                self.expect_keys();
+                if reason == GroupFailure::BackendUnavailable {
+                    return Step::Restart;
+                }
+            }
             Some(MediaNotice::Dave(message)) => return self.send_dave(message).await,
-            Some(MediaNotice::Speaking(track, speaking)) => {
-                *self.speaking.get_mut(track) = speaking;
+            Some(MediaNotice::Speaking {
+                track,
+                speaking,
+                priority,
+            }) => {
+                *self.speaking.get_mut(track) = match (speaking, track) {
+                    (false, _) => 0,
+                    (true, VideoTrack::Screen) => SPEAKING_SOUNDSHARE,
+                    (true, VideoTrack::Camera) if priority => SPEAKING_VOICE | SPEAKING_PRIORITY,
+                    (true, VideoTrack::Camera) => SPEAKING_VOICE,
+                };
                 self.send_speaking(track).await;
             }
             Some(MediaNotice::Direct(output)) => self.direct.on_output(&output),
@@ -909,12 +1279,16 @@ impl Session {
     }
 
     async fn on_media_ended(&mut self, end: TransportEnd) -> Step {
-        if end == TransportEnd::MediaUnreachable && self.phase != Phase::Established {
+        if end == TransportEnd::MediaUnreachable && !self.recovery.was_established() {
             self.transmit(frame::text(VoiceOpcode::NoRoute, &json!({})))
                 .await;
             return Step::Close(CloseReason::MediaUnreachable);
         }
-        Step::Close(CloseReason::Rejoin)
+        if end == TransportEnd::Closed && self.online() {
+            self.close_reason_due = Some(Instant::now() + CLOSE_REASON_WAIT);
+            return Step::Continue;
+        }
+        Step::Restart
     }
 
     async fn send_dave(&mut self, message: DaveOutbound) -> Step {
@@ -959,11 +1333,7 @@ impl Session {
         let Some(ready) = &self.ready else {
             return;
         };
-        let flags = match (*self.speaking.get(track), track) {
-            (false, _) => 0,
-            (true, VideoTrack::Screen) => SPEAKING_SOUNDSHARE,
-            (true, VideoTrack::Camera) => SPEAKING_VOICE,
-        };
+        let flags = *self.speaking.get(track);
         let ssrc = ready.audio_ssrc(self.request.kind, track);
         let payload = json!({"speaking": flags, "ssrc": ssrc});
         if self.online() {
@@ -979,7 +1349,13 @@ impl Session {
         let Some(ready) = &self.ready else {
             return;
         };
-        let payload = payload::video(ready, self.request.kind, track, *self.published.get(track));
+        let payload = payload::video(
+            ready,
+            self.request.kind,
+            track,
+            *self.published.get(track),
+            self.track_codecs.backup.is_some(),
+        );
         if self.online() {
             *self.video_announced.get_mut(track) = true;
             self.transmit(frame::text(VoiceOpcode::Video, &payload))
@@ -1031,6 +1407,23 @@ impl Session {
             reason,
         });
     }
+}
+
+async fn current(
+    notices: &mut UnboundedReceiver<(u32, MediaNotice)>,
+    generation: u32,
+) -> Option<MediaNotice> {
+    loop {
+        let (sent_in, notice) = notices.recv().await?;
+        if sent_in == generation {
+            return Some(notice);
+        }
+    }
+}
+
+fn grant_end(token: &str) -> Option<Instant> {
+    let lifetime = ready::token_lifetime(token)?.saturating_sub(GRANT_MARGIN);
+    Some(Instant::now() + lifetime)
 }
 
 fn direct_claim(request: &ConnectRequest) -> Option<direct::Claim> {

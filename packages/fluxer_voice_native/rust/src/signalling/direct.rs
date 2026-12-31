@@ -16,6 +16,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use tokio::time::Instant;
 
+use super::want::LayerWant;
 use crate::event::{DirectCallMode, DirectLinkState, DirectNotice, DirectPeerLink, DirectSnapshot};
 
 const CONSENT_WINDOW: Duration = Duration::from_millis(1_250);
@@ -126,6 +127,23 @@ impl Direct {
         direct
     }
 
+    pub fn restart(&mut self, claim: Option<Claim>) {
+        *self = Self {
+            claim,
+            consent: self.consent,
+            relay_only: self.relay_only,
+            consent_seq: self.consent_seq,
+            consent_dirty: self.consent_seq > 0,
+            published: self.published.take(),
+            ..Self::default()
+        };
+        self.push_consent();
+    }
+
+    pub fn has_links(&self) -> bool {
+        !self.links.is_empty()
+    }
+
     pub fn enabled(&self) -> bool {
         self.claim.is_some_and(|claim| claim.native)
     }
@@ -217,14 +235,21 @@ impl Direct {
         }
     }
 
-    pub fn set_wants(&mut self, layers: &[(u32, u8)], audio_paused: bool) {
+    pub fn set_wants(&mut self, layers: &[LayerWant], audio_paused: bool) {
         if !self.enabled() {
             return;
         }
         let layers: Vec<Value> = layers
             .iter()
             .take(WANT_LAYERS_MAX)
-            .map(|(ssrc, quality)| json!({"ssrc": ssrc, "quality": quality}))
+            .map(|want| {
+                json!({
+                    "ssrc": want.ssrc,
+                    "quality": want.quality,
+                    "pixel_count": want.pixel_count,
+                    "max_fps": want.max_framerate,
+                })
+            })
             .collect();
         let wants = json!({"layers": layers, "audio_paused": audio_paused}).to_string();
         if self.wants.as_ref() != Some(&wants) {

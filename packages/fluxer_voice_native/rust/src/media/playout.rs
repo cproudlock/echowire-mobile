@@ -10,9 +10,11 @@ use fluxer_voice_client_core::{
     AudioSource, ClientSession, MediaSession, Micros, PeerConnection, PlayoutStream,
 };
 
+use super::call_stats::PlayingStream;
 use super::hub::AudioHub;
 use crate::command::ConnectionHandle;
 
+const PRIORITY_ATTENUATION: f32 = 0.25;
 const PENDING_FRAMES_MAX: usize = 16;
 const OPUS_STEREO_FLAG: u8 = 0x04;
 const SPENT_FRAMES_MAX: usize = 16;
@@ -28,6 +30,7 @@ pub struct AudioFrame {
 }
 
 struct Remote {
+    ssrc: u32,
     stream: Option<u32>,
     channels: u16,
     last_arrival: Micros,
@@ -38,6 +41,7 @@ struct Remote {
 impl Default for Remote {
     fn default() -> Self {
         Self {
+            ssrc: 0,
             stream: None,
             channels: 0,
             last_arrival: Micros::ZERO,
@@ -53,8 +57,10 @@ pub struct Playout {
     remotes: HashMap<RemoteKey, Remote>,
     members: HashSet<PeerConnection>,
     gains: HashMap<(u64, AudioSource), f32>,
+    session_gains: HashMap<RemoteKey, f32>,
+    balances: HashMap<u64, f32>,
+    prioritized: HashSet<PeerConnection>,
     floor: Duration,
-    edges: Vec<(RemoteKey, bool)>,
     spent: Vec<Vec<u8>>,
 }
 
@@ -66,8 +72,10 @@ impl Playout {
             remotes: HashMap::new(),
             members: HashSet::new(),
             gains: HashMap::new(),
+            session_gains: HashMap::new(),
+            balances: HashMap::new(),
+            prioritized: HashSet::new(),
             floor: Duration::ZERO,
-            edges: Vec::new(),
             spent: Vec::with_capacity(SPENT_FRAMES_MAX),
         }
     }
@@ -85,7 +93,9 @@ impl Playout {
 
     pub fn leave(&mut self, peer: PeerConnection) {
         self.members.remove(&peer);
+        self.set_priority(peer, false);
         for source in [AudioSource::Microphone, AudioSource::ScreenAudio] {
+            self.session_gains.remove(&(peer, source));
             if let Some(remote) = self.remotes.remove(&(peer, source))
                 && let Some(stream) = remote.stream
             {
@@ -94,15 +104,95 @@ impl Playout {
         }
     }
 
+    pub fn clear(&mut self) -> Vec<RemoteKey> {
+        self.members.clear();
+        self.prioritized.clear();
+        self.floor = Duration::ZERO;
+        let mut playing = Vec::new();
+        for (key, remote) in self.remotes.drain() {
+            if let Some(stream) = remote.stream {
+                self.hub.remove_stream(stream);
+                playing.push(key);
+            }
+        }
+        playing
+    }
+
+    pub fn set_ssrc(&mut self, key: RemoteKey, ssrc: u32) -> bool {
+        let remote = self.remotes.entry(key).or_default();
+        let known = std::mem::replace(&mut remote.ssrc, ssrc);
+        if known == 0 || known == ssrc {
+            return false;
+        }
+        remote.pending.clear();
+        remote.channels = 0;
+        match remote.stream.take() {
+            Some(stream) => {
+                self.hub.remove_stream(stream);
+                true
+            }
+            None => false,
+        }
+    }
+
     pub fn set_gain(&mut self, user_id: u64, source: AudioSource, gain: f32) {
         self.gains.insert((user_id, source), gain);
-        for ((peer, remote_source), remote) in &self.remotes {
-            if peer.user_id == user_id
-                && *remote_source == source
+        self.apply_levels(|(peer, kind)| peer.user_id == user_id && kind == source);
+    }
+
+    pub fn set_session_gain(&mut self, key: RemoteKey, gain: f32) {
+        self.session_gains.insert(key, gain);
+        self.apply_levels(|remote| remote == key);
+    }
+
+    pub fn set_balance(&mut self, user_id: u64, balance: f32) {
+        self.balances.insert(user_id, balance);
+        self.apply_levels(|(peer, _)| peer.user_id == user_id);
+    }
+
+    pub fn set_priority(&mut self, peer: PeerConnection, priority: bool) -> bool {
+        let changed = if priority {
+            self.members.contains(&peer) && self.prioritized.insert(peer)
+        } else {
+            self.prioritized.remove(&peer)
+        };
+        if changed {
+            self.apply_levels(|(_, source)| source == AudioSource::Microphone);
+        }
+        changed
+    }
+
+    fn apply_levels(&self, concerns: impl Fn(RemoteKey) -> bool) {
+        for (key, remote) in &self.remotes {
+            if concerns(*key)
                 && let Some(stream) = remote.stream
             {
-                self.hub.set_gain(stream, gain);
+                self.set_level(stream, *key);
             }
+        }
+    }
+
+    fn set_level(&self, stream: u32, key: RemoteKey) {
+        let balance = self.balances.get(&key.0.user_id).copied();
+        self.hub
+            .set_level(stream, self.gain_of(key), balance.unwrap_or(0.0));
+    }
+
+    fn gain_of(&self, key: RemoteKey) -> f32 {
+        let (peer, source) = key;
+        let chosen = self
+            .session_gains
+            .get(&key)
+            .or_else(|| self.gains.get(&(peer.user_id, source)))
+            .copied()
+            .unwrap_or(1.0);
+        let yields = source == AudioSource::Microphone
+            && !self.prioritized.is_empty()
+            && !self.prioritized.contains(&peer);
+        if yields {
+            chosen * PRIORITY_ATTENUATION
+        } else {
+            chosen
         }
     }
 
@@ -226,9 +316,7 @@ impl Playout {
             return false;
         };
         remote.channels = channels;
-        if let Some(gain) = self.gains.get(&(key.0.user_id, key.1)) {
-            self.hub.set_gain(stream, *gain);
-        }
+        self.set_level(stream, key);
         true
     }
 
@@ -254,17 +342,30 @@ impl Playout {
         }
     }
 
-    pub fn take_speaking(&mut self, mut each: impl FnMut(RemoteKey, bool)) {
-        self.hub.take_speaking(self.connection, &mut self.edges);
-        for (key, speaking) in self.edges.drain(..) {
-            each(key, speaking);
-        }
+    pub fn take_speaking(&self) -> Vec<(RemoteKey, bool)> {
+        self.hub.take_speaking(self.connection)
     }
 
     pub fn recycle(&mut self, session: &mut ClientSession) {
         for frame in self.spent.drain(..) {
             session.recycle_frame(frame);
         }
+    }
+
+    pub fn playing(&self) -> Vec<PlayingStream> {
+        self.remotes
+            .iter()
+            .filter_map(|(key, remote)| {
+                let id = remote.stream?;
+                let quality = self.hub.playout_quality(id)?;
+                Some(PlayingStream {
+                    id,
+                    key: *key,
+                    stats: quality.stats,
+                    latency: quality.latency,
+                })
+            })
+            .collect()
     }
 
     pub fn report(&self, session: &mut ClientSession, now: Micros) {
@@ -277,5 +378,55 @@ impl Playout {
                 session.report_playout_delay(*peer, PlayoutStream::Audio(*source), timing.delay);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::event::EventSink;
+    use crate::signalling::peer;
+
+    fn playout() -> Playout {
+        Playout::new(AudioHub::new(EventSink::new(None)), 1)
+    }
+
+    fn microphone(user: &str, session: &str) -> RemoteKey {
+        (
+            peer(user, session).expect("a peer"),
+            AudioSource::Microphone,
+        )
+    }
+
+    #[test]
+    fn one_device_can_be_quieter_than_the_others() {
+        let mut playout = playout();
+        let (phone, laptop) = (microphone("7", "phone"), microphone("7", "laptop"));
+        playout.set_gain(7, AudioSource::Microphone, 0.5);
+        playout.set_session_gain(phone, 0.1);
+        assert_eq!(
+            (playout.gain_of(phone), playout.gain_of(laptop)),
+            (0.1, 0.5)
+        );
+        playout.leave(phone.0);
+        assert_eq!(playout.gain_of(phone), 0.5);
+    }
+
+    #[test]
+    fn everyone_else_is_quieter_under_a_priority_speaker() {
+        let mut playout = playout();
+        let (leader, other) = (microphone("7", "a"), microphone("8", "b"));
+        let screen = (other.0, AudioSource::ScreenAudio);
+        assert!(!playout.set_priority(leader.0, true));
+        assert_eq!(playout.gain_of(other), 1.0);
+        playout.join(leader.0);
+        playout.join(other.0);
+        assert!(playout.set_priority(leader.0, true));
+        assert!(!playout.set_priority(leader.0, true));
+        assert_eq!(playout.gain_of(leader), 1.0);
+        assert_eq!(playout.gain_of(other), PRIORITY_ATTENUATION);
+        assert_eq!(playout.gain_of(screen), 1.0);
+        playout.leave(leader.0);
+        assert_eq!(playout.gain_of(other), 1.0);
     }
 }

@@ -2,13 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:fluxer_voice_native/src/backend.dart';
+import 'package:fluxer_voice_native/src/codec.dart';
 import 'package:fluxer_voice_native/src/direct.dart';
 import 'package:fluxer_voice_native/src/event.dart';
 import 'package:fluxer_voice_native/src/host.dart';
+import 'package:fluxer_voice_native/src/identity.dart';
 import 'package:fluxer_voice_native/src/microphone.dart';
 import 'package:fluxer_voice_native/src/native/engine.dart';
+import 'package:fluxer_voice_native/src/probe.dart';
 import 'package:fluxer_voice_native/src/sound.dart';
 import 'package:fluxer_voice_native/src/video.dart';
+import 'package:fluxer_voice_native/src/want.dart';
 
 enum EngineConnectionKind {
   voice('voice'),
@@ -31,6 +35,7 @@ class EngineGrant {
     required this.sessionId,
     this.stage = false,
     this.receiveOnly = false,
+    this.identity,
   });
 
   final EngineConnectionKind kind;
@@ -42,42 +47,24 @@ class EngineGrant {
   final String sessionId;
   final bool stage;
   final bool receiveOnly;
+  final EngineSavedIdentity? identity;
+
+  EngineGrant renewed({required String endpoint, required String token}) =>
+      EngineGrant(
+        kind: kind,
+        endpoint: endpoint,
+        token: token,
+        serverId: serverId,
+        channelId: channelId,
+        userId: userId,
+        sessionId: sessionId,
+        stage: stage,
+        receiveOnly: receiveOnly,
+        identity: identity,
+      );
 }
 
-const int _kCameraBitrate = 2500000;
-const int _kCameraFramerate = 30;
-const int _kScreenBitrate = 9000000;
-const int _kScreenFramerate = 60;
 const int _kScreenLane = 1 << 30;
-
-@immutable
-class EngineVideoWant {
-  const EngineVideoWant({
-    required this.userId,
-    required this.sessionId,
-    required this.quality,
-  });
-
-  final String userId;
-  final String sessionId;
-  final int quality;
-
-  @override
-  bool operator ==(Object other) =>
-      other is EngineVideoWant &&
-      other.userId == userId &&
-      other.sessionId == sessionId &&
-      other.quality == quality;
-
-  @override
-  int get hashCode => Object.hash(userId, sessionId, quality);
-
-  Map<String, Object?> toJson() => <String, Object?>{
-    'user_id': userId,
-    'session_id': sessionId,
-    'quality': quality,
-  };
-}
 
 class EngineSound {
   EngineSound._(this._client, this._id);
@@ -98,7 +85,11 @@ class EngineSound {
 
 class EngineClient implements EngineHostListener, EngineVideoViews {
   @visibleForTesting
-  EngineClient(this._backend, this._host) {
+  EngineClient(
+    this._backend,
+    this._host, {
+    this.videoCodecs = const <EngineCodecSupport>[],
+  }) {
     _host.setListener(this);
     _subscription = _backend.events.listen((Map<String, Object?> json) {
       final EngineEvent? event = EngineEvent.parse(json);
@@ -106,6 +97,10 @@ class EngineClient implements EngineHostListener, EngineVideoViews {
         onViewSize(event.viewId, event.width, event.height);
       } else if (event is EngineSoundEndedEvent) {
         _sounds.remove(event.sound)?._ended.complete();
+      } else if (event is EngineInputChannelsEvent) {
+        _channelCounts.remove(event.device)?.complete(event.channels);
+      } else if (event is EngineVerificationCodeEvent) {
+        _comparisons.remove(event.request)?.complete(event.code);
       } else if (event != null) {
         _events.add(event);
       }
@@ -138,19 +133,30 @@ class EngineClient implements EngineHostListener, EngineVideoViews {
     if (engine == null) {
       return null;
     }
-    await host.attach(engine.address);
-    return EngineClient(engine, host);
+    try {
+      await host.attach(engine.address);
+    } on Object {
+      engine.dispose();
+      rethrow;
+    }
+    return EngineClient(engine, host, videoCodecs: await deviceVideoCodecs());
   }
 
   final EngineBackend _backend;
   final EngineHost _host;
+  final List<EngineCodecSupport> videoCodecs;
+  EngineEncoderPreference screenEncoder = EngineEncoderPreference.automatic;
   final Map<int, EngineVideo> _views = <int, EngineVideo>{};
   final Map<int, (int, int)> _earlySizes = <int, (int, int)>{};
   final StreamController<EngineEvent> _events =
       StreamController<EngineEvent>.broadcast(sync: true);
   late final StreamSubscription<Map<String, Object?>> _subscription;
   final Map<int, EngineSound> _sounds = <int, EngineSound>{};
+  final Map<String?, Completer<int?>> _channelCounts =
+      <String?, Completer<int?>>{};
+  final Map<int, Completer<String?>> _comparisons = <int, Completer<String?>>{};
   int _lastConnection = 0;
+  int _lastComparison = 0;
   int _lastSound = 0;
 
   Stream<EngineEvent> get events => _events.stream;
@@ -234,15 +240,29 @@ class EngineClient implements EngineHostListener, EngineVideoViews {
       'session_id': grant.sessionId,
       'stage': grant.stage,
       'receive_only': grant.receiveOnly,
-      'decodable_codecs': const <String>['H264'],
-      'encodable_codecs': const <String>['H264'],
-      'video_offers': _offers(grant.kind),
-      if (grant.kind == EngineConnectionKind.voice) ...<String, Object?>{
+      'video_codecs': videoCodecs.offered(screenEncoder),
+      'screen_encoder': screenEncoder.name,
+      if (grant.kind == EngineConnectionKind.voice)
         'screen_connection': screenLaneOf(connection),
-        'screen_offers': _offers(EngineConnectionKind.streamPublish),
-      },
+      if (grant.identity case final EngineSavedIdentity identity)
+        'identity': <String, Object?>{
+          'private_key': identity.privateKey,
+          'session_id': identity.sessionId,
+        },
     });
     return connection;
+  }
+
+  void renewGrant(
+    int connection, {
+    required String endpoint,
+    required String token,
+  }) {
+    _send('renew_grant', <String, Object?>{
+      'connection': connection,
+      'endpoint': endpoint,
+      'token': token,
+    });
   }
 
   void disconnect(int connection) {
@@ -253,25 +273,92 @@ class EngineClient implements EngineHostListener, EngineVideoViews {
     _send('set_microphone', microphone.toJson());
   }
 
+  void setInputMeter({required bool enabled}) {
+    _send('set_input_meter', <String, Object?>{'enabled': enabled});
+  }
+
+  void setShareAudioMuted({required bool muted}) {
+    _send('set_share_audio_muted', <String, Object?>{'muted': muted});
+  }
+
   void setDeafened({required bool deafened}) {
     _send('set_deafened', <String, Object?>{'deafened': deafened});
   }
 
-  void setInputDevice(String? label) {
-    _send('set_input_device', <String, Object?>{'device': label});
+  void setMicTest(MicrophoneState microphone, {required double monitorGain}) {
+    _send('set_mic_test', <String, Object?>{
+      'microphone': microphone.toJson(),
+      'monitor_gain': monitorGain,
+    });
+  }
+
+  void stopMicTest() => _send('stop_mic_test', const <String, Object?>{});
+
+  void setInputDevice(
+    String? label, {
+    EngineInputChannels channels = EngineInputChannels.firstTwo,
+  }) {
+    _send('set_input_device', <String, Object?>{
+      'device': label,
+      'channels': channels.wireName,
+    });
+  }
+
+  Future<int?> countInputChannels(String? label) {
+    if (_channelCounts[label] case final Completer<int?> counting) {
+      return counting.future;
+    }
+    final Completer<int?> counting = _channelCounts[label] = Completer<int?>();
+    _send('count_input_channels', <String, Object?>{'device': label});
+    return counting.future;
+  }
+
+  Future<String?> verificationCode({
+    required String userId,
+    required String publicKey,
+    required String peerUserId,
+    required String peerPublicKey,
+  }) {
+    final int request = ++_lastComparison;
+    final Completer<String?> comparing = _comparisons[request] =
+        Completer<String?>();
+    _send('compare_identities', <String, Object?>{
+      'request': request,
+      'user_id': userId,
+      'public_key': publicKey,
+      'peer_user_id': peerUserId,
+      'peer_public_key': peerPublicKey,
+    });
+    return comparing.future;
   }
 
   void setOutputDevice(String? label) {
     _send('set_output_device', <String, Object?>{'device': label});
   }
 
+  void setStreamOutput(String? label, {required bool sameAsVoice}) {
+    _send('set_stream_output', <String, Object?>{
+      'same_as_voice': sameAsVoice,
+      'device': label,
+    });
+  }
+
+  void setBalance(String userId, double balance) {
+    _send('set_balance', <String, Object?>{
+      'user_id': userId,
+      'balance': balance,
+    });
+  }
+
   void setVolume({
     required String userId,
     required EngineAudioSource source,
     required double volume,
+    String? sessionId,
   }) {
     _send('set_volume', <String, Object?>{
       'user_id': userId,
+      'session_id': ?sessionId,
       'source': switch (source) {
         EngineAudioSource.microphone => 'microphone',
         EngineAudioSource.screenAudio => 'screen_audio',
@@ -362,28 +449,16 @@ class EngineClient implements EngineHostListener, EngineVideoViews {
       sound._ended.complete();
     }
     _sounds.clear();
+    for (final Completer<int?> counting in _channelCounts.values) {
+      counting.complete(null);
+    }
+    _channelCounts.clear();
+    for (final Completer<String?> comparing in _comparisons.values) {
+      comparing.complete(null);
+    }
+    _comparisons.clear();
     await _host.detach();
     _backend.dispose();
     await _events.close();
   }
 }
-
-List<Map<String, Object?>> _offers(EngineConnectionKind kind) => switch (kind) {
-  EngineConnectionKind.streamWatch => const <Map<String, Object?>>[],
-  EngineConnectionKind.voice => const <Map<String, Object?>>[
-    <String, Object?>{
-      'rid': '100',
-      'quality': 100,
-      'max_bitrate': _kCameraBitrate,
-      'max_framerate': _kCameraFramerate,
-    },
-  ],
-  EngineConnectionKind.streamPublish => const <Map<String, Object?>>[
-    <String, Object?>{
-      'rid': 's100',
-      'quality': 100,
-      'max_bitrate': _kScreenBitrate,
-      'max_framerate': _kScreenFramerate,
-    },
-  ],
-};

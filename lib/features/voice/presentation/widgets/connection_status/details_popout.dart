@@ -6,7 +6,6 @@ import 'package:fluxer_app/features/shell/providers/layout/sidebar_width_provide
 import 'package:fluxer_app/features/ui/button/fluxer_button.dart';
 import 'package:fluxer_app/features/ui/desktop_surface/fluxer_desktop_surface.dart';
 import 'package:fluxer_app/features/ui/tappable/fluxer_tappable.dart';
-import 'package:fluxer_app/features/voice/presentation/widgets/direct_controls.dart';
 import 'package:fluxer_app/features/voice/providers/connection_stats_provider.dart';
 import 'package:fluxer_app/l10n/generated/fluxer_localizations.dart';
 import 'package:fluxer_app/material_ui.dart';
@@ -135,7 +134,6 @@ class _VoiceConnectionDetailsPopoutState
                 ),
               ],
             ),
-            const DirectControls(compact: true),
             SizedBox(height: layout.s3),
             Semantics(
               button: true,
@@ -269,7 +267,6 @@ class _VoiceConnectionDetailsPopoutState
                             ),
                           ],
                         ),
-                        const DirectControls(compact: true),
                         gap,
                         _DesktopAdvancedAccordion(
                           title: l10n.voiceConnectionAdvancedStats,
@@ -359,18 +356,24 @@ class _Row extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom: context.layout.s1),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          Text(
-            label,
-            style: context.textStyles.timestamp.copyWith(
-              color: context.colors.textSecondary,
+          Flexible(
+            child: Text(
+              label,
+              style: context.textStyles.timestamp.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
           ),
-          const Spacer(),
-          Text(
-            value,
-            style: context.textStyles.smallText.copyWith(
-              color: context.colors.textPrimary,
+          SizedBox(width: context.layout.s2),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: context.textStyles.smallText.copyWith(
+                color: context.colors.textPrimary,
+              ),
             ),
           ),
         ],

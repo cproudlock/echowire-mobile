@@ -2,15 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:fluxer_voice_native/src/client.dart';
+import 'package:fluxer_voice_native/src/codec.dart';
 import 'package:fluxer_voice_native/src/event.dart';
+import 'package:fluxer_voice_native/src/quality.dart';
 import 'package:fluxer_voice_native/src/video.dart';
+import 'package:fluxer_voice_native/src/want.dart';
 
 const Duration _kPublishTimeout = Duration(seconds: 20);
 const Duration _kRetryInterval = Duration(seconds: 2);
 const int _kRetriesMax = 15;
 const int _kReconnectsMax = 5;
 const String _kUserRequested = 'user_requested';
-const int _kShownQuality = 100;
 const int _kHiddenQuality = 0;
 
 abstract interface class EngineStreamGateway {
@@ -21,6 +23,21 @@ abstract interface class EngineStreamGateway {
   bool watch(String streamKey);
 
   bool ping(String streamKey);
+}
+
+enum EngineShareEnd {
+  sourceEnded,
+  encodeFailed,
+  callFull,
+  overLimit,
+  notSecured,
+  failed,
+}
+
+abstract interface class EngineStreamObserver {
+  void onShareEnded(EngineShareEnd end);
+
+  void onWatchFailed(String ownerSessionId, {required bool secured});
 }
 
 class EngineStreamException implements Exception {
@@ -61,6 +78,10 @@ class EngineStream {
   int _reconnects = 0;
   bool _watching = false;
   EngineVideo? _video;
+  EngineVideoEncoder? _encoder;
+  int? _loweredFramerate;
+  String? _privacyCode;
+  EngineCallQuality? _quality;
   Timer? _retry;
 
   int? get connection => _connection;
@@ -70,6 +91,8 @@ class EngineStream {
   bool get hasAudio => _hasAudio;
 
   EngineVideo? get video => _video;
+
+  String? get privacyCode => _privacyCode;
 }
 
 class EngineStreams extends ChangeNotifier {
@@ -78,6 +101,7 @@ class EngineStreams extends ChangeNotifier {
     required this._voice,
     required this._gateway,
     this._voiceConnection,
+    this._observer,
   }) {
     _subscription = _client.events.listen(_onEvent);
   }
@@ -86,9 +110,12 @@ class EngineStreams extends ChangeNotifier {
   final EngineGrant _voice;
   final EngineStreamGateway _gateway;
   final int? Function()? _voiceConnection;
+  final EngineStreamObserver? _observer;
   late final StreamSubscription<EngineEvent> _subscription;
   final Map<String, EngineStream> _streams = <String, EngineStream>{};
   final Set<String> _hidden = <String>{};
+  final Set<String> _unfocused = <String>{};
+  final Map<int, Timer> _wantsTimers = <int, Timer>{};
   final Set<String> _sharingOnLane = <String>{};
   bool _sharesOnLane = false;
   EngineScreenCapture? _capture;
@@ -133,6 +160,25 @@ class EngineStreams extends ChangeNotifier {
 
   bool get isPublishing => _own?.isConnected ?? false;
 
+  EngineVideoEncoder? get screenEncoder => _own?._encoder;
+
+  int? get loweredFramerate => _own?._loweredFramerate;
+
+  bool get fellBackToSoftware => switch (screenEncoder) {
+    (:final EngineVideoCodec codec, hardware: false) =>
+      _client.screenEncoder != EngineEncoderPreference.software &&
+          _client.videoCodecs.any(
+            (EngineCodecSupport support) =>
+                support.codec == codec && support.hardwareEncoder,
+          ),
+    _ => false,
+  };
+
+  bool sharesCallKeys(EngineStream stream) => _usesLane(stream);
+
+  Iterable<EngineCallQuality?> get qualities =>
+      _streams.values.map((EngineStream stream) => stream._quality);
+
   Future<void> publish(EngineScreenCapture capture) async {
     await stopPublishing();
     final String key = _keyFor(_voice.userId);
@@ -171,6 +217,14 @@ class EngineStreams extends ChangeNotifier {
       _end(stream);
     }
     await _stopCapture();
+  }
+
+  void _endShare(EngineShareEnd end) {
+    final bool wasSharing = _own != null && _publishing == null;
+    unawaited(stopPublishing());
+    if (wasSharing) {
+      _observer?.onShareEnded(end);
+    }
   }
 
   Future<void> _stopCapture() {
@@ -215,11 +269,18 @@ class EngineStreams extends ChangeNotifier {
     }
   }
 
-  void setVideoShown(String ownerSessionId, {required bool shown}) {
-    final bool changed = shown
+  void setVideoShown(
+    String ownerSessionId, {
+    required bool shown,
+    bool focused = true,
+  }) {
+    final bool shownChanged = shown
         ? _hidden.remove(ownerSessionId)
         : _hidden.add(ownerSessionId);
-    if (changed) {
+    final bool focusChanged = focused
+        ? _unfocused.remove(ownerSessionId)
+        : _unfocused.add(ownerSessionId);
+    if (shownChanged || focusChanged) {
       _sendVideoWant(streamOf(ownerSessionId));
     }
   }
@@ -230,17 +291,27 @@ class EngineStreams extends ChangeNotifier {
     }
   }
 
+  void _scheduleVideoWants(int connection) {
+    _wantsTimers[connection] ??= Timer(
+      kWantsDelay,
+      () => _sendVideoWants(connection),
+    );
+  }
+
   void _sendVideoWants(int connection) {
+    _wantsTimers.remove(connection)?.cancel();
     _client.setVideoWants(connection, <EngineVideoWant>[
       for (final EngineStream stream in _streams.values)
         if (stream._video case final EngineVideo video
             when video.connection == connection)
-          EngineVideoWant(
+          wantFor(
+            video,
             userId: stream.ownerId,
             sessionId: video.sessionId,
             quality: _hidden.contains(stream.ownerSessionId)
                 ? _kHiddenQuality
-                : _kShownQuality,
+                : kFullQuality,
+            focused: !_unfocused.contains(stream.ownerSessionId),
           ),
     ]);
   }
@@ -315,9 +386,27 @@ class EngineStreams extends ChangeNotifier {
     }
     if (event is EngineCaptureEndedEvent) {
       if (_own?._capturedFor == event.connection) {
-        unawaited(stopPublishing());
+        _endShare(EngineShareEnd.sourceEnded);
       }
       return;
+    }
+    if (_own case final EngineStream own
+        when own._connection == event.connection) {
+      switch (event) {
+        case EngineEncodeFailedEvent():
+          _endShare(EngineShareEnd.encodeFailed);
+          return;
+        case final EngineFramerateLoweredEvent event:
+          own._loweredFramerate = event.framerate;
+          _changed();
+          return;
+        case final EngineVideoEncoderEvent event:
+          own._encoder = event.encoder;
+          _changed();
+          return;
+        default:
+          break;
+      }
     }
     if (event.connection == _lane) {
       _onLaneEvent(event);
@@ -356,6 +445,13 @@ class EngineStreams extends ChangeNotifier {
         speaking: true,
       ):
         _onAudio(stream);
+      case final EngineVideoStatusEvent event:
+        stream._video?.status = event.status;
+      case final EngineEncryptedEvent event:
+        stream._privacyCode = event.code;
+        _changed();
+      case final EngineStatsEvent event:
+        stream._quality = event.quality;
       default:
         break;
     }
@@ -377,6 +473,8 @@ class EngineStreams extends ChangeNotifier {
         }
       case final EngineParticipantVideoEvent event:
         _onLaneVideo(event.sessionId, active: event.active);
+      case final EngineVideoStatusEvent event:
+        streamOf(event.sessionId)?._video?.status = event.status;
       case EngineSpeakingEvent(:final String sessionId, speaking: true):
         if (streamOf(sessionId) case final EngineStream stream) {
           _onAudio(stream);
@@ -447,7 +545,8 @@ class EngineStreams extends ChangeNotifier {
       if (publishing != null) {
         publishing.completeError(error, stackTrace);
       } else {
-        await stopPublishing();
+        _endShare(EngineShareEnd.failed);
+        await _captureStopped;
       }
     } finally {
       stream._syncing = false;
@@ -461,7 +560,10 @@ class EngineStreams extends ChangeNotifier {
   ) {
     final int? previous = stream._capturedFor;
     return previous == null
-        ? capture.start(target, onEnded: () => unawaited(stopPublishing()))
+        ? capture.start(
+            target,
+            onEnded: () => _endShare(EngineShareEnd.sourceEnded),
+          )
         : _client.moveCapture(previous, target);
   }
 
@@ -475,8 +577,10 @@ class EngineStreams extends ChangeNotifier {
       stream._video?.close();
       stream._video = null;
     } else if (stream._video == null) {
-      stream._video = _client.openVideo(connection, sessionId)
+      final EngineVideo video = _client.openVideo(connection, sessionId)
         ..addListener(_changed);
+      video.extent.addListener(() => _scheduleVideoWants(video.connection));
+      stream._video = video;
       _sendVideoWant(stream);
     }
     stream._connected = active;
@@ -494,15 +598,37 @@ class EngineStreams extends ChangeNotifier {
       _retry(stream);
       return;
     }
-    _giveUp(stream, reason.name);
+    _giveUp(stream, reason);
   }
 
-  void _giveUp(EngineStream stream, String reason) {
+  void _giveUp(EngineStream stream, [EngineCloseReason? reason]) {
+    final bool starting = _publishing != null;
     if (stream.publishing) {
-      _failPublish(reason);
+      _failPublish(reason?.name ?? 'timeout');
     }
     _end(stream);
+    if (stream.publishing) {
+      final EngineShareEnd? end = starting ? null : _shareEnd(reason);
+      if (end != null) {
+        _observer?.onShareEnded(end);
+      }
+    } else if (_shareEnd(reason) != null) {
+      _observer?.onWatchFailed(
+        stream.ownerSessionId,
+        secured: reason != EngineCloseReason.encryptionUnsupported,
+      );
+    }
   }
+
+  EngineShareEnd? _shareEnd(EngineCloseReason? reason) => switch (reason) {
+    EngineCloseReason.requested ||
+    EngineCloseReason.removed ||
+    EngineCloseReason.callEnded => null,
+    EngineCloseReason.ingressFull => EngineShareEnd.callFull,
+    EngineCloseReason.qosLimit => EngineShareEnd.overLimit,
+    EngineCloseReason.encryptionUnsupported => EngineShareEnd.notSecured,
+    _ => EngineShareEnd.failed,
+  };
 
   void _watch(EngineStream stream) {
     stream._watching = _gateway.watch(stream.key);
@@ -516,7 +642,7 @@ class EngineStreams extends ChangeNotifier {
     stream._retry?.cancel();
     stream._retry = Timer.periodic(_kRetryInterval, (_) {
       if (attempts == _kRetriesMax) {
-        _giveUp(stream, 'timeout');
+        _giveUp(stream);
         return;
       }
       final bool sent;
@@ -544,6 +670,9 @@ class EngineStreams extends ChangeNotifier {
     stream
       .._connection = null
       .._online = null
+      .._privacyCode = null
+      .._quality = null
+      .._loweredFramerate = null
       .._connected = stream.publishing && stream._connected
       .._video?.close()
       .._video = null;
@@ -586,6 +715,9 @@ class EngineStreams extends ChangeNotifier {
     _closed = true;
     _failPublish('closed');
     _streams.values.toList().forEach(_end);
+    for (final Timer timer in _wantsTimers.values) {
+      timer.cancel();
+    }
     await _subscription.cancel();
   }
 }

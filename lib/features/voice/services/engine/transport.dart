@@ -7,12 +7,15 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:fluxer_app/features/voice/domain/media_participant.dart';
 import 'package:fluxer_app/features/voice/domain/transport.dart';
+import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/services/capture_queue.dart';
+import 'package:fluxer_app/features/voice/services/engine/microphone_processing.dart';
 import 'package:fluxer_app/features/voice/services/engine/participant.dart';
 import 'package:fluxer_app/features/voice/utils/audio/engine_device_names.dart';
 import 'package:fluxer_app/features/voice/utils/media/camera_resolution_presets.dart';
 import 'package:fluxer_app/features/voice/utils/media/track_snapshot.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/broadcast_request.dart';
+import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_labels.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_target.dart';
 import 'package:fluxer_dart/gateway.dart';
 import 'package:fluxer_voice_native/fluxer_voice_native.dart';
@@ -27,22 +30,26 @@ class EngineTransport implements VoiceTransport {
     required EngineGrant grant,
     required EngineCallObserver observer,
     required EngineStreamGateway streamGateway,
+    EngineStreamObserver? streamObserver,
   }) : this._(
          client: client,
          call: EngineCall(client: client, grant: grant, observer: observer),
          streamGateway: streamGateway,
+         streamObserver: streamObserver,
        );
 
   EngineTransport._({
     required EngineClient client,
     required this.call,
     required EngineStreamGateway streamGateway,
+    required EngineStreamObserver? streamObserver,
   }) : _client = client,
        streams = EngineStreams(
          client: client,
          voice: call.grant,
          gateway: streamGateway,
          voiceConnection: () => call.connection,
+         observer: streamObserver,
        );
 
   final EngineClient _client;
@@ -63,6 +70,7 @@ class EngineTransport implements VoiceTransport {
   final CaptureQueue _screenQueue = CaptureQueue();
   bool _microphoneWanted = false;
   LocalVideoTrack? _camera;
+  String? region;
   CameraCaptureOptions? _cameraOptions;
   Set<String> _watched = const <String>{};
   _ScreenCapture? _screen;
@@ -149,15 +157,20 @@ class EngineTransport implements VoiceTransport {
       call.setDeafened(deafened: deafened);
 
   @override
-  void setMicrophoneGate({required bool open, required bool manual}) =>
-      call.setMicrophone(
-        call.microphone.copyWith(gateOpen: open, manualGate: manual),
-      );
+  void setMicrophoneGate(VoiceMicrophoneGate gate) => call.setMicrophone(
+    call.microphone.withGate(
+      open: gate.open,
+      manual: gate.pushToTalk,
+      priority: gate.priority,
+      activityThreshold: gate.activityThreshold,
+    ),
+  );
 
   @override
   Future<void> setMicrophoneEnabled({
     required bool enabled,
     required AudioCaptureOptions options,
+    required VoiceEngineCapture engine,
     required double inputGain,
     required int? maxBitrate,
   }) async {
@@ -168,7 +181,7 @@ class EngineTransport implements VoiceTransport {
       );
       return;
     }
-    await _selectInput(options.deviceId);
+    await _selectInput(options.deviceId, engine.inputChannels);
     if (!_microphoneWanted) {
       return;
     }
@@ -176,7 +189,7 @@ class EngineTransport implements VoiceTransport {
       call.microphone.copyWith(
         open: true,
         muted: false,
-        processing: _processing(options),
+        processing: engineMicrophoneProcessing(options, engine),
         gain: inputGain,
         bitrate: maxBitrate,
       ),
@@ -186,23 +199,36 @@ class EngineTransport implements VoiceTransport {
   @override
   Future<void> refreshMicrophone({
     required AudioCaptureOptions options,
+    required VoiceEngineCapture engine,
     required double inputGain,
   }) async {
-    await _selectInput(options.deviceId);
+    await _selectInput(options.deviceId, engine.inputChannels);
     call.setMicrophone(
       call.microphone.copyWith(
-        processing: _processing(options),
+        processing: engineMicrophoneProcessing(options, engine),
         gain: inputGain,
       ),
     );
   }
 
-  Future<void> _selectInput(String? deviceId) async =>
-      call.setInputDevice(await engineInputDeviceName(deviceId));
+  Future<void> _selectInput(
+    String? deviceId,
+    EngineInputChannels channels,
+  ) async => call.setInputDevice(
+    await engineInputDeviceName(deviceId),
+    channels: channels,
+  );
 
   @override
   Future<void> selectOutput(String deviceId) async =>
       call.setOutputDevice(await engineOutputDeviceName(deviceId));
+
+  @override
+  Future<void> selectStreamOutput(String deviceId) async =>
+      call.setStreamOutput(
+        await engineOutputDeviceName(deviceId),
+        sameAsVoice: deviceId == kSameAsVoiceDeviceId,
+      );
 
   @override
   Future<void> applyInputGain(double inputGain) async =>
@@ -317,7 +343,7 @@ class EngineTransport implements VoiceTransport {
     final _ScreenCapture capture = _ScreenCapture(
       _client,
       options,
-      _captureSettings(options.params, shareAudio: shareAudio),
+      _captureSettings(options.params, screen: true, shareAudio: shareAudio),
     );
     if (Platform.isIOS && !BroadcastManager().isBroadcasting) {
       await _publishWithBroadcast(capture, onBroadcastSettled);
@@ -359,7 +385,7 @@ class EngineTransport implements VoiceTransport {
     if (connection != null && streams.isPublishing) {
       await _client.updateCapture(
         connection,
-        _captureSettings(target(null).videoParameters),
+        _captureSettings(target(null).videoParameters, screen: true),
       );
     }
   }
@@ -376,7 +402,22 @@ class EngineTransport implements VoiceTransport {
   }
 
   @override
-  Future<int?> roundTripMs() async => call.roundTripMs;
+  Future<int?> roundTripMs() async => call.quality.roundTripMs;
+
+  @override
+  EngineCallQuality get quality => call.quality.withVideoOf(streams.qualities);
+
+  @override
+  EngineVideoEncoder? get cameraEncoder => call.cameraEncoder;
+
+  @override
+  EngineVideoEncoder? get screenEncoder => streams.screenEncoder;
+
+  bool get sharesAudio =>
+      screenShareAudioToggleAvailable && (_screen?.sharesAudio ?? false);
+
+  void setShareAudioMuted({required bool muted}) =>
+      _client.setShareAudioMuted(muted: muted);
 
   @override
   Future<void> close() async {
@@ -399,6 +440,8 @@ class _ScreenCapture implements EngineScreenCapture {
   VoidCallback? _stopWatching;
 
   LocalVideoTrack? get track => _track;
+
+  bool get sharesAudio => _settings.shareAudio;
 
   @override
   Future<void> start(int connection, {required VoidCallback onEnded}) async {
@@ -446,19 +489,14 @@ class _ScreenCapture implements EngineScreenCapture {
   }
 }
 
-MicrophoneProcessing _processing(AudioCaptureOptions options) =>
-    MicrophoneProcessing(
-      echoCancellation: options.echoCancellation,
-      noiseSuppression: options.noiseSuppression,
-      autoGain: options.autoGainControl,
-    );
-
 CaptureSettings _captureSettings(
   VideoParameters params, {
+  bool screen = false,
   bool shareAudio = false,
 }) => CaptureSettings(
   maxLongEdge: math.max(params.dimensions.width, params.dimensions.height),
   maxFramerate: params.encoding?.maxFramerate ?? 0,
   bitrate: params.encoding?.maxBitrate ?? 0,
   shareAudio: shareAudio,
+  screen: screen,
 );

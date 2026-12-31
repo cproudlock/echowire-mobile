@@ -19,10 +19,12 @@ import 'package:fluxer_app/features/voice/presentation/widgets/participant_grid/
 import 'package:fluxer_app/features/voice/presentation/widgets/participant_grid/participant_card_data.dart';
 import 'package:fluxer_app/features/voice/presentation/widgets/participant_grid/participant_card_media.dart';
 import 'package:fluxer_app/features/voice/presentation/widgets/participant_grid/pip_featured_slot.dart';
+import 'package:fluxer_app/features/voice/presentation/widgets/participant_grid/video_status_overlay.dart';
 import 'package:fluxer_app/features/voice/presentation/widgets/touch_grid/touch_tile.dart';
 import 'package:fluxer_app/features/voice/providers/active_speakers_provider.dart';
 import 'package:fluxer_app/features/voice/providers/call_layout_provider.dart';
 import 'package:fluxer_app/features/voice/providers/local_voice_state_provider.dart';
+import 'package:fluxer_app/features/voice/providers/priority_speaking_provider.dart';
 import 'package:fluxer_app/features/voice/providers/screen_share_fullscreen_provider.dart';
 import 'package:fluxer_app/features/voice/utils/audio/voice_state_audio.dart';
 import 'package:fluxer_app/features/voice/utils/grid_layout/grid_tile.dart';
@@ -80,6 +82,9 @@ class VoiceParticipantCard extends ConsumerWidget {
         isSelf: tile.data.userId == call.currentUserId,
         isScreenShare: data.isScreenShare,
         focused: pinned || slot.isFocusMain,
+        hasPriority: ref.watch(
+          speaksWithPriorityProvider(data.voice.connectionId),
+        ),
       ),
       onTap: () => _tapFromSemantics(context, data),
       customSemanticsActions: <CustomSemanticsAction, VoidCallback>{
@@ -208,6 +213,17 @@ class VoiceParticipantCard extends ConsumerWidget {
             channelId: call.channelId,
           )
         : null;
+    final bool showsVideo =
+        !data.omitVideoTrack &&
+        (data.isScreenShare ? data.canStopWatching : data.voice.selfVideo);
+    final Widget? status =
+        showsVideo && participant != null && !data.isOwnScreenShare
+        ? VoiceVideoStatusOverlay(
+            participant: participant,
+            isScreenShare: data.isScreenShare,
+            centersProgress: !slot.isDesktop,
+          )
+        : null;
     final Widget? effect = data.isScreenShare
         ? null
         : PositionedDirectional(
@@ -222,7 +238,7 @@ class VoiceParticipantCard extends ConsumerWidget {
         actions: actions,
         media: media,
         surfaceColor: surfaceColor,
-        overlay: overlay,
+        overlay: _stacked(status, overlay),
         effect: effect,
       );
     }
@@ -253,13 +269,18 @@ class VoiceParticipantCard extends ConsumerWidget {
               collectQuality: data.isWatching,
             )
           : null,
-      overlay: overlay,
+      overlay: _stacked(status, overlay),
       effect: effect,
       extraDeviceCount: tile.extraDeviceCount,
       expandedDeviceCount: tile.expandedDeviceCount,
       onToggleDevices: () => actions.toggleDevices(tile),
     );
   }
+
+  Widget? _stacked(Widget? below, Widget? above) =>
+      below == null || above == null
+      ? below ?? above
+      : Stack(fit: StackFit.expand, children: <Widget>[below, above]);
 
   Color _surfaceColor(BuildContext context, VoiceParticipantCardData data) {
     if (data.isScreenShare) {

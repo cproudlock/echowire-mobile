@@ -11,6 +11,7 @@ import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/sound_preferences_provider.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
 import 'package:fluxer_app/features/voice/domain/connect_failed_target.dart';
+import 'package:fluxer_app/features/voice/domain/connect_failure.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/session_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
@@ -324,10 +325,13 @@ class GatewayEvents {
   }
 
   void handleGatewayError(GatewayErrorEvent event) {
+    final bool asked =
+        _ctx.engine.isAwaitingGrant ||
+        (_reassertedConnectionId != null &&
+            _reassertedConnectionId == state.activeConnectionId);
     if (event.code == GatewayErrorCodes.voiceConnectionNotFound &&
         state.isConnected &&
-        _reassertedConnectionId != null &&
-        _reassertedConnectionId == state.activeConnectionId) {
+        asked) {
       _reassertedConnectionId = null;
       _ctx.recovery.rejoinUnderCurrentSession();
       return;
@@ -346,6 +350,9 @@ class GatewayEvents {
     final String? channelId = state.channelId;
     final bool consentRequired =
         errorMessage == kVoiceSessionErrorP2pConsentRequired;
+    final bool engineUnavailable =
+        errorMessage == kVoiceSessionErrorEngineUnavailable;
+    final bool canRetry = consentRequired || engineUnavailable;
     _ctx.watchdogs.cancelConnectWatchdog();
     _ctx.connectGeneration++;
     _ctx.expectedGuildId = null;
@@ -362,11 +369,14 @@ class GatewayEvents {
       isConnected: false,
       isReconnecting: false,
       errorMessage: errorMessage,
-      connectFailed: consentRequired ? true : null,
-      connectFailedTarget: consentRequired && channelId != null
+      connectFailed: canRetry ? true : null,
+      connectFailedTarget: canRetry && channelId != null
           ? VoiceConnectFailedTarget(
               channelId: channelId,
               guildId: state.guildId,
+              failure: engineUnavailable
+                  ? VoiceConnectFailure.engineUnavailable
+                  : null,
             )
           : null,
       clearRoom: true,

@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fluxer_app/features/voice/domain/media_participant.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/domain/video.dart';
+import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/services/engine/transport.dart';
 import 'package:fluxer_dart/gateway.dart';
 import 'package:fluxer_voice_native/fluxer_voice_native.dart';
@@ -13,6 +15,20 @@ import '../../../../helpers/track_snapshots.dart';
 const AudioCaptureOptions _capture = AudioCaptureOptions(
   echoCancellation: false,
   autoGainControl: false,
+);
+
+const VoiceEngineCapture _engine = (
+  noiseSuppression: EngineNoiseSuppression.rnnoise,
+  inputChannels: EngineInputChannels.firstTwo,
+  stereo: false,
+  systemEffects: false,
+);
+
+const VoiceEngineCapture _studio = (
+  noiseSuppression: EngineNoiseSuppression.system,
+  inputChannels: EngineInputChannels.second,
+  stereo: true,
+  systemEffects: true,
 );
 
 Map<String, Object?> _track(String kind) => <String, Object?>{
@@ -50,7 +66,7 @@ void main() {
     backend = FakeBackend();
     host = FakeHost();
     gateway = FakeStreamGateway();
-    client = EngineClient(backend, host);
+    client = EngineClient(backend, host, videoCodecs: testVideoCodecs);
     transport = EngineTransport(
       client: client,
       grant: testGrant(),
@@ -101,6 +117,7 @@ void main() {
     await transport.setMicrophoneEnabled(
       enabled: true,
       options: _capture,
+      engine: _engine,
       inputGain: 1.5,
       maxBitrate: 96000,
     );
@@ -115,22 +132,59 @@ void main() {
     await transport.setMicrophoneEnabled(
       enabled: false,
       options: _capture,
+      engine: _engine,
       inputGain: 1.5,
       maxBitrate: 96000,
     );
     expect(backend.sent('set_microphone').last['muted'], isTrue);
   });
 
+  test('a new noise filter reaches the open microphone', () async {
+    await transport.setMicrophoneEnabled(
+      enabled: true,
+      options: _capture,
+      engine: _engine,
+      inputGain: 1,
+      maxBitrate: null,
+    );
+    await transport.refreshMicrophone(
+      options: _capture,
+      engine: _studio,
+      inputGain: 1,
+    );
+    final Map<String, Object?> sent = backend.sent('set_microphone').last;
+    expect(sent['noise_suppression'], 'system');
+    expect(sent['stereo'], isTrue);
+    expect(sent['system_effects'], isTrue);
+    expect(backend.sent('set_input_device').last['channels'], 'second');
+  });
+
+  test('streams follow the voice output until they get their own', () async {
+    await transport.selectStreamOutput(kSameAsVoiceDeviceId);
+    await transport.selectStreamOutput(kDefaultVoiceDeviceId);
+    expect(
+      <Object?>[
+        for (final Map<String, Object?> sent in backend.sent(
+          'set_stream_output',
+        ))
+          (sent['same_as_voice'], sent['device']),
+      ],
+      <Object?>[(true, null), (false, null)],
+    );
+  });
+
   test('muting wins over an unmute that is still opening', () async {
     final Future<void> opening = transport.setMicrophoneEnabled(
       enabled: true,
       options: _capture,
+      engine: _engine,
       inputGain: 1,
       maxBitrate: null,
     );
     await transport.setMicrophoneEnabled(
       enabled: false,
       options: _capture,
+      engine: _engine,
       inputGain: 1,
       maxBitrate: null,
     );
@@ -321,6 +375,7 @@ void main() {
       await transport.setMicrophoneEnabled(
         enabled: true,
         options: _capture,
+        engine: _engine,
         inputGain: 1,
         maxBitrate: null,
       );

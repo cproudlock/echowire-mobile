@@ -15,8 +15,9 @@ use tokio::sync::mpsc::UnboundedSender;
 
 use super::hub::AudioHub;
 use super::pump::{Inputs, MediaCommand, MediaNotice, MediaPlan, Pump, PumpConfig};
-use crate::command::{ConnectionHandle, ConnectionKind};
+use crate::command::ConnectRequest;
 use crate::event::EventSink;
+use crate::identity::CallIdentity;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 use crate::rt::{PriorityProfile, RealtimePriorityGuard};
 use crate::video::VideoSink;
@@ -45,8 +46,11 @@ pub struct MediaHandle {
 
 impl MediaHandle {
     pub fn send(&self, command: MediaCommand) {
+        let waits = command.can_wait();
         self.inputs.lock().push_back(command);
-        self.wake.wake();
+        if !waits {
+            self.wake.wake();
+        }
     }
 }
 
@@ -58,10 +62,8 @@ pub struct MediaThread {
 
 impl MediaThread {
     pub fn spawn(
-        connection: ConnectionHandle,
-        screen_connection: Option<ConnectionHandle>,
-        kind: ConnectionKind,
-        notices: UnboundedSender<MediaNotice>,
+        request: &ConnectRequest,
+        notices: UnboundedSender<(u32, MediaNotice)>,
         events: EventSink,
         hub: Arc<AudioHub>,
         video: VideoSink,
@@ -75,9 +77,10 @@ impl MediaThread {
         let stop = Arc::new(AtomicBool::new(false));
         let pump_wake = Arc::clone(&wake);
         let config = PumpConfig {
-            connection,
-            screen_connection,
-            kind,
+            connection: request.connection,
+            screen_connection: request.screen_connection,
+            kind: request.kind,
+            screen_encoder: request.screen_encoder,
             inputs: Arc::clone(&inputs),
             notices,
             events,
@@ -86,10 +89,17 @@ impl MediaThread {
             wake: Arc::new(move || pump_wake.wake()),
             stop: Arc::clone(&stop),
         };
+        let encrypts = !request.stage;
+        let saved = request.identity.clone();
         let thread_wake = Arc::clone(&wake);
         let join = thread::Builder::new()
             .name("fluxer-voice-media".to_owned())
-            .spawn(move || run(config, &thread_wake, &runtime))?;
+            .spawn(move || {
+                let identity = encrypts
+                    .then(|| CallIdentity::new(saved.as_ref()))
+                    .flatten();
+                run(config, identity.as_ref(), &thread_wake, &runtime);
+            })?;
         Ok(Self {
             handle: MediaHandle { inputs, wake },
             stop,
@@ -138,25 +148,34 @@ fn raise_priority() -> Option<RealtimePriorityGuard> {
     RealtimePriorityGuard::acquire(PriorityProfile::Video).ok()
 }
 
-fn run(config: PumpConfig, wake: &Wake, runtime: &HostRuntime) {
+fn run(config: PumpConfig, identity: Option<&CallIdentity>, wake: &Wake, runtime: &HostRuntime) {
     let _priority = raise_priority();
     let stop = Arc::clone(&config.stop);
     let mut pump = Pump::new(config);
+    if let Some(identity) = identity {
+        pump.report_identity(identity);
+    }
     while !stop.load(Ordering::Acquire) {
         pump.tick(None, Micros::ZERO);
         match pump.take_plan() {
-            Some(plan) => connect(&mut pump, *plan, wake, runtime),
+            Some(plan) => connect(&mut pump, *plan, identity, wake, runtime),
             None => runtime.park(IDLE_PARK),
         }
     }
     pump.release();
 }
 
-fn connect(pump: &mut Pump, plan: MediaPlan, wake: &Wake, runtime: &HostRuntime) {
+fn connect(
+    pump: &mut Pump,
+    plan: MediaPlan,
+    identity: Option<&CallIdentity>,
+    wake: &Wake,
+    runtime: &HostRuntime,
+) {
     let factory: Box<dyn DaveBackendFactory> = match plan.config.media_protection() {
         MediaProtection::Transport => Box::new(TransportFactory),
-        MediaProtection::Dave => match NativeDaveFactory::ephemeral(plan.config.local().identity) {
-            Some(factory) => Box::new(factory),
+        MediaProtection::Dave => match identity.and_then(CallIdentity::key) {
+            Some(key) => Box::new(NativeDaveFactory::new(plan.config.local().identity, key)),
             None => {
                 pump.finished();
                 return;

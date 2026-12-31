@@ -25,6 +25,8 @@ class LocalSettingsStore extends ChangeNotifier {
 
   bool get isPersistent => _dao != null;
 
+  bool get hasUnsavedChanges => _pending.isNotEmpty;
+
   Future<void> load() async {
     if (isPersistent) {
       return;
@@ -38,9 +40,8 @@ class LocalSettingsStore extends ChangeNotifier {
         stored = await database.localSettingsDao.loadAll();
       }
       final Map<LocalSettingId, String> converted =
-          stored.containsKey(kLocalSettingsLegacyImportId) &&
-              !stored.containsKey(kCubicVoiceVolumesId)
-          ? cubicVoiceVolumes(stored)
+          stored.containsKey(kLocalSettingsLegacyImportId)
+          ? convertVoiceVolumes(stored)
           : const <LocalSettingId, String>{};
       for (final MapEntry<LocalSettingId, String> entry in stored.entries) {
         if (!_pending.containsKey(entry.key)) {

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fluxer_voice_native/fluxer_voice_native.dart';
+import 'package:fluxer_voice_native/src/video.dart';
 import 'package:fluxer_voice_native/testing.dart';
 
 void main() {
@@ -13,7 +14,7 @@ void main() {
     backend = FakeBackend();
     observer = RecordingObserver();
     host = FakeHost();
-    client = EngineClient(backend, host);
+    client = EngineClient(backend, host, videoCodecs: testVideoCodecs);
     return EngineCall(
       client: client,
       grant: testGrant(stage: stage),
@@ -109,6 +110,28 @@ void main() {
     expect(call.speaking, isEmpty);
   });
 
+  test('tells when the system already reduces noise', () {
+    expect(call.systemReducesNoise, isFalse);
+    backend.emit('system_noise_reduction', <String, Object?>{'active': true});
+    expect(call.systemReducesNoise, isTrue);
+  });
+
+  test('counts the channels of a device once per question', () async {
+    final Future<int?> first = client.countInputChannels('Interface');
+    final Future<int?> second = client.countInputChannels('Interface');
+    final Future<int?> unplugged = client.countInputChannels('Gone');
+    expect(backend.sent('count_input_channels'), hasLength(2));
+    backend
+      ..emit('input_channels', <String, Object?>{
+        'device': 'Interface',
+        'channels': 4,
+      })
+      ..emit('input_channels', <String, Object?>{'device': 'Gone'});
+    expect(await first, 4);
+    expect(await second, 4);
+    expect(await unplugged, isNull);
+  });
+
   test('ignores another connection', () {
     backend.emit('state', <String, Object?>{
       'connection': 2,
@@ -118,12 +141,144 @@ void main() {
     expect(observer.log, isEmpty);
   });
 
-  test('keeps the privacy code and round trip', () {
+  test('keeps the privacy code and the call quality', () {
+    int changes = 0;
+    call.addListener(() => changes++);
     backend
       ..emit('encrypted', <String, Object?>{'code': '12345 67890'})
-      ..emit('stats', <String, Object?>{'rtt_ms': 12});
+      ..emit('stats', <String, Object?>{
+        'rtt_ms': 12,
+        'packet_loss': 1.5,
+        'audio_dropouts': 0,
+        'audio_delay_ms': 95,
+        'jitter_ms': 6,
+        'video': <String, Object?>{
+          'freezes': 2,
+          'delay_us': 1000000,
+          'squared_delay': 40000000000.0,
+        },
+      });
     expect(call.privacyCode, '12345 67890');
-    expect(call.roundTripMs, 12);
+    expect(changes, 1);
+    final EngineCallQuality quality = call.quality;
+    expect(quality.roundTripMs, 12);
+    expect(quality.packetLoss, 1.5);
+    expect(quality.audioDropouts, 0);
+    expect(quality.audioDelayMs, 95);
+    expect(quality.jitterMs, 6);
+    expect(quality.video?.freezes, 2);
+    expect(quality.video?.framerate, 25);
+    backend
+      ..emit('encrypted', <String, Object?>{'code': null})
+      ..emit('stats', <String, Object?>{'rtt_ms': null, 'video': null});
+    expect(call.privacyCode, isNull);
+    expect(call.quality, const EngineCallQuality());
+  });
+
+  test('knows when nobody else is in the call', () {
+    expect(call.isAlone, isFalse);
+    backend.emit('state', <String, Object?>{'state': 'connected'});
+    expect(call.isAlone, isTrue);
+    join('10', 'phone');
+    expect(call.isAlone, isFalse);
+    backend.emit('participant_left', <String, Object?>{'session_id': 'phone'});
+    expect(call.isAlone, isTrue);
+    backend.emit('state', <String, Object?>{'state': 'reconnecting'});
+    expect(call.isAlone, isFalse);
+  });
+
+  test('keeps the keys people are verified with', () async {
+    join('10', 'phone');
+    expect(await call.verificationCode(call.remote['phone']!), isNull);
+    backend
+      ..emit('local_identity', <String, Object?>{
+        'public_key': 'own',
+        'signature': 'signed',
+      })
+      ..emit('peer_identity', <String, Object?>{
+        'user_id': '10',
+        'session_id': 'phone',
+        'public_key': 'theirs',
+      });
+    expect(observer.log, contains('identity:own'));
+    final EngineParticipant person = call.remote['phone']!;
+    expect(person.publicKey, 'theirs');
+    final Future<String?> code = call.verificationCode(person);
+    final Map<String, Object?> asked = backend
+        .sent('compare_identities')
+        .single;
+    expect(asked['user_id'], '3');
+    expect(asked['public_key'], 'own');
+    expect(asked['peer_user_id'], '10');
+    expect(asked['peer_public_key'], 'theirs');
+    backend.emit('verification_code', <String, Object?>{
+      'request': asked['request'],
+      'code': '12345 67890',
+    });
+    expect(await code, '12345 67890');
+    backend.emit('participant_left', <String, Object?>{'session_id': 'phone'});
+    expect(person.publicKey, isNull);
+  });
+
+  test('keeps a key that arrives before the member does', () {
+    backend.emit('peer_identity', <String, Object?>{
+      'user_id': '10',
+      'session_id': 'phone',
+      'public_key': 'theirs',
+    });
+    expect(call.remote, isEmpty);
+    join('10', 'phone');
+    expect(call.remote['phone']!.publicKey, 'theirs');
+  });
+
+  test('only sends a saved identity when there is one', () {
+    expect(backend.sent('connect').single, isNot(contains('identity')));
+    client.connect(
+      const EngineGrant(
+        kind: EngineConnectionKind.voice,
+        endpoint: 'wss://voice.example.com',
+        token: 'token',
+        serverId: '1',
+        channelId: '2',
+        userId: '3',
+        sessionId: 'self',
+        identity: EngineSavedIdentity(privateKey: 'key', sessionId: 'device'),
+      ),
+    );
+    expect(backend.sent('connect').last['identity'], <String, Object?>{
+      'private_key': 'key',
+      'session_id': 'device',
+    });
+  });
+
+  test('tells how the video of a member is doing', () {
+    backend
+      ..emit('participant_joined', <String, Object?>{
+        'user_id': '10',
+        'session_id': 'phone',
+        'existing': true,
+      })
+      ..emit('participant_video', <String, Object?>{
+        'user_id': '10',
+        'session_id': 'phone',
+        'active': true,
+      })
+      ..emit('participant_video_status', <String, Object?>{
+        'user_id': '10',
+        'session_id': 'phone',
+        'status': 'undecodable',
+      });
+    expect(
+      call.remote['phone']?.camera?.status,
+      EngineVideoStatus.undecodable,
+    );
+  });
+
+  test('passes on why the quality changed', () {
+    backend
+      ..emit('quality', <String, Object?>{'notice': 'node_busy'})
+      ..emit('encode_failed');
+    expect(observer.log, <String>['quality:nodeBusy']);
   });
 
   test('reports audio faults', () {
@@ -148,16 +303,86 @@ void main() {
     expect(sent['noise_suppression'], 'rnnoise');
   });
 
+  test('knows who speaks with priority until they leave', () {
+    void priority(String sessionId, {required bool speaking}) =>
+        backend.emit('priority_speaking', <String, Object?>{
+          'session_id': sessionId,
+          'speaking': speaking,
+        });
+    join('10', 'phone');
+    priority('phone', speaking: true);
+    priority('stranger', speaking: true);
+    expect(call.prioritySpeaking, <String>{'phone'});
+    priority('phone', speaking: false);
+    expect(call.prioritySpeaking, isEmpty);
+    priority('phone', speaking: true);
+    backend.emit('participant_left', <String, Object?>{'session_id': 'phone'});
+    expect(call.prioritySpeaking, isEmpty);
+  });
+
+  test('the sound of your share can be muted', () {
+    client.setShareAudioMuted(muted: true);
+    expect(backend.sent('set_share_audio_muted').single['muted'], isTrue);
+  });
+
+  test('the threshold and priority reach the microphone', () {
+    call
+      ..setMicrophone(call.microphone.copyWith(open: true, muted: false))
+      ..setMicrophone(
+        call.microphone.withGate(
+          open: true,
+          manual: false,
+          priority: true,
+          activityThreshold: 70,
+        ),
+      );
+    final Map<String, Object?> sent = backend.sent('set_microphone').last;
+    expect(sent['priority'], isTrue);
+    expect(sent['activity_threshold'], 70);
+    call.setMicrophone(call.microphone.copyWith(gain: 2));
+    expect(backend.sent('set_microphone').last['activity_threshold'], 70);
+  });
+
+  test('the input level is measured only while someone looks', () {
+    List<Object?> meter() => <Object?>[
+      for (final Map<String, Object?> sent in backend.sent('set_input_meter'))
+        sent['enabled'],
+    ];
+    void first() {}
+    void second() {}
+    expect(meter(), isEmpty);
+    call.inputLevel
+      ..addListener(first)
+      ..addListener(second);
+    expect(meter(), <Object?>[true]);
+    backend.emit('input_level', <String, Object?>{'level': 0.6});
+    expect(call.inputLevel.value, 0.6);
+    call.inputLevel
+      ..removeListener(first)
+      ..removeListener(second)
+      ..removeListener(second);
+    expect(meter(), <Object?>[true, false]);
+    backend.emit('input_level', <String, Object?>{'level': 0.6});
+    expect(call.inputLevel.value, 0);
+  });
+
   test('voice activity returns when a closed gate opens again', () {
     List<Object?> pushToTalk() => <Object?>[
       for (final Map<String, Object?> sent in backend.sent('set_microphone'))
         (sent['push_to_talk'], sent['push_to_talk_held']),
     ];
+    MicrophoneState gated({bool open = true, bool manual = false}) =>
+        call.microphone.withGate(
+          open: open,
+          manual: manual,
+          priority: false,
+          activityThreshold: null,
+        );
     call
       ..setMicrophone(call.microphone.copyWith(open: true, muted: false))
-      ..setMicrophone(call.microphone.copyWith(gateOpen: false))
-      ..setMicrophone(call.microphone.copyWith(gateOpen: true))
-      ..setMicrophone(call.microphone.copyWith(manualGate: true));
+      ..setMicrophone(gated(open: false))
+      ..setMicrophone(gated())
+      ..setMicrophone(gated(manual: true));
     expect(pushToTalk(), <Object?>[
       (false, true),
       (true, false),
@@ -172,12 +397,42 @@ void main() {
         open: true,
         processing: const MicrophoneProcessing(
           echoCancellation: false,
-          noiseSuppression: false,
+          noiseSuppression: EngineNoiseSuppression.off,
           autoGain: false,
         ),
       ),
     );
     expect(backend.sent('set_microphone').single['music'], isTrue);
+  });
+
+  test('the system can take over noise suppression', () {
+    call.setMicrophone(
+      call.microphone.copyWith(
+        open: true,
+        processing: const MicrophoneProcessing(
+          noiseSuppression: EngineNoiseSuppression.system,
+        ),
+      ),
+    );
+    final Map<String, Object?> sent = backend.sent('set_microphone').single;
+    expect(sent['noise_suppression'], 'system');
+    expect(sent['music'], isFalse);
+  });
+
+  test('reports talking while muted and system processing', () {
+    int changes = 0;
+    call.addListener(() => changes++);
+    backend
+      ..emit('muted_speech', <String, Object?>{'speaking': true})
+      ..emit('system_processing', <String, Object?>{'active': true});
+    expect(call.isTalkingWhileMuted, isTrue);
+    expect(call.usesSystemProcessing, isTrue);
+    expect(changes, 2);
+    backend
+      ..emit('muted_speech', <String, Object?>{'speaking': false})
+      ..emit('system_processing', <String, Object?>{'active': false});
+    expect(call.isTalkingWhileMuted, isFalse);
+    expect(call.usesSystemProcessing, isFalse);
   });
 
   test('a stage switches between listening and speaking', () async {
@@ -226,7 +481,9 @@ void main() {
       ..setDeafened(deafened: true)
       ..setVolume('10', 1)
       ..setInputDevice('Mic')
-      ..setOutputDevice('Speaker');
+      ..setOutputDevice('Speaker')
+      ..setStreamOutput(null, sameAsVoice: true)
+      ..setBalance('10', 1);
     await call.close();
     expect(backend.commands, hasLength(sent));
     expect(observer.log, <String>['joined:10']);
@@ -238,6 +495,7 @@ void main() {
     maxFramerate: 30,
     bitrate: 2000000,
     shareAudio: false,
+    screen: false,
   );
 
   void video(String sessionId, {required bool active}) =>
@@ -246,6 +504,23 @@ void main() {
         'session_id': sessionId,
         'active': active,
       });
+
+  test('a new grant keeps the call and its camera', () async {
+    await call.startCamera('camera', settings);
+    backend.emit('grant_expired');
+    expect(observer.log, contains('grant_expired'));
+    call
+      ..renewGrant(endpoint: 'wss://next.example.com', token: 'next')
+      ..renewGrant(endpoint: 'wss://next.example.com', token: 'next');
+    final Map<String, Object?> sent = backend.sent('renew_grant').single;
+    expect(sent['connection'], 1);
+    expect(sent['endpoint'], 'wss://next.example.com');
+    expect(sent['token'], 'next');
+    expect(call.grant.token, 'next');
+    expect(call.grant.sessionId, 'self');
+    expect(backend.sent('disconnect'), isEmpty);
+    expect(host.log, isNot(contains('stopCapture:1')));
+  });
 
   test('audio waits for the phone audio session', () async {
     await call.close();
@@ -288,11 +563,28 @@ void main() {
     expect(backend.sent('set_video_published'), isEmpty);
   });
 
-  test('offers a camera', () {
-    expect(backend.sent('connect').single['decodable_codecs'], <String>[
-      'H264',
+  test('offers every codec this device can use', () {
+    expect(backend.sent('connect').single['video_codecs'], <Object?>[
+      <String, Object?>{
+        'name': 'VP8',
+        'encode': true,
+        'decode': true,
+        'preferred': false,
+      },
+      <String, Object?>{
+        'name': 'VP9',
+        'encode': false,
+        'decode': true,
+        'preferred': false,
+      },
+      <String, Object?>{
+        'name': 'H264',
+        'encode': true,
+        'decode': true,
+        'preferred': true,
+      },
     ]);
-    expect(backend.sent('connect').single['video_offers'], hasLength(1));
+    expect(backend.sent('connect').single['screen_encoder'], 'automatic');
   });
 
   test('a camera opens and closes', () {
@@ -323,6 +615,39 @@ void main() {
     ]);
   });
 
+  test('asks for a camera at the size it is shown', () async {
+    join('10', 'a');
+    video('a', active: true);
+    call.setCameraWants(<String, int>{'a': 100});
+    final EngineVideo camera = call.remote['a']!.camera!
+      ..setExtent('grid', const EngineViewExtent(pixels: 90000, framerate: 120))
+      ..setExtent(
+        'main',
+        const EngineViewExtent(pixels: 921600, framerate: 120),
+      );
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    expect(backend.sent('set_video_wants').last['wants'], <Object?>[
+      <String, Object?>{
+        'user_id': '10',
+        'session_id': 'a',
+        'quality': 100,
+        'pixel_count': 921600,
+        'max_framerate': 120,
+      },
+    ]);
+    call.setCameraWants(<String, int>{'a': 25});
+    expect(
+      (backend.sent('set_video_wants').last['wants']! as List<Object?>).single,
+      containsPair('max_framerate', 30),
+    );
+    camera.setExtent('main', null);
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    expect(
+      (backend.sent('set_video_wants').last['wants']! as List<Object?>).single,
+      containsPair('pixel_count', 90000),
+    );
+  });
+
   test('a camera wanted before its owner joins is asked for later', () {
     call.setCameraWants(<String, int>{'a': 50});
     expect(backend.sent('set_video_wants'), isEmpty);
@@ -339,6 +664,23 @@ void main() {
     expect(backend.sent('set_video_published').last['published'], isFalse);
   });
 
+  test('knows what encodes the camera while it is on', () async {
+    void encoder({required bool hardware}) =>
+        backend.emit('video_encoder', <String, Object?>{
+          'connection': 1,
+          'codec': 3,
+          'hardware': hardware,
+        });
+    await call.startCamera('track', settings);
+    expect(call.cameraEncoder, isNull);
+    encoder(hardware: true);
+    expect(call.cameraEncoder, (codec: EngineVideoCodec.h264, hardware: true));
+    encoder(hardware: false);
+    expect(call.cameraEncoder?.hardware, isFalse);
+    await call.stopCamera();
+    expect(call.cameraEncoder, isNull);
+  });
+
   test('a camera that fails to start is not published', () async {
     host.startError = StateError('no camera');
     await expectLater(call.startCamera('track', settings), throwsStateError);
@@ -351,7 +693,25 @@ void main() {
       ..setVolume('10', 0, source: EngineAudioSource.screenAudio)
       ..setDeafened(deafened: true)
       ..setInputDevice('Mic')
-      ..setOutputDevice(null);
+      ..setInputDevice('Interface', channels: EngineInputChannels.second)
+      ..setOutputDevice(null)
+      ..setStreamOutput('Speakers', sameAsVoice: false)
+      ..setBalance('10', -0.5);
+    expect(backend.sent('set_balance').single['balance'], -0.5);
+    expect(backend.sent('set_stream_output').single, <String, Object?>{
+      'type': 'set_stream_output',
+      'same_as_voice': false,
+      'device': 'Speakers',
+    });
+    expect(
+      <Object?>[
+        for (final Map<String, Object?> sent in backend.sent(
+          'set_input_device',
+        ))
+          (sent['device'], sent['channels']),
+      ],
+      <Object?>[('Mic', 'first_two'), ('Interface', 'second')],
+    );
     expect(backend.sent('set_volume'), <Map<String, Object?>>[
       <String, Object?>{
         'type': 'set_volume',
@@ -367,7 +727,6 @@ void main() {
       },
     ]);
     expect(backend.sent('set_deafened').single['deafened'], isTrue);
-    expect(backend.sent('set_input_device').single['device'], 'Mic');
     expect(backend.sent('set_output_device').single['device'], isNull);
   });
 

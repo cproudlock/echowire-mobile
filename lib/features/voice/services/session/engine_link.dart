@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fluxer_app/core/audio/enums/fluxer_sfx_clip.dart';
 import 'package:fluxer_app/core/gateway/providers/event_providers.dart';
+import 'package:fluxer_app/core/platform/fluxer_platform.dart';
 import 'package:fluxer_app/core/providers/app/account_user_id.dart';
 import 'package:fluxer_app/core/providers/gateway/connection_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/performance_providers.dart';
@@ -10,20 +11,27 @@ import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/friends/providers/blocked_user_ids_provider.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
 import 'package:fluxer_app/features/soundboard/services/actions.dart';
+import 'package:fluxer_app/features/voice/domain/connect_failure.dart';
 import 'package:fluxer_app/features/voice/domain/output_route.dart';
+import 'package:fluxer_app/features/voice/domain/participant_tile_source.dart';
 import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
+import 'package:fluxer_app/features/voice/providers/connection_volume_provider.dart';
 import 'package:fluxer_app/features/voice/providers/direct_consent_provider.dart';
 import 'package:fluxer_app/features/voice/providers/engine_provider.dart';
+import 'package:fluxer_app/features/voice/providers/screen_share_watch_tile_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/features/voice/providers/stream_audio_provider.dart';
+import 'package:fluxer_app/features/voice/services/engine/notices.dart';
 import 'package:fluxer_app/features/voice/services/engine/transport.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
+import 'package:fluxer_app/features/voice/services/session/saved_identity.dart';
 import 'package:fluxer_app/features/voice/session_errors.dart';
 import 'package:fluxer_app/features/voice/utils/audio/participant_volume_utils.dart';
 import 'package:fluxer_app/features/voice/utils/audio/stream_audio_utils.dart';
 import 'package:fluxer_app/features/voice/utils/connection/connection_voice_state.dart';
+import 'package:fluxer_app/features/voice/utils/grid_layout/participant_tile_id.dart';
 import 'package:fluxer_app/features/voice/utils/media/participant_track_resolver.dart';
 import 'package:fluxer_app/features/voice/utils/stage/role.dart';
 import 'package:fluxer_dart/gateway.dart';
@@ -41,7 +49,15 @@ class EngineLink {
 
   Ref get ref => _ctx.ref;
 
+  late final EngineNotices _notices = EngineNotices(ref);
+  late final SavedIdentity _savedIdentity = SavedIdentity(ref);
+
   String? _pendingToken;
+
+  EngineTransport? _awaitingGrant;
+
+  bool get isAwaitingGrant =>
+      _awaitingGrant != null && identical(_awaitingGrant, state.transport);
 
   bool get isConnecting => _pendingToken != null;
 
@@ -85,15 +101,24 @@ class EngineLink {
     if (!isCurrent()) {
       return;
     }
+    final EngineSavedIdentity? identity = await _savedIdentity.load();
+    if (!isCurrent()) {
+      return;
+    }
     final String? userId = ref.read(currentUserIdProvider);
     if (client == null || userId == null) {
       await _fail(
         attempt,
         kVoiceSessionErrorTransportFailed,
         reason: 'engine_unavailable',
+        failure: VoiceConnectFailure.engine,
       );
       return;
     }
+    final VoiceSettingsState settings = ref.read(voiceSettingsProvider);
+    client
+      ..screenEncoder = settings.screenShareEncoder
+      ..setShareAudioMuted(muted: settings.shareAudioMuted);
     final VoiceTransport? previous = state.transport;
     if (previous != null &&
         previous.isCameraOn &&
@@ -127,14 +152,20 @@ class EngineLink {
         guildId: guildId,
         channelId: resolvedChannelId,
         userId: userId,
+        identity: identity,
       ),
       observer: observer,
+      streamObserver: observer,
       streamGateway: _StreamGateway(
         ref.read(gatewayConnectionProvider),
         guildId: guildId,
         channelId: resolvedChannelId,
       ),
-    )..streams.addListener(applyStreamVolumes);
+    )..region = event.regionId;
+    transport.streams.addListener(applyStreamVolumes);
+    transport.streams.addListener(
+      () => _notices.followScreenEncoder(transport.streams),
+    );
     observer.transport = transport;
     transport.watchStreams(watched);
     final bool attached = await _ctx.transports.attach(
@@ -152,6 +183,58 @@ class EngineLink {
       );
     }
   }
+
+  bool renewGrant(
+    VoiceServerFluxerUpdateEvent event, {
+    required String endpoint,
+    required String channelId,
+  }) {
+    final EngineTransport? engine = state.engine;
+    if (isConnecting ||
+        engine == null ||
+        engine.connectionId != event.connectionId ||
+        engine.channelId != channelId ||
+        engine.call.state == EngineConnectionState.closed) {
+      return false;
+    }
+    _awaitingGrant = null;
+    engine.region = event.regionId ?? engine.region;
+    engine.call.renewGrant(endpoint: endpoint, token: event.token);
+    state = state.copyWith(voiceServerEndpoint: endpoint);
+    return true;
+  }
+
+  Future<void> _askForGrant(EngineTransport transport, int attempt) async {
+    if (!_isCurrent(transport, attempt)) {
+      return;
+    }
+    _awaitingGrant = transport;
+    final bool online = await _ctx.recovery.waitForGateway();
+    if (!online || !_isCurrent(transport, attempt) || !isAwaitingGrant) {
+      return;
+    }
+    final VoiceState? self = _ctx.teardown.selfConnectionVoiceState();
+    talker.info('[Voice][Engine] Asking for a new grant.');
+    ref
+        .read(gatewayConnectionProvider)
+        .updateVoiceState(
+          GatewayVoiceStateUpdate(
+            guildId: state.guildId,
+            channelId: transport.channelId,
+            connectionId: transport.connectionId,
+            selfMute: _ctx.pendingSelfMute,
+            selfDeaf: _ctx.pendingSelfDeaf,
+            selfVideo: self?.selfVideo ?? transport.isCameraOn,
+            selfStream: self?.selfStream ?? transport.hasScreenShare,
+            isMobile: isFluxerNativeMobileOs,
+            renewsGrant: true,
+          ),
+        );
+  }
+
+  void applyShareAudio() => state.engine?.setShareAudioMuted(
+    muted: ref.read(voiceSettingsProvider).shareAudioMuted,
+  );
 
   void applyDirectConsent() {
     if (state.engine case final EngineTransport engine) {
@@ -187,6 +270,7 @@ class EngineLink {
     required String? guildId,
     required String channelId,
     required String userId,
+    required EngineSavedIdentity? identity,
   }) {
     final String account = readAccountUserId(ref);
     final bool stage = ref
@@ -208,6 +292,7 @@ class EngineLink {
       sessionId: event.connectionId,
       stage: stage,
       receiveOnly: stage && !isStageSpeakerState(own),
+      identity: stage ? null : identity,
     );
   }
 
@@ -268,6 +353,7 @@ class EngineLink {
               attempt,
               kVoiceSessionErrorTransportFailed,
               reason: 'engine_${reason.name}',
+              failure: VoiceConnectFailure.transport,
             ),
           );
         }
@@ -286,6 +372,7 @@ class EngineLink {
             attempt,
             kVoiceSessionErrorUdpBlocked,
             reason: 'engine_${reason.name}',
+            failure: VoiceConnectFailure.mediaUnreachable,
           ),
         );
       case EngineCloseReason.encryptionUnsupported:
@@ -298,6 +385,11 @@ class EngineLink {
             attempt,
             kVoiceSessionErrorTransportFailed,
             reason: 'engine_${reason.name}',
+            failure: switch (reason) {
+              EngineCloseReason.encryptionUnsupported ||
+              EngineCloseReason.rejected => VoiceConnectFailure.refused,
+              _ => VoiceConnectFailure.engineUnavailable,
+            },
           ),
         );
     }
@@ -319,13 +411,75 @@ class EngineLink {
     int attempt,
     String errorMessage, {
     required String reason,
+    required VoiceConnectFailure failure,
   }) {
     return _ctx.connection.handleLiveKitConnectFailure(
       generation: attempt,
       errorMessage: errorMessage,
       reason: reason,
+      failure: failure,
     );
   }
+
+  void _onShareEnded(EngineTransport transport, EngineShareEnd end) {
+    if (!identical(state.transport, transport)) {
+      return;
+    }
+    talker.warning('[Voice][Engine] Screen share ended: ${end.name}');
+    _ctx.screenShare.onShareEnded();
+    _notices.onShareEnded(end);
+  }
+
+  void _onWatchFailed(
+    EngineTransport transport,
+    String ownerSessionId, {
+    required bool secured,
+  }) {
+    if (!identical(state.transport, transport)) {
+      return;
+    }
+    final VoiceState? stream = ref.read(
+      voiceStateForConnectionProvider(ownerSessionId),
+    );
+    if (stream != null) {
+      ref
+          .read(voiceScreenShareWatchTileProvider.notifier)
+          .unwatch(
+            voiceParticipantTileId(
+              voice: stream,
+              userId: stream.userId,
+              source: VoiceParticipantTileSource.screenShare,
+            ),
+          );
+    }
+    if (stream?.selfStream ?? false) {
+      _notices.onWatchFailed(secured: secured);
+    }
+  }
+
+  void _onCameraEncodeFailed(EngineTransport transport) {
+    if (!identical(state.transport, transport)) {
+      return;
+    }
+    _notices.onCameraEncodeFailed();
+    _ctx.connection.runVoiceAsync(() async {
+      await transport.setCamera(null);
+      await _ctx.media.reportLostCamera();
+    }, label: 'turn the camera off after its encoder failed');
+  }
+
+  void _onIdentity(EngineTransport transport, EngineIdentity identity) =>
+      unawaited(
+        _savedIdentity.publish(identity, connectionId: transport.connectionId),
+      );
+
+  void _onQualityNotice(EngineTransport transport, EngineQualityNotice notice) {
+    if (identical(state.transport, transport)) {
+      _notices.onQuality(notice);
+    }
+  }
+
+  void onCallEnded() => _notices.onCallEnded();
 
   void _onAudioFault(EngineTransport transport, EngineAudioFault fault) {
     if (!identical(state.transport, transport)) {
@@ -399,18 +553,36 @@ class EngineLink {
       participantLocalMutes: settings.participantLocalMutes,
       blockedUserIds: ref.read(blockedUserIdsProvider),
     );
-    for (final String userId in userIds) {
-      engine.call.setVolume(
-        userId,
-        resolveParticipantTrackVolume(
-          participantVolumePercent: defaultParticipantVolumeForUser(
-            participantVolumes: settings.participantVolumes,
-            userId: userId,
-          ),
-          outputVolumePercent: settings.outputVolume,
-          locallyMuted: localMutes[userId] ?? false,
+    final Map<String, int> connectionVolumes = ref.read(
+      connectionVolumesProvider,
+    );
+    void apply(String userId, {String? sessionId}) => engine.call.setVolume(
+      userId,
+      resolveParticipantTrackVolume(
+        participantVolumePercent: defaultParticipantVolumeForUser(
+          participantVolumes: settings.participantVolumes,
+          userId: userId,
         ),
+        outputVolumePercent: settings.outputVolume,
+        connectionVolumePercent:
+            connectionVolumes[sessionId] ?? kDefaultVoiceVolumePercent,
+        maxVolumePercent: kMaxEngineVolumePercent,
+        locallyMuted: localMutes[userId] ?? false,
+      ),
+      sessionId: sessionId,
+    );
+    for (final String userId in userIds) {
+      engine.call.setBalance(
+        userId,
+        (settings.participantBalances[userId] ?? 0) / kMaxBalancePercent,
       );
+      apply(userId);
+      for (final EngineParticipant participant in engine.call.remote.values) {
+        if (participant.userId == userId &&
+            connectionVolumes.containsKey(participant.sessionId)) {
+          apply(userId, sessionId: participant.sessionId);
+        }
+      }
     }
   }
 
@@ -445,6 +617,7 @@ class EngineLink {
               : resolveStreamTrackVolume(
                   streamVolumePercent: preferences.volumeFor(key),
                   outputVolumePercent: outputVolume,
+                  maxVolumePercent: kMaxEngineVolumePercent,
                 ),
           source: EngineAudioSource.screenAudio,
         );
@@ -453,7 +626,7 @@ class EngineLink {
   }
 }
 
-class _SessionObserver implements EngineCallObserver {
+class _SessionObserver implements EngineCallObserver, EngineStreamObserver {
   _SessionObserver(this._link, this._attempt, {required this.arriving});
 
   final EngineLink _link;
@@ -472,6 +645,9 @@ class _SessionObserver implements EngineCallObserver {
   void onReconnected() => _link._onReconnected(transport, _attempt);
 
   @override
+  void onGrantExpired() => unawaited(_link._askForGrant(transport, _attempt));
+
+  @override
   void onClosed(EngineCloseReason reason) =>
       _link._onClosed(transport, _attempt, reason);
 
@@ -488,6 +664,24 @@ class _SessionObserver implements EngineCallObserver {
   @override
   void onParticipantLeft(EngineParticipant participant) =>
       _link._onParticipantLeft(transport);
+
+  @override
+  void onCameraEncodeFailed() => _link._onCameraEncodeFailed(transport);
+
+  @override
+  void onIdentity(EngineIdentity identity) =>
+      _link._onIdentity(transport, identity);
+
+  @override
+  void onQualityNotice(EngineQualityNotice notice) =>
+      _link._onQualityNotice(transport, notice);
+
+  @override
+  void onShareEnded(EngineShareEnd end) => _link._onShareEnded(transport, end);
+
+  @override
+  void onWatchFailed(String ownerSessionId, {required bool secured}) =>
+      _link._onWatchFailed(transport, ownerSessionId, secured: secured);
 }
 
 class _StreamGateway implements EngineStreamGateway {

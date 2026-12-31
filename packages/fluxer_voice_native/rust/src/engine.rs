@@ -3,21 +3,23 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use fluxer_voice_client_core::{AudioSource, VideoTrack};
+use fluxer_voice_client_core::{AudioSource, VideoRtpCodec, VideoTrack};
 use parking_lot::Mutex;
 use tokio::runtime::{Builder, Runtime};
 use tokio::sync::mpsc::{UnboundedSender, unbounded_channel};
 
 use crate::command::{
-    Command, ConnectRequest, ConnectionHandle, ConnectionKind, MicrophoneSettings,
+    Command, ConnectRequest, ConnectionHandle, ConnectionKind, MicTestSettings, MicrophoneSettings,
 };
 #[cfg(feature = "desktop-video")]
 use crate::desktop::{Desktop, api::VideoApi};
-use crate::event::{CloseReason, ConnectionState, Event, EventSink, Wake};
+use crate::event::{AudioFault, CloseReason, ConnectionState, Event, EventSink, Wake};
+use crate::identity::verification_code;
 use crate::media::hub::AudioHub;
-use crate::media::{MediaCommand, MediaHandle};
-use crate::signalling::{Control, Session, SessionConfig};
+use crate::media::{MediaCommand, MediaHandle, MicTest};
+use crate::signalling::{Control, Session, SessionConfig, peer};
 use crate::sound::{Clip, SoundId};
+use crate::video::codec::Direction;
 use crate::video::{DecodeReport, EncodedFrame, VideoSink};
 
 const VOLUME_MAX: f32 = 8.0;
@@ -34,6 +36,7 @@ struct State {
     connections: HashMap<ConnectionHandle, Connection>,
     microphone: MicrophoneSettings,
     volumes: HashMap<(u64, AudioSource), f32>,
+    balances: HashMap<u64, f32>,
     deafened: bool,
 }
 
@@ -61,6 +64,19 @@ impl Routes {
         }
     }
 
+    pub fn codec_failed(
+        &self,
+        connection: ConnectionHandle,
+        codec: VideoRtpCodec,
+        direction: Direction,
+    ) {
+        if let Some(connection) = self.0.lock().connections.get(&connection) {
+            let _ = connection
+                .controls
+                .send(Control::CodecFailed(codec, direction));
+        }
+    }
+
     #[cfg(feature = "desktop-video")]
     pub fn kind(&self, connection: ConnectionHandle) -> Option<ConnectionKind> {
         self.0
@@ -77,6 +93,7 @@ pub struct Engine {
     events: EventSink,
     video: VideoSink,
     routes: Routes,
+    mic_test: Mutex<Option<MicTest>>,
     #[cfg(feature = "desktop-video")]
     desktop: Arc<Desktop>,
     #[cfg(feature = "desktop-video")]
@@ -103,6 +120,7 @@ impl Engine {
             events,
             video,
             routes,
+            mic_test: Mutex::default(),
             #[cfg(feature = "desktop-video")]
             video_api: VideoApi::new(&desktop),
             #[cfg(feature = "desktop-video")]
@@ -126,6 +144,11 @@ impl Engine {
                     state.connections.retain(|_, open| open.call != connection);
                 }
             }
+            Command::RenewGrant {
+                connection,
+                endpoint,
+                token,
+            } => self.send(connection, |_| Control::Grant { endpoint, token }),
             Command::SetMicrophone(settings) => {
                 let mut state = self.routes.0.lock();
                 state.microphone = settings;
@@ -133,7 +156,9 @@ impl Engine {
                     connection.media.send(MediaCommand::Microphone(settings));
                 }
             }
+            Command::SetInputMeter { enabled } => self.hub.input_meter().set_enabled(enabled),
             Command::SetAudioActive { active } => self.hub.set_active(active),
+            Command::SetShareAudioMuted { muted } => self.hub.set_share_audio_muted(muted),
             Command::SetDeafened { deafened } => {
                 self.hub.set_deafened(deafened);
                 let mut state = self.routes.0.lock();
@@ -142,10 +167,41 @@ impl Engine {
                     let _ = connection.controls.send(Control::Deafened(deafened));
                 }
             }
-            Command::SetInputDevice { device } => self.hub.set_input_device(device),
+            Command::SetMicTest(settings) => self.set_mic_test(settings),
+            Command::StopMicTest => *self.mic_test.lock() = None,
+            Command::SetInputDevice { device, channels } => {
+                self.hub.set_input_device(device, channels.into());
+            }
+            Command::CountInputChannels { device } => {
+                if let Some(runtime) = &self.runtime {
+                    let hub = Arc::clone(&self.hub);
+                    runtime.spawn_blocking(move || hub.count_input_channels(device));
+                }
+            }
             Command::SetOutputDevice { device } => self.hub.set_output_device(device),
+            Command::SetStreamOutput {
+                same_as_voice,
+                device,
+            } => self.hub.set_stream_output(same_as_voice, device),
             Command::SetVolume {
                 user_id,
+                session_id: Some(session_id),
+                source,
+                volume,
+            } => {
+                let Some(peer) = peer(&user_id, &session_id) else {
+                    return;
+                };
+                for connection in self.routes.0.lock().calls() {
+                    connection.media.send(MediaCommand::SessionVolume {
+                        remote: (peer, source.into()),
+                        gain: clamped_gain(volume),
+                    });
+                }
+            }
+            Command::SetVolume {
+                user_id,
+                session_id: None,
                 source,
                 volume,
             } => {
@@ -164,10 +220,40 @@ impl Engine {
                     });
                 }
             }
+            Command::SetBalance { user_id, balance } => {
+                let Ok(user_id) = user_id.parse() else {
+                    return;
+                };
+                let mut state = self.routes.0.lock();
+                state.balances.insert(user_id, balance);
+                for connection in state.calls() {
+                    connection
+                        .media
+                        .send(MediaCommand::Balance { user_id, balance });
+                }
+            }
             Command::SetSoundGain { sound, gain } => {
                 self.hub.set_sound_gain(sound, clamped_gain(gain));
             }
             Command::StopSound { sound } => self.hub.stop_sound(sound),
+            Command::CompareIdentities {
+                request,
+                user_id,
+                public_key,
+                peer_user_id,
+                peer_public_key,
+            } => {
+                if let Some(runtime) = &self.runtime {
+                    let events = self.events.clone();
+                    runtime.spawn_blocking(move || {
+                        let code = verification_code(
+                            (&user_id, &public_key),
+                            (&peer_user_id, &peer_public_key),
+                        );
+                        events.post(Event::VerificationCode { request, code });
+                    });
+                }
+            }
             Command::SetReceiveOnly {
                 connection,
                 receive_only,
@@ -191,6 +277,18 @@ impl Engine {
                 connection,
                 published,
             } => self.send(connection, |track| Control::Publish(track, published)),
+        }
+    }
+
+    fn set_mic_test(&self, settings: MicTestSettings) {
+        let mut test = self.mic_test.lock();
+        if let Some(running) = test.as_ref() {
+            running.configure(settings);
+            return;
+        }
+        match MicTest::start(Arc::clone(&self.hub), settings) {
+            Ok(started) => *test = Some(started),
+            Err(_) => self.hub.report_fault(AudioFault::Microphone),
         }
     }
 
@@ -237,6 +335,12 @@ impl Engine {
                 gain: *gain,
             });
         }
+        for (user_id, balance) in &state.balances {
+            media.send(MediaCommand::Balance {
+                user_id: *user_id,
+                balance: *balance,
+            });
+        }
         let lanes = [
             Some((connection, kind)),
             screen.map(|screen| (screen, ConnectionKind::StreamPublish)),
@@ -269,6 +373,11 @@ impl Engine {
         }
     }
 
+    #[cfg(test)]
+    pub(crate) fn hub(&self) -> &AudioHub {
+        &self.hub
+    }
+
     pub(crate) fn routes(&self) -> &Routes {
         &self.routes
     }
@@ -281,6 +390,7 @@ impl Engine {
     pub fn retire(&self) {
         self.events.detach();
         self.video.set(None);
+        *self.mic_test.lock() = None;
         #[cfg(feature = "desktop-video")]
         self.desktop.close();
         for (_, connection) in self.routes.0.lock().connections.drain() {

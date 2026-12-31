@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use fluxer_voice_client_core::send::ladder::CAMERA_BACKUP_LAYER;
 use fluxer_voice_client_core::{
     ConnectionId, PeerConnection, SsrcAssignment, SsrcKind, VideoTrack,
 };
@@ -13,7 +14,7 @@ use crate::tracks::{PerTrack, TRACKS, audio_source, screen_audio_ssrc};
 
 pub const SPEAKING_VOICE: u32 = 1;
 pub const SPEAKING_SOUNDSHARE: u32 = 2;
-const CAMERA_BACKUP_LAYER: u8 = 3;
+pub const SPEAKING_PRIORITY: u32 = 4;
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct VideoLayer {
@@ -68,6 +69,18 @@ impl Roster {
         member.get_mut(self.kind.track()).audio_ssrc = audio_ssrc;
         self.members.insert(peer, member);
         true
+    }
+
+    pub fn clear(&mut self) -> Vec<(PeerConnection, PerTrack<bool>)> {
+        self.early_audio.clear();
+        std::mem::take(&mut self.members)
+            .into_iter()
+            .map(|(peer, member)| (peer, PerTrack::new(|track| member.get(track).is_live())))
+            .collect()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.members.is_empty()
     }
 
     pub fn leave(&mut self, peer: PeerConnection) -> bool {
@@ -166,18 +179,25 @@ pub fn layer_assignments<'a>(
             next += 1;
             next - 1
         };
-        assignments.push(SsrcAssignment {
-            ssrc: granted.ssrc,
-            kind: SsrcKind::Video { track, layer },
-        });
-        if granted.rtx_ssrc != 0 {
-            assignments.push(SsrcAssignment {
-                ssrc: granted.rtx_ssrc,
-                kind: SsrcKind::Rtx { track, layer },
-            });
-        }
+        assignments.extend(layer_ssrcs(track, granted, layer));
     }
     assignments
+}
+
+pub fn layer_ssrcs(
+    track: VideoTrack,
+    granted: &VideoLayer,
+    layer: u8,
+) -> impl Iterator<Item = SsrcAssignment> + use<> {
+    let media = SsrcAssignment {
+        ssrc: granted.ssrc,
+        kind: SsrcKind::Video { track, layer },
+    };
+    let retransmission = (granted.rtx_ssrc != 0).then_some(SsrcAssignment {
+        ssrc: granted.rtx_ssrc,
+        kind: SsrcKind::Rtx { track, layer },
+    });
+    std::iter::once(media).chain(retransmission)
 }
 
 pub fn peer(user_id: &str, session_id: &str) -> Option<PeerConnection> {

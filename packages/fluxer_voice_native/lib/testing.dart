@@ -141,6 +141,20 @@ class FakeHost implements EngineHost {
   }
 }
 
+const List<EngineCodecSupport> testVideoCodecs = <EngineCodecSupport>[
+  EngineCodecSupport(
+    EngineVideoCodec.vp8,
+    softwareEncoder: true,
+    softwareDecoder: true,
+  ),
+  EngineCodecSupport(EngineVideoCodec.vp9, softwareDecoder: true),
+  EngineCodecSupport(
+    EngineVideoCodec.h264,
+    hardwareEncoder: true,
+    hardwareDecoder: true,
+  ),
+];
+
 class FakeStreamGateway implements EngineStreamGateway {
   final List<String> log = <String>[];
   bool online = true;
@@ -165,6 +179,17 @@ class FakeStreamGateway implements EngineStreamGateway {
     log.add('ping:$streamKey');
     return online;
   }
+}
+
+class RecordingStreamObserver implements EngineStreamObserver {
+  final List<String> log = <String>[];
+
+  @override
+  void onShareEnded(EngineShareEnd end) => log.add('share:${end.name}');
+
+  @override
+  void onWatchFailed(String ownerSessionId, {required bool secured}) =>
+      log.add('watch:$ownerSessionId:$secured');
 }
 
 class FakeScreenCapture implements EngineScreenCapture {
@@ -203,10 +228,24 @@ class RecordingObserver implements EngineCallObserver {
   void onReconnected() => log.add('reconnected');
 
   @override
+  void onGrantExpired() => log.add('grant_expired');
+
+  @override
   void onClosed(EngineCloseReason reason) => log.add('closed:${reason.name}');
 
   @override
   void onAudioFault(EngineAudioFault fault) => log.add('fault:${fault.name}');
+
+  @override
+  void onCameraEncodeFailed() => log.add('camera_encode_failed');
+
+  @override
+  void onQualityNotice(EngineQualityNotice notice) =>
+      log.add('quality:${notice.name}');
+
+  @override
+  void onIdentity(EngineIdentity identity) =>
+      log.add('identity:${identity.publicKey}');
 
   @override
   void onParticipantJoined(

@@ -625,8 +625,8 @@ class VoiceMeshTransport extends ChangeNotifier implements VoiceTransport {
   bool _micGateOpen = true;
 
   @override
-  void setMicrophoneGate({required bool open, required bool manual}) {
-    _micGateOpen = open;
+  void setMicrophoneGate(VoiceMicrophoneGate gate) {
+    _micGateOpen = gate.open;
     if (_micWanted) {
       _applyMicrophoneEnabled();
     }
@@ -641,6 +641,7 @@ class VoiceMeshTransport extends ChangeNotifier implements VoiceTransport {
   Future<void> setMicrophoneEnabled({
     required bool enabled,
     required AudioCaptureOptions options,
+    required VoiceEngineCapture engine,
     required double inputGain,
     required int? maxBitrate,
   }) async {
@@ -669,6 +670,7 @@ class VoiceMeshTransport extends ChangeNotifier implements VoiceTransport {
   @override
   Future<void> refreshMicrophone({
     required AudioCaptureOptions options,
+    required VoiceEngineCapture engine,
     required double inputGain,
   }) {
     return _microphoneQueue.run((_) async {
@@ -682,6 +684,9 @@ class VoiceMeshTransport extends ChangeNotifier implements VoiceTransport {
 
   @override
   Future<void> selectOutput(String deviceId) async {}
+
+  @override
+  Future<void> selectStreamOutput(String deviceId) async {}
 
   @override
   Future<void> applyInputGain(double inputGain) async {
@@ -985,6 +990,15 @@ class VoiceMeshTransport extends ChangeNotifier implements VoiceTransport {
       }
     }
   }
+
+  @override
+  EngineVideoEncoder? get cameraEncoder => null;
+
+  @override
+  EngineVideoEncoder? get screenEncoder => null;
+
+  @override
+  EngineCallQuality? get quality => null;
 
   @override
   Future<int?> roundTripMs() async {

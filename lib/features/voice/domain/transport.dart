@@ -4,6 +4,20 @@ import 'package:fluxer_app/features/voice/utils/screen_share/screen_share_target
 import 'package:fluxer_voice_native/fluxer_voice_native.dart';
 import 'package:livekit_client/livekit_client.dart';
 
+typedef VoiceMicrophoneGate = ({
+  bool open,
+  bool pushToTalk,
+  bool priority,
+  int? activityThreshold,
+});
+
+typedef VoiceEngineCapture = ({
+  EngineNoiseSuppression noiseSuppression,
+  EngineInputChannels inputChannels,
+  bool stereo,
+  bool systemEffects,
+});
+
 abstract interface class VoiceTransport implements VoiceMediaRoom, Listenable {
   String get connectionId;
 
@@ -27,23 +41,27 @@ abstract interface class VoiceTransport implements VoiceMediaRoom, Listenable {
 
   void setDeafened({required bool deafened});
 
-  void setMicrophoneGate({required bool open, required bool manual});
+  void setMicrophoneGate(VoiceMicrophoneGate gate);
 
   Future<void> setMicrophoneEnabled({
     required bool enabled,
     required AudioCaptureOptions options,
+    required VoiceEngineCapture engine,
     required double inputGain,
     required int? maxBitrate,
   });
 
   Future<void> refreshMicrophone({
     required AudioCaptureOptions options,
+    required VoiceEngineCapture engine,
     required double inputGain,
   });
 
   Future<void> applyInputGain(double inputGain);
 
   Future<void> selectOutput(String deviceId);
+
+  Future<void> selectStreamOutput(String deviceId);
 
   Future<void> setCamera(CameraCaptureOptions? options);
 
@@ -68,6 +86,12 @@ abstract interface class VoiceTransport implements VoiceMediaRoom, Listenable {
   Future<VideoSnapshot?> snapshotScreenShare({required int maxLongEdge});
 
   Future<int?> roundTripMs();
+
+  EngineCallQuality? get quality;
+
+  EngineVideoEncoder? get cameraEncoder;
+
+  EngineVideoEncoder? get screenEncoder;
 
   Future<void> close();
 }

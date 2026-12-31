@@ -340,7 +340,6 @@ List<UserSettingsDesktopNavEntry> buildUserSettingsDesktopNav({
   bool showFluxerAppPrivacyPolicy = false,
   bool showTerms = false,
   bool showWhatsNew = true,
-  bool showFavorites = false,
 }) => [
   ..._userSettingsDesktopNavYourAccount,
   if (showBilling)
@@ -349,11 +348,10 @@ List<UserSettingsDesktopNavEntry> buildUserSettingsDesktopNav({
           showGifts || entry.section != UserSettingsSection.giftsAndCodes,
     ),
   ..._userSettingsDesktopNavApplicationStart,
-  if (showFavorites)
-    const UserSettingsDesktopNavEntry.link(
-      UserSettingsSection.favorites,
-      icon: PhosphorIconsFill.star,
-    ),
+  const UserSettingsDesktopNavEntry.link(
+    UserSettingsSection.favorites,
+    icon: PhosphorIconsFill.star,
+  ),
   ..._userSettingsDesktopNavApplicationVoice,
   if (!isTouchPrimary) ..._userSettingsDesktopNavApplicationShortcuts,
   ..._userSettingsDesktopNavApplicationEnd,
@@ -397,7 +395,6 @@ int? indexForUserSettingsSection(
   bool showAppLogs = false,
   bool showGifts = true,
   bool showWhatsNew = true,
-  bool showFavorites = false,
 }) {
   if (!isUserSettingsStaffOnlySectionAvailable(section)) {
     return null;
@@ -418,7 +415,6 @@ int? indexForUserSettingsSection(
     showJoinFluxerLabs: showJoinFluxerLabs,
     isTouchPrimary: isTouchPrimary,
     showAppLogs: showAppLogs,
-    showFavorites: showFavorites,
   );
   for (var i = 0; i < nav.length; i++) {
     if (nav[i].section == section) {
@@ -485,7 +481,6 @@ List<FluxerSettingsNavGroup> buildUserSettingsMobileNavGroups({
   VoidCallback? onOpenFluxerAppPrivacyPolicy,
   VoidCallback? onOpenTerms,
   bool showWhatsNew = true,
-  bool showFavorites = false,
 }) {
   FluxerSettingsNavItem link(UserSettingsSection section, IconData icon) {
     return FluxerSettingsNavItem(
@@ -526,8 +521,7 @@ List<FluxerSettingsNavGroup> buildUserSettingsMobileNavGroups({
           PhosphorIconsFill.personSimpleCircle,
         ),
         link(UserSettingsSection.chat, PhosphorIconsFill.chatCircle),
-        if (showFavorites)
-          link(UserSettingsSection.favorites, PhosphorIconsFill.star),
+        link(UserSettingsSection.favorites, PhosphorIconsFill.star),
         link(UserSettingsSection.audioAndVideo, PhosphorIconsFill.microphone),
         if (!isTouchPrimary)
           link(UserSettingsSection.shortcuts, PhosphorIconsFill.keyboard),

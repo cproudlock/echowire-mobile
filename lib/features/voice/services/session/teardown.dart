@@ -19,9 +19,11 @@ import 'package:fluxer_app/features/settings/providers/preferences/sound_prefere
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
 import 'package:fluxer_app/features/settings/utils/sound/sfx_playback.dart';
 import 'package:fluxer_app/features/ui/system_permissions/media_permission_blocked_modal.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/providers/active_screen_share_source_provider.dart';
 import 'package:fluxer_app/features/voice/providers/call_display_preferences_provider.dart';
 import 'package:fluxer_app/features/voice/providers/call_layout_provider.dart';
+import 'package:fluxer_app/features/voice/providers/connection_volume_provider.dart';
 import 'package:fluxer_app/features/voice/providers/desktop_fullscreen_provider.dart';
 import 'package:fluxer_app/features/voice/providers/local_video_disabled_provider.dart';
 import 'package:fluxer_app/features/voice/providers/priority_speaker_provider.dart';
@@ -29,14 +31,13 @@ import 'package:fluxer_app/features/voice/providers/screen_share_fullscreen_prov
 import 'package:fluxer_app/features/voice/providers/screen_share_watch_tile_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/features/voice/providers/stage_start_draft_provider.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
-import 'package:fluxer_app/features/voice/services/settings_applicator.dart';
 import 'package:fluxer_app/features/voice/utils/audio/speaker_route.dart';
 import 'package:fluxer_app/features/voice/utils/connection/connection_voice_state.dart';
 import 'package:fluxer_app/features/voice/utils/connection/media_teardown.dart';
 import 'package:fluxer_app/features/voice/utils/lifecycle/lifecycle_log.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/android_screen_share_background.dart';
+import 'package:fluxer_app/features/voice/utils/screen_share/broadcast_request.dart';
 import 'package:fluxer_dart/export.dart';
 import 'package:fluxer_dart/gateway.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -74,7 +75,7 @@ class SessionTeardown {
     }
     final Completer<void> leaveCompleter = Completer<void>();
     _ctx.leaveVoiceInFlight = leaveCompleter.future;
-    VoiceSettingsApplicator.clearPendingIosBroadcast();
+    BroadcastRequest.cancelPending();
     try {
       await _leaveVoiceImpl();
     } on Object catch (error, stackTrace) {
@@ -162,6 +163,7 @@ class SessionTeardown {
     _ctx.localAudio.micPublishFailureRetryCount = 0;
     _ctx.events.postReadyReassertTimer?.cancel();
     _ctx.events.postReadyReassertTimer = null;
+    _ctx.events.cancelUnavailableGuildTimer();
     _abortInFlightLiveKitConnects();
     logVoiceLifecycle(
       'leave_voice',
@@ -192,7 +194,7 @@ class SessionTeardown {
     ref.read(voiceCallDisplayPreferencesProvider.notifier).reset();
     ref.read(voiceLocalVideoDisabledProvider.notifier).clear();
     ref.read(voicePrioritySpeakerProvider.notifier).resetPrioritySpeakerState();
-    _ctx.channelPermissions = null;
+    ref.read(connectionVolumesProvider.notifier).clear();
     _ctx.localAudio.lastSelfAudioKey = null;
     _ctx.localAudio.lastCanPublishAudio = null;
     _ctx.recovery.clearE2eeSyncCache();
@@ -222,7 +224,6 @@ class SessionTeardown {
       connectionId: connectionId,
       skipGatewayDisconnect: true,
     );
-    _ctx.screenShare.lastReportedSelfStream = null;
     _ctx.screenShare.selfStreamReconcileDirty = false;
     _ctx.handledRoomConnectedAttempt = null;
     state = const VoiceSessionState();
@@ -236,15 +237,8 @@ class SessionTeardown {
       _ctx.hotSwap.regionHotSwapPendingRoom = null;
       unawaited(disconnectAndDisposeRoom(pending, reason: 'leave_abort'));
     }
-    final Room? connecting = _ctx.managedLiveKitRoom ?? state.liveKitRoom;
-    if (_ctx.connectLiveKitInFlight != null &&
-        connecting != null &&
-        connecting.connectionState != ConnectionState.connected) {
-      _ctx.connection.runVoiceAsync(
-        connecting.disconnect,
-        label: 'abort in-flight LiveKit connect',
-      );
-    }
+    _ctx.connectAbort.complete();
+    _ctx.connectAbort = Completer<void>();
   }
 
   void teardownOnDispose() {
@@ -254,6 +248,7 @@ class SessionTeardown {
     _ctx.localAudio.micPublishFailureRetryTimer = null;
     _ctx.events.postReadyReassertTimer?.cancel();
     _ctx.events.postReadyReassertTimer = null;
+    _ctx.events.cancelUnavailableGuildTimer();
     _ctx.intentionalLiveKitTeardown = true;
     _ctx.connectGeneration++;
     logVoiceLifecycle(
@@ -272,12 +267,11 @@ class SessionTeardown {
     _ctx.audioRoutes.detachMediaDeviceChangeListener();
     _ctx.media.detachLocalParticipantListener();
     _ctx.roomEvents.detachRoomEventsListener();
-    _ctx.mesh.meshConversionTimer?.cancel();
-    _ctx.mesh.meshConversionTimer = null;
-    final VoiceMeshTransport? meshToClose = _ctx.managedMesh;
-    _ctx.managedMesh = null;
-    if (meshToClose != null) {
-      unawaited(meshToClose.close());
+    _ctx.mesh.cancelConversion();
+    final VoiceTransport? transportToClose = _ctx.managedTransport;
+    _ctx.managedTransport = null;
+    if (transportToClose != null) {
+      unawaited(transportToClose.close());
     }
     final Room? roomToDisconnect = _ctx.managedLiveKitRoom;
     _ctx.managedLiveKitRoom = null;
@@ -345,8 +339,8 @@ class SessionTeardown {
     logVoiceLifecycle(
       'livekit_room_teardown',
       connectGeneration: _ctx.connectGeneration,
-      channelId: state.channelId,
-      connectionId: state.activeConnectionId,
+      channelId: ref.mounted ? state.channelId : null,
+      connectionId: ref.mounted ? state.activeConnectionId : null,
       reason: reason,
       connectionState: room.connectionState.name,
     );
@@ -409,17 +403,18 @@ class SessionTeardown {
     _ctx.roomEvents.detachRoomEventsListener();
     _ctx.media.detachLocalParticipantListener();
     final VoiceSessionState sessionState = state;
-    final VoiceMeshTransport? meshToClose = _ctx.managedMesh;
+    final VoiceTransport? transportToClose = _ctx.managedTransport;
     final Room? roomToDisconnect =
         _ctx.managedLiveKitRoom ?? sessionState.liveKitRoom;
     _ctx.managedLiveKitRoom = null;
     _ctx.recovery.clearE2eeSyncCache();
-    if (roomToDisconnect == null && meshToClose == null) {
+    if (roomToDisconnect == null && transportToClose == null) {
       if (releaseAudioSession) {
         await releaseAndroidRouteIfCurrent(generation);
       }
       return;
     }
+    _ctx.screenShare.resetForReplacedTransport();
     if (roomToDisconnect != null && !_ctx.intentionalLiveKitTeardown) {
       final LocalParticipant? localParticipant =
           roomToDisconnect.localParticipant;
@@ -433,13 +428,13 @@ class SessionTeardown {
     }
     if (!skipGatewayDisconnect) {
       sendVoiceDisconnectState(
-        guildId: guildId ?? sessionState.guildId,
+        guildId: guildId ?? _ctx.activeConnectionGuildId,
         connectionId: connectionId ?? sessionState.activeConnectionId,
       );
     }
     await prepareVoiceMediaTeardownBeforeRoomDisconnect(replacing: replacing);
-    if (meshToClose != null) {
-      await _ctx.mesh.closeMesh(meshToClose);
+    if (transportToClose != null) {
+      await _ctx.transports.close(transportToClose);
     }
     if (roomToDisconnect != null) {
       await disconnectAndDisposeRoom(roomToDisconnect);
@@ -522,20 +517,23 @@ class SessionTeardown {
     if (state.errorMessage == null && !state.connectFailed) {
       return;
     }
-    if (!state.isConnected) {
-      _ctx.connectGeneration++;
-      _ctx.expectedGuildId = null;
-      _ctx.expectedChannelId = null;
-      _ctx.pendingRingAfterConnect = false;
-      _ctx.pendingRingSilently = false;
-      _ctx.outboundRingRecipients = null;
-      _ctx.connection.resetPendingSelfAudioFlags();
-      final String? ch = state.channelId;
-      if (ch != null) {
-        _ctx.livekit.clearOutgoingCallInitiator(ch);
-      }
-      _ctx.watchdogs.cancelConnectWatchdog();
+    if (state.isInVoice) {
+      state = state.copyWith(
+        clearError: true,
+        clearConnectFailed: true,
+        clearConnectFailedTarget: true,
+      );
+      return;
     }
+    _ctx.connectGeneration++;
+    _ctx.expectedGuildId = null;
+    _ctx.expectedChannelId = null;
+    _ctx.pendingRingAfterConnect = false;
+    _ctx.pendingRingSilently = false;
+    _ctx.outboundRingRecipients = null;
+    _ctx.connection.resetPendingSelfAudioFlags();
+    _ctx.livekit.clearOutgoingCallInitiator(state.channelId);
+    _ctx.watchdogs.cancelConnectWatchdog();
     state = state.copyWith(
       clearError: true,
       isConnecting: false,

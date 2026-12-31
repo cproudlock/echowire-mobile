@@ -6,14 +6,15 @@ import 'package:dynamic_app_icon_flutter_plus/dynamic_app_icon_flutter_plus.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluxer_app/core/account_sessions/visibility.dart';
 import 'package:fluxer_app/core/api/fluxer_client_provider.dart';
 import 'package:fluxer_app/core/app_lock/app_lock_controller.dart';
 import 'package:fluxer_app/core/audio/app_media_audio_session.dart';
 import 'package:fluxer_app/core/desktop/window/main_window.dart';
 import 'package:fluxer_app/core/platform/fluxer_platform.dart';
 import 'package:fluxer_app/core/providers/app/local_day_provider.dart';
-import 'package:fluxer_app/core/providers/gateway/connection_provider.dart';
 import 'package:fluxer_app/core/providers/app/memory_trim.dart';
+import 'package:fluxer_app/core/providers/gateway/connection_provider.dart';
 import 'package:fluxer_app/core/providers/instance/well_known_provider.dart';
 import 'package:fluxer_app/features/profile/providers/user_settings_status_provider.dart';
 import 'package:fluxer_app/l10n/app_locale_provider.dart';
@@ -49,9 +50,23 @@ bool shouldCloseInAppBrowserOnLifecycleResume({
 class AppUiForeground extends _$AppUiForeground {
   @override
   bool build() {
+    ref.listen<SessionVisibility>(sessionVisibilityProvider, (
+      SessionVisibility? previous,
+      SessionVisibility next,
+    ) {
+      if (next != SessionVisibility.active) {
+        setResumed(false);
+      } else if (previous != SessionVisibility.active) {
+        setResumed(_appIsForeground(wasForeground: true));
+      }
+    });
+    return isActiveSession(ref) && _appIsForeground(wasForeground: false);
+  }
+
+  static bool _appIsForeground({required bool wasForeground}) {
     final AppLifecycleState? state = WidgetsBinding.instance.lifecycleState;
     return state != null &&
-        isAppUiForegroundLifecycle(state, wasForeground: false);
+        isAppUiForegroundLifecycle(state, wasForeground: wasForeground);
   }
 
   // Keep the notifier API stable for tests and lifecycle call sites.

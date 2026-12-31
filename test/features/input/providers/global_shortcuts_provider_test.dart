@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fluxer_app/core/account_sessions/visibility.dart';
 import 'package:fluxer_app/core/desktop/permissions/mac_permissions_controller.dart';
 import 'package:fluxer_app/features/input/domain/custom_keybind.dart';
 import 'package:fluxer_app/features/input/domain/global_shortcut_matcher.dart';
@@ -12,6 +15,7 @@ import '../../../helpers/fake_mac_permissions.dart';
 
 class _FakeHook implements MacInputHook {
   MacInputHookStartResult result = MacInputHookStartResult.ok;
+  Completer<void>? startHold;
   int starts = 0;
   int stops = 0;
   List<int> keycodes = <int>[];
@@ -26,6 +30,7 @@ class _FakeHook implements MacInputHook {
     starts++;
     emit = onEvent;
     releaseAll = onReleaseAll;
+    await startHold?.future;
     return result;
   }
 
@@ -127,6 +132,37 @@ void main() {
     hook.releaseAll!();
     expect(log, <String>['ptt:press', 'ptt:release']);
   });
+
+  test('leaving the account releases held shortcuts', () async {
+    container.read(globalShortcutsProvider.notifier).attach(listener);
+    await grant();
+    hook.emit!(_event(MacInputEventType.keyDown));
+    container
+        .read(sessionVisibilityProvider.notifier)
+        .show(SessionVisibility.warm);
+    expect(log, <String>['ptt:press', 'ptt:release']);
+  });
+
+  test(
+    'leaving the account while the hook starts does not leave it dead',
+    () async {
+      final Completer<void> hold = hook.startHold = Completer<void>();
+      container.read(globalShortcutsProvider.notifier).attach(listener);
+      await grant();
+      expect(hook.starts, 1);
+      container
+          .read(sessionVisibilityProvider.notifier)
+          .show(SessionVisibility.warm);
+      hold.complete();
+      await pumpEventQueue();
+      expect(container.read(globalShortcutsProvider).running, isFalse);
+
+      container.read(globalShortcutsProvider.notifier).attach(listener);
+      await pumpEventQueue();
+      expect(hook.starts, 2);
+      expect(container.read(globalShortcutsProvider).running, isTrue);
+    },
+  );
 
   test('reports a failed start', () async {
     hook.result = MacInputHookStartResult.startFailed;

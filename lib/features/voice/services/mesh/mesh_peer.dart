@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/voice/domain/media_participant.dart';
+import 'package:fluxer_app/features/voice/domain/video.dart';
 import 'package:fluxer_app/features/voice/services/mesh/mesh_signal.dart';
 import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
+import 'package:fluxer_app/features/voice/utils/audio/visualizer_level.dart';
 import 'package:livekit_client/livekit_client.dart';
 
 const Duration _kSetupDeadline = Duration(seconds: 15);
@@ -119,15 +121,19 @@ class VoiceMeshPeer extends ChangeNotifier implements VoiceMediaParticipant {
   bool get hasCamera => _published.containsKey(VoiceMeshSource.camera);
 
   @override
-  VideoTrack? get cameraTrack => _attachedTrack(VoiceMeshSource.camera);
+  VoiceVideo? get cameraTrack =>
+      WebRtcVoiceVideo.of(_attachedTrack(VoiceMeshSource.camera));
 
   @override
   bool get hasScreenShare =>
       _published.containsKey(VoiceMeshSource.screenShare);
 
   @override
-  VideoTrack? get screenShareTrack =>
-      _attachedTrack(VoiceMeshSource.screenShare);
+  VoiceVideo? get screenShareTrack =>
+      WebRtcVoiceVideo.of(_attachedTrack(VoiceMeshSource.screenShare));
+
+  @override
+  bool get hasSeparateScreenShareAudio => false;
 
   @override
   bool get hasScreenShareAudio =>
@@ -339,6 +345,8 @@ class VoiceMeshPeer extends ChangeNotifier implements VoiceMediaParticipant {
   bool _isCurrent(RTCPeerConnection pc) => !_closed && identical(pc, _pc);
 
   Future<RTCPeerConnection?> _openPeerConnection() async {
+    _disconnectedTimer?.cancel();
+    _restartTimer?.cancel();
     await _closePeerConnection();
     final RTCPeerConnection pc = await createPeerConnection(<String, dynamic>{
       'iceServers': _transport.iceServers,
@@ -665,7 +673,7 @@ class VoiceMeshPeer extends ChangeNotifier implements VoiceMediaParticipant {
         continue;
       }
       try {
-        await sender.setParameters(
+        final bool applied = await sender.setParameters(
           RTCRtpParameters(
             encodings: <RTCRtpEncoding>[encoding],
             degradationPreference: source == VoiceMeshSource.screenShare
@@ -673,7 +681,9 @@ class VoiceMeshPeer extends ChangeNotifier implements VoiceMediaParticipant {
                 : null,
           ),
         );
-        _sentEncodings[source] = signature;
+        if (applied) {
+          _sentEncodings[source] = signature;
+        }
       } on Object catch (error) {
         talker.debug('[Voice][Mesh] setParameters failed: $error');
       }
@@ -754,7 +764,7 @@ class VoiceMeshPeer extends ChangeNotifier implements VoiceMediaParticipant {
     _visualizer = visualizer;
     _visualizerListener = visualizer.createListener()
       ..on<AudioVisualizerEvent>((AudioVisualizerEvent event) {
-        _transport.reportLevel(connectionId, voiceMeshVisualizerLevel(event));
+        _transport.reportLevel(connectionId, audioVisualizerPeak(event));
       });
     try {
       await visualizer.start();

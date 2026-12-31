@@ -23,8 +23,12 @@ class InstanceRuntimeConfig {
     this.premiumEnabled = false,
     this.usernameSignIn = false,
     this.uniqueUsernames = false,
+    this.identifierFirst = false,
+    this.emailCodes = false,
+    this.instantAccountAvailability = InstantAccountAvailabilitySchema.disabled,
     this.guildCreateAccess = true,
     this.discoveryEnabled = true,
+    this.soundboardEnabled = false,
     this.iconUrl,
     this.symbolUrl,
     this.logoUrl,
@@ -58,11 +62,15 @@ class InstanceRuntimeConfig {
   final bool directMessagesDisabled;
   final bool guildCreateAccess;
   final bool discoveryEnabled;
+  final bool soundboardEnabled;
   final bool registrationClosed;
   final bool adminRegistrationUrlsEnabled;
   final bool collectDateOfBirth;
   final bool usernameSignIn;
   final bool uniqueUsernames;
+  final bool identifierFirst;
+  final bool emailCodes;
+  final InstantAccountAvailabilitySchema instantAccountAvailability;
   final List<InstanceConnectionProviderSchema> connectionProviders;
 
   static const InstanceRuntimeConfig defaults = InstanceRuntimeConfig(
@@ -102,6 +110,14 @@ class InstanceRuntimeConfig {
       usernameSignIn: usernameSignIn,
       uniqueUsernames:
           usernameSignIn || response.features.tagStyle == TagStyleSchema.none,
+      identifierFirst:
+          !usernameSignIn && (response.features.identifierFirst ?? false),
+      emailCodes: response.features.emailCodes ?? false,
+      instantAccountAvailability:
+          response.features.instantAccountAvailability ??
+          (response.features.instantAccounts ?? false
+              ? InstantAccountAvailabilitySchema.available
+              : InstantAccountAvailabilitySchema.disabled),
       productName: productName.isEmpty
           ? InstanceConstants.defaultProductName
           : productName,
@@ -132,6 +148,7 @@ class InstanceRuntimeConfig {
       directMessagesDisabled: response.community.directMessagesDisabled,
       guildCreateAccess: response.community.guildCreateAccess,
       discoveryEnabled: response.features.discoveryEnabled ?? true,
+      soundboardEnabled: response.features.soundboard ?? false,
       registrationClosed:
           response.registration.mode == InstanceRegistrationModeSchema.closed,
       adminRegistrationUrlsEnabled:
@@ -182,6 +199,18 @@ class InstanceRuntimeConfig {
     return code != null && code.isNotEmpty;
   }
 
+  bool offersInstantAccounts({String? registrationUrlCode}) =>
+      switch (instantAccountAvailability) {
+        InstantAccountAvailabilitySchema.available => true,
+        InstantAccountAvailabilitySchema.registrationClosed ||
+        InstantAccountAvailabilitySchema.approvalRequired ||
+        InstantAccountAvailabilitySchema.emailDomainsRestricted =>
+          registrationUrlCode != null,
+        InstantAccountAvailabilitySchema.disabled ||
+        InstantAccountAvailabilitySchema.captchaOff ||
+        InstantAccountAvailabilitySchema.$unknown => false,
+      };
+
   @override
   bool operator ==(Object other) {
     return other is InstanceRuntimeConfig &&
@@ -207,11 +236,15 @@ class InstanceRuntimeConfig {
         other.directMessagesDisabled == directMessagesDisabled &&
         other.guildCreateAccess == guildCreateAccess &&
         other.discoveryEnabled == discoveryEnabled &&
+        other.soundboardEnabled == soundboardEnabled &&
         other.registrationClosed == registrationClosed &&
         other.adminRegistrationUrlsEnabled == adminRegistrationUrlsEnabled &&
         other.collectDateOfBirth == collectDateOfBirth &&
         other.usernameSignIn == usernameSignIn &&
         other.uniqueUsernames == uniqueUsernames &&
+        other.identifierFirst == identifierFirst &&
+        other.emailCodes == emailCodes &&
+        other.instantAccountAvailability == instantAccountAvailability &&
         _sameProviders(other.connectionProviders, connectionProviders);
   }
 
@@ -239,11 +272,15 @@ class InstanceRuntimeConfig {
     directMessagesDisabled,
     guildCreateAccess,
     discoveryEnabled,
+    soundboardEnabled,
     registrationClosed,
     adminRegistrationUrlsEnabled,
     collectDateOfBirth,
     usernameSignIn,
     uniqueUsernames,
+    identifierFirst,
+    emailCodes,
+    instantAccountAvailability,
     for (final InstanceConnectionProviderSchema provider
         in connectionProviders) ...<Object?>[
       provider.id,

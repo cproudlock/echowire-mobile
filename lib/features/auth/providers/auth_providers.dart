@@ -5,6 +5,7 @@ import 'package:fluxer_app/features/auth/data/auth_repository.dart';
 import 'package:fluxer_app/features/auth/data/sso_auth_service.dart';
 import 'package:fluxer_app/features/auth/data/token_storage.dart';
 import 'package:fluxer_app/features/auth/providers/instance_snapshot_provider.dart';
+import 'package:fluxer_app/features/voice/providers/identity_store_provider.dart';
 import 'package:fluxer_dart/export.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -25,12 +26,14 @@ SsoAuthService ssoAuthService(Ref ref) {
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(Ref ref) {
   final FluxerClient client = ref.watch(authFluxerClientProvider);
-  final db = ref.watch(fluxerDatabaseProvider);
+  final db = ref.watch(deviceDatabaseProvider);
   final tokenStorage = ref.watch(authTokenStorageProvider);
   return AuthRepository(
     client,
     db,
     tokenStorage,
     readInstanceSnapshot: () => ref.read(authInstanceSnapshotProvider),
+    onAccountRemoved: (String userId) =>
+        ref.read(identityStoreProvider).forget(userId),
   );
 }

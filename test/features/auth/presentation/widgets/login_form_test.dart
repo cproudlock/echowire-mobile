@@ -18,6 +18,7 @@ import 'package:fluxer_app/features/ui/toast/toast_provider.dart';
 import 'package:fluxer_app/material_ui.dart';
 
 import '../../../../helpers/open_test_database.dart';
+import '../../../../helpers/open_test_device_database.dart';
 import '../../../../helpers/test_l10n.dart';
 import '../../../../helpers/well_known_fixture.dart';
 
@@ -50,6 +51,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => InstanceConfigSnapshot.officialDefault(),
           ),
@@ -83,6 +85,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => InstanceConfigSnapshot.officialDefault(),
           ),
@@ -107,6 +110,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => InstanceConfigSnapshot.officialDefault(),
           ),
@@ -135,6 +139,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => InstanceConfigSnapshot.officialDefault(),
           ),
@@ -167,6 +172,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => InstanceConfigSnapshot.officialDefault(),
           ),
@@ -195,6 +201,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => InstanceConfigSnapshot.officialDefault(),
           ),
@@ -237,6 +244,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => InstanceConfigSnapshot.officialDefault(),
           ),
@@ -263,6 +271,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => const InstanceConfigSnapshot(
               apiBaseUrl: 'https://chat.example.com/api',
@@ -289,6 +298,7 @@ void main() {
       ProviderScope(
         overrides: [
           fluxerDatabaseProvider.overrideWithValue(database),
+          deviceDatabaseProvider.overrideWithValue(openTestDeviceDatabase()),
           authInstanceSnapshotProvider.overrideWith(
             (ref) => selfHostedInstanceSnapshot(),
           ),

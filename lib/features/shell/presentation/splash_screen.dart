@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluxer_app/core/account_sessions/controller.dart';
 import 'package:fluxer_app/core/api/dio_error_message.dart';
 import 'package:fluxer_app/core/api/service_unavailable.dart';
 import 'package:fluxer_app/core/bootstrap/startup_first_frame_gate.dart';
@@ -23,7 +24,6 @@ import 'package:fluxer_app/core/theme/color_utils.dart';
 import 'package:fluxer_app/core/theme/fluxer_theme_extension.dart';
 import 'package:fluxer_app/features/auth/presentation/widgets/instance_domain_icon.dart';
 import 'package:fluxer_app/features/auth/presentation/widgets/offline_account_switcher_link.dart';
-import 'package:fluxer_app/features/auth/providers/account_manager_provider.dart';
 import 'package:fluxer_app/features/dm/providers/unread_dm_provider.dart';
 import 'package:fluxer_app/features/guilds/providers/read_state_provider.dart';
 import 'package:fluxer_app/features/guilds/providers/read_state_ready_provider.dart';
@@ -79,7 +79,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   bool _exitRevealStarted = false;
   bool _hydrationWaitExpired = false;
   Timer? _hydrationWaitTimer;
-  bool _enteredForAccountSwitch = false;
   DateTime? _visibleSince;
   SplashRevealComplete? _revealComplete;
   final GlobalKey _logoKey = GlobalKey();
@@ -102,7 +101,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       if (ref.read(localSettingsProvider).splashQuotesEnabled) {
         _selectedQuote = pickRandomSplashQuote();
       }
-      _enteredForAccountSwitch = ref.read(accountManagerProvider).isSwitching;
       final SplashRevealComplete revealComplete = ref.read(
         splashRevealCompleteProvider.notifier,
       );
@@ -174,7 +172,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     _hydrationWaitExpired = false;
     _hydrationWaitTimer?.cancel();
     _hydrationWaitTimer = null;
-    _enteredForAccountSwitch = ref.read(accountManagerProvider).isSwitching;
     _visibleSince = clock.now();
     _revealComplete ??= ref.read(splashRevealCompleteProvider.notifier);
     _revealComplete?.reset();
@@ -209,9 +206,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     }
     _revealComplete ??= ref.read(splashRevealCompleteProvider.notifier);
     final AsyncValue<void> startup = ref.read(appStartupProvider);
-    if (startup is! AsyncData<void> ||
-        !_shellDataReady() ||
-        ref.read(accountManagerProvider).isSwitching) {
+    if (startup is! AsyncData<void> || !_shellDataReady()) {
       if (!startup.isLoading) {
         StartupFirstFrameGate.release();
       }
@@ -244,7 +239,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     // Echowire: an instance that ships its own mark gets the fade exit (the zoom paints the stock
     // Fluxer symbol), so the page zoom is off for it as well; upstream's lingering rule decides the rest.
     final bool usePageZoomTransition = splashRevealUsesLogoZoom(
-      enteredForAccountSwitch: _enteredForAccountSwitch,
+      enteredForAccountSwitch:
+          ref.read(accountSessionsProvider)?.openedFromAccount ?? false,
       zoomPreference: ref.read(
         appearancePreferencesProvider.select(
           (AppearancePreferencesState state) => state.mobileSplashZoomAnimation,
@@ -459,19 +455,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         !serviceUnavailable &&
         !showCompatibilityIssue;
     ref
-      ..listen<bool>(
-        accountManagerProvider.select(
-          (AccountManagerState state) => state.isSwitching,
-        ),
-        (bool? previous, bool switching) {
-          if (switching) {
-            _restoreIfExitStalled();
-            _enteredForAccountSwitch = true;
-            return;
-          }
-          _scheduleExitReveal();
-        },
-      )
       ..listen<bool>(gatewayReadyProvider, (bool? previous, bool _) {
         _cancelSplashIfReady();
         _scheduleExitReveal();

@@ -12,8 +12,12 @@ import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/mature_content/utils/channel_gate_navigator.dart';
 import 'package:fluxer_app/features/ui/system_permissions/media_permission_blocked_modal.dart';
 import 'package:fluxer_app/features/voice/domain/connect_failed_target.dart';
+import 'package:fluxer_app/features/voice/domain/connect_failure.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/providers/callkit_engine_gate_provider.dart';
 import 'package:fluxer_app/features/voice/providers/channel_participants_provider.dart';
+import 'package:fluxer_app/features/voice/providers/direct_consent_provider.dart';
+import 'package:fluxer_app/features/voice/providers/expected_engine_provider.dart';
 import 'package:fluxer_app/features/voice/providers/join_eligibility_provider.dart';
 import 'package:fluxer_app/features/voice/providers/local_voice_state_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_provider.dart';
@@ -62,8 +66,9 @@ class VoiceConnection {
   }
 
   bool isTransportConnected() {
-    if (state.mesh != null) {
-      return true;
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
+      return transport.isConnected;
     }
     final Room? room = state.liveKitRoom;
     return room != null && room.connectionState == ConnectionState.connected;
@@ -71,6 +76,9 @@ class VoiceConnection {
 
   bool _isTransportLive() {
     if (isTransportConnected()) {
+      return true;
+    }
+    if (state.transport?.isReconnecting ?? false) {
       return true;
     }
     final Room? room = state.liveKitRoom;
@@ -89,7 +97,7 @@ class VoiceConnection {
         _ctx.roomsInTeardown.contains(room);
   }
 
-  bool hasTransport() => state.liveKitRoom != null || state.mesh != null;
+  bool hasTransport() => state.liveKitRoom != null || state.transport != null;
 
   bool shouldDeferWebRtcMediaWork(String operation) {
     if (!readVoiceWebRtcEngineSuppressed(ref)) {
@@ -154,6 +162,7 @@ class VoiceConnection {
     required String errorMessage,
     required String reason,
     String? failedChannelId,
+    VoiceConnectFailure? failure,
   }) async {
     if (generation != _ctx.connectGeneration) {
       return;
@@ -164,7 +173,7 @@ class VoiceConnection {
     }
     _ctx.watchdogs.cancelLiveKitConnectWatchdog();
     _ctx.watchdogs.cancelConnectWatchdog();
-    _ctx.connectGeneration++;
+    final int failedGeneration = ++_ctx.connectGeneration;
     _ctx.expectedGuildId = null;
     _ctx.expectedChannelId = null;
     _ctx.pendingRingAfterConnect = false;
@@ -182,17 +191,26 @@ class VoiceConnection {
     _ctx.media.detachLocalParticipantListener();
     final Room? roomToDisconnect = _ctx.managedLiveKitRoom ?? state.liveKitRoom;
     _ctx.managedLiveKitRoom = null;
-    if (roomToDisconnect != null) {
+    final VoiceTransport? transport = _ctx.managedTransport;
+    if (transport != null || roomToDisconnect != null) {
       _ctx.teardown.sendVoiceDisconnectState(
         guildId: guildId,
         connectionId: connectionId,
       );
-      await _ctx.teardown.prepareVoiceMediaTeardownBeforeRoomDisconnect();
-      await _ctx.teardown.disconnectAndDisposeRoom(
-        roomToDisconnect,
-        reason: reason,
-      );
-      await _ctx.teardown.releaseAndroidRouteIfCurrent(generation + 1);
+      if (transport != null) {
+        await _ctx.transports.close(transport);
+      }
+      if (roomToDisconnect != null) {
+        await _ctx.teardown.prepareVoiceMediaTeardownBeforeRoomDisconnect();
+        await _ctx.teardown.disconnectAndDisposeRoom(
+          roomToDisconnect,
+          reason: reason,
+        );
+      }
+      await _ctx.teardown.releaseAndroidRouteIfCurrent(failedGeneration);
+      if (!ref.mounted || failedGeneration != _ctx.connectGeneration) {
+        return;
+      }
     }
     state = state.copyWith(
       isConnecting: false,
@@ -205,11 +223,18 @@ class VoiceConnection {
       connectFailed: true,
       connectFailedTarget: channelId == null
           ? null
-          : VoiceConnectFailedTarget(channelId: channelId, guildId: guildId),
+          : VoiceConnectFailedTarget(
+              channelId: channelId,
+              guildId: guildId,
+              failure: failure,
+            ),
       guildId: guildId,
       channelId: channelId,
     );
   }
+
+  VoiceConnectFailure? failureOnEngine(VoiceConnectFailure failure) =>
+      ref.read(expectsEngineProvider) ? failure : null;
 
   void resetPendingSelfAudioFlags() {
     final local = ref.read(localVoiceStateProvider);
@@ -272,6 +297,7 @@ class VoiceConnection {
       channelId: target.channelId,
       forceJoin: true,
       skipChannelGate: true,
+      p2p: ref.read(directConsentProvider).isAgreed(target.channelId),
     );
   }
 
@@ -281,7 +307,7 @@ class VoiceConnection {
     }
     state = state.copyWith(
       clearError: true,
-      clearChannel: true,
+      clearChannel: !state.isInVoice,
       clearConnectFailed: true,
       clearConnectFailedTarget: true,
     );
@@ -409,9 +435,7 @@ class VoiceConnection {
         '`VOICE_SERVER_UPDATE` will follow.',
       );
       state = state.copyWith(
-        errorMessage:
-            'Chat is reconnecting. Please wait until you are online, then try '
-            'again.',
+        errorMessage: kVoiceSessionErrorGatewayReconnecting,
       );
       return false;
     }
@@ -441,6 +465,13 @@ class VoiceConnection {
       _ctx.preJoinPermissionsInFlight = false;
     }
     if (!ref.mounted) {
+      return false;
+    }
+    if (gateway.state != GatewayState.connected) {
+      talker.warning('[Voice] Join aborted: gateway dropped before the join.');
+      state = state.copyWith(
+        errorMessage: kVoiceSessionErrorGatewayReconnecting,
+      );
       return false;
     }
     _ctx.lastConnectRequestAt = now;
@@ -476,6 +507,7 @@ class VoiceConnection {
     }
     _ctx.pendingSelfMute = resolvedSelfMute;
     _ctx.pendingSelfDeaf = resolvedSelfDeaf;
+    _ctx.mutedBeforeDeafen = false;
     _ctx.connectGeneration++;
     logVoiceLifecycle(
       'connect_requested',
@@ -515,6 +547,8 @@ class VoiceConnection {
       isConnecting: true,
       isConnected: false,
       clearError: true,
+      clearConnectFailed: true,
+      clearConnectFailedTarget: true,
       guildId: _ctx.expectedGuildId,
       channelId: channelId,
     );
@@ -522,6 +556,9 @@ class VoiceConnection {
     _ctx.joinTiming?.mark('opcode');
     final bool selfMute = resolvedSelfMute;
     final bool selfDeaf = resolvedSelfDeaf;
+    ref
+        .read(directConsentProvider.notifier)
+        .joinChannel(channelId, agreed: p2p);
     final bool joinSent = gateway.updateVoiceState(
       GatewayVoiceStateUpdate(
         guildId: _ctx.expectedGuildId,
@@ -532,6 +569,7 @@ class VoiceConnection {
         selfStream: false,
         isMobile: isFluxerNativeMobileOs,
         p2p: p2p ? true : null,
+        p2pSequence: p2p ? ref.read(directConsentProvider).sequence : null,
       ),
     );
     talker.info(
@@ -555,9 +593,7 @@ class VoiceConnection {
       state = state.copyWith(
         isConnecting: false,
         isConnected: false,
-        errorMessage:
-            'Lost connection before joining voice. Please try again in a '
-            'moment.',
+        errorMessage: kVoiceSessionErrorGatewayReconnecting,
         clearChannel: true,
         clearActiveConnectionId: true,
         clearRoom: true,
@@ -628,7 +664,20 @@ class VoiceConnection {
     return resolvedChannelId;
   }
 
-  void _adoptServerVoiceMove(String channelId) {
+  void _adoptServerVoiceMove({
+    required String? guildId,
+    required String? channelId,
+  }) {
+    if (channelId == null ||
+        !isServerInitiatedVoiceMove(
+          state: state,
+          expectedGuildId: normalizeVoiceGuildId(_ctx.expectedGuildId),
+          expectedChannelId: _ctx.expectedChannelId,
+          incomingGuildId: normalizeVoiceGuildId(guildId),
+          incomingChannelId: channelId,
+        )) {
+      return;
+    }
     talker.info(
       '[Voice] VOICE_SERVER_UPDATE: server moved this connection '
       '(from=${state.channelId}, to=$channelId).',
@@ -647,19 +696,26 @@ class VoiceConnection {
     );
   }
 
+  void _onServerDetailsMissing(String channelId) {
+    if (_isRecoveringTransportFor(channelId)) {
+      _ctx.recovery.completeTransportRecoveryAttempt(success: false);
+      return;
+    }
+    runVoiceAsync(
+      () => handleLiveKitConnectFailure(
+        generation: _ctx.connectGeneration,
+        errorMessage: kVoiceSessionErrorTransportFailed,
+        reason: 'missing_server_details',
+        failure: failureOnEngine(VoiceConnectFailure.engineUnavailable),
+        failedChannelId: channelId,
+      ),
+      label: 'voice server update missing details',
+    );
+  }
+
   void handleVoiceServerUpdate(VoiceServerUpdateEvent event) {
-    final String? moveChannelId = event.channelId;
-    if (moveChannelId != null &&
-        event.token.isNotEmpty &&
-        event.endpoint.isNotEmpty &&
-        isServerInitiatedVoiceMove(
-          state: state,
-          expectedGuildId: normalizeVoiceGuildId(_ctx.expectedGuildId),
-          expectedChannelId: _ctx.expectedChannelId,
-          incomingGuildId: normalizeVoiceGuildId(event.guildId),
-          incomingChannelId: moveChannelId,
-        )) {
-      _adoptServerVoiceMove(moveChannelId);
+    if (event.token.isNotEmpty && event.endpoint.isNotEmpty) {
+      _adoptServerVoiceMove(guildId: event.guildId, channelId: event.channelId);
     }
     final String? resolvedChannelId = _acceptedVoiceServerChannelId(
       guildId: event.guildId,
@@ -678,19 +734,7 @@ class VoiceConnection {
           _ctx.hotSwap.regionHotSwapInFlight != null) {
         return;
       }
-      if (_isRecoveringTransportFor(resolvedChannelId)) {
-        _ctx.recovery.completeTransportRecoveryAttempt(success: false);
-        return;
-      }
-      runVoiceAsync(
-        () => handleLiveKitConnectFailure(
-          generation: _ctx.connectGeneration,
-          errorMessage: 'Voice server did not return connection details.',
-          reason: 'missing_server_details',
-          failedChannelId: resolvedChannelId,
-        ),
-        label: 'voice server update missing details',
-      );
+      _onServerDetailsMissing(resolvedChannelId);
       return;
     }
     final VoiceMeshTransport? mesh = state.mesh;
@@ -708,12 +752,11 @@ class VoiceConnection {
       if (mesh.hasScreenShare) {
         unawaited(disableAndroidScreenShareBackground());
       }
-      unawaited(_ctx.mesh.closeMesh(mesh));
+      unawaited(_ctx.transports.close(mesh));
       unawaited(
         _ctx.screenShare.reconcileSelfStreamState(reason: 'p2p_conversion'),
       );
     }
-    final Room? existingRoom = state.liveKitRoom;
     if (isVoiceServerRegionChange(
       state: state,
       resolvedChannelId: resolvedChannelId,
@@ -722,11 +765,10 @@ class VoiceConnection {
       incomingEndpoint: event.endpoint,
       incomingToken: event.token,
       incomingChannelId: event.channelId,
-      e2eeKey: event.e2eeKey,
       currentRoom: _ctx.voiceServerRoom,
       incomingRoom: event.room,
     )) {
-      if (existingRoom == null) {
+      if (state.liveKitRoom == null) {
         talker.warning(
           '[Voice] Region change requested but no LiveKit room is active.',
         );
@@ -743,7 +785,6 @@ class VoiceConnection {
         _ctx.hotSwap.regionHotSwapLiveKit(
           event: event,
           resolvedChannelId: resolvedChannelId,
-          existingRoom: existingRoom,
           attempt: attempt,
         ),
       );
@@ -773,7 +814,6 @@ class VoiceConnection {
       incomingEndpoint: event.endpoint,
       incomingToken: event.token,
       incomingChannelId: event.channelId,
-      e2eeKey: event.e2eeKey,
       currentRoom: _ctx.voiceServerRoom,
       incomingRoom: event.room,
     )) {
@@ -802,6 +842,7 @@ class VoiceConnection {
     _ctx.watchdogs.cancelConnectWatchdog();
     _ctx.watchdogs.cancelLiveKitConnectWatchdog();
     final int attempt = _ctx.connectGeneration;
+    _ctx.transports.claim(attempt);
     unawaited(
       _ctx.livekit.connectLiveKit(
         event: event,
@@ -840,6 +881,57 @@ class VoiceConnection {
         resolvedChannelId: resolvedChannelId,
         attempt: _ctx.connectGeneration,
       ),
+    );
+  }
+
+  void handleVoiceServerFluxerUpdate(VoiceServerFluxerUpdateEvent event) {
+    final String? endpoint = event.endpoint;
+    final bool usable =
+        event.token.isNotEmpty && endpoint != null && endpoint.isNotEmpty;
+    if (usable) {
+      _adoptServerVoiceMove(guildId: event.guildId, channelId: event.channelId);
+    }
+    final String? resolvedChannelId = _acceptedVoiceServerChannelId(
+      guildId: event.guildId,
+      channelId: event.channelId,
+    );
+    if (resolvedChannelId == null) {
+      return;
+    }
+    if (!usable) {
+      talker.warning('[Voice][Engine] Grant without a token or endpoint.');
+      if (_ctx.engine.isConnecting || state.transport != null) {
+        return;
+      }
+      _onServerDetailsMissing(resolvedChannelId);
+      return;
+    }
+    if (_ctx.engine.holdsGrant(event.token)) {
+      return;
+    }
+    talker.info(
+      '[Voice][Engine] Grant accepted (channelId=$resolvedChannelId, '
+      'connectionId=${event.connectionId}, region=${event.regionId}).',
+    );
+    _ctx.recovery.cancelDeferredServerDisconnect();
+    if (_ctx.engine.renewGrant(
+      event,
+      endpoint: endpoint,
+      channelId: resolvedChannelId,
+    )) {
+      return;
+    }
+    _ctx.joinTiming?.mark('voice_server_update');
+    _ctx.watchdogs.cancelConnectWatchdog();
+    _ctx.watchdogs.armLiveKitConnectWatchdog(_ctx.connectGeneration);
+    runVoiceAsync(
+      () => _ctx.engine.connect(
+        event: event,
+        endpoint: endpoint,
+        resolvedChannelId: resolvedChannelId,
+        attempt: _ctx.connectGeneration,
+      ),
+      label: 'connect the voice engine',
     );
   }
 }

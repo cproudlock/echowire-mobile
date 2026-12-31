@@ -27,7 +27,6 @@ import 'package:fluxer_app/features/dm/domain/dm_conversation.dart';
 import 'package:fluxer_app/features/dm/providers/dm_view_model.dart';
 import 'package:fluxer_app/features/favorites/domain/favorite_guild_id.dart';
 import 'package:fluxer_app/features/favorites/providers/channels_provider.dart';
-import 'package:fluxer_app/features/favorites/providers/rollout_provider.dart';
 import 'package:fluxer_app/features/favorites/utils/channel_labels.dart';
 import 'package:fluxer_app/features/forum/presentation/sheets/view_options_sheet.dart';
 import 'package:fluxer_app/features/forum/presentation/widgets/mobile_header_search.dart';
@@ -63,12 +62,14 @@ class ChannelHeader extends ConsumerWidget {
     this.channelId,
     this.showMessageActions = true,
     this.forceVoiceCallStyle = false,
+    this.callInfo,
     super.key,
   });
 
   final String? channelId;
   final bool showMessageActions;
   final bool forceVoiceCallStyle;
+  final Widget? callInfo;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -252,6 +253,7 @@ class ChannelHeader extends ConsumerWidget {
                 dm: dm,
                 isPersonalNotes: isPersonalNotes,
                 highContrast: highContrast,
+                callInfo: callInfo,
               ),
             ),
             if (desktopPointer) const SizedBox(width: 16),
@@ -477,7 +479,6 @@ class ChannelHeader extends ConsumerWidget {
                         semanticLabel: toggleFavoriteChannelLabel(
                           l10n,
                           favorited: isFavorite,
-                          favoritesEnabled: ref.watch(favoritesEnabledProvider),
                         ),
                         onPressedAsync: () => _toggleFavorite(
                           context,
@@ -723,7 +724,7 @@ class ChannelHeader extends ConsumerWidget {
     unawaited(
       FluxerBottomSheet.show<void>(
         context,
-        title: l10n.favoritesTitle,
+        title: l10n.favoritesChannelsTitle,
         variant: FluxerBottomSheetVariant.menu,
         builder: (sheetContext, close) => FluxerBottomSheetContent(
           child: FluxerBottomSheetMenuItem(

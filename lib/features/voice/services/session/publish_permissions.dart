@@ -5,17 +5,15 @@ import 'package:fluxer_app/core/permissions/permission.dart';
 import 'package:fluxer_app/core/providers/app/account_user_id.dart';
 import 'package:fluxer_app/core/providers/gateway/performance_providers.dart';
 import 'package:fluxer_app/core/talker.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/providers/active_screen_share_source_provider.dart';
-import 'package:fluxer_app/features/voice/providers/channel_permissions_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/features/voice/providers/stage_live_counts_provider.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
 import 'package:fluxer_app/features/voice/utils/connection/channel_permissions.dart';
 import 'package:fluxer_app/features/voice/utils/screen_share/android_screen_share_background.dart';
 import 'package:fluxer_app/features/voice/utils/stage/role.dart';
 import 'package:fluxer_dart/constants.dart';
-import 'package:fluxer_dart/gateway.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -51,6 +49,15 @@ class PublishPermissions {
     return hasPermission(bits, PermissionBits.speak);
   }
 
+  bool canPrioritySpeakInChannel() {
+    final String? channelId = state.channelId;
+    if (channelId == null || state.guildId == null) {
+      return false;
+    }
+    final int? bits = _channelPermissionBits(channelId);
+    return bits != null && hasPermission(bits, PermissionBits.prioritySpeaker);
+  }
+
   int? _channelPermissionBits(String channelId) => ref
       .read(channelPermissionCacheProvider(readAccountUserId(ref)).notifier)
       .getChannelBits(channelId);
@@ -74,9 +81,9 @@ class PublishPermissions {
   }
 
   bool _hasLocalScreenShareCapture() {
-    final VoiceMeshTransport? mesh = state.mesh;
-    if (mesh != null) {
-      return mesh.hasScreenShare;
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
+      return transport.hasScreenShare;
     }
     return state.liveKitRoom?.localParticipant?.getTrackPublicationBySource(
           TrackSource.screenShareVideo,
@@ -85,9 +92,9 @@ class PublishPermissions {
   }
 
   bool _hasLocalCameraCapture() {
-    final VoiceMeshTransport? mesh = state.mesh;
-    if (mesh != null) {
-      return mesh.local.hasCamera;
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
+      return transport.local.hasCamera;
     }
     return state.liveKitRoom?.localParticipant?.getTrackPublicationBySource(
           TrackSource.camera,
@@ -128,10 +135,9 @@ class PublishPermissions {
       _ctx.togglingVideo = true;
       try {
         await _ctx.livekit.setSessionCameraEnabled(enabled: false);
-        final VoiceState? vs = _ctx.teardown.selfConnectionVoiceState();
         await _ctx.media.applySelfVoiceState(
-          selfMute: vs?.selfMute ?? false,
-          selfDeaf: vs?.selfDeaf ?? false,
+          selfMute: _ctx.pendingSelfMute,
+          selfDeaf: _ctx.pendingSelfDeaf,
           selfVideo: false,
         );
       } on Object catch (e) {
@@ -146,7 +152,7 @@ class PublishPermissions {
     if (!state.isConnected || state.channelId == null) {
       return;
     }
-    refreshChannelPermissionsSnapshot();
+    _ctx.localAudio.refreshMicrophoneGate();
     await enforceStreamPermission(reason: 'permission_cache_changed');
     final bool canPublish = canPublishAudioInChannel();
     if (canPublish == _ctx.localAudio.lastCanPublishAudio) {
@@ -156,27 +162,5 @@ class PublishPermissions {
     await _ctx.localAudio.reconcileLocalAudioPublish(
       reason: 'permission_cache_changed',
     );
-  }
-
-  void refreshChannelPermissionsSnapshot() {
-    final String? channelId = state.channelId;
-    if (channelId == null) {
-      return;
-    }
-    final VoiceChannelPermissions? next = ref.read(
-      voiceChannelPermissionsProvider(channelId),
-    );
-    if (next == null) {
-      return;
-    }
-    final VoiceChannelPermissions? previous = _ctx.channelPermissions;
-    _ctx.channelPermissions = next;
-    if (previous != null &&
-        previous.canPrioritySpeaker != next.canPrioritySpeaker) {
-      talker.debug(
-        '[Voice] canPrioritySpeaker changed: ${previous.canPrioritySpeaker} -> '
-        '${next.canPrioritySpeaker} (channelId=$channelId)',
-      );
-    }
   }
 }

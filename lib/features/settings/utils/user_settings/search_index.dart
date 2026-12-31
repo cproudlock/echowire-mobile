@@ -1,6 +1,7 @@
 import 'package:fluxer_app/core/platform/fluxer_platform.dart';
 import 'package:fluxer_app/features/settings/domain/user_settings_section.dart';
 import 'package:fluxer_app/features/settings/utils/user_settings/nav_l10n.dart';
+import 'package:fluxer_app/features/settings/utils/user_settings/tabs_setting_text.dart';
 import 'package:fluxer_app/features/settings/utils/user_settings/user_settings_field_registry.dart';
 import 'package:fluxer_app/l10n/generated/fluxer_localizations.dart';
 
@@ -15,7 +16,7 @@ final class UserSettingsSearchDescriptor {
     this.fieldId,
     this.keywords = const [],
     this.description,
-    this.favoritesOnly,
+    this.largeScreensOnly = false,
   });
 
   final String id;
@@ -24,7 +25,7 @@ final class UserSettingsSearchDescriptor {
   final UserSettingsSearchLabel label;
   final List<UserSettingsSearchLabel> keywords;
   final UserSettingsSearchLabel? description;
-  final bool? favoritesOnly;
+  final bool largeScreensOnly;
 }
 
 List<UserSettingsSearchDescriptor>? _cachedDescriptors;
@@ -55,6 +56,11 @@ List<UserSettingsSearchDescriptor> _buildDescriptors() {
   }
 
   for (final _UserSettingsSearchOption option in _userSettingsSearchOptions) {
+    if (option.appleOrAndroidOnly &&
+        !isFluxerAppleOs &&
+        !isFluxerNativeAndroid) {
+      continue;
+    }
     add(
       UserSettingsSearchDescriptor(
         id: option.id,
@@ -63,7 +69,7 @@ List<UserSettingsSearchDescriptor> _buildDescriptors() {
         label: option.label,
         keywords: option.keywords,
         description: option.description,
-        favoritesOnly: option.favoritesOnly,
+        largeScreensOnly: option.largeScreensOnly,
       ),
     );
   }
@@ -142,7 +148,8 @@ final class _UserSettingsSearchOption {
     this.fieldId,
     this.keywords = const [],
     this.description,
-    this.favoritesOnly,
+    this.largeScreensOnly = false,
+    this.appleOrAndroidOnly = false,
   });
 
   final String id;
@@ -151,7 +158,8 @@ final class _UserSettingsSearchOption {
   final UserSettingsSearchLabel label;
   final List<UserSettingsSearchLabel> keywords;
   final UserSettingsSearchLabel? description;
-  final bool? favoritesOnly;
+  final bool largeScreensOnly;
+  final bool appleOrAndroidOnly;
 }
 
 UserSettingsSearchLabel _l(String Function(FluxerLocalizations l10n) label) =>
@@ -538,7 +546,6 @@ final List<_UserSettingsSearchOption> _userSettingsSearchOptions = [
     description: _l((l10n) => l10n.favoriteItemsShowInSuggestionsText),
     keywords: [
       _l((l10n) => l10n.favoriteItemsTab),
-      _l((l10n) => l10n.advancedSettingShowSavedMediaAutocompleteLabel),
       _l((l10n) => l10n.advancedSettingInputButtonsLabel),
     ],
   ),
@@ -592,7 +599,6 @@ final List<_UserSettingsSearchOption> _userSettingsSearchOptions = [
     label: _l((l10n) => l10n.favoriteItemsYourFavorites),
     keywords: [
       _l((l10n) => l10n.favoriteItemsTab),
-      _l((l10n) => l10n.advancedSettingShowSavedMediaAutocompleteLabel),
       _l((l10n) => l10n.favoriteItemsFilterImages),
       _l((l10n) => l10n.favoriteItemsFilterVideos),
       _l((l10n) => l10n.favoriteItemsKeywordExport),
@@ -732,6 +738,14 @@ final List<_UserSettingsSearchOption> _userSettingsSearchOptions = [
     label: _l((l10n) => l10n.audioAndVideoOutputVolumeLabel),
   ),
   _UserSettingsSearchOption(
+    id: 'av:muted-speech',
+    section: UserSettingsSection.audioAndVideo,
+    fieldId: 'audio',
+    label: _l((l10n) => l10n.audioAndVideoMutedSpeechLabel),
+    description: _l((l10n) => l10n.audioAndVideoMutedSpeechDescription),
+    appleOrAndroidOnly: true,
+  ),
+  _UserSettingsSearchOption(
     id: 'av:voice-processing',
     section: UserSettingsSection.audioAndVideo,
     fieldId: 'audio',
@@ -792,6 +806,15 @@ final List<_UserSettingsSearchOption> _userSettingsSearchOptions = [
     label: _l((l10n) => l10n.sensitiveContentFriendDmLabel),
   ),
   _UserSettingsSearchOption(
+    id: 'privacy:saved-identity',
+    section: UserSettingsSection.privacyDashboard,
+    fieldId: 'voice-encryption',
+    label: _l((l10n) => l10n.privacySavedIdentityLabel),
+    description: _lp(
+      (l10n, productName) => l10n.privacySavedIdentityDescription(productName),
+    ),
+  ),
+  _UserSettingsSearchOption(
     id: 'privacy:voice-activity',
     section: UserSettingsSection.privacyDashboard,
     fieldId: 'active-now',
@@ -840,6 +863,49 @@ final List<_UserSettingsSearchOption> _userSettingsSearchOptions = [
     description: _l(
       (l10n) => l10n.advancedSettingScreenSharePreviewBehaviorDescription,
     ),
+  ),
+  _UserSettingsSearchOption(
+    id: 'advanced:accounts',
+    section: UserSettingsSection.advanced,
+    fieldId: 'advanced-settings-experimental',
+    label: _l(accountsSettingLabel),
+    description: _l(accountsSettingDescription),
+    keywords: [
+      _l((l10n) => l10n.accountsSettingLabel),
+      _l((l10n) => l10n.tabsSettingLabelPhone),
+      _l((l10n) => l10n.profileTabMenuSwitchAccounts),
+      _l((l10n) => l10n.advancedSettingsCategoryExperimental),
+    ],
+  ),
+  _UserSettingsSearchOption(
+    id: 'advanced:account-bar',
+    section: UserSettingsSection.advanced,
+    fieldId: 'advanced-settings-experimental',
+    label: _l((l10n) => l10n.accountBarSettingLabel),
+    description: _l((l10n) => l10n.accountBarSettingDescription),
+    keywords: [_l((l10n) => l10n.advancedSettingsCategoryExperimental)],
+    largeScreensOnly: true,
+  ),
+  _UserSettingsSearchOption(
+    id: 'advanced:tabs',
+    section: UserSettingsSection.advanced,
+    fieldId: 'advanced-settings-experimental',
+    label: _l((l10n) => l10n.tabsSettingLabel),
+    description: _l(tabsSettingDescription),
+    keywords: [
+      _l((l10n) => l10n.newTabSettingLabel),
+      _l((l10n) => l10n.advancedSettingsCategoryExperimental),
+    ],
+    largeScreensOnly: true,
+  ),
+  _UserSettingsSearchOption(
+    id: 'advanced:navigation-buttons',
+    section: UserSettingsSection.advanced,
+    fieldId: 'advanced-settings-experimental',
+    label: _l((l10n) => l10n.navigationButtonsSettingLabel),
+    description: _l(navigationButtonsSettingDescription),
+    keywords: [_l((l10n) => l10n.advancedSettingsCategoryExperimental)],
+    largeScreensOnly: true,
   ),
   _UserSettingsSearchOption(
     id: 'advanced:neko',
@@ -926,14 +992,6 @@ final List<_UserSettingsSearchOption> _userSettingsSearchOptions = [
     description: _l((l10n) => l10n.advancedSettingAutoSendGifsDescription),
   ),
   _UserSettingsSearchOption(
-    id: 'advanced:save-gif-favorites',
-    section: UserSettingsSection.advanced,
-    fieldId: 'advanced-settings-chat',
-    label: _l((l10n) => l10n.advancedSettingSaveGifFavoritesLabel),
-    description: _l((l10n) => l10n.advancedSettingSaveGifFavoritesDescription),
-    favoritesOnly: false,
-  ),
-  _UserSettingsSearchOption(
     id: 'advanced:media-buttons',
     section: UserSettingsSection.advanced,
     fieldId: 'advanced-settings-chat',
@@ -992,6 +1050,15 @@ final List<_UserSettingsSearchOption> _userSettingsSearchOptions = [
     fieldId: 'advanced-settings-media',
     label: _l((l10n) => l10n.advancedSettingScreenShareCodecLabel),
     description: _l((l10n) => l10n.advancedSettingScreenShareCodecDescription),
+  ),
+  _UserSettingsSearchOption(
+    id: 'advanced:screen-share-encoder',
+    section: UserSettingsSection.advanced,
+    fieldId: 'advanced-settings-media',
+    label: _l((l10n) => l10n.advancedSettingScreenShareEncoderLabel),
+    description: _l(
+      (l10n) => l10n.advancedSettingScreenShareEncoderDescription,
+    ),
   ),
   _UserSettingsSearchOption(
     id: 'advanced:new-device-alerts',

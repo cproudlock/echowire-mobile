@@ -17,9 +17,12 @@ import 'package:fluxer_app/features/settings/providers/preferences/local_setting
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
 import 'package:fluxer_app/features/settings/providers/view_models/user_settings_view_model.dart';
 import 'package:fluxer_app/features/settings/utils/platform_desktop_utils.dart';
+import 'package:fluxer_app/features/ui/switch_group/fluxer_switch_group.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
+import 'package:fluxer_app/features/voice/providers/engine_provider.dart';
 import 'package:fluxer_app/material_ui.dart';
 import 'package:fluxer_app/shared/providers/input_modality_provider.dart';
+import 'package:fluxer_voice_native/fluxer_voice_native.dart';
 import 'package:riverpod/src/framework.dart';
 
 import '../../helpers/test_l10n.dart';
@@ -87,6 +90,11 @@ class _FakeUserSettings extends UserSettingsViewModel {
 class _FakeVoiceSettings extends VoiceSettings {
   @override
   VoiceSettingsState build() => const VoiceSettingsState();
+
+  @override
+  Future<void> setScreenShareEncoder(EngineEncoderPreference value) async {
+    state = state.copyWith(screenShareEncoder: value);
+  }
 }
 
 class _FakeObservabilityReporting extends ObservabilityReporting {
@@ -104,7 +112,7 @@ class _MousePrimaryModality extends InputModalityNotifier {
   bool build() => false;
 }
 
-List<Override> _overrides() {
+List<Override> _overrides({required bool engineSupported}) {
   return [
     syncedPreferencesStoreProvider.overrideWith(
       _InertSyncedPreferencesStore.new,
@@ -118,6 +126,7 @@ List<Override> _overrides() {
       _FakeObservabilityReporting.new,
     ),
     localSettingsProvider.overrideWith(_FakeLocalSettings.new),
+    engineSupportedProvider.overrideWithValue(engineSupported),
   ];
 }
 
@@ -125,10 +134,14 @@ Widget _wrap(
   Widget child, {
   required Size size,
   List<Override> extraOverrides = const <Override>[],
+  bool engineSupported = false,
 }) {
   final colorTheme = buildDarkColorTheme();
   return ProviderScope(
-    overrides: [..._overrides(), ...extraOverrides],
+    overrides: [
+      ..._overrides(engineSupported: engineSupported),
+      ...extraOverrides,
+    ],
     child: MaterialApp(
       locale: kTestLocale,
       localizationsDelegates: fluxerLocalizationsDelegates,
@@ -153,6 +166,7 @@ void main() {
     WidgetTester tester, {
     required Size size,
     List<Override> extraOverrides = const <Override>[],
+    bool engineSupported = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -166,10 +180,78 @@ void main() {
         const UserAdvancedSettings(),
         size: size,
         extraOverrides: extraOverrides,
+        engineSupported: engineSupported,
       ),
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('tabs bring the choice of what a new tab opens', (tester) async {
+    await pumpAdvancedSettings(tester, size: const Size(1400, 6000));
+    expect(findTestText(l10n.newTabSettingLabel), findsNothing);
+    expect(findTestText(l10n.accountBarSettingLabel), findsNothing);
+    expect(findTestText(l10n.navigationButtonsSettingLabel), findsOneWidget);
+  });
+
+  testWidgets('offers the tabs switch, off by default', (tester) async {
+    await pumpAdvancedSettings(tester, size: const Size(1400, 6000));
+    final Finder item = find.widgetWithText(
+      FluxerSettingsSwitchItem,
+      l10n.tabsSettingLabel,
+    );
+    expect(item, findsOneWidget);
+    expect(tester.widget<FluxerSettingsSwitchItem>(item).value, isFalse);
+  });
+
+  for (final bool hardware in <bool>[true, false]) {
+    testWidgets('chooses a screen share encoder, hardware: $hardware', (
+      tester,
+    ) async {
+      await pumpAdvancedSettings(
+        tester,
+        size: const Size(1400, 6000),
+        extraOverrides: <Override>[
+          engineEncodesInHardwareProvider.overrideWithValue(
+            AsyncData<bool>(hardware),
+          ),
+        ],
+        engineSupported: true,
+      );
+      expect(
+        findTestText(
+          hardware
+              ? l10n.advancedSettingScreenShareEncoderDescription
+              : l10n.advancedSettingScreenShareEncoderNoHardware,
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(
+        findTestText(l10n.advancedSettingScreenShareEncoderAutomatic),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        findTestText(l10n.advancedSettingScreenShareEncoderSoftware),
+      );
+      await tester.pumpAndSettle();
+      final ProviderContainer container = ProviderScope.containerOf(
+        tester.element(find.byType(UserAdvancedSettings)),
+      );
+      expect(
+        container.read(voiceSettingsProvider).screenShareEncoder,
+        EngineEncoderPreference.software,
+      );
+    });
+  }
+
+  testWidgets('hides the encoder choice without the voice engine', (
+    tester,
+  ) async {
+    await pumpAdvancedSettings(tester, size: const Size(1400, 6000));
+    expect(
+      findTestText(l10n.advancedSettingScreenShareEncoderLabel),
+      findsNothing,
+    );
+  });
 
   testWidgets('hides wide-layout text selection on narrow screens', (
     tester,

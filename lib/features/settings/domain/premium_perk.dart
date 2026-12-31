@@ -2,8 +2,6 @@ enum PremiumPerk {
   uploadSize,
   messageLength,
   communities,
-  bookmarks,
-  savedMedia,
   videoBackgrounds,
   screenShare,
   camera,
@@ -13,4 +11,5 @@ enum PremiumPerk {
   customTag,
   profileBadge,
   entranceSound,
+  soundboard,
 }

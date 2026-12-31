@@ -17,15 +17,16 @@ import 'package:fluxer_app/features/settings/providers/preferences/sound_prefere
 import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
 import 'package:fluxer_app/features/settings/utils/sound/sfx_playback.dart';
 import 'package:fluxer_app/features/ui/system_permissions/media_permission_blocked_modal.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/domain/voice_settings_state.dart';
 import 'package:fluxer_app/features/voice/providers/session_provider.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
 import 'package:fluxer_app/features/voice/providers/stage_start_draft_provider.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
 import 'package:fluxer_app/features/voice/services/settings_applicator.dart';
 import 'package:fluxer_app/features/voice/session_errors.dart';
 import 'package:fluxer_app/features/voice/utils/audio/speaker_route.dart';
+import 'package:fluxer_app/features/voice/utils/connection/abortable_connect.dart';
 import 'package:fluxer_app/features/voice/utils/connection/server_update_decision.dart';
 import 'package:fluxer_app/features/voice/utils/lifecycle/lifecycle_log.dart';
 import 'package:fluxer_app/shared/utils/api_error_presentation.dart';
@@ -77,6 +78,7 @@ class LiveKitConnect {
     required String resolvedChannelId,
     required int attempt,
   }) async {
+    final Future<void> aborted = _ctx.connectAbort.future;
     while (_ctx.hotSwap.regionHotSwapInFlight != null) {
       await _ctx.hotSwap.regionHotSwapInFlight;
       if (attempt != _ctx.connectGeneration) {
@@ -131,7 +133,7 @@ class LiveKitConnect {
         _ctx.watchdogs.cancelConnectWatchdog();
         state = state.copyWith(
           isConnecting: false,
-          errorMessage: 'Could not connect to voice.',
+          errorMessage: kVoiceSessionErrorTransportFailed,
         );
       }
       return;
@@ -156,6 +158,7 @@ class LiveKitConnect {
     final String? resolvedGuildId =
         normalizeVoiceGuildId(event.guildId) ?? _ctx.expectedGuildId;
     _ctx.voiceServerRoom = event.room;
+    _ctx.activeConnectionGuildId = resolvedGuildId;
     state = state.copyWith(
       isConnecting: true,
       isReconnecting: false,
@@ -180,10 +183,14 @@ class LiveKitConnect {
     _ctx.watchdogs.armLiveKitConnectWatchdog(attempt);
     try {
       await _ctx.teardown.acquireVoiceAudioSession();
-      await room.connect(
-        event.endpoint,
-        event.token,
-        connectOptions: connectOptions,
+      await connectUnlessAborted(
+        connect: () => room.connect(
+          event.endpoint,
+          event.token,
+          connectOptions: connectOptions,
+        ),
+        aborted: aborted,
+        onLateConnect: room.disconnect,
       );
       _ctx.joinTiming?.mark('room.connect');
       if (useE2ee) {
@@ -247,6 +254,8 @@ class LiveKitConnect {
         _ctx.startWithVideoAfterConnect = false;
         unawaited(enableCameraAfterConnect(attempt: attempt));
       }
+    } on VoiceConnectAborted {
+      talker.info('[Voice] LiveKit connect aborted (attempt=$attempt).');
     } on Object catch (e) {
       talker.error('[Voice] LiveKit transport connect failed: $e');
       if (useE2ee) {
@@ -256,7 +265,9 @@ class LiveKitConnect {
         );
       }
       if (attempt == _ctx.connectGeneration) {
-        _ctx.startWithVideoAfterConnect = false;
+        if (_ctx.recovery.transportRecoveryGeneration != attempt) {
+          _ctx.startWithVideoAfterConnect = false;
+        }
         await _ctx.connection.handleLiveKitConnectFailure(
           generation: attempt,
           errorMessage: kVoiceSessionErrorTransportFailed,
@@ -353,14 +364,24 @@ class LiveKitConnect {
   }
 
   Future<void> setSessionCameraEnabled({required bool enabled}) async {
-    final VoiceMeshTransport? mesh = state.mesh;
-    if (mesh != null) {
-      await mesh.setCamera(enabled ? _ctx.media.cameraCaptureOptions() : null);
+    final VoiceTransport? transport = state.transport;
+    if (transport != null) {
+      await transport.setCamera(
+        enabled ? _ctx.media.cameraCaptureOptions() : null,
+      );
       return;
     }
-    await state.liveKitRoom?.localParticipant?.setCameraEnabled(
-      enabled,
-      cameraCaptureOptions: _ctx.media.cameraCaptureOptions(),
+    final LocalParticipant? participant = state.liveKitRoom?.localParticipant;
+    if (participant == null) {
+      return;
+    }
+    if (!enabled) {
+      await participant.setCameraEnabled(false);
+      return;
+    }
+    await _ctx.hotSwap.voiceSettingsApplicator().enableCamera(
+      participant: participant,
+      options: _ctx.media.cameraCaptureOptions(),
     );
   }
 
@@ -391,13 +412,14 @@ class LiveKitConnect {
         );
         return;
       }
-      if (attempt != _ctx.connectGeneration) {
+      final VoiceTransport? transport = state.transport;
+      if (attempt != _ctx.connectGeneration ||
+          transport != null && !transport.isCameraOn) {
         return;
       }
-      final VoiceState? vs = _ctx.teardown.selfConnectionVoiceState();
       await _ctx.media.applySelfVoiceState(
-        selfMute: vs?.selfMute ?? false,
-        selfDeaf: vs?.selfDeaf ?? false,
+        selfMute: _ctx.pendingSelfMute,
+        selfDeaf: _ctx.pendingSelfDeaf,
         selfVideo: true,
       );
       unawaited(
@@ -439,7 +461,6 @@ class LiveKitConnect {
       connectionId: connectionId,
       connectionState: room.connectionState.name,
     );
-    _ctx.watchdogs.cancelLiveKitConnectWatchdog();
     onTransportConnected(
       attempt: attempt,
       resolvedChannelId: resolvedChannelId,
@@ -465,6 +486,7 @@ class LiveKitConnect {
       );
       _ctx.recovery.transportRecoveryGeneration = null;
     }
+    _ctx.watchdogs.cancelLiveKitConnectWatchdog();
     _ctx.recovery.completeTransportRecoveryAttempt(success: true);
     _ctx.localAudio.lastSelfAudioKey = null;
     _ctx.localAudio.lastCanPublishAudio = null;
@@ -478,7 +500,6 @@ class LiveKitConnect {
       activeConnectionId: connectionId,
       clearError: true,
     );
-    _ctx.permissions.refreshChannelPermissionsSnapshot();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (ref.read(stageStartDraftStateProvider).silencesVoice) {
         return;

@@ -9,6 +9,7 @@ import 'package:fluxer_app/shared/utils/user_date_formatting.dart';
 import 'package:fluxer_dart/constants.dart';
 
 enum GuildAction {
+  openInNewTab,
   markAsRead,
   inviteMembers,
   createChannel,
@@ -17,6 +18,7 @@ enum GuildAction {
   settingsRoles,
   settingsEmoji,
   settingsStickers,
+  settingsSoundboard,
   settingsSafetyModeration,
   settingsActivityLog,
   settingsWebhooks,
@@ -128,12 +130,14 @@ List<GuildMenuGroup> buildGuildMenuGroups({
   bool hideMutedChannels = false,
   bool developerMode = false,
   bool isTouchPrimary = false,
+  bool hasSoundboard = false,
   bool isStockCommunity = false,
   bool canEditCommunityProfile = true,
   bool? canInvite,
   Guild? guild,
   bool directMessagesDisabled = false,
   bool muteInLastGroup = false,
+  bool tabsShown = false,
 }) {
   final GuildMenuEntry muteEntry = isMuted
       ? GuildMenuAction(
@@ -171,6 +175,12 @@ List<GuildMenuGroup> buildGuildMenuGroups({
           icon: PhosphorIconsFill.eye,
           action: GuildAction.markAsRead,
         ),
+      if (tabsShown)
+        GuildMenuAction(
+          label: l10n.tabsOpenInNew,
+          icon: PhosphorIconsFill.browsers,
+          action: GuildAction.openInNewTab,
+        ),
       if (canInviteMembers)
         GuildMenuAction(
           label: l10n.guildMenuInviteMembers,
@@ -183,7 +193,11 @@ List<GuildMenuGroup> buildGuildMenuGroups({
           label: l10n.guildMenuCommunitySettings,
           icon: PhosphorIconsFill.gear,
           triggerAction: GuildAction.settingsOverview,
-          children: _buildSettingsSubmenu(l10n, p),
+          children: _buildSettingsSubmenu(
+            l10n,
+            p,
+            hasSoundboard: hasSoundboard,
+          ),
         ),
       if (canManageChannels) ...[
         GuildMenuAction(
@@ -400,6 +414,11 @@ const List<_SettingsTabDef> _settingsTabDefs = <_SettingsTabDef>[
     icon: PhosphorIconsFill.sticker,
   ),
   (
+    action: GuildAction.settingsSoundboard,
+    perms: [PermissionBits.createExpressions, PermissionBits.manageExpressions],
+    icon: PhosphorIconsBold.waveform,
+  ),
+  (
     action: GuildAction.settingsWebhooks,
     perms: [PermissionBits.manageWebhooks],
     icon: PhosphorIconsFill.webhooksLogo,
@@ -432,6 +451,7 @@ String _settingsTabLabel(GuildAction action, FluxerLocalizations l10n) {
     GuildAction.settingsRoles => l10n.guildMenuSettingsRoles,
     GuildAction.settingsEmoji => l10n.guildMenuSettingsEmoji,
     GuildAction.settingsStickers => l10n.guildMenuSettingsStickers,
+    GuildAction.settingsSoundboard => l10n.soundboardTitle,
     GuildAction.settingsSafetyModeration =>
       l10n.guildMenuSettingsSafetyModeration,
     GuildAction.settingsActivityLog => l10n.guildMenuSettingsActivityLog,
@@ -458,11 +478,13 @@ bool canAccessGuildSettingsTab(GuildAction action, int permissions) {
 
 List<GuildMenuEntry> _buildSettingsSubmenu(
   FluxerLocalizations l10n,
-  int permissions,
-) {
+  int permissions, {
+  required bool hasSoundboard,
+}) {
   return [
     for (final _SettingsTabDef tab in _settingsTabDefs)
-      if (tab.perms.any((int p) => hasPermission(permissions, p)))
+      if ((hasSoundboard || tab.action != GuildAction.settingsSoundboard) &&
+          tab.perms.any((int p) => hasPermission(permissions, p)))
         GuildMenuAction(
           label: _settingsTabLabel(tab.action, l10n),
           action: tab.action,

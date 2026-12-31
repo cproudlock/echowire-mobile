@@ -22,9 +22,9 @@ List<PremiumPerkRow> premiumPerkRows({
   required FluxerLocalizations l10n,
   required PremiumTierLimits limits,
   required bool ios,
-  required bool favoritesEnabled,
   required bool uniqueUsernames,
   required bool selfHosted,
+  required bool soundboard,
 }) {
   final String locale = l10n.localeName;
   String number(int value) => formatPremiumCount(value, locale);
@@ -109,22 +109,6 @@ List<PremiumPerkRow> premiumPerkRows({
       LimitKeys.maxGuilds,
       number,
     ),
-    if (!favoritesEnabled) ...[
-      ?numeric(
-        PremiumPerk.bookmarks,
-        PhosphorIconsFill.bookmarkSimple,
-        l10n.storePlutoniumCompareBookmarks,
-        LimitKeys.maxBookmarks,
-        number,
-      ),
-      ?numeric(
-        PremiumPerk.savedMedia,
-        PhosphorIconsFill.images,
-        l10n.storePlutoniumCompareSavedMedia,
-        LimitKeys.maxFavoriteMemes,
-        number,
-      ),
-    ],
     if (!ios)
       ?numeric(
         PremiumPerk.videoBackgrounds,
@@ -153,6 +137,13 @@ List<PremiumPerkRow> premiumPerkRows({
       l10n.storePlutoniumCompareCustomEmoji,
       LimitKeys.featureGlobalExpressions,
     ),
+    if (soundboard)
+      ?feature(
+        PremiumPerk.soundboard,
+        PhosphorIconsBold.waveform,
+        l10n.premiumPagePerkSoundboard,
+        LimitKeys.featureGlobalExpressions,
+      ),
     ?feature(
       PremiumPerk.animatedProfile,
       PhosphorIconsFill.gif,

@@ -296,6 +296,18 @@ abstract class FluxerLocalizations {
   /// **'Connected'**
   String get gatewayConnectedToast;
 
+  /// Toast shown when any action failed because the device is offline or the connection dropped before the server answered.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get errorNoConnection;
+
+  /// Banner shown instead of the reconnecting message when the device is online but the instance has not answered for a while. The app keeps showing cached content and reconnects on its own. domain is the instance host, for example fluxer.com.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach {domain}. Trying again…'**
+  String gatewayUnreachableToast(String domain);
+
   /// Banner shown instead of the reconnecting message when the device has no network connection. The app keeps showing cached content and reconnects on its own.
   ///
   /// In en, this message translates to:
@@ -646,6 +658,186 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'{links, select, both{By signing in, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>.} terms{By signing in, you agree to the <terms>Terms of service</terms>.} other{By signing in, you agree to the <privacy>Privacy policy</privacy>.}}'**
   String loginLegalAgreement(String links);
+
+  /// Heading of the single sign-in screen. The same screen signs people in and creates new accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account'**
+  String get signInOrCreateHeading;
+
+  /// Heading of the sign-up step where a new person confirms their email with a code.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get signInCreateAccountHeading;
+
+  /// Heading of the password sign-in step.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get signInPasswordHeading;
+
+  /// Text under the heading of the email code step. email is the address the code went to.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent to {email}.'**
+  String signInCodeSentTo(String email);
+
+  /// Placeholder in the field where people type the code we emailed them.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get signInCodeHint;
+
+  /// Disabled text button while a new sign-in code cannot be sent yet. seconds counts down.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code in {seconds}s'**
+  String signInCodeResendIn(int seconds);
+
+  /// Status on the email code step after another sign-in code was emailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a new code.'**
+  String get signInCodeResent;
+
+  /// Quiet text button that goes back to the email step of sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get signInUseDifferentEmail;
+
+  /// Error under the email field when the address is new and the instance does not allow sign-ups.
+  ///
+  /// In en, this message translates to:
+  /// **'No account uses this email, and this instance isn\'t taking new accounts right now.'**
+  String get signInRegistrationClosed;
+
+  /// Heading of the sign-up step where a new person picks their display name and username, before their account is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome! Let\'s set up your profile'**
+  String get signUpProfileHeading;
+
+  /// Text under the heading of the sign-up step where a new person picks their display name and username.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how other people will see you.'**
+  String get signUpProfileDescription;
+
+  /// Hint under the username field at sign-up on instances where usernames get a number tag. example is the username the person typed followed by a sample tag, such as anna#1234.
+  ///
+  /// In en, this message translates to:
+  /// **'A number is added after your username, like {example}. You can change both later.'**
+  String signUpUsernameTagHint(String example);
+
+  /// Hint under the username field at sign-up on instances where every username is unique.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a username nobody else has. You can change it later.'**
+  String get signUpUsernameUniqueHint;
+
+  /// Placeholder username used in the tag example on the sign-up profile step before the person types one.
+  ///
+  /// In en, this message translates to:
+  /// **'name'**
+  String get signUpUsernameSample;
+
+  /// Note at the bottom of the sign-up profile step. Tells a new person how they sign in next time and where to add a password. email is their address.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with a code we email to {email}. You can set a password later in Settings, under Account.'**
+  String signUpCodeNote(String email);
+
+  /// Error under the username field at sign-up when the server does not allow the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name.'**
+  String get signUpNameNotAllowed;
+
+  /// Notice right above the Create account button. Keep the <terms> and <privacy> tags around the words that open each document, and inflect those words to fit the sentence. Creating the account accepts the terms of service. The privacy policy is only explained, people never agree to it. 'both' shows both links, 'terms' only the terms of service, 'other' only the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'{links, select, both{By creating an account, you agree to the <terms>terms of service</terms>. The <privacy>privacy policy</privacy> explains how we handle your data.} terms{By creating an account, you agree to the <terms>terms of service</terms>.} other{The <privacy>privacy policy</privacy> explains how we handle your data.}}'**
+  String signUpLegalNotice(String links);
+
+  /// Notice right above the Create account button on an instance that has no terms or privacy policy links.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account, you agree that this instance has no tolerance for objectionable content or abusive users, and that its administrators can remove content and accounts that break these rules.'**
+  String get signUpBuiltInRulesNotice;
+
+  /// Quiet text button on the sign-in screen that creates an account without an email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without email'**
+  String get signInWithoutEmail;
+
+  /// Quiet text button that goes back from the sign-up step without an email to the email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Use email instead'**
+  String get signInUseEmailInstead;
+
+  /// Heading of the sign-up step without an email. The person types the name other people will see.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get signUpNameHeading;
+
+  /// Text under the heading of the sign-up step without an email.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add an email later to sign in on other devices.'**
+  String get signUpNameDescription;
+
+  /// Heading shown after someone enters a date of birth below the minimum age. Calm and neutral. productName is the app name.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t use {productName} yet'**
+  String ageBlockedHeading(String productName);
+
+  /// Text shown instead of account creation for a day after someone entered a date of birth below the minimum age.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to be a little older to have an account.'**
+  String get ageBlockedDescription;
+
+  /// Text under the heading shown right after someone enters a date of birth below the minimum age. Calm and neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to be a little older to have an account. We\'ve signed you out, and this account and the date you entered will be deleted.'**
+  String get ageBlockedAccountDeletedDescription;
+
+  /// Quiet text button under the age notice that goes to sign-in for an account that already exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to an existing account'**
+  String get ageBlockedSignInExisting;
+
+  /// Tooltip on a disabled submit button. fields is a list of field labels, such as Display name and Username. Keep the tone plain and specific.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill out the following fields: {fields}'**
+  String missingFieldsTooltip(String fields);
+
+  /// Joins a list of exactly two items.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String listConjunctionPair(String first, String second);
+
+  /// Adds an item to a list that is not finished yet. items is the list so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{items}, {next}'**
+  String listConjunctionMiddle(String items, String next);
+
+  /// Adds the last item to a list of three or more. items is the list so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{items}, and {last}'**
+  String listConjunctionLast(String items, String last);
 
   /// Button label that starts single sign-on.
   ///
@@ -2573,30 +2765,6 @@ abstract class FluxerLocalizations {
   /// **'{resolvedName}\'s group'**
   String dmOwnersGroup(String resolvedName);
 
-  /// DM context menu action to favorite a DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite DM'**
-  String get dmFavoriteDm;
-
-  /// DM context menu action to unfavorite a DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite DM'**
-  String get dmUnfavoriteDm;
-
-  /// DM context menu action to favorite a group DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite group DM'**
-  String get dmFavoriteGroupDm;
-
-  /// DM context menu action to unfavorite a group DM.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite group DM'**
-  String get dmUnfavoriteGroupDm;
-
   /// DM context menu action to change friend nickname.
   ///
   /// In en, this message translates to:
@@ -3005,18 +3173,6 @@ abstract class FluxerLocalizations {
   /// **'Verified community'**
   String get emojiInfoVerifiedCommunity;
 
-  /// Accessibility label for adding an emoji to favorites from the emoji info sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to favorites'**
-  String get emojiInfoAddToFavorites;
-
-  /// Accessibility label for removing an emoji from favorites from the emoji info sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from favorites'**
-  String get emojiInfoRemoveFromFavorites;
-
   /// Frequently used emojis section.
   ///
   /// In en, this message translates to:
@@ -3028,12 +3184,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'GIFs'**
   String get emojiTabGifs;
-
-  /// Media tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Media'**
-  String get emojiTabMedia;
 
   /// Stickers tab.
   ///
@@ -3080,7 +3230,7 @@ abstract class FluxerLocalizations {
   /// Empty state description for the GIF picker favorites view.
   ///
   /// In en, this message translates to:
-  /// **'Star a GIF to see it here.'**
+  /// **'Add a GIF to Favorites to see it here.'**
   String get gifPickerFavoritesEmptyDescription;
 
   /// Trending GIFs category and view title.
@@ -7427,6 +7577,30 @@ abstract class FluxerLocalizations {
   /// **'This community is for adults only.'**
   String get communityAdultsOnlyMessage;
 
+  /// Hint under the "Share age range" button when Apple or Google did not share an age range, for example because the request was declined or the account has none to share.
+  ///
+  /// In en, this message translates to:
+  /// **'No age range was shared, so images and videos in 18+ channels still start blurred. You can still tap each one to show it.'**
+  String get ageRangeUnlockDeclined;
+
+  /// Hint under the "Share age range" button on Android when Google Play could not be asked for an age range on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play couldn\'t share an age range on this device. Check that the Play Store and Google Play services are up to date, then try again.'**
+  String get ageRangeUnlockUnavailableGoogle;
+
+  /// Hint under the "Share age range" button when Fluxer does not need an age range in the region the user is in.
+  ///
+  /// In en, this message translates to:
+  /// **'Images and videos in 18+ channels don\'t start blurred where you are, so you don\'t need to share an age range.'**
+  String get ageRangeUnlockNotNeeded;
+
+  /// Hint under the "Share age range" button on Android when the Google Play device check failed, for example on a device that is not Play Protect certified.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play couldn\'t confirm this device, so echowire can\'t use an age range from it. This can happen on devices that aren\'t Play Protect certified.'**
+  String get ageRangeUnlockDeviceNotTrusted;
+
   /// Shown under the "Unlock mature content" button when the account has no date of birth, which Fluxer needs before it accepts an age range.
   ///
   /// In en, this message translates to:
@@ -8573,7 +8747,7 @@ abstract class FluxerLocalizations {
   /// Section title for favorites visibility.
   ///
   /// In en, this message translates to:
-  /// **'Favorites'**
+  /// **'Favorite channels'**
   String get lookAndFeelFavoritesSectionTitle;
 
   /// Section description for favorites visibility.
@@ -8585,7 +8759,7 @@ abstract class FluxerLocalizations {
   /// Toggle label — enable the Favorites feature.
   ///
   /// In en, this message translates to:
-  /// **'Enable favorites'**
+  /// **'Show Favorite channels'**
   String get lookAndFeelEnableFavoritesLabel;
 
   /// Toggle description for the Enable Favorites switch.
@@ -8594,16 +8768,10 @@ abstract class FluxerLocalizations {
   /// **'When enabled, you can favorite channels and they\'ll appear in the favorites section. When disabled, all favorite-related UI elements (buttons, menu items) will be hidden. Your existing favorites will be preserved.'**
   String get lookAndFeelEnableFavoritesDescription;
 
-  /// Title for the favorites section.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get favoritesTitle;
-
   /// Empty state title when no channels are favorited.
   ///
   /// In en, this message translates to:
-  /// **'No favorites yet'**
+  /// **'No favorite channels yet'**
   String get favoritesEmptyTitle;
 
   /// Empty state description for favorites.
@@ -8615,7 +8783,7 @@ abstract class FluxerLocalizations {
   /// Welcome screen title for favorites.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to favorites'**
+  /// **'Welcome to Favorite channels'**
   String get favoritesWelcomeTitle;
 
   /// Welcome screen description for favorites.
@@ -8633,43 +8801,43 @@ abstract class FluxerLocalizations {
   /// Button to disable favorites from welcome screen.
   ///
   /// In en, this message translates to:
-  /// **'Disable favorites'**
+  /// **'Hide Favorite channels'**
   String get favoritesDisableButton;
 
   /// Toast when a channel is added to favorites.
   ///
   /// In en, this message translates to:
-  /// **'Added to favorites'**
+  /// **'Added to Favorite channels'**
   String get favoritesAddedToast;
 
   /// Toast when a channel is removed from favorites.
   ///
   /// In en, this message translates to:
-  /// **'Removed from favorites'**
+  /// **'Removed from Favorite channels'**
   String get favoritesRemovedToast;
 
   /// Toast when favorites UI is hidden.
   ///
   /// In en, this message translates to:
-  /// **'Favorites hidden'**
+  /// **'Favorite channels hidden'**
   String get favoritesHiddenToast;
 
   /// Action to mute the favorites section.
   ///
   /// In en, this message translates to:
-  /// **'Mute favorites'**
+  /// **'Mute Favorite channels'**
   String get favoritesMute;
 
   /// Action to unmute the favorites section.
   ///
   /// In en, this message translates to:
-  /// **'Unmute favorites'**
+  /// **'Unmute Favorite channels'**
   String get favoritesUnmute;
 
   /// Accessibility label for favorites header menu.
   ///
   /// In en, this message translates to:
-  /// **'Favorites menu'**
+  /// **'Open Favorite channels menu'**
   String get favoritesHeaderMenu;
 
   /// Action to create a favorites category.
@@ -8732,250 +8900,16 @@ abstract class FluxerLocalizations {
   /// **'Other'**
   String get favoritesOtherCategory;
 
-  /// Action to remove a channel from favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from favorites'**
-  String get favoritesRemoveFromFavorites;
-
-  /// Action to add a channel to favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to favorites'**
-  String get favoritesAddToFavorites;
-
-  /// Action that adds the selected media to saved media.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to saved media'**
-  String get favoritesAddToSavedMedia;
-
-  /// Action that removes the selected media from saved media.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from saved media'**
-  String get favoritesRemoveFromSavedMedia;
-
-  /// Media context menu action that saves a GIF favorite by URL without uploading it.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to URL-only GIF favorites'**
-  String get favoritesAddToUrlOnlyGifFavorites;
-
-  /// Media context menu action that removes a GIF favorite saved by URL.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from URL-only GIF favorites'**
-  String get favoritesRemoveFromUrlOnlyGifFavorites;
-
-  /// Title for the add saved media form.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to saved media'**
-  String get savedMediaAddTitle;
-
-  /// Form field label for saved media name.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get savedMediaFormNameLabel;
-
-  /// Placeholder for saved media name input.
-  ///
-  /// In en, this message translates to:
-  /// **'My awesome media'**
-  String get savedMediaFormNameHint;
-
-  /// Form field label for saved media alt text.
-  ///
-  /// In en, this message translates to:
-  /// **'Alt text'**
-  String get savedMediaFormAltTextLabel;
-
-  /// Placeholder for saved media alt text input.
-  ///
-  /// In en, this message translates to:
-  /// **'Describe the media'**
-  String get savedMediaFormAltTextHint;
-
-  /// Form field label for saved media tags.
-  ///
-  /// In en, this message translates to:
-  /// **'Tags'**
-  String get savedMediaFormTagsLabel;
-
-  /// Placeholder for saved media tags input.
-  ///
-  /// In en, this message translates to:
-  /// **'funny, reaction, work'**
-  String get savedMediaFormTagsHint;
-
-  /// Error shown when saving saved media fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not update saved media.'**
-  String get savedMediaSaveError;
-
-  /// Validation error when saved media name is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'Name is required.'**
-  String get savedMediaNameRequired;
-
-  /// Action in the saved media item menu that opens the edit sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get savedMediaEdit;
-
-  /// Title of the sheet for editing a saved media item.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit saved media'**
-  String get savedMediaEditTitle;
-
-  /// Title of the sheet that confirms deleting a saved media item.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete saved media'**
-  String get savedMediaDeleteTitle;
-
-  /// Confirmation text in the delete saved media sheet. {name} is the saved item's name.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove \"{name}\" from your saved media?'**
-  String savedMediaDeleteConfirm(String name);
-
-  /// Error shown when deleting a saved media item fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t delete saved media.'**
-  String get savedMediaDeleteFailed;
-
-  /// Placeholder of the search field in the saved media picker.
-  ///
-  /// In en, this message translates to:
-  /// **'Search saved media'**
-  String get savedMediaSearchHint;
-
-  /// Title shown in the saved media picker when the list fails to load.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved media unavailable'**
-  String get savedMediaUnavailableTitle;
-
-  /// Body shown in the saved media picker when the list fails to load.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again in a moment.'**
-  String get savedMediaUnavailableBody;
-
-  /// Title shown in the saved media picker when nothing has been saved yet.
-  ///
-  /// In en, this message translates to:
-  /// **'No saved media'**
-  String get savedMediaEmptyTitle;
-
-  /// Body shown in the saved media picker when nothing has been saved yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Save media from messages to see it here.'**
-  String get savedMediaEmptyBody;
-
-  /// Title shown in the saved media picker when the search or filter matches nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'No results'**
-  String get savedMediaNoResultsTitle;
-
-  /// Body shown in the saved media picker when the search or filter matches nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a different search term or filter.'**
-  String get savedMediaNoResultsBody;
-
-  /// Saved media picker filter that shows every item.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get savedMediaFilterAll;
-
-  /// Saved media picker filter that shows only images.
-  ///
-  /// In en, this message translates to:
-  /// **'Images'**
-  String get savedMediaFilterImages;
-
-  /// Saved media picker filter that shows only videos.
-  ///
-  /// In en, this message translates to:
-  /// **'Videos'**
-  String get savedMediaFilterVideos;
-
-  /// Saved media picker filter that shows only audio.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio'**
-  String get savedMediaFilterAudio;
-
-  /// Saved media picker filter that shows only GIFs.
-  ///
-  /// In en, this message translates to:
-  /// **'GIFs'**
-  String get savedMediaFilterGifs;
-
-  /// Small badge on a saved media tile that marks it as a GIF.
+  /// Small badge on an animated image attachment in chat that marks it as a GIF.
   ///
   /// In en, this message translates to:
   /// **'GIF'**
   String get savedMediaGifBadge;
 
-  /// Title for the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'How should we save your GIF favorites?'**
-  String get gifFavoriteFirstTimeTitle;
-
-  /// Description for the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'You can store starred GIFs as URL-only favorites or upload them to your saved media. Pick the one that fits how you use them. You can change it any time in Settings > Advanced > Media.'**
-  String get gifFavoriteFirstTimeDescription;
-
-  /// Details for URL-only GIF favorite storage option.
-  ///
-  /// In en, this message translates to:
-  /// **'URL-only favorites (default): synced across your devices, no upload, doesn\'t count against saved media. The original media may disappear if its host removes it.'**
-  String get gifFavoriteFirstTimeUrlOnlyDetails;
-
-  /// Details for saved media GIF favorite storage option.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved media: uploaded, taggable, searchable, and persistent, but counts against your saved media limit.'**
-  String get gifFavoriteFirstTimeSavedMediaDetails;
-
-  /// Hint shown on the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ll only ask once.'**
-  String get gifFavoriteFirstTimeHint;
-
-  /// Primary action on the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Use URL-only (recommended)'**
-  String get gifFavoriteFirstTimeUseUrlOnly;
-
-  /// Secondary action on the first-time GIF favorite storage prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Use saved media'**
-  String get gifFavoriteFirstTimeUseSavedMedia;
-
   /// Title for hide favorites confirmation.
   ///
   /// In en, this message translates to:
-  /// **'Hide favorites'**
+  /// **'Hide Favorite channels'**
   String get favoritesHideConfirmTitle;
 
   /// Description for hide favorites confirmation.
@@ -9320,12 +9254,6 @@ abstract class FluxerLocalizations {
   /// **'Show stickers in expression autocomplete'**
   String get messagesMediaAutocompleteStickersLabel;
 
-  /// Toggle label for saved media in expression autocomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Show saved media in expression autocomplete'**
-  String get messagesMediaAutocompleteSavedMediaLabel;
-
   /// Section title for the theme saturation slider on the accessibility settings page.
   ///
   /// In en, this message translates to:
@@ -9625,12 +9553,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Reduced motion limits stickers to animate on interaction. Choose always animate to override.'**
   String get accessibilityStickersReducedMotionHint;
-
-  /// Helper text for sticker animation default on mobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Defaults to animate on interaction on mobile to preserve battery life.'**
-  String get accessibilityStickersDefaultsOnMobile;
 
   /// Section title for motion accessibility settings.
   ///
@@ -10098,6 +10020,30 @@ abstract class FluxerLocalizations {
   /// **'This client must be updated before joining this encrypted call.'**
   String get voiceE2eeUpdateRequired;
 
+  /// Shown when the gateway refuses a join because the call runs on the new voice system and this app can't join it.
+  ///
+  /// In en, this message translates to:
+  /// **'This call uses echowire\'s new voice system, which isn\'t available in this app yet.'**
+  String get voiceEngineUnsupportedError;
+
+  /// Shown when no server of the new voice system can take the call.
+  ///
+  /// In en, this message translates to:
+  /// **'The new voice system is unavailable right now. Try again shortly.'**
+  String get voiceEngineUnavailableError;
+
+  /// Shown when a call fails because the network blocks UDP.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network blocks the connection voice needs (UDP).'**
+  String get voiceUdpBlockedError;
+
+  /// Shown when the voice server ends the connection for sending above its media limits.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the call because your camera or screen share kept using more than its limit.'**
+  String get voiceOverLimitError;
+
   /// Non-fatal voice error when LiveKit mic publish fails but the room connection remains active.
   ///
   /// In en, this message translates to:
@@ -10265,6 +10211,12 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'In voice chat'**
   String get voiceInChat;
+
+  /// Error shown when joining a voice call fails because the connection to the server was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'echowire is reconnecting. Wait until you\'re back online, then try again.'**
+  String get voiceErrorGatewayReconnecting;
 
   /// Voice connection status when the most recent attempt to join the channel failed.
   ///
@@ -10655,6 +10607,36 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'User volume'**
   String get voiceParticipantMenuUserVolume;
+
+  /// Slider in a voice participant's menu that moves their voice to the left or right speaker.
+  ///
+  /// In en, this message translates to:
+  /// **'User balance'**
+  String get voiceParticipantMenuUserBalance;
+
+  /// Value of the user balance slider when a voice plays equally from both speakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get voiceBalanceCenter;
+
+  /// Value of the user balance slider when a voice is moved to the left speaker. {percent} is a percentage such as 40%.
+  ///
+  /// In en, this message translates to:
+  /// **'Left {percent}'**
+  String voiceBalanceLeft(String percent);
+
+  /// Value of the user balance slider when a voice is moved to the right speaker. {percent} is a percentage such as 40%.
+  ///
+  /// In en, this message translates to:
+  /// **'Right {percent}'**
+  String voiceBalanceRight(String percent);
+
+  /// Slider in a voice participant's menu that sets the volume of one of their devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection volume'**
+  String get voiceParticipantMenuConnectionVolume;
 
   /// Voice participant context menu slider label for screen share audio volume.
   ///
@@ -13491,12 +13473,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Optional arguments'**
   String get composerAutocompleteOptionalArgumentsHeading;
-
-  /// Section heading in composer autocomplete for saved media.
-  ///
-  /// In en, this message translates to:
-  /// **'Media'**
-  String get composerAutocompleteMediaHeading;
 
   /// Section heading in composer autocomplete for stickers.
   ///
@@ -17919,12 +17895,6 @@ abstract class FluxerLocalizations {
   /// **'Message character limit'**
   String get premiumPerkMessageCharacterLimit;
 
-  /// No description provided for @premiumPerkBookmarkedMessages.
-  ///
-  /// In en, this message translates to:
-  /// **'Bookmarked messages'**
-  String get premiumPerkBookmarkedMessages;
-
   /// No description provided for @premiumPerkFileUploadSize.
   ///
   /// In en, this message translates to:
@@ -18021,23 +17991,11 @@ abstract class FluxerLocalizations {
   /// **'Characters in a single message'**
   String get storePlutoniumCompareCharacters;
 
-  /// No description provided for @storePlutoniumCompareBookmarks.
-  ///
-  /// In en, this message translates to:
-  /// **'Messages you can bookmark'**
-  String get storePlutoniumCompareBookmarks;
-
   /// No description provided for @storePlutoniumCompareUpload.
   ///
   /// In en, this message translates to:
   /// **'Largest file you can upload'**
   String get storePlutoniumCompareUpload;
-
-  /// No description provided for @storePlutoniumCompareSavedMedia.
-  ///
-  /// In en, this message translates to:
-  /// **'Media items you can save for later'**
-  String get storePlutoniumCompareSavedMedia;
 
   /// No description provided for @storePlutoniumCompareAnimatedEmoji.
   ///
@@ -18639,6 +18597,90 @@ abstract class FluxerLocalizations {
   /// **'Output device'**
   String get audioAndVideoOutputDeviceLabel;
 
+  /// Label for the device that plays the sound of streams, apart from voices.
+  ///
+  /// In en, this message translates to:
+  /// **'Stream output'**
+  String get audioAndVideoStreamOutputLabel;
+
+  /// Help text under the stream output device picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another device to hear streams apart from voices.'**
+  String get audioAndVideoStreamOutputDescription;
+
+  /// Option that plays streams on the same device as voices.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as voice'**
+  String get audioAndVideoStreamOutputSameAsVoice;
+
+  /// Label of the picker for which channels of an audio interface are sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Input channels'**
+  String get audioAndVideoInputChannelsLabel;
+
+  /// Help text under the input channels picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Only these channels are sent. Other channels, like the loopback of an audio interface, stay out of your mic.'**
+  String get audioAndVideoInputChannelsDescription;
+
+  /// Input channels option that sends only the first channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel 1'**
+  String get audioAndVideoInputChannelFirst;
+
+  /// Input channels option that sends only the second channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel 2'**
+  String get audioAndVideoInputChannelSecond;
+
+  /// Input channels option that sends the first two channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels 1 and 2'**
+  String get audioAndVideoInputChannelFirstTwo;
+
+  /// Switch that lets Windows and microphone driver effects process the microphone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Windows audio effects'**
+  String get audioAndVideoWindowsEffectsLabel;
+
+  /// Help text under the Windows audio effects switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the effects Windows and your microphone software add, like an equalizer, noise removal or boost. Applies to this microphone only.'**
+  String get audioAndVideoWindowsEffectsDescription;
+
+  /// Switch that sends both channels of a stereo microphone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stereo microphone'**
+  String get audioAndVideoStereoMicrophoneLabel;
+
+  /// Help text under the stereo microphone switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends both channels of a stereo microphone. Needs all processing off and a channel at 64 kbps or higher.'**
+  String get audioAndVideoStereoMicrophoneDescription;
+
+  /// Shown under the noise suppression picker while the stereo microphone is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available with stereo input'**
+  String get audioAndVideoNoiseSuppressionStereo;
+
+  /// Shown under the noise suppression picker when Windows already removes noise. None is the option that turns noise suppression off.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows audio effects already reduce noise on this microphone. None is recommended.'**
+  String get audioAndVideoNoiseSuppressionWindowsActive;
+
   /// Label for the system default audio or video device.
   ///
   /// In en, this message translates to:
@@ -18741,6 +18783,18 @@ abstract class FluxerLocalizations {
   /// **'Evens out your mic volume so you are not too quiet.'**
   String get audioAndVideoAutoGainControlDescription;
 
+  /// Toggle label for the reminder shown when the user talks with a muted microphone.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me if I talk while muted'**
+  String get audioAndVideoMutedSpeechLabel;
+
+  /// Description for the toggle that warns the user when they talk while muted.
+  ///
+  /// In en, this message translates to:
+  /// **'During calls, shows a reminder with an unmute button.'**
+  String get audioAndVideoMutedSpeechDescription;
+
   /// Noise suppression option for the noise gate backend.
   ///
   /// In en, this message translates to:
@@ -18770,6 +18824,24 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Recommended. Removes noise like typing and fans while you talk.'**
   String get audioAndVideoNoiseSuppressionRnnoiseDescription;
+
+  /// Explains the RNNoise noise suppression option on Apple devices, where the Apple option is recommended instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes noise like typing and fans while you talk.'**
+  String get audioAndVideoNoiseSuppressionRnnoiseAlternativeDescription;
+
+  /// Explains the Apple noise suppression option. Mic mode is the system feature with Standard, Voice Isolation and Wide Spectrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended. Your device removes the noise, and you can pick a mic mode during calls.'**
+  String get audioAndVideoNoiseSuppressionAppleDescription;
+
+  /// Shown when Apple noise suppression is selected while echo cancellation is off. RNNoise is another noise suppression option.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple noise suppression only works with echo cancellation on. Using RNNoise instead.'**
+  String get audioAndVideoNoiseSuppressionAppleNeedsEcho;
 
   /// Shown when the requested noise suppression backend failed. {requested} and {effective} are backend names such as RNNoise and WebRTC.
   ///
@@ -20166,13 +20238,13 @@ abstract class FluxerLocalizations {
   /// No description provided for @advancedSettingEnableFavoritesLabel.
   ///
   /// In en, this message translates to:
-  /// **'Enable favorites'**
+  /// **'Show Favorite channels'**
   String get advancedSettingEnableFavoritesLabel;
 
   /// No description provided for @advancedSettingEnableFavoritesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Show favorites throughout the app'**
+  /// **'Show Favorite channels in the community list and menus'**
   String get advancedSettingEnableFavoritesDescription;
 
   /// No description provided for @advancedSettingVoiceChannelJoinBehaviorLabel.
@@ -20210,18 +20282,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Automatically send GIFs from the picker without confirmation'**
   String get advancedSettingAutoSendGifsDescription;
-
-  /// No description provided for @advancedSettingSaveGifFavoritesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Save GIF favorites as saved media'**
-  String get advancedSettingSaveGifFavoritesLabel;
-
-  /// No description provided for @advancedSettingSaveGifFavoritesDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how starred GIF favorites are stored'**
-  String get advancedSettingSaveGifFavoritesDescription;
 
   /// No description provided for @advancedSettingMediaButtonsLabel.
   ///
@@ -20400,7 +20460,7 @@ abstract class FluxerLocalizations {
   /// No description provided for @advancedSettingShowMediaFavoriteLabel.
   ///
   /// In en, this message translates to:
-  /// **'Show favorite button'**
+  /// **'Show Add to Favorites button on media'**
   String get advancedSettingShowMediaFavoriteLabel;
 
   /// No description provided for @advancedSettingShowSuppressEmbedsLabel.
@@ -20451,23 +20511,11 @@ abstract class FluxerLocalizations {
   /// **'Show stickers in expression autocomplete'**
   String get advancedSettingShowStickersAutocompleteLabel;
 
-  /// No description provided for @advancedSettingShowSavedMediaAutocompleteLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Show saved media in expression autocomplete'**
-  String get advancedSettingShowSavedMediaAutocompleteLabel;
-
   /// No description provided for @advancedSettingShowGifsButtonLabel.
   ///
   /// In en, this message translates to:
   /// **'Show GIFs button'**
   String get advancedSettingShowGifsButtonLabel;
-
-  /// No description provided for @advancedSettingShowMediaButtonLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Show media button'**
-  String get advancedSettingShowMediaButtonLabel;
 
   /// No description provided for @advancedSettingShowStickersButtonLabel.
   ///
@@ -20570,6 +20618,42 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'VP8'**
   String get advancedSettingScreenShareCodecVp8;
+
+  /// No description provided for @advancedSettingScreenShareEncoderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Encoder path'**
+  String get advancedSettingScreenShareEncoderLabel;
+
+  /// No description provided for @advancedSettingScreenShareEncoderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Encoder preference for screen shares. Takes effect the next time you join voice.'**
+  String get advancedSettingScreenShareEncoderDescription;
+
+  /// No description provided for @advancedSettingScreenShareEncoderNoHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'No hardware encoder was found on this device, so Prefer hardware works like Automatic.'**
+  String get advancedSettingScreenShareEncoderNoHardware;
+
+  /// No description provided for @advancedSettingScreenShareEncoderAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get advancedSettingScreenShareEncoderAutomatic;
+
+  /// No description provided for @advancedSettingScreenShareEncoderHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer hardware'**
+  String get advancedSettingScreenShareEncoderHardware;
+
+  /// No description provided for @advancedSettingScreenShareEncoderSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer software'**
+  String get advancedSettingScreenShareEncoderSoftware;
 
   /// No description provided for @advancedSettingPauseScreenSharePreviewLabel.
   ///
@@ -21136,12 +21220,6 @@ abstract class FluxerLocalizations {
   /// **'Direct messages'**
   String get quickSwitcherDirectMessagesLabel;
 
-  /// Quick switcher label for the favorites virtual guild entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get quickSwitcherFavoritesLabel;
-
   /// Quick switcher settings entry for user settings.
   ///
   /// In en, this message translates to:
@@ -21160,23 +21238,11 @@ abstract class FluxerLocalizations {
   /// **'Bookmarks'**
   String get quickSwitcherBookmarksLabel;
 
-  /// Empty-state title on the saved messages page.
-  ///
-  /// In en, this message translates to:
-  /// **'No bookmarks'**
-  String get savedMessagesEmptyTitle;
-
   /// Empty-state body on the saved messages page.
   ///
   /// In en, this message translates to:
-  /// **'Bookmark messages to save them for later.'**
+  /// **'Bookmark a message to find it here later.'**
   String get savedMessagesEmptyBody;
-
-  /// End-of-list body on the saved messages page.
-  ///
-  /// In en, this message translates to:
-  /// **'There\'s nothing more to see here.'**
-  String get savedMessagesEndBody;
 
   /// Tooltip for removing a saved message bookmark.
   ///
@@ -24657,6 +24723,24 @@ abstract class FluxerLocalizations {
   /// Audit log action filter label.
   ///
   /// In en, this message translates to:
+  /// **'Sound added'**
+  String get auditLogActionSoundboardSoundCreate;
+
+  /// Audit log action filter label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound updated'**
+  String get auditLogActionSoundboardSoundUpdate;
+
+  /// Audit log action filter label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound deleted'**
+  String get auditLogActionSoundboardSoundDelete;
+
+  /// Audit log action filter label.
+  ///
+  /// In en, this message translates to:
   /// **'Message deleted'**
   String get auditLogActionMessageDelete;
 
@@ -24957,6 +25041,24 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'{actor} deleted the sticker {target}.'**
   String auditLogSummaryStickerDelete(String actor, String target);
+
+  /// Activity log entry summary for a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} added the sound {target}.'**
+  String auditLogSummarySoundboardSoundCreate(String actor, String target);
+
+  /// Activity log entry summary for a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} updated the sound {target}.'**
+  String auditLogSummarySoundboardSoundUpdate(String actor, String target);
+
+  /// Activity log entry summary for a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} deleted the sound {target}.'**
+  String auditLogSummarySoundboardSoundDelete(String actor, String target);
 
   /// Activity log entry summary.
   ///
@@ -27597,12 +27699,6 @@ abstract class FluxerLocalizations {
   /// **'Copy channel link'**
   String get keybindActionCopyChannelLink;
 
-  /// No description provided for @keybindActionToggleSavedMedia.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle saved media'**
-  String get keybindActionToggleSavedMedia;
-
   /// No description provided for @keybindActionSendVoiceMessage.
   ///
   /// In en, this message translates to:
@@ -28893,6 +28989,162 @@ abstract class FluxerLocalizations {
   /// **'P2P calls are unavailable right now.'**
   String get voiceP2pUnavailableError;
 
+  /// Shown when the voice server ends a call in a channel that connects people directly because that kind of call was turned off.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls that connect people directly are turned off right now, so you left this channel. You can join again once they are back on.'**
+  String get voiceDirectUnavailableError;
+
+  /// Short status in a call whose sound and video go straight to the other people instead of through the voice server. Shown as a small badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get voiceDirectConnectedStatus;
+
+  /// Short status in a direct call that goes through a relay server hiding both IP addresses. Shown as a small badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct through relay'**
+  String get voiceDirectRelayStatus;
+
+  /// Short status in a call that could connect people directly but goes through the voice server right now. Shown as a small badge.
+  ///
+  /// In en, this message translates to:
+  /// **'On the voice server'**
+  String get voiceDirectHostedStatus;
+
+  /// Explains why a call goes through the voice server: direct calls are not available in this app.
+  ///
+  /// In en, this message translates to:
+  /// **'This app can\'t connect directly yet.'**
+  String get voiceDirectNoticeUnsupported;
+
+  /// Explains why a call goes through the voice server: the other person uses an app without direct calls.
+  ///
+  /// In en, this message translates to:
+  /// **'The other person\'s app can\'t connect directly.'**
+  String get voiceDirectNoticePeerUnsupported;
+
+  /// Explains why a call goes through the voice server: the service has turned direct calls off for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct calls are turned off right now.'**
+  String get voiceDirectNoticeDisabled;
+
+  /// Explains why a direct call moved back to the voice server: a third person is joining.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else is joining.'**
+  String get voiceDirectNoticeThirdMember;
+
+  /// Explains why a call goes through the voice server: connecting directly did not work.
+  ///
+  /// In en, this message translates to:
+  /// **'A direct connection couldn\'t be made. The app will try again.'**
+  String get voiceDirectNoticeFailed;
+
+  /// Explains why a call moved back to the voice server: the direct connection stopped working.
+  ///
+  /// In en, this message translates to:
+  /// **'The direct connection dropped. The app will try again.'**
+  String get voiceDirectNoticeLost;
+
+  /// Explains why a direct call goes through the voice server for a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'The call is moving to another voice server.'**
+  String get voiceDirectNoticeMoving;
+
+  /// Explains why a call goes through the voice server: one of the people turned direct connection off.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct connection is off.'**
+  String get voiceDirectNoticeConsent;
+
+  /// Explains why a call goes through the voice server: a moderator muted, deafened or stopped the video of someone in it.
+  ///
+  /// In en, this message translates to:
+  /// **'A moderator setting keeps this call on the voice server.'**
+  String get voiceDirectNoticeGrant;
+
+  /// Shown in a direct call whose screen shares still go through the voice server.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen shares in this call go through the voice server.'**
+  String get voiceDirectScreenHosted;
+
+  /// Shown in a channel that connects everyone directly after you turned direct connection off.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t hear anyone in this channel until you turn direct connection back on or leave.'**
+  String get voiceDirectMeshConsentOff;
+
+  /// Shown when this app cannot connect to one person in a channel that connects everyone directly. The name is that person.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach {name} directly.'**
+  String voiceDirectUnreachable(String name);
+
+  /// Label of a switch in the call details. When on, sound and video go straight to the other people.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct connection'**
+  String get voiceDirectConnectionLabel;
+
+  /// Description under the direct connection switch.
+  ///
+  /// In en, this message translates to:
+  /// **'The other person can see your IP address in a direct call unless you hide it.'**
+  String get voiceDirectConnectionDescription;
+
+  /// Label of a switch in the call details. When on, direct calls go through a relay server.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide my IP address in direct calls'**
+  String get voiceDirectRelayOnlyLabel;
+
+  /// Description under the switch that hides your IP address in direct calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct calls go through a relay server. This can add a little delay.'**
+  String get voiceDirectRelayOnlyDescription;
+
+  /// Title of the sheet shown after turning direct connection off in a channel that connects everyone directly.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t hear anyone right now'**
+  String get voiceDirectMeshOffTitle;
+
+  /// Text of the sheet shown after turning direct connection off in a channel that connects everyone directly.
+  ///
+  /// In en, this message translates to:
+  /// **'This channel connects people directly. With direct connections off, you stay in the channel but nobody can hear or see you, and you can\'t hear or see them, until you turn direct connections back on or leave.'**
+  String get voiceDirectMeshOffDescription;
+
+  /// Button that keeps you in a channel without sound or video after turning direct connection off.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get voiceDirectMeshOffStay;
+
+  /// Button that turns direct connection on again so you can hear people.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn direct connections back on'**
+  String get voiceDirectMeshOffRestore;
+
+  /// Button that leaves the channel after turning direct connection off.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave channel'**
+  String get voiceDirectMeshOffLeave;
+
+  /// Shown when joining a voice channel fails because everyone in it connects directly to each other on the new voice system, which this app does not support yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This channel connects people directly, which this app can\'t do yet.'**
+  String get voiceP2pNativeRequiredError;
+
   /// Shown when the server rejects a join because P2P agreement is missing.
   ///
   /// In en, this message translates to:
@@ -29450,18 +29702,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'You\'re at {count, plural, one {{count} bookmark} other {{count} bookmarks}}. Remove one to add another.'**
   String bookmarkLimitMessage(int count);
-
-  /// Title of the dialog shown when the saved media limit is reached.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved media limit reached'**
-  String get savedMediaLimitTitle;
-
-  /// Body of the dialog shown when the saved media limit is reached.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re at the cap of {count, plural, one {{count} saved media item} other {{count} saved media items}}. Remove one to add another.'**
-  String savedMediaLimitMessage(int count);
 
   /// Title of the dialog shown when an action is flagged by safety systems.
   ///
@@ -31728,18 +31968,6 @@ abstract class FluxerLocalizations {
   /// **'Click to view all reactions'**
   String get reactionTooltipViewAll;
 
-  /// Emoji context menu action that adds the emoji to favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite emoji'**
-  String get emojiMenuFavorite;
-
-  /// Emoji context menu action that removes the emoji from favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite emoji'**
-  String get emojiMenuUnfavorite;
-
   /// Emoji context menu action that copies the emoji image URL.
   ///
   /// In en, this message translates to:
@@ -31757,18 +31985,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Copy emoji ID'**
   String get emojiMenuCopyId;
-
-  /// Sticker context menu action that adds the sticker to favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite sticker'**
-  String get stickerMenuFavorite;
-
-  /// Sticker context menu action that removes the sticker from favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfavorite sticker'**
-  String get stickerMenuUnfavorite;
 
   /// Sticker context menu action that copies the sticker ID.
   ///
@@ -31823,106 +32039,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Cloned sticker {stickerName} to {targetName}'**
   String stickerClonedToast(String stickerName, String targetName);
-
-  /// Tooltip on the button in the favorite GIFs header that opens the GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Import GIFs'**
-  String get gifPickerImportFavorites;
-
-  /// Tooltip on the button in the favorite GIFs header that saves favorite GIF URLs to a text file.
-  ///
-  /// In en, this message translates to:
-  /// **'Export GIF URLs'**
-  String get gifPickerExportFavorites;
-
-  /// Toast shown when saving the favorite GIF URL list fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t export GIF URLs'**
-  String get gifExportFailed;
-
-  /// Title of the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Import favorite GIFs'**
-  String get gifImportTitle;
-
-  /// Label of the text area in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'GIF URLs'**
-  String get gifImportUrlsLabel;
-
-  /// Instruction text in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste GIF URLs below, one per line.'**
-  String get gifImportInstructions;
-
-  /// Shown in the favorite GIF import modal when no more favorites can be added.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re at the favorite GIF limit.'**
-  String get gifImportLimitReached;
-
-  /// Primary button in the favorite GIF import modal that starts the import.
-  ///
-  /// In en, this message translates to:
-  /// **'Import'**
-  String get gifImportStart;
-
-  /// Danger button in the favorite GIF import modal that stops the running import.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel import'**
-  String get gifImportCancel;
-
-  /// Button that closes the favorite GIF import modal while the import keeps running.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get gifImportClose;
-
-  /// Button that closes the favorite GIF import modal after the import finished.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get gifImportDone;
-
-  /// Button in the favorite GIF import modal after a completed import.
-  ///
-  /// In en, this message translates to:
-  /// **'Import more'**
-  String get gifImportMore;
-
-  /// Informational text in the favorite GIF import modal while the import is running.
-  ///
-  /// In en, this message translates to:
-  /// **'You can close this modal. The import will continue in the background.'**
-  String get gifImportBackground;
-
-  /// Progress text in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'Importing… {processedCount} / {totalCount} processed, {importedCount} added.'**
-  String gifImportProgress(
-    int processedCount,
-    int totalCount,
-    int importedCount,
-  );
-
-  /// Completion text in the favorite GIF import modal.
-  ///
-  /// In en, this message translates to:
-  /// **'{importedCount, plural, =1{Import complete. Added 1 GIF.} other{Import complete. Added {importedCount} GIFs.}}'**
-  String gifImportComplete(int importedCount);
-
-  /// Completion text in the favorite GIF import modal when some URLs were skipped.
-  ///
-  /// In en, this message translates to:
-  /// **'{importedCount, plural, =1{Import complete. Added 1 GIF, skipped {skippedCount} (duplicates or over the limit).} other{Import complete. Added {importedCount} GIFs, skipped {skippedCount} (duplicates or over the limit).}}'**
-  String gifImportCompleteWithSkipped(int importedCount, int skippedCount);
 
   /// Tooltip on the media download button in the media viewer and on inline media.
   ///
@@ -32665,6 +32781,18 @@ abstract class FluxerLocalizations {
   /// **'Mutual groups'**
   String get userProfileMutualGroupsTitle;
 
+  /// Placeholder of the search field in the keyboard shortcuts sheet. Filters by action or key.
+  ///
+  /// In en, this message translates to:
+  /// **'Search keybinds'**
+  String get keybindCheatsheetSearch;
+
+  /// Shown in the keyboard shortcuts sheet when no shortcut matches the search.
+  ///
+  /// In en, this message translates to:
+  /// **'No keybinds found'**
+  String get keybindCheatsheetEmpty;
+
   /// Screen-reader title of the keyboard shortcuts cheatsheet modal.
   ///
   /// In en, this message translates to:
@@ -33101,6 +33229,42 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Input profile'**
   String get voiceMenuInputProfile;
+
+  /// Name of the system microphone mode setting on iPhone, iPad and Mac. Opens the system picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Mic mode'**
+  String get voiceMicrophoneMode;
+
+  /// Apple microphone mode: standard voice processing. Use the name Apple uses in Control Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get voiceMicrophoneModeStandard;
+
+  /// Apple microphone mode that removes everything but the voice. Use the name Apple uses in Control Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Isolation'**
+  String get voiceMicrophoneModeVoiceIsolation;
+
+  /// Apple microphone mode that keeps the sounds around the user. Use the name Apple uses in Control Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide Spectrum'**
+  String get voiceMicrophoneModeWideSpectrum;
+
+  /// Warning during a call on Android when the system gives the app silence instead of the microphone. The cause is not known: a privacy switch, or another app that uses the microphone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is blocking your microphone. Check your phone\'s microphone access, or close other apps that use it.'**
+  String get voiceMicrophoneBlocked;
+
+  /// Reminder shown during a call when the user talks while muted. Has an Unmute button.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re talking, but your microphone is muted.'**
+  String get voiceMutedSpeech;
 
   /// Read-only microphone level meter in the voice settings menu.
   ///
@@ -34020,6 +34184,12 @@ abstract class FluxerLocalizations {
   /// **'You can join now and wait.'**
   String get stageJoinAndWait;
 
+  /// Accessible label for the draggable handle that resizes the chat beside a stage. The arrow keys move it.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize chat'**
+  String get stageResizeChat;
+
   /// Opens the text chat of a stage.
   ///
   /// In en, this message translates to:
@@ -34439,12 +34609,6 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'{name}, favorite'**
   String pickerA11yFavoritedItem(String name);
-
-  /// Screen reader name of a saved media tile in the picker. name is the saved media name; type is its kind.
-  ///
-  /// In en, this message translates to:
-  /// **'{type, select, image{{name}, image} gif{{name}, GIF} video{{name}, video} audio{{name}, audio} other{{name}}}'**
-  String pickerA11ySavedMediaItem(String name, String type);
 
   /// Screen reader name of a photo in the attachment gallery grid.
   ///
@@ -36700,6 +36864,150 @@ abstract class FluxerLocalizations {
   /// **'TB'**
   String get favoriteItemsSizeUnitTerabyte;
 
+  /// Accessible label for an inline pill that shows a link to media sent from the Favorites picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {filename}'**
+  String favoriteLinkOpen(String filename);
+
+  /// Spoken after the label of an inline pill that shows a link to media sent from the Favorites picker. Lowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'favorite link'**
+  String get favoriteLinkRole;
+
+  /// Checkbox menu item and button in the Favorites picker. When off, favorite GIFs from the GIF provider are hidden from the picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {gifProviderName} GIFs'**
+  String favoriteItemsShowProviderGifs(String gifProviderName);
+
+  /// Empty-state title in the Favorites picker when every favorite is a GIF from the GIF provider and those are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{gifProviderName} GIFs are hidden'**
+  String favoriteItemsProviderGifsHidden(String gifProviderName);
+
+  /// Empty-state text in the Favorites picker when every favorite is a GIF from the GIF provider and those are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'All your favorites are {gifProviderName} GIFs.'**
+  String favoriteItemsAllProviderGifs(String gifProviderName);
+
+  /// Short title in the GIF picker header when the favorite GIFs view shows only GIFs from the GIF provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite {gifProviderName} GIFs'**
+  String gifPickerFavoriteProviderGifs(String gifProviderName);
+
+  /// Tooltip and label of the menu button in the favorite GIFs view of the GIF picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite GIF options'**
+  String get gifPickerFavoriteGifOptions;
+
+  /// Checkbox menu item in the favorite GIFs view of the GIF picker. When on, only favorite GIFs from the GIF provider show.
+  ///
+  /// In en, this message translates to:
+  /// **'{gifProviderName} GIFs only'**
+  String gifPickerProviderGifsOnly(String gifProviderName);
+
+  /// Empty-state title in the favorite GIFs view of the GIF picker when only GIFs from the GIF provider are shown and none are favorited.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite {gifProviderName} GIFs'**
+  String gifPickerNoFavoriteProviderGifs(String gifProviderName);
+
+  /// Empty-state text in the favorite GIFs view of the GIF picker. Refers to the checkbox menu item named "{gifProviderName} GIFs only".
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off {gifProviderName} GIFs only in the menu to see all your favorite GIFs.'**
+  String gifPickerTurnOffProviderGifsOnly(String gifProviderName);
+
+  /// Placeholder of the field where people paste links to add to Favorites. Links can be on separate lines or separated by spaces or commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste one or more links'**
+  String get favoriteItemsLinksPlaceholder;
+
+  /// Shown under the Links field while typing, with how many web addresses were found in the text.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No links found} =1{{count} link} other{{count} links}}'**
+  String favoriteItemsLinkCount(int count);
+
+  /// Error under the links field when more links were pasted than can be added in one go.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to {max} links at a time. Remove some and try again.'**
+  String favoriteItemsTooManyLinks(int max);
+
+  /// Shown above the list of links that failed when the dialog for adding links to Favorites opens again.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This link couldn\'t be added. Fix it or remove it, then try again.} other{These links couldn\'t be added. Fix them or remove them, then try again.}}'**
+  String favoriteItemsLinksFailedIntro(int count);
+
+  /// Accessible label of the list of links that failed to be added to Favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Links that couldn\'t be added'**
+  String get favoriteItemsLinksFailedList;
+
+  /// Reason under a link that could not be added to Favorites because the address is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a valid link.'**
+  String get favoriteItemsLinkReasonInvalid;
+
+  /// Reason under a link that could not be added to Favorites because the media behind it could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{productName} couldn\'t open this link.'**
+  String favoriteItemsLinkReasonUnsupported(String productName);
+
+  /// Reason under a link that could not be added to Favorites because the safety systems flagged it.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by our safety systems.'**
+  String get favoriteItemsLinkReasonBlocked;
+
+  /// Reason under a link that could not be added to Favorites because of an error, such as a network problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get favoriteItemsLinkReasonFailed;
+
+  /// Progress shown while several links are added to Favorites one after another. Followed by a Cancel action.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding link {done} of {total}'**
+  String favoriteItemsAddingLink(int done, int total);
+
+  /// Read out by screen readers when adding several links to Favorites starts, in place of the changing progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding links to Favorites'**
+  String get favoriteItemsAddingLinksSpoken;
+
+  /// Toast after several links were added to Favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Added {count} link to Favorites} other{Added {count} links to Favorites}}'**
+  String favoriteItemsLinksAdded(int count);
+
+  /// Toast after adding several links to Favorites where some of them were favorites already.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} link was already in your Favorites} other{{count} links were already in your Favorites}}'**
+  String favoriteItemsLinksAlreadyFavorite(int count);
+
+  /// Toast after someone cancelled adding several links to Favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped adding links'**
+  String get favoriteItemsLinksCancelled;
+
   /// Menu item and button that adds an image, GIF, video, sticker or link to Favorites.
   ///
   /// In en, this message translates to:
@@ -36733,26 +37041,26 @@ abstract class FluxerLocalizations {
   /// Emoji context menu action that keeps the emoji at the top of the emoji picker.
   ///
   /// In en, this message translates to:
-  /// **'Pin to top'**
-  String get emojiMenuPinToTop;
+  /// **'Pin to emoji picker'**
+  String get emojiMenuPinToPicker;
 
   /// Emoji context menu action that stops keeping the emoji at the top of the emoji picker.
   ///
   /// In en, this message translates to:
-  /// **'Unpin from top'**
-  String get emojiMenuUnpinFromTop;
+  /// **'Unpin from emoji picker'**
+  String get emojiMenuUnpinFromPicker;
 
   /// Sticker context menu action that keeps the sticker at the top of the sticker picker.
   ///
   /// In en, this message translates to:
-  /// **'Pin to top'**
-  String get stickerMenuPinToTop;
+  /// **'Pin to sticker picker'**
+  String get stickerMenuPinToPicker;
 
   /// Sticker context menu action that stops keeping the sticker at the top of the sticker picker.
   ///
   /// In en, this message translates to:
-  /// **'Unpin from top'**
-  String get stickerMenuUnpinFromTop;
+  /// **'Unpin from sticker picker'**
+  String get stickerMenuUnpinFromPicker;
 
   /// Placeholder and label of the search field above the list of bookmarked messages.
   ///
@@ -36775,13 +37083,13 @@ abstract class FluxerLocalizations {
   /// Shown on a bookmarked message when the original was edited after the bookmark was made. The bookmark keeps the old text.
   ///
   /// In en, this message translates to:
-  /// **'Edited after you saved it'**
+  /// **'Edited after you bookmarked it'**
   String get bookmarksEditedAfterSave;
 
   /// When a message was bookmarked. {date} is a date such as 9 Dec 2026.
   ///
   /// In en, this message translates to:
-  /// **'Saved {date}'**
+  /// **'Bookmarked {date}'**
   String bookmarksSavedOn(String date);
 
   /// For an older bookmark whose copy of the message was taken later than the bookmark itself. {date} is a date such as 9 Dec 2026.
@@ -36859,7 +37167,7 @@ abstract class FluxerLocalizations {
   /// Saved-messages card prompt shown when the user no longer has access to a saved message and is offered to remove it.
   ///
   /// In en, this message translates to:
-  /// **'You lost access to this saved message. Remove?'**
+  /// **'You lost access to this bookmarked message. Remove the bookmark?'**
   String get bookmarksLostAccess;
 
   /// Button on a saved message card the user lost access to. Removes the bookmark.
@@ -37165,8 +37473,8 @@ abstract class FluxerLocalizations {
   /// Menu item and button that adds images, GIFs, videos or audio files from this device to Favorites.
   ///
   /// In en, this message translates to:
-  /// **'Upload file'**
-  String get favoriteItemsUploadFile;
+  /// **'Upload files'**
+  String get favoriteItemsUploadFiles;
 
   /// Shown over Favorites while someone drags files from their device over it.
   ///
@@ -37228,17 +37536,17 @@ abstract class FluxerLocalizations {
   /// **'Upload cancelled'**
   String get favoriteItemsUploadCancelled;
 
-  /// Menu item, button and dialog title for adding a web link to Favorites.
+  /// Menu item, button and dialog title for adding one or more web links to Favorites.
   ///
   /// In en, this message translates to:
-  /// **'Add from link'**
-  String get favoriteItemsAddFromLink;
+  /// **'Add from links'**
+  String get favoriteItemsAddFromLinks;
 
-  /// Form field label for the address of a link to add to Favorites.
+  /// Form field label for the web addresses to add to Favorites. People can paste one link or many.
   ///
   /// In en, this message translates to:
-  /// **'Link'**
-  String get favoriteItemsLinkLabel;
+  /// **'Links'**
+  String get favoriteItemsLinksLabel;
 
   /// Submit button in the dialog that adds a link to Favorites.
   ///
@@ -37923,6 +38231,2108 @@ abstract class FluxerLocalizations {
   /// In en, this message translates to:
   /// **'Subscribing funds echowire and unlocks'**
   String get storePlutoniumHighlightsLead;
+
+  /// Accessible name of the account rail that lists every signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accountsRailLabel;
+
+  /// State of a signed-in account that is not running in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded'**
+  String get accountsRailNotLoaded;
+
+  /// State of a signed-in account that failed to start.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped working'**
+  String get accountsRailStopped;
+
+  /// State of a signed-in account that has an ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'In a call'**
+  String get accountsRailInCall;
+
+  /// Account rail tooltip for an account with an ongoing call. {duration} is a clock time such as 12:34.
+  ///
+  /// In en, this message translates to:
+  /// **'In a call for {duration}'**
+  String accountsRailInCallFor(String duration);
+
+  /// State of a signed-in account that has unread messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread messages'**
+  String get accountsRailUnread;
+
+  /// Number of unread mentions on a signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mention} other{{count} mentions}}'**
+  String accountsRailMentions(int count);
+
+  /// A display name or username and the instance it belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} on {host}'**
+  String accountsRailNameOnHost(String name, String host);
+
+  /// Account menu item that switches to the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get accountsRailOpen;
+
+  /// Desktop notification title or subtitle for a message from an account that is not on screen. context is the sender or channel, accountName is the receiving account.
+  ///
+  /// In en, this message translates to:
+  /// **'{context} · {accountName}'**
+  String notificationAccountContext(String context, String accountName);
+
+  /// Account menu item that marks every community, channel and direct message of the account as read.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get accountsRailMarkAllRead;
+
+  /// Account menu item that moves the account up in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get accountsRailMoveUp;
+
+  /// Account menu item that moves the account down in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get accountsRailMoveDown;
+
+  /// Account menu item that stops running the account in the background without signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'Unload'**
+  String get accountsRailUnload;
+
+  /// Button that closes the sign-in screen while adding another account.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel sign-in'**
+  String get accountsRailCancelSignIn;
+
+  /// Screen reader announcement after switching to another account.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {name}'**
+  String accountSwitchedTo(String name);
+
+  /// Screen reader action that switches to the next account.
+  ///
+  /// In en, this message translates to:
+  /// **'Next account'**
+  String get accountSwitchNext;
+
+  /// Screen reader action that switches to the previous account.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous account'**
+  String get accountSwitchPrevious;
+
+  /// Sign-in error when an account has the same ID as an account already stored from a different instance.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has the same ID as one you use on another instance. Sign out of that one first.'**
+  String get accountIdInUse;
+
+  /// Screen reader text for the dot on the You tab. {count} is the number of mentions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Activity on other accounts} =1{1 mention on other accounts} other{{count} mentions on other accounts}}'**
+  String accountOtherActivity(int count);
+
+  /// State of an account that is connecting in the account sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get accountConnecting;
+
+  /// Title of the dialog shown when joining a call while another signed-in account is already in a call.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch calls?'**
+  String get callSwitchTitle;
+
+  /// Body of the switch calls dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in a call in {channel} as {username} on {host}. Joining this one will leave that call.'**
+  String callSwitchBody(String channel, String username, String host);
+
+  /// Body of the switch calls dialog when the channel name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in a call as {username} on {host}. Joining this one will leave that call.'**
+  String callSwitchBodyNoChannel(String username, String host);
+
+  /// Button that leaves the current call and joins the new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch call'**
+  String get callSwitchConfirm;
+
+  /// Title of the dialog shown when unloading or signing out an account that is in a call.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the call?'**
+  String get callLeaveTitle;
+
+  /// Body of the leave call dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'{username} is in a call in {channel}.'**
+  String callLeaveBody(String username, String channel);
+
+  /// Body of the leave call dialog when the channel name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'{username} is in a call.'**
+  String callLeaveBodyNoChannel(String username);
+
+  /// Button that leaves the call.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave call'**
+  String get callLeaveConfirm;
+
+  /// Title of the bar shown while another signed-in account has an ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'In a call as {username}'**
+  String callOtherAccount(String username);
+
+  /// Button that switches to the account with the ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to call'**
+  String get callOtherAccountReturn;
+
+  /// Accessible name of the tab strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabs'**
+  String get tabsLabel;
+
+  /// Button after the last tab that opens a new tab.
+  ///
+  /// In en, this message translates to:
+  /// **'New tab'**
+  String get tabsNew;
+
+  /// Button that goes back in the history of the current tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tabsBack;
+
+  /// Button that goes forward in the history of the current tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get tabsForward;
+
+  /// Button, menu item and shortcut label that closes a tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Close tab'**
+  String get tabsClose;
+
+  /// Button on a pinned tab that opens its menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Tab options'**
+  String get tabsOptions;
+
+  /// Tooltip on the disabled new tab button.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to 9 tabs open'**
+  String get tabsLimitTooltip;
+
+  /// Toast shown when opening a tab while 9 tabs are open.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to 9 tabs open. Close one to open another.'**
+  String get tabsLimitToast;
+
+  /// Tab menu item that pins the tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin tab'**
+  String get tabsPin;
+
+  /// Tab menu item that unpins the tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin tab'**
+  String get tabsUnpin;
+
+  /// Tab menu item that closes every other tab except pinned tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Close other tabs'**
+  String get tabsCloseOthers;
+
+  /// Tab menu item that closes the tabs after this one except pinned tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Close tabs to the right'**
+  String get tabsCloseRight;
+
+  /// Menu item that opens a channel, DM, person or community in a new background tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in new tab'**
+  String get tabsOpenInNew;
+
+  /// Name shown for a tab group that has no name yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed group'**
+  String get tabsGroupUnnamed;
+
+  /// Accessible name of a tab group in the tab strip. {name} is the group name, or "Unnamed group".
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count, plural, =1{1 tab} other{{count} tabs}}'**
+  String tabsGroupLabel(String name, int count);
+
+  /// Tab menu item that puts the tab in a new tab group.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to new group'**
+  String get tabsGroupAddNew;
+
+  /// Tab menu item that lists the existing tab groups to move the tab into.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to group'**
+  String get tabsGroupAdd;
+
+  /// Tab menu item that takes the tab out of its tab group.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get tabsGroupRemove;
+
+  /// Tab group menu item, and title of the dialog that names a tab group and picks its color.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit group'**
+  String get tabsGroupEdit;
+
+  /// Tab group menu item that folds the group so only its name shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse group'**
+  String get tabsGroupCollapse;
+
+  /// Tab group menu item that unfolds a collapsed group to show its tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand group'**
+  String get tabsGroupExpand;
+
+  /// Tab group menu item that removes the group and keeps its tabs open.
+  ///
+  /// In en, this message translates to:
+  /// **'Ungroup'**
+  String get tabsGroupUngroup;
+
+  /// Tab group menu item that closes every tab in the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Close group'**
+  String get tabsGroupClose;
+
+  /// Label of the name field in the tab group dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get tabsGroupName;
+
+  /// Label of the color choices in the tab group dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get tabsGroupColor;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray'**
+  String get tabsGroupColorGrey;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get tabsGroupColorBlue;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get tabsGroupColorTeal;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get tabsGroupColorGreen;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get tabsGroupColorYellow;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get tabsGroupColorOrange;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get tabsGroupColorRed;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get tabsGroupColorPink;
+
+  /// Name of a tab group color.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get tabsGroupColorPurple;
+
+  /// Accessible name of a tab whose channel has your ongoing call.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, in a call'**
+  String tabsInCall(String label);
+
+  /// Accessible name of a tab with unread mentions.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count, plural, =1{1 mention} other{{count} mentions}}'**
+  String tabsWithMentions(String label, int count);
+
+  /// Accessible name of a tab with unread messages.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, unread messages'**
+  String tabsWithUnread(String label);
+
+  /// Shortcut label that opens a new tab with the quick switcher.
+  ///
+  /// In en, this message translates to:
+  /// **'Open new tab'**
+  String get tabsShortcutOpen;
+
+  /// Shortcut label that moves to the next tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Next tab'**
+  String get tabsShortcutNext;
+
+  /// Shortcut label that moves to the previous tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous tab'**
+  String get tabsShortcutPrevious;
+
+  /// Shortcut label. {number} is the tab position from 1 to 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to tab {number}'**
+  String tabsShortcutGoTo(int number);
+
+  /// Shortcut label that pins or unpins the current tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin or unpin tab'**
+  String get tabsShortcutPin;
+
+  /// Shortcut label that shows the current tab next to the nearest conversation tab, or ends split view when it is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open or close split view'**
+  String get tabsShortcutSplit;
+
+  /// Tab menu item that shows this conversation next to the current tab. Also the label on the highlighted half of the window while a tab is dragged to its edge.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in split view'**
+  String get tabsSplitOpen;
+
+  /// Menu item that swaps the left and right sides of split view.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse views'**
+  String get tabsSplitReverse;
+
+  /// Menu item and button that ends split view and keeps both tabs open.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit split view'**
+  String get tabsSplitExit;
+
+  /// Button in the header of the right side of split view that ends split view and shows this conversation full width.
+  ///
+  /// In en, this message translates to:
+  /// **'Open as main view'**
+  String get tabsSplitOpenAsMain;
+
+  /// Button in the header of the right side of split view that opens a menu of split view actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Split view options'**
+  String get tabsSplitOptions;
+
+  /// Accessible name of the left side of split view, which shows the current page.
+  ///
+  /// In en, this message translates to:
+  /// **'Main view'**
+  String get tabsSplitMainView;
+
+  /// Accessible name of the right side of split view, and of a tab that is one half of split view. {name} is the conversation or tab name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, in split view'**
+  String tabsSplitPane(String name);
+
+  /// Accessible name of the divider between the two sides of split view. The arrow keys move it.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize split view'**
+  String get tabsSplitResize;
+
+  /// Shortcut label that moves the current tab one place to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'Move tab left'**
+  String get tabsShortcutMoveLeft;
+
+  /// Shortcut label that moves the current tab one place to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Move tab right'**
+  String get tabsShortcutMoveRight;
+
+  /// Shortcut label that shows or hides the bar of signed-in accounts at the edge of the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide account bar'**
+  String get accountsRailToggleShortcut;
+
+  /// Menu item that shows the bar of signed-in accounts again.
+  ///
+  /// In en, this message translates to:
+  /// **'Show account bar'**
+  String get accountsRailShow;
+
+  /// Menu item that hides the bar of signed-in accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide account bar'**
+  String get accountsRailHide;
+
+  /// Label of the experimental setting that shows tabs at the top of the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabs'**
+  String get tabsSettingLabel;
+
+  /// Label of the same experimental setting on phones, where it only keeps a second account ready. Phones have no channel tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast account switching'**
+  String get tabsSettingLabelPhone;
+
+  /// Description of the tabs setting on desktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Open channels and DMs in tabs in the title bar.'**
+  String get tabsSettingTitleBarDescription;
+
+  /// Description of the tabs setting on tablets and other large touch screens, which have no title bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open channels and DMs in tabs at the top of the screen.'**
+  String get tabsSettingScreenDescription;
+
+  /// Label of the experimental setting that keeps several accounts signed in at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple accounts'**
+  String get accountsSettingLabel;
+
+  /// Description of the multiple accounts setting. "Other instances" means self-hosted servers.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep several accounts signed in at once, on echowire and on other instances, with an account bar, an account switcher and one inbox for all of them.'**
+  String get accountsSettingDescription;
+
+  /// Label of the setting that chooses whether the account bar shows profile pictures or instance icons.
+  ///
+  /// In en, this message translates to:
+  /// **'Account bar shows'**
+  String get accountBarSettingLabel;
+
+  /// Description of the setting that chooses what the account bar shows. "Instance" means a server, such as fluxer.app or a self-hosted one.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the profile picture of each account in the account bar, or the icon of the instance it is on. Accounts on the same instance keep a small profile picture.'**
+  String get accountBarSettingDescription;
+
+  /// Option for what the account bar shows for each account.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile pictures'**
+  String get accountBarSettingPictures;
+
+  /// Option for what the account bar shows for each account.
+  ///
+  /// In en, this message translates to:
+  /// **'Instance icons'**
+  String get accountBarSettingInstances;
+
+  /// Label of the setting that chooses what a new tab shows when it opens.
+  ///
+  /// In en, this message translates to:
+  /// **'New tabs open'**
+  String get newTabSettingLabel;
+
+  /// Description of the new tabs setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the new tab button and its shortcut open.'**
+  String get newTabSettingDescription;
+
+  /// Option for what a new tab opens: the same place as the current tab, with its history.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy of the current tab'**
+  String get newTabSettingDuplicate;
+
+  /// Label of the experimental setting that shows back and forward buttons at the top of the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Back and forward buttons'**
+  String get navigationButtonsSettingLabel;
+
+  /// Description of the back and forward buttons setting on desktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Show back and forward buttons in the title bar to move through the places you have visited.'**
+  String get navigationButtonsSettingTitleBarDescription;
+
+  /// Description of the back and forward buttons setting on tablets and other large touch screens, which have no title bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show back and forward buttons at the top of the screen to move through the places you have visited.'**
+  String get navigationButtonsSettingScreenDescription;
+
+  /// Description of the fast account switching setting on phones. "You" is the name of the profile tab in the bottom navigation bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps your last used account ready, so you can switch back instantly. Swipe across the You tab to switch.'**
+  String get tabsSettingDescriptionPhone;
+
+  /// Accessible name of the button that opens the menu of an account in the account sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String accountOptionsFor(String name);
+
+  /// Heading of the inbox section with unread channels and mentions of the other signed-in accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Other accounts'**
+  String get inboxOtherAccounts;
+
+  /// Summary in the inbox. {mentionCount} is the total number of mentions and {accountCount} is how many other accounts have mentions.
+  ///
+  /// In en, this message translates to:
+  /// **'{mentionCount, plural, =1{1 mention} other{{mentionCount} mentions}} on {accountCount, plural, =1{1 other account} other{{accountCount} other accounts}}'**
+  String inboxOtherAccountsMentions(int mentionCount, int accountCount);
+
+  /// Summary in the inbox when other accounts have unread messages but no mentions. {accountCount} is how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread messages on {accountCount, plural, =1{1 other account} other{{accountCount} other accounts}}'**
+  String inboxOtherAccountsUnread(int accountCount);
+
+  /// Screen reader hint for the button that expands the other accounts section in the inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Show activity on other accounts'**
+  String get inboxOtherAccountsShow;
+
+  /// Screen reader hint for the button that collapses the other accounts section in the inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide activity on other accounts'**
+  String get inboxOtherAccountsHide;
+
+  /// Shown in the other accounts sheet of the inbox once everything has been read.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new on your other accounts.'**
+  String get inboxOtherAccountsEmpty;
+
+  /// Button in the inbox that switches to another signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get inboxSwitch;
+
+  /// Accessible label of the switch button in the inbox. {accountName} is the account's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to {accountName}'**
+  String inboxSwitchTo(String accountName);
+
+  /// Accessible label of the button that marks a channel on another account as read.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {channelName} as read on {accountName}'**
+  String inboxMarkChannelRead(String channelName, String accountName);
+
+  /// Accessible label of an inbox row that opens a channel on another account.
+  ///
+  /// In en, this message translates to:
+  /// **'{channelName} in {communityName} on {accountName}'**
+  String inboxChannelOnAccount(
+    String channelName,
+    String communityName,
+    String accountName,
+  );
+
+  /// Accessible label of an inbox row that opens a direct message on another account. {channelName} is the conversation name.
+  ///
+  /// In en, this message translates to:
+  /// **'{channelName} on {accountName}'**
+  String inboxConversationOnAccount(String channelName, String accountName);
+
+  /// Small heading above the newest mentions of another account in the inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent mentions'**
+  String get inboxRecentMentions;
+
+  /// Accessible label of an inbox row that opens a mention on another account.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention from {authorName} in {channelName} on {accountName}'**
+  String inboxMentionFrom(
+    String authorName,
+    String channelName,
+    String accountName,
+  );
+
+  /// Where a mention on another account was written. Keep the middle dot between the two names.
+  ///
+  /// In en, this message translates to:
+  /// **'{channelName} · {communityName}'**
+  String inboxMentionPlace(String channelName, String communityName);
+
+  /// Where a mention on another account was written, when it was a direct message.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct message'**
+  String get inboxDirectMessage;
+
+  /// Shown in the inbox under another account when its recent mentions could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this account\'s mentions.'**
+  String get inboxMentionsFailed;
+
+  /// Button that loads another account's mentions again after it failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get inboxMentionsTryAgain;
+
+  /// Shown in the inbox under another account when that account filters out @everyone, role or community mentions that this inbox would show.
+  ///
+  /// In en, this message translates to:
+  /// **'This account\'s own mention filters hide some mentions here.'**
+  String get inboxMentionsHidden;
+
+  /// Title of the soundboard that plays short sounds for everyone in the voice channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Soundboard'**
+  String get soundboardTitle;
+
+  /// Heading of the soundboard section with the sounds every user can play.
+  ///
+  /// In en, this message translates to:
+  /// **'Default sounds'**
+  String get soundboardDefaultSounds;
+
+  /// Button that plays a soundboard sound only for you, without sending it to the channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get soundboardPreview;
+
+  /// Screen reader label of the button that plays a soundboard sound only for you.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: {name}'**
+  String soundboardPreviewSound(String name);
+
+  /// Screen reader hint of a sound in the soundboard that plays when it is activated.
+  ///
+  /// In en, this message translates to:
+  /// **'Play for everyone in the call'**
+  String get soundboardPlayHint;
+
+  /// Short explanation at the top of the soundboard on phones and tablets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to play for everyone. Hold to hear it just for you.'**
+  String get soundboardHoldHint;
+
+  /// Notice in the soundboard when the user cannot play sounds in this voice channel.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to use the soundboard here.'**
+  String get soundboardNoPermission;
+
+  /// Notice in the soundboard when the user is deafened, server muted or suppressed and so cannot play sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t play sounds while you\'re deafened or muted by a moderator.'**
+  String get soundboardVoiceBlocked;
+
+  /// Empty state of the soundboard when no community or default sounds are available.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no sounds here yet.'**
+  String get soundboardEmpty;
+
+  /// Placeholder of the search field in the soundboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sounds'**
+  String get soundboardSearch;
+
+  /// Shown in the soundboard when no sound name matches the search text.
+  ///
+  /// In en, this message translates to:
+  /// **'No sounds match your search.'**
+  String get soundboardNoResults;
+
+  /// Error toast when sending a soundboard sound to the voice channel fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play that sound.'**
+  String get soundboardSendFailed;
+
+  /// Error toast when the voice call has played too many soundboard sounds recently. {seconds} is a whole number of seconds; the s after it is the abbreviation for seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many sounds in this call, try again in {seconds}s'**
+  String soundboardCallBusy(int seconds);
+
+  /// Shown for a greyed-out soundboard sound that the user cannot play in the current voice channel.
+  ///
+  /// In en, this message translates to:
+  /// **'This sound can\'t be played here.'**
+  String get soundboardUnavailable;
+
+  /// Voice menu checkbox label that locally silences a user's soundboard and entrance sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute soundboard'**
+  String get soundboardMuteUser;
+
+  /// Slider label for how loud soundboard and entrance sounds play for you.
+  ///
+  /// In en, this message translates to:
+  /// **'Soundboard volume'**
+  String get soundboardVolume;
+
+  /// Heading of the slot counter in the community soundboard settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Soundboard sounds'**
+  String get soundboardSlots;
+
+  /// Button that uploads a new sound in the community soundboard settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload sound'**
+  String get soundboardUpload;
+
+  /// Description of the upload limits in the community soundboard settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds can be up to 5.2 seconds long. Longer files can be trimmed before upload, and every sound is saved as a small Ogg file.'**
+  String get soundboardUploadRequirements;
+
+  /// Title of the error shown when the community has no free soundboard slots.
+  ///
+  /// In en, this message translates to:
+  /// **'No sound slots available'**
+  String get soundboardNoSlotsTitle;
+
+  /// Body of the error shown when the community has no free soundboard slots. Do not suggest upgrades.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t add more sounds. Delete a sound to make room.'**
+  String get soundboardNoSlotsDescription;
+
+  /// Error text in the community soundboard settings when the sound list fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the sounds. Try again later.'**
+  String get soundboardLoadFailed;
+
+  /// Empty state of the community soundboard settings.
+  ///
+  /// In en, this message translates to:
+  /// **'This community has no sounds yet.'**
+  String get soundboardGuildEmpty;
+
+  /// Secondary text under a soundboard sound name showing the person who uploaded it.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by {username}'**
+  String soundboardAddedBy(String username);
+
+  /// Secondary text for a soundboard sound past the slot limit of the community, so it cannot be played.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available with the current number of slots'**
+  String get soundboardOverSlots;
+
+  /// Screen reader label of the button that edits a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {name}'**
+  String soundboardEditSoundLabel(String name);
+
+  /// Screen reader label of the button that deletes a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete: {name}'**
+  String soundboardDeleteSoundLabel(String name);
+
+  /// Title of the confirmation for deleting a sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete sound'**
+  String get soundboardDeleteTitle;
+
+  /// Body of the confirmation for deleting a community soundboard sound. {name} is the sound name.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}? It will stop playing for everyone and anyone using it as an entrance sound loses it.'**
+  String soundboardDeleteDescription(String name);
+
+  /// Error toast when deleting a community soundboard sound fails. {detail} is the reason from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the sound. {detail}'**
+  String soundboardDeleteFailed(String detail);
+
+  /// Title of the form that uploads a new soundboard sound for a community and sets its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Add sound'**
+  String get soundboardAddTitle;
+
+  /// Title of the form that edits an existing soundboard sound of a community.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sound'**
+  String get soundboardEditTitle;
+
+  /// Label of the soundboard sound name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get soundboardNameLabel;
+
+  /// Label of the soundboard sound emoji picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji'**
+  String get soundboardEmojiLabel;
+
+  /// Screen reader label of the button that opens the emoji picker for a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an emoji'**
+  String get soundboardPickEmoji;
+
+  /// Button that clears the emoji of a soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get soundboardRemoveEmoji;
+
+  /// Label of the slider that sets how loud a soundboard sound plays for everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get soundboardVolumeLabel;
+
+  /// Primary button that uploads a new soundboard sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get soundboardUploadAction;
+
+  /// Error toast when creating or editing a soundboard sound fails. {detail} is the reason from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the sound. {detail}'**
+  String soundboardSaveFailed(String detail);
+
+  /// Title of the form that crops an audio file down to the soundboard sound length limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim sound'**
+  String get soundboardTrimTitle;
+
+  /// Help text in the soundboard sound trimmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handles to choose up to 5.2 seconds of audio. The selected region is what gets uploaded.'**
+  String get soundboardTrimHelp;
+
+  /// Primary button that accepts the selected part of the audio in the soundboard sound trimmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Use selection'**
+  String get soundboardTrimUse;
+
+  /// Button that plays the selected part of the audio in the soundboard sound trimmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Play selection'**
+  String get soundboardTrimPlay;
+
+  /// Length of the selected part of the audio in the soundboard sound trimmer. Both values are durations such as 2.50s.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection: {length} (max {limit})'**
+  String soundboardTrimSelection(String length, String limit);
+
+  /// Start and end of the selected part of the audio in the soundboard sound trimmer. Both values are durations such as 2.50s.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} → {end}'**
+  String soundboardTrimRange(String start, String end);
+
+  /// A duration in seconds, written as short as possible. {seconds} is a formatted number such as 2.50.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String soundboardTrimSeconds(String seconds);
+
+  /// Error in the soundboard sound trimmer when the converted sound is too large. {limit} is a file size.
+  ///
+  /// In en, this message translates to:
+  /// **'Trimmed clip is over the {limit} size limit. Try a shorter selection.'**
+  String soundboardTrimTooLarge(String limit);
+
+  /// Error in the soundboard sound trimmer when the chosen file is not readable audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not decode this audio file.'**
+  String get soundboardTrimDecodeFailed;
+
+  /// Screen reader label for the draggable start handle in the audio waveform.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection start'**
+  String get soundboardTrimStart;
+
+  /// Screen reader label for the draggable end handle in the audio waveform.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection end'**
+  String get soundboardTrimEnd;
+
+  /// Permission name: allows playing soundboard sounds in voice channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Use soundboard'**
+  String get permissionUseSoundboard;
+
+  /// Permission description for Use soundboard at community scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Play sounds from the soundboard in voice channels.'**
+  String get permissionUseSoundboardDescription;
+
+  /// Permission description for Use soundboard at channel scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Play sounds from the soundboard in this voice channel.'**
+  String get permissionUseSoundboardChannelDescription;
+
+  /// Permission name: allows playing soundboard sounds from other communities.
+  ///
+  /// In en, this message translates to:
+  /// **'Use external sounds'**
+  String get permissionUseExternalSounds;
+
+  /// Permission description for Use external sounds at community scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Play soundboard sounds from other communities in voice channels.'**
+  String get permissionUseExternalSoundsDescription;
+
+  /// Permission description for Use external sounds at channel scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Play soundboard sounds from other communities in this voice channel.'**
+  String get permissionUseExternalSoundsChannelDescription;
+
+  /// Premium perk about soundboard sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Use soundboard sounds from your communities in any voice channel or call'**
+  String get premiumPagePerkSoundboard;
+
+  /// Switch label in the entrance sound settings. Turns custom entrance sounds of other people in your voice channel on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Play other people\'s entrance sounds'**
+  String get joinSoundPlayOthers;
+
+  /// Description of the switch for other people's entrance sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'When this is off, you hear only the regular join sound.'**
+  String get joinSoundPlayOthersDescription;
+
+  /// Label of the select that chooses your entrance sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get joinSoundLabel;
+
+  /// Option that turns the entrance sound off.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get joinSoundNone;
+
+  /// Option shown when the chosen entrance sound no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound not available'**
+  String get joinSoundMissing;
+
+  /// Description of an entrance sound option every user can use.
+  ///
+  /// In en, this message translates to:
+  /// **'Default sound'**
+  String get joinSoundDefault;
+
+  /// Description of an entrance sound option uploaded before entrance sounds moved to the soundboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier entrance sound'**
+  String get joinSoundEarlier;
+
+  /// Hint under the entrance sound for all communities.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays when you join a voice channel in a community that has no entrance sound of its own.'**
+  String get joinSoundAllHint;
+
+  /// Hint under the entrance sound of one community.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays when you join a voice channel in this community.'**
+  String get joinSoundGuildHint;
+
+  /// Hint when the selected community has no entrance sound of its own and the one for all communities applies.
+  ///
+  /// In en, this message translates to:
+  /// **'This community uses your entrance sound for all communities.'**
+  String get joinSoundInheritedHint;
+
+  /// Heading of the list of entrance sounds uploaded before entrance sounds moved to the soundboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier entrance sounds'**
+  String get joinSoundEarlierTitle;
+
+  /// Hint under the heading of the earlier entrance sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can use these, and only as your entrance sound.'**
+  String get joinSoundEarlierHint;
+
+  /// Button that makes an earlier entrance sound your entrance sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get joinSoundUse;
+
+  /// Screen reader label of the button that makes an earlier entrance sound your entrance sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Use: {name}'**
+  String joinSoundUseLabel(String name);
+
+  /// Body of the confirmation for deleting an earlier entrance sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}? This can\'t be undone, and earlier entrance sounds can\'t be added again.'**
+  String joinSoundDeleteDescription(String name);
+
+  /// Toast after choosing an entrance sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance sound saved'**
+  String get joinSoundSaved;
+
+  /// Error toast when choosing an entrance sound fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your entrance sound.'**
+  String get joinSoundSaveFailed;
+
+  /// Toast after deleting an earlier entrance sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound deleted'**
+  String get joinSoundDeleted;
+
+  /// Error toast when deleting an earlier entrance sound fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete that sound.'**
+  String get joinSoundDeleteFailed;
+
+  /// Title of the card that explains entrance sounds need the premium plan. {premiumProductName} is the plan name.
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance sounds with {premiumProductName}'**
+  String joinSoundPremiumTitle(String premiumProductName);
+
+  /// Body of the card that explains entrance sounds need the premium plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a soundboard sound that plays for everyone when you join a voice channel.'**
+  String get joinSoundPremiumDescription;
+
+  /// Shown in the entrance sound settings when the instance has no entrance sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance sounds are not enabled on this instance.'**
+  String get joinSoundDisabled;
+
+  /// Screen reader label of the eye badge on a screen share tile. {count} is how many people are watching.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 watching} other{{count} watching}}'**
+  String voiceStreamViewersCount(int count);
+
+  /// Name of the list of people watching a screen share.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectators'**
+  String get voiceStreamSpectators;
+
+  /// Header of the list of people watching a screen share.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectators - {count}'**
+  String voiceStreamSpectatorsHeader(int count);
+
+  /// Screen reader label of a person in the list of people watching a screen share. Activating it opens their profile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile for {displayName}'**
+  String voiceStreamSpectatorOpenProfile(String displayName);
+
+  /// Screen reader note for a person who is watching a screen share on a phone.
+  ///
+  /// In en, this message translates to:
+  /// **'On a phone'**
+  String get voiceStreamSpectatorOnPhone;
+
+  /// Screen reader name of the tabs in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice connection details'**
+  String get voiceDetailsTabs;
+
+  /// Tab in the voice connection details with ping, packet loss and other call statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get voiceDetailsConnection;
+
+  /// Tab in the voice connection details with the encryption state and privacy code.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get voiceDetailsPrivacy;
+
+  /// Button in a call that opens the voice connection details, and the title of the sheet it opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection stats'**
+  String get voiceDetailsOpen;
+
+  /// State line in the Privacy tab when the call is encrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted'**
+  String get voicePrivacyEncrypted;
+
+  /// State line in the Privacy tab while the call is not encrypted yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up encryption'**
+  String get voicePrivacySettingUp;
+
+  /// Shown under End-to-end encrypted while you are the only one in the call.
+  ///
+  /// In en, this message translates to:
+  /// **'No one else is here yet'**
+  String get voicePrivacyAlone;
+
+  /// Shown in the Privacy view while you are alone in an encrypted call, where no privacy code exists yet.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re the only one here. A privacy code shows up once someone else joins.'**
+  String get voicePrivacyAloneHint;
+
+  /// Label above the code that people in a call compare to check that nobody listens in.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy code'**
+  String get voicePrivacyCode;
+
+  /// Hint below the privacy code of a call.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the call sees the same code.'**
+  String get voicePrivacyCodeHint;
+
+  /// Hint shown instead of the privacy code while encryption is being set up.
+  ///
+  /// In en, this message translates to:
+  /// **'Your privacy code shows up here once encryption is set up.'**
+  String get voicePrivacyCodeWaiting;
+
+  /// Button that copies the privacy code of a call.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get voicePrivacyCopyCode;
+
+  /// Heading of the list of screen shares and their privacy codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Streams'**
+  String get voicePrivacyStreams;
+
+  /// Shown for a screen share whose encryption is being set up.
+  ///
+  /// In en, this message translates to:
+  /// **'Securing stream'**
+  String get voicePrivacyStreamSecuring;
+
+  /// Shown instead of the privacy code of a screen share that you are not watching.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch to see the code'**
+  String get voicePrivacyStreamNotWatched;
+
+  /// Shown instead of the privacy code of your own screen share while nobody watches it.
+  ///
+  /// In en, this message translates to:
+  /// **'No viewers yet'**
+  String get voicePrivacyStreamNoViewers;
+
+  /// Note below the list of screen shares in the Privacy tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview images aren\'t end-to-end encrypted.'**
+  String get voicePrivacyPreviewsNote;
+
+  /// Heading of the list of other people in the call in the Privacy tab. Each row has a Verify button.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get voicePrivacyPeople;
+
+  /// Name shown for someone in the call whose real name is not known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Call member'**
+  String get voicePrivacyCallMember;
+
+  /// Button next to a person in the Privacy tab. Opens the window with the code to compare.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get voiceVerifyAction;
+
+  /// Shown with a check mark once you have verified a person in the call.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get voiceVerified;
+
+  /// Menu item, profile button and window title for comparing a code with someone in the call.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify encryption'**
+  String get voiceVerifyEncryption;
+
+  /// First line of the verification window.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare these numbers with {name}.'**
+  String voiceVerifyCompare(String name);
+
+  /// Button that saves that the numbers match.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as verified'**
+  String get voiceVerifyMark;
+
+  /// Note below the code. A saved identity is a setting under Privacy, Voice encryption.
+  ///
+  /// In en, this message translates to:
+  /// **'The code changes every call unless you both use a saved identity.'**
+  String get voiceVerifyRotationNote;
+
+  /// Note after verifying someone while this device could not save its own identity to the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified for this call only.'**
+  String get voiceVerifyOnlyThisCall;
+
+  /// Error shown when saving a verified person fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save this verification. Try again.'**
+  String get voiceVerifyFailed;
+
+  /// Section title in the privacy settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice encryption'**
+  String get privacyVoiceEncryptionTitle;
+
+  /// Switch in the privacy settings. When on, this device keeps one encryption identity for all calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a saved identity on this device'**
+  String get privacySavedIdentityLabel;
+
+  /// Description of the saved identity switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps your verification codes the same between calls. This device\'s public key is stored with {productName}.'**
+  String privacySavedIdentityDescription(String productName);
+
+  /// Label of the share of incoming audio that was lost in the last second.
+  ///
+  /// In en, this message translates to:
+  /// **'Packet loss'**
+  String get voiceStatsPacketLoss;
+
+  /// A percentage in the voice connection details, already formatted with one decimal.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String voiceStatsPercent(String percent);
+
+  /// Screen reader name of the ping graph in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Latency graph'**
+  String get voiceStatsPingGraph;
+
+  /// Shown over a camera or screen share that the voice server paused to save bandwidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Video paused to keep the call smooth'**
+  String get voiceVideoPaused;
+
+  /// Shown over a camera or screen share that this device cannot decode.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t play this video on your device. Switching to a format that works.'**
+  String get voiceVideoUndecodable;
+
+  /// Screen reader label of the spinner on a camera or screen share whose picture stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Video is frozen'**
+  String get voiceVideoFrozen;
+
+  /// Screen reader label of the hourglass shown until the first picture of a screen share arrives.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening stream'**
+  String get voiceVideoOpening;
+
+  /// Title of the dialog shown when a screen share stopped on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen share ended'**
+  String get voiceShareEndedTitle;
+
+  /// Body of the dialog shown when the shared window or screen went away.
+  ///
+  /// In en, this message translates to:
+  /// **'The screen share source stopped sending video, so your screen share was stopped.'**
+  String get voiceShareEndedDescription;
+
+  /// Error toast when a screen share stops because of the video encoder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen share stopped because your computer couldn\'t encode it. Try sharing again.'**
+  String get voiceShareEndedEncodeFailed;
+
+  /// Error toast when the voice server has no room for a screen share.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen share stopped because this call can\'t take more video right now. Try again in a few minutes.'**
+  String get voiceShareEndedCallFull;
+
+  /// Error toast when encryption of a screen share fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen share stopped because it couldn\'t be encrypted. Try sharing again.'**
+  String get voiceShareEndedNotSecured;
+
+  /// Shown on Android after the system stopped the screen share when the phone locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen share stopped because your phone was locked.'**
+  String get voiceShareEndedLocked;
+
+  /// Shown on Android to the person who shares a single app when that app is covered or in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'The app you\'re sharing isn\'t on screen, so others may not see it.'**
+  String get voiceShareAppHidden;
+
+  /// Error toast when a screen share loses its connection for good.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen share stopped and couldn\'t restart. Try sharing again.'**
+  String get voiceShareEndedFailed;
+
+  /// Error toast when the camera stops because of the video encoder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera turned off because your computer couldn\'t encode its video. Try turning it on again.'**
+  String get voiceCameraEncodeFailed;
+
+  /// Error toast on phones and tablets when a screen share stops because of the video encoder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen share stopped because your device couldn\'t encode it. Try sharing again.'**
+  String get voiceShareEndedEncodeFailedPhone;
+
+  /// Error toast on phones and tablets when the camera stops because of the video encoder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera turned off because your device couldn\'t encode its video. Try turning it on again.'**
+  String get voiceCameraEncodeFailedPhone;
+
+  /// Error toast when encryption of a watched screen share fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t secure this stream. Try watching again.'**
+  String get voiceWatchNotSecured;
+
+  /// Error toast when the connection to a watched screen share is lost for good.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t keep this stream playing. Try watching again.'**
+  String get voiceWatchFailed;
+
+  /// Shown in the screen share settings while the frame rate is reduced because the computer or network is too slow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowered to {framerate} FPS to keep up'**
+  String voiceShareFramerateLowered(int framerate);
+
+  /// Notice bar when the video quality of a call is lowered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stream quality changed to match your plan.'**
+  String get voiceQualityEntitlement;
+
+  /// Notice bar when the video quality of a call is lowered.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality is limited by this channel\'s settings.'**
+  String get voiceQualityChannel;
+
+  /// Notice bar when the video quality of a call is lowered.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality is limited by this community\'s settings.'**
+  String get voiceQualityCommunity;
+
+  /// Notice bar when the video quality of a call is lowered.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality for this call is limited by {productName} staff.'**
+  String voiceQualityStaff(String productName);
+
+  /// Notice bar when the video quality of a call is lowered.
+  ///
+  /// In en, this message translates to:
+  /// **'{productName}\'s voice service is busy, so quality is lowered for now.'**
+  String voiceQualityNodeBusy(String productName);
+
+  /// Notice bar when the voice server stopped a video that was larger than allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your video went over its quality limit and has been paused.'**
+  String get voiceQualityOverLimit;
+
+  /// Notice bar when the video quality of a call is no longer lowered.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality is back to normal.'**
+  String get voiceQualityRestored;
+
+  /// Banner on phones and tablets when a screen share is encoded in software. {codec} is a video codec name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device can\'t use its video hardware for this screen share ({codec}). Quality may be lower and the battery may drain faster.'**
+  String voiceSoftwareEncoderPhone(String codec);
+
+  /// Notice bar when a screen share could not use the graphics card for encoding.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen share is using software encoding ({codec}). Quality may be reduced and CPU usage increased. Your GPU may not support hardware encoding for this codec.'**
+  String voiceSoftwareEncoder(String codec);
+
+  /// Toast on Windows when the window you share gets minimized.
+  ///
+  /// In en, this message translates to:
+  /// **'The window you\'re sharing is minimized. Restore it so others can see it.'**
+  String get voiceShareWindowMinimized;
+
+  /// Setting for whether the mouse pointer is visible in your screen share.
+  ///
+  /// In en, this message translates to:
+  /// **'Show cursor'**
+  String get screenShareCursor;
+
+  /// Description of the setting for the mouse pointer in screen shares.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic shows the cursor when you share a screen and hides it when you share a window. Pick Never if a game\'s own cursor disappears while you share it.'**
+  String get screenShareCursorDescription;
+
+  /// Option that shows the mouse pointer for screens and hides it for windows.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get screenShareCursorAutomatic;
+
+  /// Option that always shows the mouse pointer in screen shares.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get screenShareCursorAlways;
+
+  /// Option that never shows the mouse pointer in screen shares.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get screenShareCursorNever;
+
+  /// Status in the voice panel above the user area. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting...'**
+  String get voicePanelConnecting;
+
+  /// Status in the voice panel while the call sets up end-to-end encryption, right before audio starts. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Securing...'**
+  String get voicePanelSecuring;
+
+  /// Status in the voice panel above the user area. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting...'**
+  String get voicePanelReconnecting;
+
+  /// Status in the voice panel above the user area. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice connected'**
+  String get voicePanelConnected;
+
+  /// Status in the voice panel and headline of the voice connection details when audio is very late or much of it is lost. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor connection'**
+  String get voicePanelPoorConnection;
+
+  /// Status in red in the voice panel when a call failed. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed out'**
+  String get voicePanelFailedTimeout;
+
+  /// Status in red in the voice panel when a call failed. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply'**
+  String get voicePanelFailedNoReply;
+
+  /// Status in red in the voice panel when a call failed. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t join'**
+  String get voicePanelFailedRefused;
+
+  /// Status in red in the voice panel when a call failed. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'No route'**
+  String get voicePanelFailedNoRoute;
+
+  /// Status in red in the voice panel when a call failed. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice unavailable'**
+  String get voicePanelFailedUnavailable;
+
+  /// Status in red in the voice panel when a call failed. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get voicePanelFailedLost;
+
+  /// Status in red in the voice panel when a call failed. Keep it short, the panel is narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice error'**
+  String get voicePanelFailedEngine;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'The voice server took too long to answer.'**
+  String get voicePanelReasonTimeout;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'echowire didn\'t reply to the join in time.'**
+  String get voicePanelReasonNoReply;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'The voice server turned down the join.'**
+  String get voicePanelReasonRefused;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network seems to block UDP.'**
+  String get voicePanelReasonNoRoute;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'No voice server can take the call.'**
+  String get voicePanelReasonUnavailable;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection kept dropping.'**
+  String get voicePanelReasonLost;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'The voice engine hit an error.'**
+  String get voicePanelReasonEngine;
+
+  /// Short reason next to the Try again button in the voice panel, under the red status. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'echowire couldn\'t reach the voice server.'**
+  String get voicePanelReasonTransport;
+
+  /// Screen reader text for the megaphone icon in the voice panel while you hold the priority speaker key.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority speaker on'**
+  String get voicePanelPriorityOn;
+
+  /// Title of the row in the voice panel while you share your screen. The shared window or screen is shown under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming'**
+  String get voicePanelStreaming;
+
+  /// Shown under Streaming while you share a whole screen and its name is hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen'**
+  String get voicePanelYourScreen;
+
+  /// Shown under Streaming while you share one window and its title is hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'A window'**
+  String get voicePanelWindow;
+
+  /// Shown under Streaming while your camera is on too. {sourceName} is the shared window title, or Your screen, or A window.
+  ///
+  /// In en, this message translates to:
+  /// **'{sourceName} and camera'**
+  String voicePanelSourceAndCamera(String sourceName);
+
+  /// Button that stops sending the sound of your screen share. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute stream audio'**
+  String get voicePanelMuteStreamAudio;
+
+  /// Button that sends the sound of your screen share again. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute stream audio'**
+  String get voicePanelUnmuteStreamAudio;
+
+  /// Button in the voice panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on camera'**
+  String get voicePanelTurnOnCamera;
+
+  /// Button in the voice panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off camera'**
+  String get voicePanelTurnOffCamera;
+
+  /// Label of the megaphone icon next to a person in a call while they talk as priority speaker, so everyone else sounds quieter.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking with priority'**
+  String get voiceSpeakingWithPriority;
+
+  /// Headline of the voice connection details when audio arrives quickly and nothing is lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent connection'**
+  String get voiceDetailsExcellent;
+
+  /// Headline of the voice connection details when audio is a little slower than usual.
+  ///
+  /// In en, this message translates to:
+  /// **'Good connection'**
+  String get voiceDetailsGood;
+
+  /// Headline of the voice connection details when audio is late or some of it is lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstable connection'**
+  String get voiceDetailsUnstable;
+
+  /// Explains the headline of the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaching the voice server.'**
+  String get voiceDetailsConnectingHint;
+
+  /// Explains the headline of the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchanging end-to-end encryption keys with everyone in the call.'**
+  String get voiceDetailsSecuringHint;
+
+  /// Explains the headline of the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped for a moment. echowire is getting you back in.'**
+  String get voiceDetailsReconnectingHint;
+
+  /// Explains the headline of the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio is connected. Measuring the connection quality.'**
+  String get voiceDetailsMeasuringHint;
+
+  /// Explains the headline of the voice connection details. {ping} is a duration such as 42 ms.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio is flowing smoothly at {ping}.'**
+  String voiceDetailsSmoothHint(String ping);
+
+  /// Explains the headline of the voice connection details. {loss} is a percentage such as 12.0%.
+  ///
+  /// In en, this message translates to:
+  /// **'{loss} of incoming audio is getting lost, so people may sound choppy.'**
+  String voiceDetailsLossHint(String loss);
+
+  /// Explains the headline of the voice connection details. {ping} is a duration such as 320 ms.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio takes {ping} to make the round trip, so replies may feel delayed.'**
+  String voiceDetailsLatencyHint(String ping);
+
+  /// Advice in the voice connection details after a call failed. Tells the person what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'The server may be busy. Wait a moment, then try again.'**
+  String get voiceDetailsAdviceTimeout;
+
+  /// Advice in the voice connection details after a call failed. Tells the person what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection, then try again.'**
+  String get voiceDetailsAdviceCheckConnection;
+
+  /// Advice in the voice connection details after a call failed. Tells the person what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'The channel may be full, or it may need a newer version of echowire.'**
+  String get voiceDetailsAdviceRefused;
+
+  /// Advice in the voice connection details after a call failed. Tells the person what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice calls need UDP. Try another network, or ask whoever runs this one to allow UDP.'**
+  String get voiceDetailsAdviceNoRoute;
+
+  /// Advice in the voice connection details after a call failed. Tells the person what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'This usually clears up within a minute.'**
+  String get voiceDetailsAdviceUnavailable;
+
+  /// Advice in the voice connection details after a call failed. Tells the person what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection, then join again.'**
+  String get voiceDetailsAdviceLost;
+
+  /// Advice in the voice connection details after a call failed. Tells the person what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it keeps happening, copy the voice diagnostics for a bug report.'**
+  String get voiceDetailsAdviceEngine;
+
+  /// Label in the voice connection details. The value below it is the average round trip time. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get voiceDetailsAverage;
+
+  /// Section heading in the voice connection details. Holds the microphone processing and input mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get voiceDetailsAudio;
+
+  /// Shown under Audio processing in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct input, raw'**
+  String get voiceDetailsProcessingRaw;
+
+  /// Shown under Audio processing in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused voice'**
+  String get voiceDetailsProcessingFocused;
+
+  /// Shown under Audio processing in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom, enhanced noise suppression'**
+  String get voiceDetailsProcessingEnhanced;
+
+  /// Shown under Audio processing in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom, standard noise suppression'**
+  String get voiceDetailsProcessingStandard;
+
+  /// Shown under Audio processing in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom, no noise suppression'**
+  String get voiceDetailsProcessingNone;
+
+  /// Row in the voice connection details when your microphone only sends while you hold a key.
+  ///
+  /// In en, this message translates to:
+  /// **'Push to talk'**
+  String get voiceDetailsPushToTalk;
+
+  /// Shown under Push to talk. {key} is the key the person set, such as F or Ctrl+Space.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold {key} to talk'**
+  String voiceDetailsPushToTalkHint(String key);
+
+  /// Shown under Push to talk when the key has no name to show.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your push to talk key to talk'**
+  String get voiceDetailsPushToTalkNoKey;
+
+  /// Row in the voice connection details when your microphone sends whenever it hears you speak.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice activity'**
+  String get voiceDetailsVoiceActivity;
+
+  /// Shown under Voice activity. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends when you speak'**
+  String get voiceDetailsVoiceActivityHint;
+
+  /// Shown under the input mode in the voice connection details. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Your microphone is muted'**
+  String get voiceDetailsSelfMuted;
+
+  /// Shown under the input mode in the voice connection details. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'You are deafened and muted'**
+  String get voiceDetailsSelfDeafened;
+
+  /// Shown under Muted by moderators in the voice connection details. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Others cannot hear you until a moderator unmutes you'**
+  String get voiceDetailsModeratorMuted;
+
+  /// Shown under Deafened by moderators in the voice connection details. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot hear or speak until a moderator lets you'**
+  String get voiceDetailsModeratorDeafened;
+
+  /// Row in the voice connection details when you may use priority speaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority speaker'**
+  String get voiceDetailsPriority;
+
+  /// Shown under Priority speaker while you hold its key. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'On, other people sound quieter'**
+  String get voiceDetailsPriorityActive;
+
+  /// Shown under Priority speaker while you are not holding its key. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your priority speaker key to talk over others'**
+  String get voiceDetailsPriorityAvailable;
+
+  /// Section heading in the voice connection details. Lists what you share in the call right now.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streams'**
+  String get voiceDetailsStreams;
+
+  /// Row for your screen share in the voice connection details. {sourceName} is the shared window title or display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming {sourceName}'**
+  String voiceDetailsStreamingSource(String sourceName);
+
+  /// Row for your screen share in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming your screen'**
+  String get voiceDetailsStreamingScreen;
+
+  /// Row for your screen share in the voice connection details.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming a window'**
+  String get voiceDetailsStreamingWindow;
+
+  /// Shown under your screen share when it includes its sound. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing audio'**
+  String get voiceDetailsStreamAudioShared;
+
+  /// Shown under your screen share when you muted its sound for everyone. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio muted'**
+  String get voiceDetailsStreamAudioMuted;
+
+  /// Shown under your screen share when it has no sound. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio'**
+  String get voiceDetailsStreamAudioNone;
+
+  /// Row in the voice connection details while your camera is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get voiceDetailsCamera;
+
+  /// Shown under Camera in the voice connection details. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the call can see you'**
+  String get voiceDetailsCameraHint;
+
+  /// Shown under End-to-end encrypted. {verified} is how many people you verified.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{{verified} of 1 person verified} other{{verified} of {total} people verified}}'**
+  String voiceDetailsVerified(int verified, int total);
 }
 
 class _FluxerLocalizationsDelegate

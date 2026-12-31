@@ -6,10 +6,11 @@ import 'package:fluxer_app/core/providers/app/fluxer_sfx_provider.dart';
 import 'package:fluxer_app/core/providers/gateway/connection_provider.dart';
 import 'package:fluxer_app/core/talker.dart';
 import 'package:fluxer_app/features/settings/providers/preferences/sound_preferences_provider.dart';
-import 'package:fluxer_app/features/settings/providers/preferences/voice_settings_provider.dart';
 import 'package:fluxer_app/features/settings/utils/sound/sfx_playback.dart';
+import 'package:fluxer_app/features/voice/domain/transport.dart';
 import 'package:fluxer_app/features/voice/providers/session_state.dart';
-import 'package:fluxer_app/features/voice/services/mesh/mesh_transport.dart';
+import 'package:fluxer_app/features/voice/providers/system_pip_providers.dart';
+import 'package:fluxer_app/features/voice/services/engine/transport.dart';
 import 'package:fluxer_app/features/voice/services/session/context.dart';
 import 'package:fluxer_dart/gateway.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -82,26 +83,7 @@ class RoomEvents {
         if (!_ctx.media.isLatestRoomAttempt(attempt)) {
           return;
         }
-        state = state.copyWith(isReconnecting: false);
-        _ctx.connection.runVoiceAsync(
-          () => _ctx.localAudio.applyVoiceOutputRouting(
-            ref.read(voiceSettingsProvider),
-          ),
-          label: 'reapply output route after reconnect',
-        );
-        _ctx.connection.runVoiceAsync(
-          () => _ctx.connection.reconcileRemoteAudioForSelfConnection(
-            reason: 'room_reconnected',
-          ),
-          label: 'reconcile remote audio after reconnect',
-        );
-        _ctx.connection.runVoiceAsync(
-          () => _ctx.localAudio.reconcileLocalAudioPublish(
-            reason: 'room_reconnected',
-            attempt: attempt,
-          ),
-          label: 'reconcile local publish after reconnect',
-        );
+        _ctx.transports.onReconnected(attempt: attempt);
       })
       ..on<TrackPublishedEvent>((TrackPublishedEvent evt) {
         if (!_ctx.media.isLatestRoomAttempt(attempt) ||
@@ -113,6 +95,16 @@ class RoomEvents {
             evt.publication,
           ),
           label: 'subscribe remote track',
+        );
+      })
+      ..on<TrackSubscribedEvent>((TrackSubscribedEvent evt) {
+        if (!_ctx.media.isLatestRoomAttempt(attempt) ||
+            _ctx.connection.isIntentionalTeardown(room)) {
+          return;
+        }
+        _ctx.connection.runVoiceAsync(
+          () => _ctx.remoteAudio.handleRemoteTrackSubscribed(evt.publication),
+          label: 'apply volume to remote track',
         );
       })
       ..on<ParticipantConnectedEvent>((ParticipantConnectedEvent evt) {
@@ -179,6 +171,10 @@ class RoomEvents {
     if (!s.isInVoice || s.channelId == null) {
       return;
     }
+    if (s.engine case final EngineTransport engine) {
+      _ctx.engine.watchStreams(engine, viewerStreamKeys);
+      return;
+    }
     final VoiceState? current = _ctx.teardown.selfConnectionVoiceState();
     ref
         .read(gatewayConnectionProvider)
@@ -199,8 +195,11 @@ class RoomEvents {
 
   Future<void> refreshLocalCameraAfterOrientationChange() async {
     final Room? room = state.liveKitRoom;
-    final VoiceMeshTransport? mesh = state.mesh;
-    if ((room == null && mesh == null) || !state.isConnected) {
+    final VoiceTransport? transport = state.transport;
+    if ((room == null && transport == null) ||
+        !state.isConnected ||
+        _ctx.togglingVideo ||
+        ref.read(voiceSystemPipActiveProvider)) {
       return;
     }
     final DateTime now = DateTime.now();
@@ -211,13 +210,52 @@ class RoomEvents {
       }
     }
     _ctx.lastCameraOrientationRefresh = now;
+    _ctx.togglingVideo = true;
+    try {
+      await _restartLocalCamera(room: room, transport: transport);
+    } finally {
+      _ctx.togglingVideo = false;
+    }
+  }
+
+  Future<void> restartStalledCamera() => _withStalledCamera(
+    (VoiceTransport transport) =>
+        _restartLocalCamera(room: null, transport: transport),
+  );
+
+  Future<void> stopStalledCamera() =>
+      _withStalledCamera((VoiceTransport transport) async {
+        await transport.setCamera(null);
+        await _ctx.media.reportLostCamera();
+      });
+
+  Future<void> _withStalledCamera(
+    Future<void> Function(VoiceTransport transport) action,
+  ) async {
+    final VoiceTransport? transport = state.transport;
+    if (transport == null || !transport.isCameraOn || _ctx.togglingVideo) {
+      return;
+    }
+    _ctx.togglingVideo = true;
+    try {
+      await action(transport);
+    } finally {
+      _ctx.togglingVideo = false;
+    }
+  }
+
+  Future<void> _restartLocalCamera({
+    required Room? room,
+    required VoiceTransport? transport,
+  }) async {
     final CameraCaptureOptions opts = _ctx.media.cameraCaptureOptions();
-    if (mesh != null) {
+    if (transport != null) {
       try {
-        await mesh.restartCamera(opts);
+        await transport.restartCamera(opts);
       } on Object catch (e) {
-        talker.warning('[Voice] restartTrack after orientation: $e');
+        talker.warning('[Voice] Restarting the camera failed: $e');
       }
+      await _ctx.media.reportLostCamera();
       return;
     }
     final LocalParticipant? lp = room?.localParticipant;

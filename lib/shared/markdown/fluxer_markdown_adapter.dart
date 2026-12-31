@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluxer_app/core/deep_links/app_page_links.dart';
@@ -15,10 +17,14 @@ import 'package:fluxer_app/features/chat/presentation/widgets/messages/message_m
 import 'package:fluxer_app/features/chat/utils/channel_jump_navigator.dart';
 import 'package:fluxer_app/features/chat/utils/messages/spoiler_utils.dart';
 import 'package:fluxer_app/features/emoji/presentation/widgets/message_emoji/message_emoji_interaction.dart';
+import 'package:fluxer_app/features/favorites/utils/link_marker.dart';
 import 'package:fluxer_app/features/gifts/utils/gift_code_utils.dart';
 import 'package:fluxer_app/features/guilds/utils/invites/link_navigator.dart';
 import 'package:fluxer_app/features/profile/presentation/user_profile_sheet.dart';
 import 'package:fluxer_app/features/settings/utils/user_settings/open_user_settings_deep_link.dart';
+import 'package:fluxer_app/features/shell/presentation/widgets/location_tabs/shell_strip.dart';
+import 'package:fluxer_app/features/shell/utils/location_tab_actions.dart';
+import 'package:fluxer_app/features/ui/tappable/fluxer_key_modifiers.dart';
 import 'package:fluxer_app/features/ui/toast/fluxer_toast.dart';
 import 'package:fluxer_app/features/ui/toast/toast_provider.dart';
 import 'package:fluxer_app/l10n/generated/fluxer_localizations.dart';
@@ -162,9 +168,15 @@ Widget? _fluxerLinkWidgetBuilder(
   if (appPage != null) {
     return AppPageJumpLinkMention(page: appPage, baseStyle: style);
   }
-  final String resolvedHref = appProtocolSchemeOf(href) != null
-      ? _fluxerAppLinkToHttps(href)
-      : href;
+  final String? favoriteFilename = favoriteLinkFilename(href);
+  if (favoriteFilename != null) {
+    return FavoriteLinkMention(
+      filename: favoriteFilename,
+      baseStyle: style,
+      onTap: () => unawaited(_fluxerOnTapLink(context, href)),
+    );
+  }
+  final String resolvedHref = _resolvedHref(href);
   final ChannelJumpLink? link = parseChannelJumpLink(resolvedHref);
   if (link == null) {
     return null;
@@ -173,13 +185,34 @@ Widget? _fluxerLinkWidgetBuilder(
 }
 
 Future<void> _fluxerOnMiddleClickLink(BuildContext context, String href) async {
+  final ChannelJumpLink? jump = parseChannelJumpLink(_resolvedHref(href));
+  if (jump != null) {
+    await _openedJumpInNewTab(context, jump);
+    return;
+  }
   if (parseFluxerAppLinkUri(href) != null ||
       isInviteLink(href) ||
-      parseGiftLinkCode(href) != null ||
-      parseChannelJumpLink(href.trim()) != null) {
+      parseGiftLinkCode(href) != null) {
     return;
   }
   await handleExternalLinkTap(context, href);
+}
+
+Future<bool> _openedJumpInNewTab(
+  BuildContext context,
+  ChannelJumpLink link,
+) async =>
+    ShellTabStrip.showsTabs(context) &&
+    await openJumpLinkInBackgroundTab(
+      ProviderScope.containerOf(context, listen: false),
+      link,
+    );
+
+String _resolvedHref(String href) {
+  final String trimmed = href.trim();
+  return appProtocolSchemeOf(trimmed) != null
+      ? _fluxerAppLinkToHttps(trimmed)
+      : trimmed;
 }
 
 Future<void> _fluxerOnTapLink(BuildContext context, String href) async {
@@ -224,9 +257,7 @@ Future<void> _fluxerOnTapLink(BuildContext context, String href) async {
     }
   }
 
-  final String resolvedHref = appProtocolSchemeOf(href) != null
-      ? _fluxerAppLinkToHttps(href)
-      : href;
+  final String resolvedHref = _resolvedHref(href);
   final AppPageId? appPage = parseAppPageLink(
     resolvedHref,
     instanceWebAppBase: _instanceWebAppBase(),
@@ -242,7 +273,11 @@ Future<void> _fluxerOnTapLink(BuildContext context, String href) async {
 
   final ChannelJumpLink? jump = parseChannelJumpLink(resolvedHref);
   if (jump != null) {
-    if (!context.mounted) {
+    final bool opened =
+        context.mounted &&
+        FluxerKeyModifiers.current().controlOrMeta &&
+        await _openedJumpInNewTab(context, jump);
+    if (opened || !context.mounted) {
       return;
     }
     await navigateToChannelJumpLinkFromContext(

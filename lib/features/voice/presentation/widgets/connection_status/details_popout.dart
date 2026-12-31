@@ -356,18 +356,24 @@ class _Row extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom: context.layout.s1),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          Text(
-            label,
-            style: context.textStyles.timestamp.copyWith(
-              color: context.colors.textSecondary,
+          Flexible(
+            child: Text(
+              label,
+              style: context.textStyles.timestamp.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
           ),
-          const Spacer(),
-          Text(
-            value,
-            style: context.textStyles.smallText.copyWith(
-              color: context.colors.textPrimary,
+          SizedBox(width: context.layout.s2),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: context.textStyles.smallText.copyWith(
+                color: context.colors.textPrimary,
+              ),
             ),
           ),
         ],
@@ -381,7 +387,6 @@ TextStyle _desktopSectionTitleStyle(BuildContext context) =>
       fontSize: 11,
       fontWeight: FontWeight.w700,
       height: 14 / 11,
-      letterSpacing: 0,
       color: context.colors.textTertiary,
     );
 

@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluxer_app/features/favorites/providers/rollout_provider.dart';
 import 'package:fluxer_app/features/settings/domain/premium_page_info.dart';
 import 'package:fluxer_app/features/settings/domain/premium_perk.dart';
 import 'package:fluxer_app/features/settings/domain/premium_perk_row.dart';
@@ -15,6 +14,7 @@ import 'package:fluxer_app/features/settings/presentation/widgets/premium/store/
 import 'package:fluxer_app/features/settings/providers/commerce/premium_page_info_provider.dart';
 import 'package:fluxer_app/features/settings/utils/commerce/premium_formatting.dart';
 import 'package:fluxer_app/features/settings/utils/commerce/premium_perk_rows.dart';
+import 'package:fluxer_app/features/soundboard/providers/activation_provider.dart';
 import 'package:fluxer_app/features/voice/domain/video_quality_caps.dart';
 import 'package:fluxer_app/l10n/generated/fluxer_localizations.dart';
 import 'package:fluxer_app/material_ui.dart';
@@ -63,9 +63,9 @@ class _PremiumStorePerksState extends ConsumerState<PremiumStorePerks> {
       l10n: l10n,
       limits: info.limits,
       ios: ios,
-      favoritesEnabled: ref.watch(favoritesEnabledProvider),
       uniqueUsernames: info.uniqueUsernames,
       selfHosted: info.selfHosted,
+      soundboard: ref.watch(soundboardEnabledProvider),
     );
     final Map<PremiumPerk, PremiumPerkRow> byPerk = {
       for (final PremiumPerkRow row in rows) row.perk: row,

@@ -31,6 +31,8 @@ import 'package:fluxer_app/core/desktop/window/window.dart';
 import 'package:fluxer_app/core/instance/config_snapshot.dart';
 import 'package:fluxer_app/core/local_settings/local_settings_store.dart';
 import 'package:fluxer_app/core/local_settings/local_settings_store_provider.dart';
+import 'package:fluxer_app/core/media/disk_image_cache.dart';
+import 'package:fluxer_app/core/media/media_cache.dart';
 import 'package:fluxer_app/core/observability/fluxer_crash_reporting.dart';
 import 'package:fluxer_app/core/observability/fluxer_measure_root.dart';
 import 'package:fluxer_app/core/observability/fluxer_observability.dart';
@@ -275,6 +277,7 @@ Future<void> _bootstrapFluxer(List<String> args) async {
     _bootstrapStep('app.bootstrap.accounts', () async {
       final Future<String?> launchPayload = _takeLaunchPayload();
       await settings.load();
+      DiskImageCache.active?.limits = readDiskImageCacheLimits(settings);
       launchAccountId = await _resolveLaunchAccount(
         device,
         settings,
